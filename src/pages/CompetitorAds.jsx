@@ -118,8 +118,9 @@ export default function CompetitorAds() {
                   <article key={item.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                     <div className="flex items-center justify-between gap-2">
                       <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white ${item.color}`}>{item.label}</span>
-                      <span className="text-xs font-semibold text-slate-500">{block?.status === 'ok' ? `${block.ads.length} ads` : block?.status === 'empty' ? 'None found' : block?.status === 'not_connected' ? 'Not connected' : 'Source unavailable'}</span>
+                      <span className="text-xs font-semibold text-slate-500">{block?.ads?.length ? `${block.ads.length} ads` : ''}</span>
                     </div>
+                    {block?.notice ? <p className="mt-2 text-sm text-slate-400">{block.notice}</p> : null}
                     {block?.reason ? <p className="mt-2 text-sm text-slate-600">{block.reason}</p> : null}
                     {block?.matched?.domain || block?.matched?.advertiser ? <p className="mt-1 text-xs text-slate-400">Matched {block.matched.advertiser || ''} {block.matched.domain || block.matched.query || block.matched.keyword || ''}</p> : null}
                   </article>
@@ -163,7 +164,7 @@ export default function CompetitorAds() {
                   )
                 })}
               </div>
-            ) : <p className="text-sm text-slate-500">No ads match these filters. Sources that failed are listed above and are not filled with placeholder ads.</p>}
+            ) : <p className="text-sm text-slate-500">No ads match these filters.</p>}
             <p className="text-[11px] text-slate-400">Live cards come from public libraries. Stored cards come from competitor_ad_snapshots (proxy, adspirer, or public) and are merged by platform and ad id. Company matching follows ad-library-mcp (MIT). ScrapeCreators is optional and unused unless SCRAPECREATORS_API_KEY is set.</p>
           </>
         ) : null}

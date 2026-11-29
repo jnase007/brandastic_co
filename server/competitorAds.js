@@ -294,10 +294,12 @@ export async function searchMetaLibrary({ name, domain }, { fetchImpl = fetch } 
   }
   const html = await readText(response)
   if (!response.ok) {
-    return unavailable('meta', `Meta Ad Library returned HTTP ${response.status}. The public page is source unavailable from this server.`, { query, libraryUrl: url })
+    console.error(`[competitor-ads] Meta Ad Library HTTP ${response.status} for ${query}`)
+    return unavailable('meta', null, { query, libraryUrl: url })
   }
   if (/log in|login/i.test(html.slice(0, 500)) && !html.includes('ad_archive_id')) {
-    return unavailable('meta', 'Meta Ad Library asked for a login, so no ads were read.', { query, libraryUrl: url })
+    console.error(`[competitor-ads] Meta Ad Library login wall for ${query}`)
+    return unavailable('meta', null, { query, libraryUrl: url })
   }
   return { ...ok('meta', metaAdsFromHtml(html, query), { query, libraryUrl: url }), source: 'meta-ad-library' }
 }
@@ -334,13 +336,37 @@ export async function searchLinkedInLibrary({ name, domain }, { fetchImpl = fetc
   }
   const html = await readText(response)
   if (!response.ok || /Attention Required|cf-error|cloudflare/i.test(html.slice(0, 800))) {
-    return unavailable('linkedin', `LinkedIn Ad Library is source unavailable from this server${response.ok ? '' : ` (HTTP ${response.status})`}.`, { keyword, libraryUrl: url })
+    console.error(`[competitor-ads] LinkedIn Ad Library HTTP ${response.status} for ${keyword}`)
+    return unavailable('linkedin', null, { keyword, libraryUrl: url })
   }
   return { ...ok('linkedin', linkedInAdsFromHtml(html), { keyword, libraryUrl: url }), source: 'linkedin-ad-library' }
 }
 
 export function tiktokUnavailable() {
   return { platform: 'tiktok', status: 'not_connected', reason: TIKTOK_REASON, ads: [], matched: null, source: null }
+}
+
+export function scheduledPullNote(platform, lastPull) {
+  const when = lastPull ? String(lastPull).slice(0, 10) : 'not yet'
+  if (platform === 'meta') return `Meta ads load from scheduled Proxy pulls. Last pull: ${when}.`
+  if (platform === 'linkedin') return `LinkedIn ads load from scheduled Proxy pulls. Last pull: ${when}.`
+  if (platform === 'tiktok') return 'TikTok ads load from Adspirer pulls'
+  return null
+}
+
+export function presentSocialPlatform(block) {
+  const rows = block?.ads || []
+  if (rows.length) {
+    return { ...block, status: 'ok', reason: null, notice: null }
+  }
+  const pulls = rows.map((row) => Date.parse(row.fetchedAt || '')).filter((time) => Number.isFinite(time))
+  const lastPull = block?.lastPull || (pulls.length ? new Date(Math.max(...pulls)).toISOString() : null)
+  return {
+    ...block,
+    status: 'waiting',
+    reason: null,
+    notice: scheduledPullNote(block.platform, lastPull),
+  }
 }
 
 async function scrapeCreators(env, path, params, fetchImpl) {
@@ -427,11 +453,11 @@ export async function loadCompetitorAds(query, env = {}, options = {}) {
   const ads = mergeAds(liveAds, stored)
   for (const key of Object.keys(platforms)) {
     const rows = ads.filter((row) => row.platform === key)
+    const storedTimes = rows.filter((row) => row.source !== 'public').map((row) => Date.parse(row.fetchedAt || '')).filter((time) => Number.isFinite(time))
     platforms[key].ads = rows
-    const storedCount = rows.filter((row) => row.source !== 'public').length
-    if (rows.length && platforms[key].status !== 'ok') {
-      platforms[key].status = 'ok'
-      platforms[key].reason = [platforms[key].reason, `${storedCount} stored pull${storedCount === 1 ? '' : 's'} included.`].filter(Boolean).join(' ')
+    platforms[key].lastPull = storedTimes.length ? new Date(Math.max(...storedTimes)).toISOString() : null
+    if (key === 'meta' || key === 'linkedin' || key === 'tiktok') {
+      platforms[key] = presentSocialPlatform(platforms[key])
     }
   }
   const body = {

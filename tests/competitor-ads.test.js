@@ -6,6 +6,7 @@ import {
   loadCompetitorAds,
   mergeAds,
   parseGoogleTransparency,
+  presentSocialPlatform,
   snapshotToAd,
   tiktokUnavailable,
 } from '../server/competitorAds.js'
@@ -84,6 +85,20 @@ describe('competitor ads', () => {
     assert.equal(snapshotToAd({ platform: 'meta', ad_id: 'x', source: 'made-up' }), null)
   })
 
+  it('shows stored Meta cards without the library error', () => {
+    const block = presentSocialPlatform({
+      platform: 'meta',
+      status: 'unavailable',
+      reason: 'Meta Ad Library returned HTTP 403. The public page is source unavailable from this server.',
+      ads: [{ platform: 'meta', adId: '1', source: 'proxy', fetchedAt: '2026-11-28T00:00:00.000Z' }],
+      lastPull: '2026-11-28T00:00:00.000Z',
+    })
+    assert.equal(block.status, 'ok')
+    assert.equal(block.reason, null)
+    assert.equal(block.notice, null)
+    assert.equal(JSON.stringify(block).includes('403'), false)
+  })
+
   it('does not call ScrapeCreators when no key is set', async () => {
     const calls = []
     const report = await loadCompetitorAds({ domain: 'example.com', name: 'Example' }, {}, {
@@ -97,8 +112,13 @@ describe('competitor ads', () => {
     })
     assert.equal(calls.some((url) => url.includes('scrapecreators')), false)
     assert.equal(report.platforms.google.status, 'empty')
-    assert.equal(report.platforms.meta.status, 'unavailable')
-    assert.equal(report.platforms.tiktok.status, 'not_connected')
+    assert.equal(report.platforms.meta.status, 'waiting')
+    assert.equal(report.platforms.meta.reason, null)
+    assert.equal(report.platforms.meta.notice, 'Meta ads load from scheduled Proxy pulls. Last pull: not yet.')
+    assert.equal(JSON.stringify(report.platforms.meta).includes('403'), false)
+    assert.equal(report.platforms.linkedin.notice, 'LinkedIn ads load from scheduled Proxy pulls. Last pull: not yet.')
+    assert.equal(JSON.stringify(report.platforms.linkedin).includes('403'), false)
+    assert.equal(report.platforms.tiktok.notice, 'TikTok ads load from Adspirer pulls')
     assert.equal(report.ads.length, 0)
   })
 })
