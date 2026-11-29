@@ -1,6 +1,5 @@
 /* eslint-env node */
-import { handleAnalytics } from './analyticsHttp.js'
-import { invalidateAnalyticsCache } from './analyticsHttp.js'
+import { authorizeAnalytics, invalidateAnalyticsCache } from './analyticsHttp.js'
 import { openseoConfig, openseoFetch, readEstimate } from './openseo.js'
 
 const HOUR_MS = 60 * 60 * 1000
@@ -35,8 +34,10 @@ export function cooldownDecision({ trackerId, now, latestTime, latestStatus, mem
 }
 
 async function guard(env, token, options) {
-  const access = await handleAnalytics(env, token, '28', { ...options, cacheMs: 0 })
-  if (access.status !== 200) return access
+  const access = await authorizeAnalytics(env, token, options)
+  if (access.status !== 200) return { status: access.status, body: access.body }
+  // A rank check spends OpenSEO credits, so it stays on the billing allowlist.
+  if (!access.teamSection) return denied(403, 'forbidden')
   return null
 }
 

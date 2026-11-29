@@ -75,7 +75,7 @@ const MOBILE_MENU = [
         label: 'Deal Pipeline',
         children: [{ path: '/deals/reporting', label: 'Reporting' }],
       },
-      { path: '/analytics', icon: LineChart, label: 'Analytics', billingOnly: true },
+      { path: '/analytics', icon: LineChart, label: 'Analytics' },
     ],
   },
   {

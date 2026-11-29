@@ -68,18 +68,29 @@ export async function loadAnalytics(env, rangeId, options = {}) {
   return { range, fetchedAt: now.toISOString(), ...loaded }
 }
 
-export async function handleAnalytics(env, token, rangeId, options = {}) {
-  if (!token) return denied(401, 'Sign in required')
+// Any signed-in Brandastic account can read analytics. The team section stays on the
+// billing allowlist (exactly the two emails in BILLING_ALLOWED_EMAILS). This does not
+// open billing or QuickBooks data.
+export async function authorizeAnalytics(env, token, options = {}) {
+  if (!token) return { status: 401, body: { error: 'Sign in required' } }
   const resolveUser = options.resolveUser || resolveSupabaseUser
   const user = await resolveUser(env, token)
-  if (user?.misconfigured) return denied(403, 'not_configured')
-  if (!user?.email) return denied(401, 'Sign in required')
+  if (user?.misconfigured) return { status: 403, body: { error: 'not_configured' } }
+  if (!user?.email) return { status: 401, body: { error: 'Sign in required' } }
   const allowlist = parseAllowlist(env?.BILLING_ALLOWED_EMAILS)
-  if (!allowlist) return denied(403, 'not_configured')
-  if (!isAllowedEmail(allowlist, user.email)) return denied(403, 'forbidden')
+  return {
+    status: 200,
+    email: user.email,
+    teamSection: isAllowedEmail(allowlist, user.email),
+  }
+}
+
+export async function handleAnalytics(env, token, rangeId, options = {}) {
+  const access = await authorizeAnalytics(env, token, options)
+  if (access.status !== 200) return { status: access.status, body: access.body }
   try {
     const body = await loadAnalytics(env, rangeId, options)
-    return { status: 200, body }
+    return { status: 200, body: { ...body, viewer: { teamSection: access.teamSection } } }
   } catch {
     return denied(500, 'Could not load analytics')
   }

@@ -3,7 +3,9 @@ import { describe, it } from 'node:test'
 import { assignKeywordCategory } from '../server/keywordCategories.js'
 import { aiRankingsFromResults, applyRankHistory, normalizeAi, normalizeGa4, normalizeKeywords, normalizeSearch } from '../server/analyticsNormalize.js'
 import { openseoTool, readMcpToolResult } from '../server/openseo.js'
+import { readFileSync } from 'node:fs'
 import { handleAnalytics } from '../server/analyticsHttp.js'
+import { handleBilling } from '../server/billingHttp.js'
 import { cooldownDecision, startRankCheck } from '../server/analyticsRankCheck.js'
 import { salesSnapshot } from '../src/lib/analyticsSales.js'
 import { comparisonWindow, formatComparisonDates, resolveAnalyticsRange } from '../src/lib/analyticsRange.js'
@@ -316,6 +318,19 @@ describe('ai visibility normalize', () => {
   })
 })
 
+function collectKeys(value, found = []) {
+  if (Array.isArray(value)) value.forEach((item) => collectKeys(item, found))
+  else if (value && typeof value === 'object') {
+    for (const [key, child] of Object.entries(value)) {
+      found.push(key)
+      collectKeys(child, found)
+    }
+  }
+  return found
+}
+
+const BILLING_KEY = /quickbooks|invoice|payroll|unpaid|billing|retainer|revenue|profit/i
+
 describe('analytics gate', () => {
   const env = { BILLING_ALLOWED_EMAILS: ALLOWED }
 
@@ -325,10 +340,29 @@ describe('analytics gate', () => {
     assert.equal(JSON.stringify(result.body).includes('brandastic.com/'), false)
   })
 
-  it('denies a signed-in person who is not on the billing allowlist', async () => {
-    const result = await handleAnalytics(env, 'token', '28', { resolveUser: allow('other.sample@example.test') })
-    assert.equal(result.status, 403)
-    assert.deepEqual(result.body, { error: 'forbidden' })
+  it('opens analytics to a signed-in teammate and keeps billing numbers out', async () => {
+    const email = 'other.sample@example.test'
+    const result = await handleAnalytics(env, 'token', '28', { resolveUser: allow(email) })
+    assert.equal(result.status, 200)
+    assert.equal(result.body.viewer.teamSection, false)
+    assert.deepEqual(Object.keys(result.body).sort(), ['ai', 'fetchedAt', 'ga4', 'keywords', 'range', 'search', 'searchExtras', 'viewer'])
+    assert.equal(collectKeys(result.body).some((key) => BILLING_KEY.test(key)), false)
+    assert.equal(JSON.stringify(result.body).includes('$'), false)
+    const billing = await handleBilling(env, 'token', 'data', { resolveUser: allow(email) })
+    assert.equal(billing.status, 403)
+    assert.deepEqual(billing.body, { error: 'forbidden' })
+    const access = await handleBilling(env, 'token', 'access', { resolveUser: allow(email) })
+    assert.equal(access.status, 403)
+    assert.deepEqual(access.body, { error: 'forbidden' })
+  })
+
+  it('keeps the team section for Justin and Sandy only', async () => {
+    const justin = await handleAnalytics(env, 'token', '28', { resolveUser: allow(JUSTIN) })
+    const sandy = await handleAnalytics(env, 'token', '28', { resolveUser: allow(SANDY) })
+    assert.equal(justin.status, 200)
+    assert.equal(justin.body.viewer.teamSection, true)
+    assert.equal(sandy.body.viewer.teamSection, true)
+    assert.equal(collectKeys(justin.body).some((key) => BILLING_KEY.test(key)), false)
   })
 
   it('returns a not-connected report with no invented metrics', async () => {
@@ -342,6 +376,20 @@ describe('analytics gate', () => {
     assert.equal(result.body.ga4.reason, 'not_configured')
     assert.equal(result.body.ga4.sessions, null)
     assert.equal(JSON.stringify(result.body).includes('140'), false)
+  })
+
+  it('places team wins just below keyword rankings and only for the allowlisted viewer', () => {
+    const source = readFileSync(new URL('../src/pages/Analytics.jsx', import.meta.url), 'utf8')
+    const report = source.slice(source.indexOf('{report ?'), source.indexOf('{dialog ?'))
+    const marketing = report.indexOf('<MarketingKpis')
+    const keyword = report.indexOf('<KeywordList')
+    const wins = report.indexOf('<WinsSection')
+    const senior = report.indexOf('<SeniorSearchCard')
+    assert.ok(marketing >= 0 && marketing < keyword)
+    assert.ok(keyword < wins)
+    assert.ok(wins < senior)
+    assert.match(report, /report\.viewer\?\.teamSection \? <WinsSection report=\{report\} \/> : null/)
+    assert.equal(report.includes('billingOnly'), false)
   })
 })
 
@@ -452,6 +500,26 @@ describe('rank check', () => {
     assert.equal(post[0].body.includes('keyword'), false)
     assert.equal(result.status, 202)
     assert.equal(result.body.runId, 'run-1')
+  })
+
+  it('does not start a rank check for a teammate outside the billing allowlist', async () => {
+    const calls = []
+    const result = await startRankCheck(
+      { BILLING_ALLOWED_EMAILS: ALLOWED, OPENSEO_API_KEY: 'oseo_test_key' },
+      'token',
+      {
+        now: new Date('2026-11-25T16:00:00.000Z'),
+        memory: new Map(),
+        resolveUser: allow('other.sample@example.test'),
+        fetchImpl: async () => {
+          calls.push('fetched')
+          return { status: 200, text: async () => '{}' }
+        },
+      },
+    )
+    assert.equal(result.status, 403)
+    assert.deepEqual(result.body, { error: 'forbidden' })
+    assert.equal(calls.length, 0)
   })
 
   it('treats a running check as not allowed', () => {

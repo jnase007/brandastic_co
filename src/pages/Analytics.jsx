@@ -196,16 +196,16 @@ export default function Analytics() {
         </header>
 
         {state.status === 'loading' ? <p className="flex items-center gap-2 text-sm text-slate-500"><Loader2 className="h-4 w-4 animate-spin" /> Loading analytics…</p> : null}
-        {state.status === 'forbidden' ? <EmptyPanel title="You don't have access to analytics." testId="analytics-forbidden">This page is limited to the same two people as Billing.</EmptyPanel> : null}
-        {state.status === 'not_configured' ? <EmptyPanel title="Analytics access is not configured." testId="analytics-unconfigured">Set BILLING_ALLOWED_EMAILS to exactly two login emails, the same variable Billing uses.</EmptyPanel> : null}
+        {state.status === 'forbidden' ? <EmptyPanel title="You don't have access to analytics." testId="analytics-forbidden">Sign in with a Brandastic team account.</EmptyPanel> : null}
+        {state.status === 'not_configured' ? <EmptyPanel title="Analytics access is not configured." testId="analytics-unconfigured">Sign-in is not configured for this deployment.</EmptyPanel> : null}
         {state.status === 'error' ? <EmptyPanel title="Analytics could not be loaded.">Try again in a moment. No numbers are filled in when the request fails.</EmptyPanel> : null}
 
         {report ? (
           <>
-            <WinsSection report={report} />
             <MarketingKpis report={report} compare={compare} pending={pending} compareLabel={compareLabel} />
             <TrafficSection ga4={report.ga4} compare={compare} pending={pending} compareLabel={compareLabel} />
-            <KeywordList report={report.keywords} check={check} onRefresh={() => { setDialog({ status: 'loading' }); estimateRankCheck().then((result) => setDialog(result.body || { estimate: null })) }} />
+            <KeywordList report={report.keywords} check={check} canRefresh={report.viewer?.teamSection === true} onRefresh={() => { setDialog({ status: 'loading' }); estimateRankCheck().then((result) => setDialog(result.body || { estimate: null })) }} />
+            {report.viewer?.teamSection ? <WinsSection report={report} /> : null}
             <SeniorSearchCard extras={report.searchExtras} />
             <AiList ai={report.ai} />
             <SearchCharts search={report.search} compare={compare} pending={pending} compareLabel={compareLabel} />
@@ -323,7 +323,7 @@ function seniorQuietText(quiet) {
   return [missing ? ` · ${formatCount(missing)} not in top 40` : '', unchecked ? ` · ${formatCount(unchecked)} not checked yet` : ''].join('')
 }
 
-function KeywordList({ report, check, onRefresh }) {
+function KeywordList({ report, check, canRefresh = false, onRefresh }) {
   const [showHidden, setShowHidden] = useState(false)
   const [opened, setOpened] = useState(null)
   const all = report?.rows || []
@@ -356,7 +356,7 @@ function KeywordList({ report, check, onRefresh }) {
           </p>
           <RankLegend />
         </div>
-        <button type="button" onClick={onRefresh} disabled={!report?.connected || (check && !check.done)} className="rounded-full bg-slate-900 px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50">
+        <button type="button" onClick={onRefresh} disabled={!canRefresh || !report?.connected || (check && !check.done)} className="rounded-full bg-slate-900 px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50">
           {check && !check.done ? 'Checking rankings…' : 'Refresh rankings'}
         </button>
       </div>
