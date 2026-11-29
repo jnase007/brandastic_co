@@ -4,7 +4,9 @@ import {
   SEED_COMPETITORS,
   TIKTOK_REASON,
   loadCompetitorAds,
+  mergeAds,
   parseGoogleTransparency,
+  snapshotToAd,
   tiktokUnavailable,
 } from '../server/competitorAds.js'
 
@@ -44,6 +46,42 @@ describe('competitor ads', () => {
     assert.equal(block.status, 'not_connected')
     assert.equal(block.reason, TIKTOK_REASON)
     assert.deepEqual(block.ads, [])
+  })
+
+  it('merges a stored snapshot with a live ad on platform and ad id', () => {
+    const live = parseGoogleTransparency({ 1: [powerCreative] }, 'powerdigitalmarketing.com').map((row) => ({ ...row, fetchedAt: '2026-11-29T12:00:00.000Z', source: 'public' }))
+    const stored = snapshotToAd({
+      competitor_name: 'Power Digital',
+      domain: 'powerdigitalmarketing.com',
+      platform: 'google',
+      ad_id: 'CR18399404815324020737',
+      headline: 'Stored headline',
+      body: 'Stored body',
+      cta: 'Learn more',
+      source: 'proxy',
+      fetched_at: '2026-11-29T18:00:00.000Z',
+      is_active: true,
+      image_url: null,
+    })
+    const other = snapshotToAd({
+      competitor_name: 'Power Digital',
+      domain: 'powerdigitalmarketing.com',
+      platform: 'tiktok',
+      ad_id: 'tt-1',
+      headline: 'TikTok pull',
+      source: 'adspirer',
+      fetched_at: '2026-11-29T18:00:00.000Z',
+      is_active: true,
+    })
+    const merged = mergeAds(live, [stored, other])
+    assert.equal(merged.length, 2)
+    const google = merged.find((row) => row.platform === 'google')
+    assert.equal(google.source, 'proxy')
+    assert.equal(google.headline, 'Stored headline')
+    assert.equal(google.copy, 'Stored body')
+    assert.equal(google.creativeUrl, 'https://tpc.googlesyndication.com/archive/simgad/3661188597918775835')
+    assert.equal(merged.some((row) => row.platform === 'tiktok' && row.source === 'adspirer'), true)
+    assert.equal(snapshotToAd({ platform: 'meta', ad_id: 'x', source: 'made-up' }), null)
   })
 
   it('does not call ScrapeCreators when no key is set', async () => {

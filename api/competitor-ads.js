@@ -43,6 +43,6 @@ export default async function handler(req, res) {
     homepage: seed?.homepage || null,
     facebookUrl: seed?.facebookUrl || null,
     linkedinUrl: seed?.linkedinUrl || null,
-  }, process.env)
+  }, process.env, { token })
   res.status(200).json(body)
 }

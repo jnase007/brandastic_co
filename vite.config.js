@@ -252,7 +252,7 @@ function competitorPlugin(env) {
           homepage: seed?.homepage || null,
           facebookUrl: seed?.facebookUrl || null,
           linkedinUrl: seed?.linkedinUrl || null,
-        }, env)
+        }, env, { token })
         res.statusCode = 200
         res.end(JSON.stringify(body))
       })

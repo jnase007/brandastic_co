@@ -144,17 +144,19 @@ export default function CompetitorAds() {
                   const meta = platformMeta(row.platform)
                   return (
                     <article key={row.id} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                      {row.creativeUrl ? <img src={row.creativeUrl} alt="" className="h-40 w-full object-cover bg-slate-100" /> : <div className="flex h-24 items-center justify-center bg-slate-50 text-xs text-slate-400">No creative image returned</div>}
+                      {row.creativeUrl ? <img src={row.creativeUrl} alt="" className="h-40 w-full object-cover bg-slate-100" /> : row.videoUrl ? <a href={row.videoUrl} target="_blank" rel="noopener noreferrer" className="flex h-24 items-center justify-center bg-slate-50 text-sm font-semibold text-[#1644ED]">Play video</a> : <div className="flex h-24 items-center justify-center bg-slate-50 text-xs text-slate-400">No creative image returned</div>}
                       <div className="flex flex-1 flex-col gap-2 p-4">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white ${meta.color}`}>{meta.label}</span>
                           <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${row.active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>{row.active ? 'Active' : 'Not active'}</span>
                           {row.runDays != null ? <span className="text-[11px] font-semibold text-slate-500">{formatCount(row.runDays)} days</span> : null}
                         </div>
-                        <p className="text-sm font-semibold text-slate-900">{row.advertiser || selected?.name}</p>
+                        <p className="text-sm font-semibold text-slate-900">{row.headline || row.advertiser || selected?.name}</p>
+                        {row.headline && row.advertiser ? <p className="text-xs text-slate-500">{row.advertiser}</p> : null}
                         {row.copy ? <p className="line-clamp-4 text-sm text-slate-600">{row.copy}</p> : <p className="text-sm text-slate-400">The library did not return ad copy for this creative.</p>}
                         {row.cta ? <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{row.cta}</p> : null}
-                        <p className="text-[11px] text-slate-400">{row.startedAt || '—'} → {row.endedAt || '—'}</p>
+                        <p className="text-[11px] text-slate-400">{row.startedAt || '—'} → {row.endedAt || '—'}{row.format ? ` · ${row.format}` : ''}{row.impressionsRange ? ` · ${row.impressionsRange}` : ''}</p>
+                        <p className="text-[11px] font-semibold text-slate-500">{row.source || 'public'} · last pulled {row.fetchedAt ? new Date(row.fetchedAt).toLocaleString() : '—'}</p>
                         {row.libraryUrl ? <a href={row.libraryUrl} target="_blank" rel="noopener noreferrer" className="mt-auto text-sm font-semibold text-[#1644ED] hover:underline">View in library</a> : null}
                       </div>
                     </article>
@@ -162,7 +164,7 @@ export default function CompetitorAds() {
                 })}
               </div>
             ) : <p className="text-sm text-slate-500">No ads match these filters. Sources that failed are listed above and are not filled with placeholder ads.</p>}
-            <p className="text-[11px] text-slate-400">Google, Meta, and LinkedIn reads use public library pages. Company matching follows ad-library-mcp (MIT). ScrapeCreators is optional and unused unless SCRAPECREATORS_API_KEY is set.</p>
+            <p className="text-[11px] text-slate-400">Live cards come from public libraries. Stored cards come from competitor_ad_snapshots (proxy, adspirer, or public) and are merged by platform and ad id. Company matching follows ad-library-mcp (MIT). ScrapeCreators is optional and unused unless SCRAPECREATORS_API_KEY is set.</p>
           </>
         ) : null}
       </div>

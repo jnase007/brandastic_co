@@ -89,7 +89,84 @@ function ad(fields) {
     active: fields.active === true,
     libraryUrl: fields.libraryUrl || null,
     runDays: runLengthDays(startedAt, endedAt),
+    adId: fields.adId || String(fields.id || '').split(':').slice(1).join(':'),
+    source: fields.source || 'public',
+    fetchedAt: fields.fetchedAt || null,
+    headline: fields.headline || null,
+    videoUrl: fields.videoUrl || null,
+    format: fields.format || null,
+    impressionsRange: fields.impressionsRange || null,
   }
+}
+
+function blankToNull(value) {
+  const text = value == null ? '' : String(value).trim()
+  return text || null
+}
+
+export function snapshotToAd(row) {
+  const platform = String(row?.platform || '').trim().toLowerCase()
+  const adId = String(row?.ad_id || '').trim()
+  if (!platform || !adId) return null
+  const source = ['proxy', 'adspirer', 'public'].includes(row?.source) ? row.source : null
+  if (!source) return null
+  return ad({
+    id: `${platform}:${adId}`,
+    adId,
+    platform,
+    advertiser: row.competitor_name || null,
+    headline: blankToNull(row.headline),
+    copy: blankToNull(row.body),
+    cta: blankToNull(row.cta),
+    format: blankToNull(row.format),
+    creativeUrl: blankToNull(row.image_url),
+    videoUrl: blankToNull(row.video_url),
+    libraryUrl: blankToNull(row.library_url),
+    startedAt: row.start_date,
+    endedAt: row.end_date,
+    active: row.is_active === true,
+    impressionsRange: blankToNull(row.impressions_range),
+    source,
+    fetchedAt: row.fetched_at || null,
+  })
+}
+
+function prefer(nextValue, previousValue) {
+  return nextValue == null || nextValue === '' ? previousValue : nextValue
+}
+
+export function mergeAds(liveAds, snapshotAds) {
+  const byKey = new Map()
+  const put = (row) => {
+    if (!row?.platform || !row?.adId) return
+    const key = `${row.platform}:${row.adId}`
+    const existing = byKey.get(key)
+    if (!existing) {
+      byKey.set(key, row)
+      return
+    }
+    const existingTime = Date.parse(existing.fetchedAt || 0) || 0
+    const nextTime = Date.parse(row.fetchedAt || 0) || 0
+    const newer = nextTime >= existingTime ? row : existing
+    const older = newer === row ? existing : row
+    byKey.set(key, {
+      ...older,
+      ...newer,
+      headline: prefer(newer.headline, older.headline),
+      copy: prefer(newer.copy, older.copy),
+      cta: prefer(newer.cta, older.cta),
+      creativeUrl: prefer(newer.creativeUrl, older.creativeUrl),
+      videoUrl: prefer(newer.videoUrl, older.videoUrl),
+      libraryUrl: prefer(newer.libraryUrl, older.libraryUrl),
+      format: prefer(newer.format, older.format),
+      impressionsRange: prefer(newer.impressionsRange, older.impressionsRange),
+      startedAt: prefer(newer.startedAt, older.startedAt),
+      endedAt: prefer(newer.endedAt, older.endedAt),
+    })
+  }
+  for (const row of liveAds || []) put(row)
+  for (const row of snapshotAds || []) put(row)
+  return [...byKey.values()]
 }
 
 export function parseGoogleTransparency(payload, domain) {
@@ -108,6 +185,7 @@ export function parseGoogleTransparency(payload, domain) {
     const recent = endedAt ? Date.now() - Date.parse(endedAt) < 8 * 86400000 : false
     ads.push(ad({
       id: `google:${creativeId}`,
+      adId: String(creativeId),
       platform: 'google',
       advertiser,
       copy: null,
@@ -343,7 +421,19 @@ export async function loadCompetitorAds(query, env = {}, options = {}) {
   if (googlePaid?.failed) google.note = googlePaid.reason
   if (metaPaid?.failed) meta.note = metaPaid.reason
   const platforms = { google, meta, linkedin, tiktok: tiktokUnavailable() }
-  const ads = [...google.ads, ...meta.ads, ...linkedin.ads]
+  const pulledAt = now.toISOString()
+  const liveAds = [...google.ads, ...meta.ads, ...linkedin.ads].map((row) => ({ ...row, fetchedAt: row.fetchedAt || pulledAt, source: row.source || 'public' }))
+  const stored = options.skipSnapshots ? [] : await readSnapshots(env, options.token, { domain, name })
+  const ads = mergeAds(liveAds, stored)
+  for (const key of Object.keys(platforms)) {
+    const rows = ads.filter((row) => row.platform === key)
+    platforms[key].ads = rows
+    const storedCount = rows.filter((row) => row.source !== 'public').length
+    if (rows.length && platforms[key].status !== 'ok') {
+      platforms[key].status = 'ok'
+      platforms[key].reason = [platforms[key].reason, `${storedCount} stored pull${storedCount === 1 ? '' : 's'} included.`].filter(Boolean).join(' ')
+    }
+  }
   const body = {
     competitor: {
       name: name || google.matched?.advertiser || domain,
@@ -360,6 +450,18 @@ export async function loadCompetitorAds(query, env = {}, options = {}) {
   }
   cache.set(key, { at: now.getTime(), body })
   return body
+}
+
+async function readSnapshots(env, token, { domain, name }) {
+  const client = watchClient(env, token)
+  if (!client) return []
+  let query = client.from('competitor_ad_snapshots').select('*')
+  if (domain) query = query.eq('domain', domain)
+  else if (name) query = query.ilike('competitor_name', name)
+  else return []
+  const { data, error } = await query
+  if (error || !Array.isArray(data)) return []
+  return data.map(snapshotToAd).filter(Boolean)
 }
 
 function watchClient(env, token) {
@@ -404,10 +506,33 @@ export async function listCompetitors(env, token) {
       linkedin_url: seed.linkedinUrl,
     })
   }
+  await upsertCompetitorsFromSnapshots(client, data || [])
   const { data: rows } = await client.from('competitor_watchlist').select('*').order('name')
   const competitors = (rows || data || []).map(rowToCompetitor)
   const merged = competitors.length ? competitors : SEED_COMPETITORS
   return { status: 200, body: { storage: 'supabase', competitors: merged } }
+}
+
+async function upsertCompetitorsFromSnapshots(client, watchRows) {
+  const { data, error } = await client.from('competitor_ad_snapshots').select('competitor_name, domain, tag')
+  if (error || !Array.isArray(data)) return
+  const present = new Set((watchRows || []).map((row) => normalizeDomain(row.domain)))
+  const seen = new Set()
+  for (const row of data) {
+    const domain = normalizeDomain(row.domain)
+    const name = String(row.competitor_name || '').trim()
+    if (!domain || !name || present.has(domain) || seen.has(domain)) continue
+    seen.add(domain)
+    await client.from('competitor_watchlist').upsert({
+      id: domain.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+      name,
+      domain,
+      tag: blankToNull(row.tag),
+      homepage: `https://${domain}/`,
+      facebook_url: null,
+      linkedin_url: null,
+    })
+  }
 }
 
 export async function saveCompetitor(env, token, input) {
