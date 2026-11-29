@@ -4,6 +4,7 @@ import {
   SEED_COMPETITORS,
   TIKTOK_REASON,
   loadCompetitorAds,
+  extractCreativeCopy,
   mergeAds,
   parseGoogleTransparency,
   presentSocialPlatform,
@@ -36,6 +37,11 @@ describe('competitor ads', () => {
     assert.equal(ads[0].platform, 'google')
     assert.equal(ads[0].advertiser, 'Power Digital Marketing, Inc')
     assert.equal(ads[0].copy, null)
+    assert.deepEqual(extractCreativeCopy(powerCreative[3][3][2]), { headline: null, description: null })
+    assert.deepEqual(extractCreativeCopy('<div>Expert Level Growth Strategies</div><div>A world-class, tech-enabled growth marketing firm.</div>'), {
+      headline: 'Expert Level Growth Strategies',
+      description: 'A world-class, tech-enabled growth marketing firm.',
+    })
     assert.equal(ads[0].creativeUrl, 'https://tpc.googlesyndication.com/archive/simgad/3661188597918775835')
     assert.equal(ads[0].startedAt, '2026-04-20')
     assert.match(ads[0].libraryUrl, /adstransparency\.google\.com\/advertiser\/AR12428227911020969985\/creative\/CR18399404815324020737/)

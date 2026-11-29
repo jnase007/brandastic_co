@@ -169,6 +169,25 @@ export function mergeAds(liveAds, snapshotAds) {
   return [...byKey.values()]
 }
 
+export function extractCreativeCopy(html) {
+  const source = String(html || '').trim()
+  if (!source || /^<img\b/i.test(source)) return { headline: null, description: null }
+  const text = source
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, '\n')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .split('\n')
+    .map((line) => line.replace(/\s+/g, ' ').trim())
+    .filter((line) => line.length > 1)
+  if (!text.length) return { headline: null, description: null }
+  return { headline: text[0], description: text.slice(1).join(' ') || null }
+}
+
 export function parseGoogleTransparency(payload, domain) {
   const rows = Array.isArray(payload?.['1']) ? payload['1'] : []
   const ads = []
@@ -177,7 +196,8 @@ export function parseGoogleTransparency(payload, domain) {
     const creativeId = row?.['2']
     if (!creativeId) continue
     const html = row?.['3']?.['3']?.['2'] || ''
-    const image = /src="([^"]+)"/.exec(html)?.[1] || null
+    const image = /<img\b[^>]*\ssrc="([^"]+)"/i.exec(html)?.[1] || null
+    const extracted = extractCreativeCopy(html)
     const startedAt = unixDay(row?.['6']?.['1'])
     const endedAt = unixDay(row?.['7']?.['1'])
     const advertiser = row?.['12'] || null
@@ -188,7 +208,8 @@ export function parseGoogleTransparency(payload, domain) {
       adId: String(creativeId),
       platform: 'google',
       advertiser,
-      copy: null,
+      headline: extracted.headline,
+      copy: extracted.description,
       cta: null,
       creativeUrl: image,
       startedAt,

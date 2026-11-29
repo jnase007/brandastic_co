@@ -140,12 +140,17 @@ export default function CompetitorAds() {
               </label>
             </div>
             {visible.length ? (
-              <div className="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid min-w-0 auto-rows-fr items-stretch gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {visible.map((row) => {
                   const meta = platformMeta(row.platform)
+                  const fullSize = row.creativeUrl || row.videoUrl || row.libraryUrl
                   return (
-                    <article key={row.id} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                      {row.creativeUrl ? <img src={row.creativeUrl} alt="" className="h-40 w-full object-cover bg-slate-100" /> : row.videoUrl ? <a href={row.videoUrl} target="_blank" rel="noopener noreferrer" className="flex h-24 items-center justify-center bg-slate-50 text-sm font-semibold text-[#1644ED]">Play video</a> : <div className="flex h-24 items-center justify-center bg-slate-50 text-xs text-slate-400">No creative image returned</div>}
+                    <article key={row.id} className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                      {row.creativeUrl ? (
+                        <a href={fullSize} target="_blank" rel="noopener noreferrer" className="flex h-72 w-full shrink-0 items-center justify-center bg-slate-50 p-3" title="Open full size">
+                          <img src={row.creativeUrl} alt={row.headline || row.advertiser || ''} className="max-h-full max-w-full object-contain" />
+                        </a>
+                      ) : row.videoUrl ? <a href={row.videoUrl} target="_blank" rel="noopener noreferrer" className="flex h-72 w-full shrink-0 items-center justify-center bg-slate-50 text-sm font-semibold text-[#1644ED]">Play video</a> : <div className="flex h-72 w-full shrink-0 items-center justify-center bg-slate-50 text-xs text-slate-400">No creative image returned</div>}
                       <div className="flex flex-1 flex-col gap-2 p-4">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white ${meta.color}`}>{meta.label}</span>
@@ -154,7 +159,7 @@ export default function CompetitorAds() {
                         </div>
                         <p className="text-sm font-semibold text-slate-900">{row.headline || row.advertiser || selected?.name}</p>
                         {row.headline && row.advertiser ? <p className="text-xs text-slate-500">{row.advertiser}</p> : null}
-                        {row.copy ? <p className="line-clamp-4 text-sm text-slate-600">{row.copy}</p> : <p className="text-sm text-slate-400">The library did not return ad copy for this creative.</p>}
+                        {row.copy ? <p className="text-sm text-slate-600">{row.copy}</p> : row.creativeUrl ? <p className="text-sm text-slate-400">Copy shown in creative</p> : null}
                         {row.cta ? <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{row.cta}</p> : null}
                         <p className="text-[11px] text-slate-400">{row.startedAt || '—'} → {row.endedAt || '—'}{row.format ? ` · ${row.format}` : ''}{row.impressionsRange ? ` · ${row.impressionsRange}` : ''}</p>
                         <p className="text-[11px] font-semibold text-slate-500">{row.source || 'public'} · last pulled {row.fetchedAt ? new Date(row.fetchedAt).toLocaleString() : '—'}</p>
