@@ -356,7 +356,7 @@ describe('analytics gate', () => {
     assert.deepEqual(access.body, { error: 'forbidden' })
   })
 
-  it('keeps the team section for Justin and Sandy only', async () => {
+  it('keeps rank-check access for Justin and Sandy only', async () => {
     const justin = await handleAnalytics(env, 'token', '28', { resolveUser: allow(JUSTIN) })
     const sandy = await handleAnalytics(env, 'token', '28', { resolveUser: allow(SANDY) })
     assert.equal(justin.status, 200)
@@ -378,7 +378,7 @@ describe('analytics gate', () => {
     assert.equal(JSON.stringify(result.body).includes('140'), false)
   })
 
-  it('places team wins just below keyword rankings and only for the allowlisted viewer', () => {
+  it('places team wins just below keyword rankings for every signed-in viewer', () => {
     const source = readFileSync(new URL('../src/pages/Analytics.jsx', import.meta.url), 'utf8')
     const report = source.slice(source.indexOf('{report ?'), source.indexOf('{dialog ?'))
     const marketing = report.indexOf('<MarketingKpis')
@@ -388,8 +388,9 @@ describe('analytics gate', () => {
     assert.ok(marketing >= 0 && marketing < keyword)
     assert.ok(keyword < wins)
     assert.ok(wins < senior)
-    assert.match(report, /report\.viewer\?\.teamSection \? <WinsSection report=\{report\} \/> : null/)
-    assert.equal(report.includes('billingOnly'), false)
+    assert.match(report, /<WinsSection report=\{report\} \/>/)
+    assert.equal(report.includes('teamSection ? <WinsSection'), false)
+    assert.match(report, /canRefresh=\{report\.viewer\?\.teamSection === true\}/)
   })
 })
 

@@ -68,9 +68,9 @@ export async function loadAnalytics(env, rangeId, options = {}) {
   return { range, fetchedAt: now.toISOString(), ...loaded }
 }
 
-// Any signed-in Brandastic account can read analytics. The team section stays on the
-// billing allowlist (exactly the two emails in BILLING_ALLOWED_EMAILS). This does not
-// open billing or QuickBooks data.
+// Any signed-in Brandastic account can read analytics, including Team wins.
+// viewer.teamSection stays the billing allowlist and only unlocks Refresh rankings.
+// Billing and QuickBooks stay closed.
 export async function authorizeAnalytics(env, token, options = {}) {
   if (!token) return { status: 401, body: { error: 'Sign in required' } }
   const resolveUser = options.resolveUser || resolveSupabaseUser

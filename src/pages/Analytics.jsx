@@ -205,7 +205,7 @@ export default function Analytics() {
             <MarketingKpis report={report} compare={compare} pending={pending} compareLabel={compareLabel} />
             <TrafficSection ga4={report.ga4} compare={compare} pending={pending} compareLabel={compareLabel} />
             <KeywordList report={report.keywords} check={check} canRefresh={report.viewer?.teamSection === true} onRefresh={() => { setDialog({ status: 'loading' }); estimateRankCheck().then((result) => setDialog(result.body || { estimate: null })) }} />
-            {report.viewer?.teamSection ? <WinsSection report={report} /> : null}
+            <WinsSection report={report} />
             <SeniorSearchCard extras={report.searchExtras} />
             <AiList ai={report.ai} />
             <SearchCharts search={report.search} compare={compare} pending={pending} compareLabel={compareLabel} />
