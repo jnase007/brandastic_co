@@ -68,15 +68,13 @@ export function PercentChange({ current, previous, invert = false }) {
 
 export function KpiCard({ label, value, hint, current, previous, invert, series, color = BRAND.orange, testId, mode }) {
   return (
-    <article className="flex min-h-[148px] flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" data-testid={testId}>
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{label}</p>
-          <p className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">{value}</p>
-        </div>
-        {series?.length ? <Sparkline data={series} width={84} height={36} color={color} /> : <span className="h-9 w-16" />}
+    <article className="flex h-full min-h-[148px] min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" data-testid={testId}>
+      <p className="h-4 truncate text-[11px] font-bold uppercase leading-4 tracking-wide text-slate-400" title={label}>{label}</p>
+      <div className="mt-1 flex min-w-0 items-end justify-between gap-2">
+        <p className="min-w-0 truncate text-3xl font-semibold leading-none tracking-tight text-slate-900 tabular-nums">{value}</p>
+        {series?.length ? <Sparkline data={series} width={84} height={36} color={color} /> : <span className="h-9 w-16 shrink-0" aria-hidden="true" />}
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-2">
+      <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">
         {mode === 'percent' ? <PercentChange current={current} previous={previous} invert={invert} /> : <Trend current={current} previous={previous} invert={invert} />}
         {hint ? <span className="text-[11px] text-slate-400">{hint}</span> : null}
       </div>

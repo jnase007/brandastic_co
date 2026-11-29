@@ -67,7 +67,7 @@ export function WinsSection({ report }) {
         </div>
         <p className="text-xs text-slate-500">{checked ? `Ranks from the latest mobile check, Orange County · ${checked}` : 'Ranks fill in after a completed rank check'}</p>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard label="Top 3 on Google" value={formatCount(summary.top3)} hint={`of ${formatCount(summary.tracked)} tracked`} color="#059669" testId="wins-top3" />
         <KpiCard label="Page one (top 10)" value={formatCount(summary.top10)} hint="tracked keywords" series={trend.map((point) => point.top10)} color={BRAND.teal} testId="wins-top10" />
         <KpiCard label="Moved up since last check" value={formatCount(summary.improved)} hint="tracked keywords" color={BRAND.blue} testId="wins-improved" />

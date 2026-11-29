@@ -161,37 +161,37 @@ export default function Analytics() {
   const report = state.status === 'ready' ? state.report : null
 
   return (
-    <div className="min-h-full bg-[#f6f7fb] px-4 py-6 lg:px-8">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-6">
-        <header className="flex flex-wrap items-end justify-between gap-3">
-          <div>
+    <div className="min-h-full min-w-0 bg-[#f6f7fb] px-4 py-6 lg:px-8">
+      <div className="mx-auto flex w-full min-w-0 max-w-[1200px] flex-col gap-6">
+        <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+          <div className="min-w-0 max-w-xl">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-orange">Marketing</p>
             <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Analytics</h1>
             <p className="mt-1 text-sm text-slate-500">brandastic.com · live reads only · a rank check starts only from Refresh rankings</p>
           </div>
-          <div className="flex flex-wrap items-end gap-2">
-            <label className="text-xs font-semibold text-slate-500">
-              Date range
-              <select value={rangeId} onChange={(event) => setRangeId(event.target.value)} className="mt-1 block rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-800">
-                {ANALYTICS_RANGES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
-              </select>
-            </label>
-            {rangeId === 'custom' ? (
-              <div className="flex gap-2">
-                <label className="text-xs font-semibold text-slate-500">Start<input type="date" value={customStart} onChange={(event) => setCustomStart(event.target.value)} className="mt-1 block rounded-full border border-slate-200 px-3 py-1.5 text-sm" /></label>
-                <label className="text-xs font-semibold text-slate-500">End<input type="date" value={customEnd} onChange={(event) => setCustomEnd(event.target.value)} className="mt-1 block rounded-full border border-slate-200 px-3 py-1.5 text-sm" /></label>
-              </div>
-            ) : null}
-            <div className="flex flex-col items-end gap-1">
-              <div className="flex rounded-full bg-white p-1 shadow-sm" role="group" aria-label="Comparison">
+          <div className="flex max-w-full flex-col gap-2">
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-end">
+              <label className="text-xs font-semibold text-slate-500">
+                Date range
+                <select value={rangeId} onChange={(event) => setRangeId(event.target.value)} className="mt-1 block h-9 w-full rounded-full border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800 sm:w-auto sm:min-w-[11rem]">
+                  {ANALYTICS_RANGES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+                </select>
+              </label>
+              {rangeId === 'custom' ? (
+                <div className="flex gap-2">
+                  <label className="text-xs font-semibold text-slate-500">Start<input type="date" value={customStart} onChange={(event) => setCustomStart(event.target.value)} className="mt-1 block h-9 rounded-full border border-slate-200 px-3 text-sm" /></label>
+                  <label className="text-xs font-semibold text-slate-500">End<input type="date" value={customEnd} onChange={(event) => setCustomEnd(event.target.value)} className="mt-1 block h-9 rounded-full border border-slate-200 px-3 text-sm" /></label>
+                </div>
+              ) : null}
+              <div className="flex max-w-full flex-wrap items-center gap-1 rounded-2xl bg-white p-1 shadow-sm sm:h-9 sm:flex-nowrap sm:rounded-full" role="group" aria-label="Comparison">
                 {COMPARE_MODES.map((item) => (
-                  <button key={item.id} type="button" aria-pressed={compare === item.id} onClick={() => setCompare(item.id)} className={`rounded-full px-3 py-1.5 text-sm font-semibold ${compare === item.id ? 'bg-brand-orange text-white' : 'text-slate-600'}`}>
+                  <button key={item.id} type="button" aria-pressed={compare === item.id} onClick={() => setCompare(item.id)} className={`h-7 shrink-0 whitespace-nowrap rounded-full px-3 text-sm font-semibold ${compare === item.id ? 'bg-brand-orange text-white' : 'text-slate-600'}`}>
                     {item.label}
                   </button>
                 ))}
               </div>
-              <p className="text-xs font-semibold text-slate-600" data-testid="comparison-range">Compared with {compareLabel}{pending ? ' · updating' : ''}</p>
             </div>
+            <p className="text-left text-xs font-semibold text-slate-600" data-testid="comparison-range">Compared with {compareLabel}{pending ? ' · updating' : ''}</p>
           </div>
         </header>
 
@@ -245,7 +245,7 @@ function MarketingKpis({ report, compare, pending, compareLabel }) {
   const previous = searchReady ? (search.previous || {}) : {}
   const note = [organic.compare, search.compare].find((block) => comparisonReady(block, compare, pending) && block?.note)?.note || ''
   return (
-    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" data-testid="marketing-kpis">
+    <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4" data-testid="marketing-kpis">
       {note ? <p className="sm:col-span-2 xl:col-span-4 text-sm font-semibold text-amber-800" data-testid="comparison-note">{note}</p> : null}
       <KpiCard label="Organic users" value={formatCount(organic.users)} current={organic.users} previous={organicPrevious.users} mode="percent" hint={organicReady ? compareLabel : pending ? 'Updating comparison…' : ''} color="#00AEEF" testId="kpi-users" />
       <KpiCard label="Organic sessions" value={formatCount(organic.sessions)} current={organic.sessions} previous={organicPrevious.sessions} mode="percent" series={(organic.series || []).map((row) => row.sessions).filter((value) => value != null)} />

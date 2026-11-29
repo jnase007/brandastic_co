@@ -539,9 +539,12 @@ function MainLayout({ children }) {
           {/* Desktop layout with sidebar margin */}
           <motion.div
             initial={false}
-            animate={{ marginLeft: sidebarCollapsed ? 72 : 240 }}
+            animate={{
+              marginLeft: sidebarCollapsed ? 72 : 240,
+              width: sidebarCollapsed ? 'calc(100% - 72px)' : 'calc(100% - 240px)',
+            }}
             transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-            className="hidden lg:block min-h-screen"
+            className="hidden min-h-screen min-w-0 lg:block"
           >
             <div className="sticky top-0 z-40 h-14 px-4 sm:px-6 lg:px-8 flex items-center justify-end bg-background/95 backdrop-blur-md border-b">
               <DropdownMenu>
