@@ -7,6 +7,7 @@ import { assertTeam, loadHostingPortfolio } from './server/hostingData.js'
 import { loadWebsites } from './server/websitesData.js'
 import { billingResponseHeaders, runBillingRequest } from './server/billingHttp.js'
 import { analyticsResponseHeaders, runAnalyticsRequest } from './server/analyticsHttp.js'
+import { listCompetitors, loadCompetitorAds, removeCompetitor, saveCompetitor, SEED_COMPETITORS } from './server/competitorAds.js'
 import { runRankCheckRequest } from './server/analyticsRankCheck.js'
 import { emptySubscriptions, loadBillingSubscriptions } from './server/billingSubscriptions.js'
 
@@ -196,6 +197,69 @@ function analyticsPlugin(env) {
   }
 }
 
+function competitorPlugin(env) {
+  return {
+    name: 'competitor-ads-api',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const pathname = req.url?.split('?')[0]
+        if (pathname !== '/api/competitor-ads' && pathname !== '/api/competitor-watchlist') return next()
+        res.setHeader('Cache-Control', 'private, no-store')
+        res.setHeader('Content-Type', 'application/json')
+        const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '')
+        const url = new URL(req.url, 'http://localhost')
+        if (pathname === '/api/competitor-watchlist') {
+          if (req.method === 'GET') {
+            const result = await listCompetitors(env, token)
+            res.statusCode = result.status
+            res.end(JSON.stringify(result.body))
+            return
+          }
+          if (req.method === 'POST') {
+            const raw = await readRequestBody(req)
+            const result = await saveCompetitor(env, token, JSON.parse(raw || '{}'))
+            res.statusCode = result.status
+            res.end(JSON.stringify(result.body))
+            return
+          }
+          if (req.method === 'DELETE') {
+            const result = await removeCompetitor(env, token, url.searchParams.get('id'))
+            res.statusCode = result.status
+            res.end(JSON.stringify(result.body))
+            return
+          }
+          res.statusCode = 405
+          res.end(JSON.stringify({ error: 'method_not_allowed' }))
+          return
+        }
+        if (req.method !== 'GET') {
+          res.statusCode = 405
+          res.end(JSON.stringify({ error: 'method_not_allowed' }))
+          return
+        }
+        const gate = await assertTeam(env, token)
+        if (!gate.ok) {
+          res.statusCode = gate.status
+          res.end(JSON.stringify({ error: gate.error }))
+          return
+        }
+        const id = url.searchParams.get('id')
+        const seed = SEED_COMPETITORS.find((row) => row.id === id)
+        const body = await loadCompetitorAds({
+          domain: url.searchParams.get('domain') || seed?.domain || '',
+          name: url.searchParams.get('name') || seed?.name || '',
+          tag: url.searchParams.get('tag') || seed?.tag || null,
+          homepage: seed?.homepage || null,
+          facebookUrl: seed?.facebookUrl || null,
+          linkedinUrl: seed?.linkedinUrl || null,
+        }, env)
+        res.statusCode = 200
+        res.end(JSON.stringify(body))
+      })
+    },
+  }
+}
+
 function featurePriorityPlugin(env) {
   return {
     name: 'feature-priority-api',
@@ -234,6 +298,7 @@ export default defineConfig(({ mode }) => {
     websitesPlugin(env),
     billingPlugin(env),
     analyticsPlugin(env),
+    competitorPlugin(env),
     // Generate version.json on build for detecting new deployments
     {
       name: 'generate-version',

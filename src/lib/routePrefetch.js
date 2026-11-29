@@ -16,6 +16,7 @@ const loaders = {
   '/score-card/financials': () => import('../pages/ScoreCardFinancials'),
   '/deals': () => import('../pages/ScoreCardPipeline'),
   '/analytics': () => import('../pages/Analytics'),
+  '/competitor-ads': () => import('../pages/CompetitorAds'),
   '/deals/reporting': () => import('../pages/DealReporting'),
   '/pipeline': () => import('../pages/SalesPipeline'),
 }

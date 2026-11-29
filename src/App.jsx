@@ -20,6 +20,7 @@ const Admin = lazy(() => import('./pages/Admin'))
 const TeamHub = lazy(() => import('./pages/TeamHub'))
 const Billing = lazy(() => import('./pages/Billing'))
 const Analytics = lazy(() => import('./pages/Analytics'))
+const CompetitorAds = lazy(() => import('./pages/CompetitorAds'))
 const BillingSubscriptionsPreview = import.meta.env.DEV
   ? lazy(() => import('./pages/BillingSubscriptionsPreview'))
   : null
@@ -1089,6 +1090,14 @@ function App() {
                 element={
                   <TeamRoute>
                     <Analytics />
+                  </TeamRoute>
+                }
+              />
+              <Route
+                path="/competitor-ads"
+                element={
+                  <TeamRoute>
+                    <CompetitorAds />
                   </TeamRoute>
                 }
               />

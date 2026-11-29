@@ -16,6 +16,7 @@ import {
   Heart,
   Receipt,
   LineChart,
+  Radar,
 } from 'lucide-react'
 import { cn } from '../lib/utils'
 import { useAuth } from '../contexts/AuthContext'
@@ -76,6 +77,7 @@ const MOBILE_MENU = [
         children: [{ path: '/deals/reporting', label: 'Reporting' }],
       },
       { path: '/analytics', icon: LineChart, label: 'Analytics' },
+      { path: '/competitor-ads', icon: Radar, label: 'Competitor ads' },
     ],
   },
   {

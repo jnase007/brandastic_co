@@ -1,0 +1,171 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Navigate } from 'react-router-dom'
+import { Loader2 } from 'lucide-react'
+import { KpiCard, formatCount } from '../components/analytics/AnalyticsVisuals'
+import { fetchCompetitorAds, fetchWatchlist, saveWatchCompetitor } from '../lib/competitorAdsApi'
+
+const PLATFORMS = [
+  { id: 'meta', label: 'Meta', color: 'bg-blue-600' },
+  { id: 'google', label: 'Google', color: 'bg-amber-500' },
+  { id: 'linkedin', label: 'LinkedIn', color: 'bg-sky-700' },
+  { id: 'tiktok', label: 'TikTok', color: 'bg-slate-700' },
+]
+
+function platformMeta(id) {
+  return PLATFORMS.find((item) => item.id === id) || { id, label: id, color: 'bg-slate-600' }
+}
+
+export default function CompetitorAds() {
+  const [list, setList] = useState({ status: 'loading', competitors: [] })
+  const [selectedId, setSelectedId] = useState('power-digital')
+  const [draft, setDraft] = useState({ name: '', domain: '', tag: '' })
+  const [reportState, setReportState] = useState({ status: 'idle' })
+  const [platform, setPlatform] = useState('all')
+  const [activeOnly, setActiveOnly] = useState(false)
+  const [saving, setSaving] = useState(false)
+
+  useEffect(() => {
+    const previous = document.title
+    document.title = 'Competitor ads'
+    return () => { document.title = previous }
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    fetchWatchlist().then((result) => { if (active) setList(result.status === 'ready' ? result : { status: result.status, competitors: [] }) })
+    return () => { active = false }
+  }, [])
+
+  const selected = (list.competitors || []).find((row) => row.id === selectedId) || list.competitors?.[0] || null
+
+  useEffect(() => {
+    if (!selected) return undefined
+    let active = true
+    setReportState({ status: 'loading' })
+    fetchCompetitorAds(selected).then((result) => { if (active) setReportState(result) })
+    return () => { active = false }
+  }, [selected?.id, selected?.domain])
+
+  const report = reportState.status === 'ready' ? reportState.report : null
+  const visible = useMemo(() => {
+    const ads = report?.ads || []
+    return ads.filter((row) => (platform === 'all' || row.platform === platform) && (!activeOnly || row.active))
+  }, [report, platform, activeOnly])
+  const longest = useMemo(() => {
+    const ranked = (report?.ads || []).filter((row) => row.runDays != null).sort((a, b) => b.runDays - a.runDays)
+    return ranked[0] || null
+  }, [report])
+
+  if (list.status === 'unauthorized' || reportState.status === 'unauthorized') return <Navigate to="/login" replace />
+
+  return (
+    <div className="min-h-full min-w-0 bg-[#f6f7fb] px-4 py-6 lg:px-8">
+      <div className="mx-auto flex w-full min-w-0 max-w-[1200px] flex-col gap-6">
+        <header className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-orange">Marketing</p>
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Competitor ads</h1>
+            <p className="mt-1 max-w-2xl text-sm text-slate-500">Public ad libraries only. Empty and unavailable sources stay empty. Nothing on this page is a sample ad.</p>
+          </div>
+        </header>
+
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="flex flex-wrap gap-2">
+            {(list.competitors || []).map((row) => (
+              <button key={row.id} type="button" onClick={() => setSelectedId(row.id)} className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${selected?.id === row.id ? 'border-brand-orange bg-orange-50 text-orange-800' : 'border-slate-200 text-slate-700'}`}>
+                {row.name}
+                {row.tag ? <span className="ml-2 text-[11px] font-medium uppercase tracking-wide text-slate-400">{row.tag}</span> : null}
+              </button>
+            ))}
+          </div>
+          <form className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-end" onSubmit={async (event) => {
+            event.preventDefault()
+            setSaving(true)
+            const result = await saveWatchCompetitor(draft)
+            setSaving(false)
+            if (result.status === 'ready') {
+              setDraft({ name: '', domain: '', tag: '' })
+              const next = await fetchWatchlist()
+              if (next.status === 'ready') {
+                setList(next)
+                setSelectedId(result.competitor?.id || selectedId)
+              }
+            }
+          }}>
+            <label className="text-xs font-semibold text-slate-500">Competitor<input value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} className="mt-1 block h-9 rounded-full border border-slate-200 px-3 text-sm" placeholder="Name" /></label>
+            <label className="text-xs font-semibold text-slate-500">Domain<input value={draft.domain} onChange={(event) => setDraft({ ...draft, domain: event.target.value })} className="mt-1 block h-9 rounded-full border border-slate-200 px-3 text-sm" placeholder="example.com" /></label>
+            <label className="text-xs font-semibold text-slate-500">Tag<input value={draft.tag} onChange={(event) => setDraft({ ...draft, tag: event.target.value })} className="mt-1 block h-9 rounded-full border border-slate-200 px-3 text-sm" placeholder="Schools" /></label>
+            <button type="submit" disabled={saving} className="h-9 rounded-full bg-slate-900 px-4 text-sm font-semibold text-white disabled:opacity-50">{saving ? 'Saving…' : 'Save competitor'}</button>
+          </form>
+          {selected ? <p className="mt-3 text-xs text-slate-500">Matched domain {selected.domain}{selected.facebookUrl ? ` · Facebook ${selected.facebookUrl}` : ''}{selected.linkedinUrl ? ` · LinkedIn ${selected.linkedinUrl}` : ''}</p> : null}
+        </section>
+
+        {reportState.status === 'loading' || list.status === 'loading' ? <p className="flex items-center gap-2 text-sm text-slate-500"><Loader2 className="h-4 w-4 animate-spin" /> Loading public ad libraries…</p> : null}
+        {reportState.status === 'error' ? <p className="text-sm font-semibold text-red-700">{reportState.error}</p> : null}
+
+        {report ? (
+          <>
+            <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              <KpiCard label="Ads found" value={formatCount(report.ads.length)} hint={report.cached ? 'Cached read' : 'Live read'} />
+              <KpiCard label="Active ads" value={formatCount(report.ads.filter((row) => row.active).length)} />
+              <KpiCard label="Platforms with ads" value={formatCount(PLATFORMS.filter((item) => report.ads.some((row) => row.platform === item.id)).length)} hint={PLATFORMS.map((item) => `${item.label} ${report.ads.filter((row) => row.platform === item.id).length}`).join(' · ')} />
+              <KpiCard label="Longest-running ad" value={longest?.runDays == null ? '—' : `${formatCount(longest.runDays)}d`} hint={longest ? `${platformMeta(longest.platform).label} · ${longest.advertiser || selected?.name}` : 'No dated ads'} />
+            </div>
+            <div className="grid gap-3 md:grid-cols-2">
+              {PLATFORMS.map((item) => {
+                const block = report.platforms[item.id]
+                return (
+                  <article key={item.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white ${item.color}`}>{item.label}</span>
+                      <span className="text-xs font-semibold text-slate-500">{block?.status === 'ok' ? `${block.ads.length} ads` : block?.status === 'empty' ? 'None found' : block?.status === 'not_connected' ? 'Not connected' : 'Source unavailable'}</span>
+                    </div>
+                    {block?.reason ? <p className="mt-2 text-sm text-slate-600">{block.reason}</p> : null}
+                    {block?.matched?.domain || block?.matched?.advertiser ? <p className="mt-1 text-xs text-slate-400">Matched {block.matched.advertiser || ''} {block.matched.domain || block.matched.query || block.matched.keyword || ''}</p> : null}
+                  </article>
+                )
+              })}
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="text-xs font-semibold text-slate-500">Platform
+                <select value={platform} onChange={(event) => setPlatform(event.target.value)} className="ml-2 h-9 rounded-full border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800">
+                  <option value="all">All</option>
+                  {PLATFORMS.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+                </select>
+              </label>
+              <label className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700">
+                <input type="checkbox" checked={activeOnly} onChange={(event) => setActiveOnly(event.target.checked)} />
+                Active only
+              </label>
+            </div>
+            {visible.length ? (
+              <div className="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {visible.map((row) => {
+                  const meta = platformMeta(row.platform)
+                  return (
+                    <article key={row.id} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                      {row.creativeUrl ? <img src={row.creativeUrl} alt="" className="h-40 w-full object-cover bg-slate-100" /> : <div className="flex h-24 items-center justify-center bg-slate-50 text-xs text-slate-400">No creative image returned</div>}
+                      <div className="flex flex-1 flex-col gap-2 p-4">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white ${meta.color}`}>{meta.label}</span>
+                          <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${row.active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>{row.active ? 'Active' : 'Not active'}</span>
+                          {row.runDays != null ? <span className="text-[11px] font-semibold text-slate-500">{formatCount(row.runDays)} days</span> : null}
+                        </div>
+                        <p className="text-sm font-semibold text-slate-900">{row.advertiser || selected?.name}</p>
+                        {row.copy ? <p className="line-clamp-4 text-sm text-slate-600">{row.copy}</p> : <p className="text-sm text-slate-400">The library did not return ad copy for this creative.</p>}
+                        {row.cta ? <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{row.cta}</p> : null}
+                        <p className="text-[11px] text-slate-400">{row.startedAt || '—'} → {row.endedAt || '—'}</p>
+                        {row.libraryUrl ? <a href={row.libraryUrl} target="_blank" rel="noopener noreferrer" className="mt-auto text-sm font-semibold text-[#1644ED] hover:underline">View in library</a> : null}
+                      </div>
+                    </article>
+                  )
+                })}
+              </div>
+            ) : <p className="text-sm text-slate-500">No ads match these filters. Sources that failed are listed above and are not filled with placeholder ads.</p>}
+            <p className="text-[11px] text-slate-400">Google, Meta, and LinkedIn reads use public library pages. Company matching follows ad-library-mcp (MIT). ScrapeCreators is optional and unused unless SCRAPECREATORS_API_KEY is set.</p>
+          </>
+        ) : null}
+      </div>
+    </div>
+  )
+}
