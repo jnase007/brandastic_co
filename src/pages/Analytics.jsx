@@ -336,7 +336,7 @@ function KeywordList({ report, check, canRefresh = false, onRefresh }) {
     return { ...category, ranked, quiet, items: (showHidden || alwaysShow) ? ranked.concat(quiet) : ranked }
   }).filter((group) => group.items.length)
   const firstId = groups[0]?.id
-  const openByDefault = (id) => id === firstId || id === 'senior'
+  const openByDefault = (id) => id === firstId
   const isOpen = (id) => (opened == null ? openByDefault(id) : opened.has(id))
   const toggle = (id) => {
     setOpened((current) => {
