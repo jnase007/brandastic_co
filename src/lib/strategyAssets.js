@@ -45,6 +45,20 @@ export const STRATEGY_ASSETS = [
     tag: 'Paid social',
     description: 'How creative, not interest targeting, runs Meta for Brandastic and Focus Formula.',
   },
+  {
+    title: 'Seats Filled Offer (Hormozi playbook)',
+    href: '/strategy/seats-filled-offer-2027',
+    internal: true,
+    tag: 'Offer',
+    description: 'A Seats Filled offer for schools and a Move-ins offer for senior living, priced from the value of one new student or resident.',
+  },
+  {
+    title: 'Cold Email Playbook (schools and senior living)',
+    href: '/strategy/cold-email-2027',
+    internal: true,
+    tag: 'Outbound',
+    description: 'No-pitch first email for admissions and executive directors, then a short AdToSeat video after they reply.',
+  },
 ]
 
 // Clickable sections. The left nav stays put; the right panel loads the page.
@@ -52,4 +66,6 @@ export const STRATEGY_SECTIONS = [
   { title: 'Strategy 2027', href: '/strategy' },
   { title: '2027 Meta Ads Playbook', href: '/strategy/meta-ads-2027' },
   { title: 'Reddit', href: '/strategy/reddit' },
+  { title: 'Seats Filled Offer', href: '/strategy/seats-filled-offer-2027' },
+  { title: 'Cold Email Playbook', href: '/strategy/cold-email-2027' },
 ]
