@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { formatCount } from '../analytics/AnalyticsVisuals'
-import { channelRows } from '../../lib/competitorChannelRows'
+import { adDateLabel, channelRows } from '../../lib/competitorChannelRows'
 
 const ROTATE_MS = 4500
 
@@ -117,8 +117,12 @@ function ChannelRow({ meta, ads }) {
                 <Creative row={row} />
               </div>
               <div className="flex flex-1 flex-col gap-1 p-3">
-                {name ? <p className="text-xs font-semibold text-slate-500">{name}</p> : null}
+                <div className="flex flex-wrap items-center gap-1">
+                  {row.isNew ? <span className="rounded-full bg-brand-orange px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">New</span> : null}
+                  {name ? <p className="text-xs font-semibold text-slate-500">{name}</p> : null}
+                </div>
                 {snippet ? <p className="line-clamp-2 text-sm font-semibold text-slate-900">{snippet}</p> : null}
+                <p className="text-[11px] text-slate-500">{adDateLabel(row)}</p>
                 {row.headline && row.copy ? <p className="line-clamp-2 text-xs text-slate-600">{row.copy}</p> : null}
                 {row.runDays != null ? <p className="text-[11px] font-semibold text-slate-500">{formatCount(row.runDays)} days running</p> : null}
                 {href ? <a href={href} target="_blank" rel="noopener noreferrer" className="mt-auto pt-1 text-sm font-semibold text-[#1644ED] hover:underline">View ad</a> : null}

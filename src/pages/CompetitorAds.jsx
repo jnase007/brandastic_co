@@ -1,10 +1,20 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Navigate } from 'react-router-dom'
-import { Loader2 } from 'lucide-react'
+import { Bell, Loader2 } from 'lucide-react'
 import { KpiCard, formatCount } from '../components/analytics/AnalyticsVisuals'
 import ChannelRows from '../components/competitor/ChannelRows'
 import { fetchCompetitorAds, fetchWatchlist, saveWatchCompetitor } from '../lib/competitorAdsApi'
-import { adsEmptyMessage, filterChannelAds } from '../lib/competitorChannelRows'
+import { adDateLabel, adsEmptyMessage, competitorTimelines, filterChannelAds, isNewAd, startedRange } from '../lib/competitorChannelRows'
+
+const SEEN_KEY = 'brandastic-competitor-ads-seen-at'
+
+function readSeenCursor() {
+  try {
+    const raw = localStorage.getItem(SEEN_KEY)
+    if (raw && Number.isFinite(Date.parse(raw))) return raw
+  } catch { /* keep the 7-day window */ }
+  return new Date(Date.now() - 7 * 86400000).toISOString()
+}
 
 const PLATFORMS = [
   { id: 'meta', label: 'Meta', color: 'bg-blue-600' },
@@ -28,6 +38,11 @@ export default function CompetitorAds() {
   const [view, setView] = useState('channels')
   const [competitorFilter, setCompetitorFilter] = useState('power-digital')
   const [bundle, setBundle] = useState({})
+  const [startedPreset, setStartedPreset] = useState('any')
+  const [startedFrom, setStartedFrom] = useState('')
+  const [startedTo, setStartedTo] = useState('')
+  const [seenAt, setSeenAt] = useState(readSeenCursor)
+  const [bellOpen, setBellOpen] = useState(false)
 
   useEffect(() => {
     const previous = document.title
@@ -82,13 +97,29 @@ export default function CompetitorAds() {
     }
     return rows
   }, [list.competitors, selected?.id, report, bundle])
+  const started = useMemo(
+    () => startedRange(startedPreset, { from: startedFrom, to: startedTo }),
+    [startedPreset, startedFrom, startedTo],
+  )
+  const flaggedAds = useMemo(
+    () => loadedAds.map((ad) => ({ ...ad, isNew: isNewAd(ad, seenAt) })),
+    [loadedAds, seenAt],
+  )
   const channelAds = useMemo(
-    () => filterChannelAds(loadedAds, { competitorId: competitorFilter, platform, activeOnly }),
-    [loadedAds, competitorFilter, platform, activeOnly],
+    () => filterChannelAds(flaggedAds, { competitorId: competitorFilter, platform, activeOnly, started }),
+    [flaggedAds, competitorFilter, platform, activeOnly, started],
   )
   const selectionTotal = useMemo(
-    () => filterChannelAds(loadedAds, { competitorId: competitorFilter }).length,
-    [loadedAds, competitorFilter],
+    () => filterChannelAds(flaggedAds, { competitorId: competitorFilter }).length,
+    [flaggedAds, competitorFilter],
+  )
+  const timelines = useMemo(
+    () => competitorTimelines(filterChannelAds(flaggedAds, { competitorId: competitorFilter })),
+    [flaggedAds, competitorFilter],
+  )
+  const newAds = useMemo(
+    () => filterChannelAds(flaggedAds, { competitorId: competitorFilter }).filter((ad) => ad.isNew),
+    [flaggedAds, competitorFilter],
   )
   const scopedName = competitorFilter === 'all'
     ? ''
@@ -114,6 +145,33 @@ export default function CompetitorAds() {
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-orange">Marketing</p>
             <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Competitor ads</h1>
             <p className="mt-1 max-w-2xl text-sm text-slate-500">Public ad libraries only. Empty and unavailable sources stay empty. Nothing on this page is a sample ad.</p>
+          </div>
+          <div className="relative">
+            <button type="button" onClick={() => setBellOpen((open) => !open)} className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm" aria-expanded={bellOpen}>
+              <Bell className="h-4 w-4" />
+              New ads
+              <span className="rounded-full bg-slate-900 px-1.5 text-[11px] text-white">{formatCount(newAds.length)}</span>
+            </button>
+            {bellOpen ? (
+              <div className="absolute right-0 z-20 mt-2 w-[min(100vw-2rem,22rem)] rounded-2xl border border-slate-200 bg-white p-3 shadow-lg">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-sm font-semibold text-slate-900">New since {new Date(seenAt).toLocaleDateString()}</p>
+                  <button type="button" onClick={() => { const now = new Date().toISOString(); try { localStorage.setItem(SEEN_KEY, now) } catch { /* the badge still clears in this tab */ } setSeenAt(now); setBellOpen(false) }} className="text-xs font-semibold text-[#1644ED] hover:underline">Mark all seen</button>
+                </div>
+                {newAds.length ? (
+                  <ul className="mt-2 max-h-72 space-y-2 overflow-auto">
+                    {newAds.slice(0, 12).map((ad) => (
+                      <li key={`${ad.watchId || ''}:${ad.id}`} className="rounded-lg border border-slate-100 p-2">
+                        <p className="text-xs font-semibold text-slate-500">{ad.watchName || ad.advertiser} · {platformMeta(ad.platform).label}</p>
+                        <p className="text-sm font-semibold text-slate-900">{ad.headline || ad.copy || 'Copy shown in creative'}</p>
+                        <p className="text-[11px] text-slate-500">{adDateLabel(ad)}</p>
+                      </li>
+                    ))}
+                    {newAds.length > 12 ? <li className="text-xs text-slate-500">And {formatCount(newAds.length - 12)} more.</li> : null}
+                  </ul>
+                ) : <p className="mt-2 text-sm text-slate-500">No new stored ads since your last visit.</p>}
+              </div>
+            ) : null}
           </div>
         </header>
 
@@ -196,7 +254,33 @@ export default function CompetitorAds() {
                 <input type="checkbox" checked={activeOnly} onChange={(event) => setActiveOnly(event.target.checked)} />
                 Active only
               </label>
+              <label className="text-xs font-semibold text-slate-500">Started running
+                <select value={startedPreset} onChange={(event) => setStartedPreset(event.target.value)} className="ml-2 h-9 rounded-full border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800">
+                  <option value="any">Any time</option>
+                  <option value="7">Last 7 days</option>
+                  <option value="30">Last 30 days</option>
+                  <option value="90">Last 90 days</option>
+                  <option value="year">This year</option>
+                  <option value="custom">Custom</option>
+                </select>
+              </label>
+              {startedPreset === 'custom' ? (
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
+                  <input type="date" aria-label="Started from" value={startedFrom} onChange={(event) => setStartedFrom(event.target.value)} className="h-9 rounded-full border border-slate-200 px-2 text-sm" />
+                  to
+                  <input type="date" aria-label="Started to" value={startedTo} onChange={(event) => setStartedTo(event.target.value)} className="h-9 rounded-full border border-slate-200 px-2 text-sm" />
+                </span>
+              ) : null}
             </div>
+            {timelines.length ? (
+              <div className="flex flex-wrap gap-2">
+                {timelines.map((item) => (
+                  <p key={item.id} className="rounded-full bg-white px-3 py-1 text-xs text-slate-600 shadow-sm">
+                    {item.name}: first ad seen {item.first || '—'}
+                  </p>
+                ))}
+              </div>
+            ) : null}
             {emptyMessage ? <p className="text-sm font-semibold text-slate-600">{emptyMessage}</p> : null}
             {competitorFilter === 'all' && missingNames.length ? <p className="text-sm text-slate-500">No ads pulled yet for {missingNames.join(', ')}.</p> : null}
             {view === 'channels' && channelAds.length ? <ChannelRows ads={channelAds} platforms={PLATFORMS} /> : null}
@@ -216,13 +300,14 @@ export default function CompetitorAds() {
                         <div className="flex flex-wrap items-center gap-2">
                           <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white ${meta.color}`}>{meta.label}</span>
                           <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${row.active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>{row.active ? 'Active' : 'Not active'}</span>
+                          {row.isNew ? <span className="rounded-full bg-brand-orange px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">New</span> : null}
                           {row.runDays != null ? <span className="text-[11px] font-semibold text-slate-500">{formatCount(row.runDays)} days</span> : null}
                         </div>
                         <p className="text-sm font-semibold text-slate-900">{row.headline || row.advertiser || row.watchName || selected?.name}</p>
                         {row.headline && row.advertiser ? <p className="text-xs text-slate-500">{row.advertiser}</p> : null}
                         {row.copy ? <p className="text-sm text-slate-600">{row.copy}</p> : row.creativeUrl ? <p className="text-sm text-slate-400">Copy shown in creative</p> : null}
                         {row.cta ? <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{row.cta}</p> : null}
-                        <p className="text-[11px] text-slate-400">{row.startedAt || '—'} → {row.endedAt || '—'}{row.format ? ` · ${row.format}` : ''}{row.impressionsRange ? ` · ${row.impressionsRange}` : ''}</p>
+                        <p className="text-[11px] text-slate-400">{adDateLabel(row)} · {row.startedAt || '—'} → {row.endedAt || '—'}{row.format ? ` · ${row.format}` : ''}{row.impressionsRange ? ` · ${row.impressionsRange}` : ''}</p>
                         <p className="text-[11px] font-semibold text-slate-500">{row.source || 'public'} · last pulled {row.fetchedAt ? new Date(row.fetchedAt).toLocaleString() : '—'}</p>
                         {row.libraryUrl ? <a href={row.libraryUrl} target="_blank" rel="noopener noreferrer" className="mt-auto text-sm font-semibold text-[#1644ED] hover:underline">View in library</a> : null}
                       </div>

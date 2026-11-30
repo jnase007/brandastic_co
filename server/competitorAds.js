@@ -92,6 +92,7 @@ function ad(fields) {
     adId: fields.adId || String(fields.id || '').split(':').slice(1).join(':'),
     source: fields.source || 'public',
     fetchedAt: fields.fetchedAt || null,
+    firstSeenAt: fields.firstSeenAt || null,
     headline: fields.headline || null,
     videoUrl: fields.videoUrl || null,
     format: fields.format || null,
@@ -128,11 +129,20 @@ export function snapshotToAd(row) {
     impressionsRange: blankToNull(row.impressions_range),
     source,
     fetchedAt: row.fetched_at || null,
+    firstSeenAt: row.first_seen_at || null,
   })
 }
 
 function prefer(nextValue, previousValue) {
   return nextValue == null || nextValue === '' ? previousValue : nextValue
+}
+
+function earliestStamp(left, right) {
+  const a = Date.parse(left || '')
+  const b = Date.parse(right || '')
+  if (!Number.isFinite(a)) return right || null
+  if (!Number.isFinite(b)) return left || null
+  return a <= b ? left : right
 }
 
 export function mergeAds(liveAds, snapshotAds) {
@@ -162,6 +172,7 @@ export function mergeAds(liveAds, snapshotAds) {
       impressionsRange: prefer(newer.impressionsRange, older.impressionsRange),
       startedAt: prefer(newer.startedAt, older.startedAt),
       endedAt: prefer(newer.endedAt, older.endedAt),
+      firstSeenAt: earliestStamp(newer.firstSeenAt, older.firstSeenAt),
     })
   }
   for (const row of liveAds || []) put(row)
