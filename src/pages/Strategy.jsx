@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Compass, ExternalLink, Target, TrendingUp } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
 import { Input } from '../components/ui/input'
 import { loadStrategyGoals, saveStrategyGoals, OWNERS } from '../lib/strategyGoals'
+import { STRATEGY_ASSETS } from '../lib/strategyAssets'
 import './education.css'
 
 const PILLARS = [
@@ -29,47 +30,33 @@ const MOVES = [
   'Score Card + pipeline: a closed school deal shows up in Financials by channel',
 ]
 
-const QUICK_LINKS = [
-  {
-    title: '2027 Blog Calendar',
-    href: 'https://docs.google.com/spreadsheets/d/1yYH9HL9553Hq-ZwqlHrtTp3VC-rXKKAPSRRx5OijdDA/edit#gid=883467252',
-  },
-  {
-    title: 'AI Information Page',
-    href: 'https://brandastic.com/ai-information/',
-  },
-  {
-    title: 'Ideal target schools ($90K fit)',
-    href: 'https://docs.google.com/spreadsheets/d/1yYH9HL9553Hq-ZwqlHrtTp3VC-rXKKAPSRRx5OijdDA/edit#gid=1197467443',
-  },
-  {
-    title: 'Education Directories',
-    href: 'https://docs.google.com/spreadsheets/d/1yYH9HL9553Hq-ZwqlHrtTp3VC-rXKKAPSRRx5OijdDA/edit#gid=69320033',
-  },
-  {
-    title: 'Education SEO and AI Plan (PDF)',
-    href: 'https://drive.google.com/file/d/14_40cx77S4V24Mw_6j03xzjIHHdGu6TU/view',
-  },
-  {
-    title: '2027 Education Events',
-    href: 'https://docs.google.com/spreadsheets/d/1yYH9HL9553Hq-ZwqlHrtTp3VC-rXKKAPSRRx5OijdDA/edit#gid=1162331497',
-  },
-]
+function AssetLink({ item }) {
+  const body = (
+    <>
+      <span className="ed-dot mt-1.5" />
+      <span className="min-w-0">
+        <span className="block">{item.title}</span>
+        <span className="mt-1 inline-flex rounded-full bg-white/80 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-600">{item.tag}</span>
+        <span className="mt-1 block text-[11px] font-normal leading-snug text-slate-600">{item.description}</span>
+      </span>
+    </>
+  )
+  if (item.internal) {
+    return <Link to={item.href} className="ed-link !items-start">{body}</Link>
+  }
+  return <a href={item.href} target="_blank" rel="noreferrer" className="ed-link !items-start">{body}</a>
+}
 
 function StrategyQuickNav() {
   return (
-    <aside className="education-nav ml-6 hidden w-[272px] shrink-0 pt-6 lg:block">
+    <aside className="education-nav w-full shrink-0 px-6 pt-6 lg:ml-6 lg:w-[320px] lg:px-0">
       <div className="mb-6">
         <p className="px-1 pb-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400">2027 Education Strategy</p>
         <p className="ed-kicker v3">Quick links</p>
         <div className="ed-card v3">
           <p className="ed-card-title">2027 assets</p>
-          {QUICK_LINKS.map((item) => (
-            <a key={item.href} href={item.href} target="_blank" rel="noreferrer" className="ed-link">
-              <span className="ed-dot" />
-              {item.title}
-            </a>
-          ))}
+          <p className="mb-2 text-[11px] leading-snug text-slate-600">Every 2027 idea and channel lives here</p>
+          {STRATEGY_ASSETS.map((item) => <AssetLink key={item.href} item={item} />)}
         </div>
       </div>
     </aside>
@@ -77,6 +64,7 @@ function StrategyQuickNav() {
 }
 
 function StrategyQuickNavSelect() {
+  const navigate = useNavigate()
   return (
     <div className="mt-4 lg:hidden">
       <label className="sr-only" htmlFor="strategy-quick-nav">2027 strategy links</label>
@@ -88,11 +76,15 @@ function StrategyQuickNavSelect() {
           const value = event.target.value
           event.target.value = ''
           if (!value) return
+          if (value.startsWith('/')) {
+            navigate(value)
+            return
+          }
           window.open(value, '_blank', 'noreferrer')
         }}
       >
         <option value="">2027 strategy links</option>
-        {QUICK_LINKS.map((item) => (
+        {STRATEGY_ASSETS.map((item) => (
           <option key={item.href} value={item.href}>{item.title}</option>
         ))}
       </select>
@@ -134,7 +126,7 @@ export default function Strategy() {
   }
 
   return (
-    <div className="education-shell mx-auto flex max-w-7xl gap-6">
+    <div className="education-shell mx-auto flex max-w-7xl flex-col gap-6 lg:flex-row">
       <StrategyQuickNav />
       <div className="min-w-0 w-full max-w-4xl flex-1 px-6 py-6">
       <PageHeader

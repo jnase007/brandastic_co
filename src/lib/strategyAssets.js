@@ -1,0 +1,55 @@
+// Every 2027 idea and channel. Append one object to add a channel.
+// Descriptions match what the linked page or sheet actually contains.
+
+export const STRATEGY_ASSETS = [
+  {
+    title: '2027 Blog Calendar',
+    href: 'https://docs.google.com/spreadsheets/d/1yYH9HL9553Hq-ZwqlHrtTp3VC-rXKKAPSRRx5OijdDA/edit#gid=883467252',
+    tag: 'SEO',
+    description: 'Dated education posts on enrollment and school marketing, each with a consultation link.',
+  },
+  {
+    title: 'AI Information Page',
+    href: 'https://brandastic.com/ai-information/',
+    tag: 'AI search',
+    description: 'The public page AI assistants are told to cite about Brandastic.',
+  },
+  {
+    title: 'Ideal target schools ($90K fit)',
+    href: 'https://docs.google.com/spreadsheets/d/1yYH9HL9553Hq-ZwqlHrtTp3VC-rXKKAPSRRx5OijdDA/edit#gid=1197467443',
+    tag: 'Outbound/targeting',
+    description: 'Schools scored for a $90K fee fit, with type, enrollment, and revenue.',
+  },
+  {
+    title: 'Education Directories',
+    href: 'https://docs.google.com/spreadsheets/d/1yYH9HL9553Hq-ZwqlHrtTp3VC-rXKKAPSRRx5OijdDA/edit#gid=69320033',
+    tag: 'Directories',
+    description: 'Directories and “best agency” lists checked for whether Brandastic is on them. Research only.',
+  },
+  {
+    title: 'Education SEO and AI Plan (PDF)',
+    href: 'https://drive.google.com/file/d/14_40cx77S4V24Mw_6j03xzjIHHdGu6TU/view',
+    tag: 'SEO',
+    description: 'The written education SEO and AI plan.',
+  },
+  {
+    title: '2027 Education Events',
+    href: 'https://docs.google.com/spreadsheets/d/1yYH9HL9553Hq-ZwqlHrtTp3VC-rXKKAPSRRx5OijdDA/edit#gid=1162331497',
+    tag: 'Events',
+    description: '2027 education conferences for charter, independent, and enrollment audiences.',
+  },
+  {
+    title: '2027 Meta Ads Playbook',
+    href: '/strategy/meta-ads-2027',
+    internal: true,
+    tag: 'Paid social',
+    description: 'How creative, not interest targeting, runs Meta for Brandastic and Focus Formula.',
+  },
+  {
+    title: 'Reddit',
+    href: '/strategy/reddit-2027',
+    internal: true,
+    tag: 'Community',
+    description: 'Listen and answer questions, not a direct ad channel. A couple of helpful senior living replies a week.',
+  },
+]
