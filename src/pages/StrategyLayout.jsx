@@ -34,13 +34,7 @@ export default function StrategyLayout() {
       <aside className="strategy-nav education-nav w-full shrink-0 px-6 pt-6 lg:ml-6 lg:w-[320px] lg:px-0">
         <div className="mb-6">
           <p className="px-1 pb-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400">2027 Education Strategy</p>
-          <p className="ed-kicker v3">Quick links</p>
-          <div className="ed-card v3">
-            <p className="ed-card-title">2027 assets</p>
-            <p className="mb-2 text-[11px] leading-snug text-slate-600">Every 2027 idea and channel lives here</p>
-            {STRATEGY_ASSETS.map((item) => <AssetLink key={item.href} item={item} />)}
-          </div>
-          <p className="ed-kicker v3 mt-4">Sections</p>
+          <p className="ed-kicker v3">Sections</p>
           <div className="ed-card v3">
             <p className="ed-card-title">Strategy</p>
             {STRATEGY_SECTIONS.map((item) => (
@@ -49,6 +43,12 @@ export default function StrategyLayout() {
                 {item.title}
               </Link>
             ))}
+          </div>
+          <p className="ed-kicker v3 mt-4">Quick links</p>
+          <div className="ed-card v3">
+            <p className="ed-card-title">2027 assets</p>
+            <p className="mb-2 text-[11px] leading-snug text-slate-600">Every 2027 idea and channel lives here</p>
+            {STRATEGY_ASSETS.map((item) => <AssetLink key={item.href} item={item} />)}
           </div>
         </div>
       </aside>

@@ -11,6 +11,7 @@ const loaders = {
   '/feature-list': () => import('../pages/FeatureList'),
   '/mission': () => import('../pages/Mission'),
   '/strategy': () => Promise.all([import('../pages/StrategyLayout'), import('../pages/Strategy')]),
+  '/company/2027-goals': () => import('../pages/CompanyGoals2027'),
   '/strategy/meta-ads-2027': () => Promise.all([import('../pages/StrategyLayout'), import('../pages/StrategyMetaAds')]),
   '/strategy/reddit': () => Promise.all([import('../pages/StrategyLayout'), import('../pages/StrategyReddit')]),
   '/strategy/reddit-2027': () => Promise.all([import('../pages/StrategyLayout'), import('../pages/StrategyReddit2027')]),

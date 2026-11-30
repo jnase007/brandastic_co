@@ -10,6 +10,7 @@ import {
   Globe,
   Compass,
   Crosshair,
+  Flag,
   ClipboardList,
   Megaphone,
   GraduationCap,
@@ -45,6 +46,7 @@ const navItems = [
   { path: '/feature-list', icon: ListChecks, label: 'Feature List' },
   { path: '/mission', icon: Target, label: 'Mission' },
   { path: '/strategy', icon: Compass, label: 'Strategy 2027' },
+  { path: '/company/2027-goals', icon: Flag, label: '2027 goals' },
   { path: '/ideal-target-client', icon: Crosshair, label: 'Target Client(s)' },
   { path: '/hosting', icon: Server, label: 'Hosting' },
   { path: '/docs', icon: BookOpen, label: 'Internal Docs' },
@@ -97,6 +99,7 @@ const MOBILE_MENU = [
     items: [
       { path: '/mission', icon: Target, label: 'Mission' },
       { path: '/strategy', icon: Compass, label: 'Strategy 2027' },
+      { path: '/company/2027-goals', icon: Flag, label: '2027 goals' },
       { path: '/ideal-target-client', icon: Crosshair, label: 'Target Client(s)' },
       { path: '/brand-care', icon: Heart, label: 'Brand Care' },
       { path: '/announcements', icon: Megaphone, label: 'Announcements' },
