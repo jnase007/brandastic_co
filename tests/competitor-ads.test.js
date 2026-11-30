@@ -127,4 +127,27 @@ describe('competitor ads', () => {
     assert.equal(report.platforms.tiktok.notice, 'TikTok ads load from Adspirer pulls')
     assert.equal(report.ads.length, 0)
   })
+
+  it('returns stored ads when the live libraries do not answer', async () => {
+    const stored = {
+      id: 'google:stored-1',
+      platform: 'google',
+      advertiser: 'Finalsite',
+      headline: 'Stored school ad',
+      copy: null,
+      creativeUrl: null,
+      active: true,
+      source: 'proxy',
+      fetchedAt: '2026-11-29T22:00:27.450Z',
+      adId: 'stored-1',
+    }
+    const report = await loadCompetitorAds({ domain: 'finalsite.com', name: 'Finalsite' }, {}, {
+      fresh: true,
+      snapshots: [stored],
+      fetchImpl: async () => { throw new Error('offline') },
+    })
+    assert.equal(report.ads.length, 1)
+    assert.equal(report.ads[0].headline, 'Stored school ad')
+    assert.equal(report.ads[0].advertiser, 'Finalsite')
+  })
 })

@@ -4,7 +4,7 @@ import { Loader2 } from 'lucide-react'
 import { KpiCard, formatCount } from '../components/analytics/AnalyticsVisuals'
 import ChannelRows from '../components/competitor/ChannelRows'
 import { fetchCompetitorAds, fetchWatchlist, saveWatchCompetitor } from '../lib/competitorAdsApi'
-import { filterChannelAds } from '../lib/competitorChannelRows'
+import { adsEmptyMessage, filterChannelAds } from '../lib/competitorChannelRows'
 
 const PLATFORMS = [
   { id: 'meta', label: 'Meta', color: 'bg-blue-600' },
@@ -26,7 +26,7 @@ export default function CompetitorAds() {
   const [activeOnly, setActiveOnly] = useState(false)
   const [saving, setSaving] = useState(false)
   const [view, setView] = useState('channels')
-  const [competitorFilter, setCompetitorFilter] = useState('all')
+  const [competitorFilter, setCompetitorFilter] = useState('power-digital')
   const [bundle, setBundle] = useState({})
 
   useEffect(() => {
@@ -63,8 +63,13 @@ export default function CompetitorAds() {
     return () => { active = false }
   }, [list.competitors, selected?.id])
 
+  const chooseCompetitor = (id) => {
+    setCompetitorFilter(id)
+    if (id !== 'all') setSelectedId(id)
+  }
+
   const report = reportState.status === 'ready' ? reportState.report : null
-  const channelAds = useMemo(() => {
+  const loadedAds = useMemo(() => {
     const rows = []
     for (const competitor of list.competitors || []) {
       const result = competitor.id === selected?.id && report
@@ -75,17 +80,29 @@ export default function CompetitorAds() {
         rows.push({ ...ad, watchId: competitor.id, watchName: competitor.name })
       }
     }
-    return filterChannelAds(rows, { competitorId: competitorFilter, platform, activeOnly })
-  }, [list.competitors, selected?.id, report, bundle, competitorFilter, platform, activeOnly])
-  const visible = useMemo(() => {
-    const ads = report?.ads || []
-    return ads.filter((row) => (platform === 'all' || row.platform === platform) && (!activeOnly || row.active))
-  }, [report, platform, activeOnly])
-  const listAds = competitorFilter === 'all' ? visible : channelAds
+    return rows
+  }, [list.competitors, selected?.id, report, bundle])
+  const channelAds = useMemo(
+    () => filterChannelAds(loadedAds, { competitorId: competitorFilter, platform, activeOnly }),
+    [loadedAds, competitorFilter, platform, activeOnly],
+  )
+  const selectionTotal = useMemo(
+    () => filterChannelAds(loadedAds, { competitorId: competitorFilter }).length,
+    [loadedAds, competitorFilter],
+  )
+  const scopedName = competitorFilter === 'all'
+    ? ''
+    : ((list.competitors || []).find((row) => row.id === competitorFilter)?.name || selected?.name || '')
+  const emptyMessage = adsEmptyMessage({ name: scopedName, total: selectionTotal, visible: channelAds.length })
+  const missingNames = (list.competitors || []).filter((competitor) => {
+    const result = competitor.id === selected?.id && report ? { status: 'ready', report } : bundle[competitor.id]
+    if (result?.status !== 'ready') return false
+    return !loadedAds.some((ad) => ad.watchId === competitor.id)
+  }).map((competitor) => competitor.name)
   const longest = useMemo(() => {
-    const ranked = (report?.ads || []).filter((row) => row.runDays != null).sort((a, b) => b.runDays - a.runDays)
+    const ranked = channelAds.filter((row) => row.runDays != null).sort((a, b) => b.runDays - a.runDays)
     return ranked[0] || null
-  }, [report])
+  }, [channelAds])
 
   if (list.status === 'unauthorized' || reportState.status === 'unauthorized') return <Navigate to="/login" replace />
 
@@ -103,7 +120,7 @@ export default function CompetitorAds() {
         <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
           <div className="flex flex-wrap gap-2">
             {(list.competitors || []).map((row) => (
-              <button key={row.id} type="button" onClick={() => setSelectedId(row.id)} className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${selected?.id === row.id ? 'border-brand-orange bg-orange-50 text-orange-800' : 'border-slate-200 text-slate-700'}`}>
+              <button key={row.id} type="button" onClick={() => chooseCompetitor(row.id)} className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${competitorFilter === row.id ? 'border-brand-orange bg-orange-50 text-orange-800' : 'border-slate-200 text-slate-700'}`}>
                 {row.name}
                 {row.tag ? <span className="ml-2 text-[11px] font-medium uppercase tracking-wide text-slate-400">{row.tag}</span> : null}
               </button>
@@ -137,9 +154,9 @@ export default function CompetitorAds() {
         {report ? (
           <>
             <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              <KpiCard label="Ads found" value={formatCount(report.ads.length)} hint={report.cached ? 'Cached read' : 'Live read'} />
-              <KpiCard label="Active ads" value={formatCount(report.ads.filter((row) => row.active).length)} />
-              <KpiCard label="Platforms with ads" value={formatCount(PLATFORMS.filter((item) => report.ads.some((row) => row.platform === item.id)).length)} hint={PLATFORMS.map((item) => `${item.label} ${report.ads.filter((row) => row.platform === item.id).length}`).join(' · ')} />
+              <KpiCard label="Ads found" value={formatCount(channelAds.length)} hint={scopedName || 'All competitors'} />
+              <KpiCard label="Active ads" value={formatCount(channelAds.filter((row) => row.active).length)} />
+              <KpiCard label="Platforms with ads" value={formatCount(PLATFORMS.filter((item) => channelAds.some((row) => row.platform === item.id)).length)} hint={PLATFORMS.map((item) => `${item.label} ${channelAds.filter((row) => row.platform === item.id).length}`).join(' · ')} />
               <KpiCard label="Longest-running ad" value={longest?.runDays == null ? '—' : `${formatCount(longest.runDays)}d`} hint={longest ? `${platformMeta(longest.platform).label} · ${longest.advertiser || selected?.name}` : 'No dated ads'} />
             </div>
             <div className="grid gap-3 md:grid-cols-2">
@@ -164,7 +181,7 @@ export default function CompetitorAds() {
                 <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')} className={`rounded-full px-3 py-1.5 text-sm font-semibold ${view === 'list' ? 'bg-slate-900 text-white' : 'text-slate-600'}`}>List</button>
               </div>
               <label htmlFor="channel-competitor" className="text-xs font-semibold text-slate-500">Competitor
-                <select id="channel-competitor" value={competitorFilter} onChange={(event) => setCompetitorFilter(event.target.value)} className="ml-2 h-9 rounded-full border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800">
+                <select id="channel-competitor" value={competitorFilter} onChange={(event) => chooseCompetitor(event.target.value)} className="ml-2 h-9 rounded-full border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800">
                   <option value="all">All competitors</option>
                   {(list.competitors || []).map((row) => <option key={row.id} value={row.id}>{row.name}</option>)}
                 </select>
@@ -180,15 +197,16 @@ export default function CompetitorAds() {
                 Active only
               </label>
             </div>
-            {view === 'channels' ? <ChannelRows ads={channelAds} platforms={PLATFORMS} /> : null}
-            {view === 'list' && !listAds.length ? <p className="text-sm text-slate-500">No ads match these filters.</p> : null}
-            {view === 'list' && listAds.length ? (
+            {emptyMessage ? <p className="text-sm font-semibold text-slate-600">{emptyMessage}</p> : null}
+            {competitorFilter === 'all' && missingNames.length ? <p className="text-sm text-slate-500">No ads pulled yet for {missingNames.join(', ')}.</p> : null}
+            {view === 'channels' && channelAds.length ? <ChannelRows ads={channelAds} platforms={PLATFORMS} /> : null}
+            {view === 'list' && channelAds.length ? (
               <div className="grid min-w-0 auto-rows-fr items-stretch gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                {listAds.map((row) => {
+                {channelAds.map((row) => {
                   const meta = platformMeta(row.platform)
                   const fullSize = row.creativeUrl || row.videoUrl || row.libraryUrl
                   return (
-                    <article key={row.id} className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <article key={`${row.watchId || ''}:${row.id}`} className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                       {row.creativeUrl ? (
                         <a href={fullSize} target="_blank" rel="noopener noreferrer" className="flex h-72 w-full shrink-0 items-center justify-center bg-slate-50 p-3" title="Open full size">
                           <img src={row.creativeUrl} alt={row.headline || row.advertiser || ''} className="max-h-full max-w-full object-contain" />

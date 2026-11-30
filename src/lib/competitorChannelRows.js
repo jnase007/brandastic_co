@@ -24,3 +24,9 @@ export function filterChannelAds(ads, { competitorId = 'all', platform = 'all', 
     return true
   })
 }
+
+export function adsEmptyMessage({ name = '', total = 0, visible = 0 } = {}) {
+  if (visible > 0) return ''
+  if (total === 0) return name ? `No ads pulled yet for ${name}.` : 'No ads pulled yet.'
+  return 'No ads match these filters.'
+}

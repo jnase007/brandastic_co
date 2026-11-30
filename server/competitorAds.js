@@ -447,7 +447,6 @@ async function optionalScrapeCreators(env, kind, query, fetchImpl) {
 }
 
 export async function loadCompetitorAds(query, env = {}, options = {}) {
-  const fetchImpl = options.fetchImpl || fetch
   const now = options.now || new Date()
   const domain = normalizeDomain(query.domain)
   const name = String(query.name || '').trim()
@@ -456,12 +455,19 @@ export async function loadCompetitorAds(query, env = {}, options = {}) {
   if (!options.fresh && hit && now.getTime() - hit.at < CACHE_MS) {
     return { ...hit.body, cached: true }
   }
-  const [googlePaid, metaPaid, googlePublic, metaPublic, linkedin] = await Promise.all([
+  const liveTimeoutMs = options.liveTimeoutMs ?? 7000
+  const baseFetch = options.fetchImpl || fetch
+  const fetchImpl = (url, init = {}) => baseFetch(url, { ...init, signal: init.signal || AbortSignal.timeout(liveTimeoutMs) })
+  const storedPromise = Array.isArray(options.snapshots)
+    ? Promise.resolve(options.snapshots)
+    : (options.skipSnapshots ? Promise.resolve([]) : readSnapshots(env, options.token, { domain, name }))
+  const [googlePaid, metaPaid, googlePublic, metaPublic, linkedin, stored] = await Promise.all([
     optionalScrapeCreators(env, 'google', { domain, name }, fetchImpl),
     optionalScrapeCreators(env, 'meta', { domain, name }, fetchImpl),
     searchGoogleTransparency(domain, { fetchImpl }),
     searchMetaLibrary({ name, domain }, { fetchImpl }),
     searchLinkedInLibrary({ name, domain }, { fetchImpl }),
+    storedPromise,
   ])
   const google = googlePaid && !googlePaid.failed && googlePaid.ads?.length ? googlePaid : googlePublic
   const meta = metaPaid && !metaPaid.failed && metaPaid.ads?.length ? metaPaid : metaPublic
@@ -470,8 +476,7 @@ export async function loadCompetitorAds(query, env = {}, options = {}) {
   const platforms = { google, meta, linkedin, tiktok: tiktokUnavailable() }
   const pulledAt = now.toISOString()
   const liveAds = [...google.ads, ...meta.ads, ...linkedin.ads].map((row) => ({ ...row, fetchedAt: row.fetchedAt || pulledAt, source: row.source || 'public' }))
-  const stored = options.skipSnapshots ? [] : await readSnapshots(env, options.token, { domain, name })
-  const ads = mergeAds(liveAds, stored)
+  const ads = mergeAds(liveAds, stored || [])
   for (const key of Object.keys(platforms)) {
     const rows = ads.filter((row) => row.platform === key)
     const storedTimes = rows.filter((row) => row.source !== 'public').map((row) => Date.parse(row.fetchedAt || '')).filter((time) => Number.isFinite(time))
