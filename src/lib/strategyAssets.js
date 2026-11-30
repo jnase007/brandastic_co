@@ -59,6 +59,13 @@ export const STRATEGY_ASSETS = [
     tag: 'Outbound',
     description: 'No-pitch first email for admissions and executive directors, then a short AdToSeat video after they reply.',
   },
+  {
+    title: 'Fun Education Ads (Higgsfield AI video)',
+    href: '/strategy/fun-education-ads-2027',
+    internal: true,
+    tag: 'Creative',
+    description: 'Eight short, funny school-leader ad concepts made as Higgsfield video, tested two or three at a time.',
+  },
 ]
 
 // Clickable sections. The left nav stays put; the right panel loads the page.
@@ -68,4 +75,5 @@ export const STRATEGY_SECTIONS = [
   { title: 'Reddit', href: '/strategy/reddit' },
   { title: 'Seats Filled Offer', href: '/strategy/seats-filled-offer-2027' },
   { title: 'Cold Email Playbook', href: '/strategy/cold-email-2027' },
+  { title: 'Fun Education Ads', href: '/strategy/fun-education-ads-2027' },
 ]
