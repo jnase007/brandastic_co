@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Compass, ExternalLink, Target, TrendingUp } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
 import { Input } from '../components/ui/input'
 import { loadStrategyGoals, saveStrategyGoals, OWNERS } from '../lib/strategyGoals'
-import { STRATEGY_ASSETS } from '../lib/strategyAssets'
-import './education.css'
 
 const PILLARS = [
   {
@@ -29,68 +27,6 @@ const MOVES = [
   'Holistic presence so families can find the school — search and ads that become applications',
   'Score Card + pipeline: a closed school deal shows up in Financials by channel',
 ]
-
-function AssetLink({ item }) {
-  const body = (
-    <>
-      <span className="ed-dot mt-1.5" />
-      <span className="min-w-0">
-        <span className="block">{item.title}</span>
-        <span className="mt-1 inline-flex rounded-full bg-white/80 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-600">{item.tag}</span>
-        <span className="mt-1 block text-[11px] font-normal leading-snug text-slate-600">{item.description}</span>
-      </span>
-    </>
-  )
-  if (item.internal) {
-    return <Link to={item.href} className="ed-link !items-start">{body}</Link>
-  }
-  return <a href={item.href} target="_blank" rel="noreferrer" className="ed-link !items-start">{body}</a>
-}
-
-function StrategyQuickNav() {
-  return (
-    <aside className="education-nav w-full shrink-0 px-6 pt-6 lg:ml-6 lg:w-[320px] lg:px-0">
-      <div className="mb-6">
-        <p className="px-1 pb-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400">2027 Education Strategy</p>
-        <p className="ed-kicker v3">Quick links</p>
-        <div className="ed-card v3">
-          <p className="ed-card-title">2027 assets</p>
-          <p className="mb-2 text-[11px] leading-snug text-slate-600">Every 2027 idea and channel lives here</p>
-          {STRATEGY_ASSETS.map((item) => <AssetLink key={item.href} item={item} />)}
-        </div>
-      </div>
-    </aside>
-  )
-}
-
-function StrategyQuickNavSelect() {
-  const navigate = useNavigate()
-  return (
-    <div className="mt-4 lg:hidden">
-      <label className="sr-only" htmlFor="strategy-quick-nav">2027 strategy links</label>
-      <select
-        id="strategy-quick-nav"
-        className="h-10 w-full rounded-lg border px-3 text-sm"
-        defaultValue=""
-        onChange={(event) => {
-          const value = event.target.value
-          event.target.value = ''
-          if (!value) return
-          if (value.startsWith('/')) {
-            navigate(value)
-            return
-          }
-          window.open(value, '_blank', 'noreferrer')
-        }}
-      >
-        <option value="">2027 strategy links</option>
-        {STRATEGY_ASSETS.map((item) => (
-          <option key={item.href} value={item.href}>{item.title}</option>
-        ))}
-      </select>
-    </div>
-  )
-}
 
 export default function Strategy() {
   const [goals, setGoals] = useState(loadStrategyGoals)
@@ -126,9 +62,7 @@ export default function Strategy() {
   }
 
   return (
-    <div className="education-shell mx-auto flex max-w-7xl flex-col gap-6 lg:flex-row">
-      <StrategyQuickNav />
-      <div className="min-w-0 w-full max-w-4xl flex-1 px-6 py-6">
+    <div className="min-w-0 w-full max-w-4xl flex-1 px-6 py-6">
       <PageHeader
         title="Strategy 2027"
         description="Rally cry: Focused. Growth. · 2027"
@@ -143,7 +77,6 @@ export default function Strategy() {
           </a>
         }
       />
-      <StrategyQuickNavSelect />
       <p className="mt-3 max-w-2xl text-muted-foreground">
         Built around education clients. Overall we want to be at <span className="font-semibold text-foreground">$3.5 million by 2030</span>.
       </p>
@@ -314,7 +247,6 @@ export default function Strategy() {
             <p className="mt-2 text-sm text-emerald-800">Nothing archived yet. Mark a goal done and it lands here.</p>
           )}
         </div>
-      </div>
       </div>
     </div>
   )

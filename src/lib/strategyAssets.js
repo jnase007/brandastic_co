@@ -45,11 +45,11 @@ export const STRATEGY_ASSETS = [
     tag: 'Paid social',
     description: 'How creative, not interest targeting, runs Meta for Brandastic and Focus Formula.',
   },
-  {
-    title: 'Reddit',
-    href: '/strategy/reddit-2027',
-    internal: true,
-    tag: 'Community',
-    description: 'Listen and answer questions, not a direct ad channel. A couple of helpful senior living replies a week.',
-  },
+]
+
+// Clickable sections. The left nav stays put; the right panel loads the page.
+export const STRATEGY_SECTIONS = [
+  { title: 'Strategy 2027', href: '/strategy' },
+  { title: '2027 Meta Ads Playbook', href: '/strategy/meta-ads-2027' },
+  { title: 'Reddit', href: '/strategy/reddit' },
 ]

@@ -49,6 +49,7 @@ const ClientLogin = lazy(() => import('./pages/ClientLogin'))
 const ClientDashboard = lazy(() => import('./pages/ClientDashboard'))
 const Mission = lazy(() => import('./pages/Mission'))
 const Strategy = lazy(() => import('./pages/Strategy'))
+const StrategyLayout = lazy(() => import('./pages/StrategyLayout'))
 const StrategyReddit = lazy(() => import('./pages/StrategyReddit'))
 const StrategyMetaAds = lazy(() => import('./pages/StrategyMetaAds'))
 const StrategyReddit2027 = lazy(() => import('./pages/StrategyReddit2027'))
@@ -1322,34 +1323,15 @@ function App() {
                 path="/strategy"
                 element={
                   <TeamRoute>
-                    <Strategy />
+                    <StrategyLayout />
                   </TeamRoute>
                 }
-              />
-              <Route
-                path="/strategy/reddit"
-                element={
-                  <TeamRoute>
-                    <StrategyReddit />
-                  </TeamRoute>
-                }
-              />
-              <Route
-                path="/strategy/meta-ads-2027"
-                element={
-                  <TeamRoute>
-                    <StrategyMetaAds />
-                  </TeamRoute>
-                }
-              />
-              <Route
-                path="/strategy/reddit-2027"
-                element={
-                  <TeamRoute>
-                    <StrategyReddit2027 />
-                  </TeamRoute>
-                }
-              />
+              >
+                <Route index element={<Strategy />} />
+                <Route path="reddit" element={<StrategyReddit />} />
+                <Route path="meta-ads-2027" element={<StrategyMetaAds />} />
+                <Route path="reddit-2027" element={<StrategyReddit2027 />} />
+              </Route>
               <Route
                 path="/ideal-target-client"
                 element={

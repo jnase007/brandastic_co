@@ -199,6 +199,17 @@
   padding-right: 0.25rem;
 }
 
+@media (max-width: 1023px) {
+  .strategy-nav.education-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    max-height: 46vh;
+    overflow: auto;
+    background: #fff;
+  }
+}
+
 .ed-kicker {
   font-size: 0.7rem;
   font-weight: 800;
