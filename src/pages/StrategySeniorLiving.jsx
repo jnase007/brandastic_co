@@ -15,23 +15,26 @@ const CHANNELS = [
   { name: 'Meta', state: 'Live post', href: 'https://brandastic.com/blog/facebook-ads-for-assisted-living/' },
   { name: 'SEO / AI search', state: 'Live posts', href: 'https://brandastic.com/blog/senior-living-marketing-strategies/' },
   { name: 'Reddit listening', state: 'On the strategy page', href: '/strategy/reddit' },
-  { name: 'TikTok', state: 'Post coming', href: '' },
-  { name: 'Snapchat', state: 'Post coming', href: '' },
-  { name: 'LinkedIn', state: 'Post coming', href: '' },
+  { name: 'TikTok', state: 'Live post', href: 'https://brandastic.com/blog/tiktok-for-senior-living/' },
+  { name: 'Snapchat', state: 'Live post', href: 'https://brandastic.com/blog/snapchat-ads-for-senior-living/' },
+  { name: 'LinkedIn', state: 'Live post', href: 'https://brandastic.com/blog/linkedin-ads-for-senior-living/' },
 ]
 
 const POSTS = [
-  { href: 'https://brandastic.com/blog/senior-living-crm/', title: 'Senior living CRM and marketing software: how to build a stack that fills units' },
+  { href: 'https://brandastic.com/blog/senior-living-crm/', title: 'Senior Living CRM: 10 Platforms Compared' },
   { href: 'https://brandastic.com/blog/google-ads-for-senior-living/', title: 'Google Ads for senior living: a practical guide for operators' },
   { href: 'https://brandastic.com/blog/facebook-ads-for-assisted-living/', title: 'Facebook ads for assisted living: what works under Meta’s housing rules' },
   { href: 'https://brandastic.com/blog/senior-living-marketing-strategies/', title: 'Senior living marketing: the channels that drive tours and move-ins' },
   { href: 'https://brandastic.com/blog/best-senior-living-marketing-agencies/', title: 'Best Senior Living Marketing Agencies in 2027 (and How to Compare Them)' },
   { href: 'https://brandastic.com/blog/senior-living-lead-generation/', title: 'Senior living lead generation: turning inquiries into tours' },
+  { href: 'https://brandastic.com/blog/tiktok-for-senior-living/', title: 'TikTok for senior living: how communities reach families and hire staff' },
+  { href: 'https://brandastic.com/blog/snapchat-ads-for-senior-living/', title: 'Snapchat ads for senior living: where they fit and where they don\'t' },
+  { href: 'https://brandastic.com/blog/linkedin-ads-for-senior-living/', title: 'LinkedIn ads for senior living: referral partners, hiring and family reach' },
 ]
 
 const STEPS = [
-  { id: 'hub', date: 'Dec 1, 2026', owner: 'Justin', task: 'Keep this page as the 2027 home for the senior living vertical. The six posts above are live.' },
-  { id: 'coming', date: 'Date TBD', owner: 'Brandastic team', task: 'Publish the TikTok, Snapchat, and LinkedIn senior living posts. No URLs yet.' },
+  { id: 'hub', date: 'Dec 1, 2026', owner: 'Justin', task: 'Keep this page as the 2027 home for the senior living vertical. The posts above are live.' },
+  { id: 'coming', date: 'Dec 1, 2026', owner: 'Brandastic team', task: 'TikTok, Snapchat, and LinkedIn senior living posts are published and linked above.' },
   { id: 'offer', date: 'Dec 1, 2026', owner: 'Justin', task: 'Use the Move-ins offer on the Seats Filled page when a community asks what we sell.' },
   { id: 'email', date: 'Date TBD', owner: 'Justin', task: 'Decide when cold email to executive directors and marketing directors starts. Send limits stay TBD.' },
   { id: 'price', date: 'Date TBD', owner: 'Justin', task: 'Senior living price: TBD. Do not put a fee on this page until it is set.' },
@@ -87,8 +90,8 @@ export default function StrategySeniorLiving() {
           </article>
           <article className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
             <p className="text-[11px] font-bold uppercase tracking-wide text-emerald-700">Live posts</p>
-            <p className="mt-1 text-2xl font-semibold text-slate-900">6</p>
-            <p className="mt-1 text-xs text-slate-600">On brandastic.com. TikTok, Snapchat, and LinkedIn posts are still coming.</p>
+            <p className="mt-1 text-2xl font-semibold text-slate-900">9</p>
+            <p className="mt-1 text-xs text-slate-600">On brandastic.com, including TikTok, Snapchat, and LinkedIn.</p>
           </article>
         </div>
 
@@ -124,7 +127,7 @@ export default function StrategySeniorLiving() {
 
         <section className="mt-8">
           <h2 className="text-lg font-semibold">Senior living content hub</h2>
-          <p className="mt-1 text-sm text-slate-500">These six posts are live. Titles are the ones on brandastic.com.</p>
+          <p className="mt-1 text-sm text-slate-500">These posts are live. Titles are the ones on brandastic.com.</p>
           <ul className="mt-3 space-y-2">
             {POSTS.map((post) => (
               <li key={post.href} className="rounded-xl border bg-card p-4">
