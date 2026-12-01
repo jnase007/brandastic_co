@@ -217,6 +217,25 @@ export default function StrategyFunAds() {
           ). The only result lines allowed in these ads are CalOPS.
         </p>
 
+        <section className="mt-8">
+          <h2 className="text-lg font-semibold">Meet Pete</h2>
+          <p className="mt-1 max-w-2xl text-sm text-slate-500">The Brandastic commercial mascot. He can show up in these school-leader ads.</p>
+          <figure className="mt-4 overflow-hidden rounded-2xl border bg-white">
+            <img src="/strategy/pete/pete-closeup.jpg" alt="Pete, the Brandastic mascot: ginger bowl cut, handlebar mustache, royal-blue three-piece suit" className="mx-auto max-h-[28rem] w-full object-contain" />
+            <figcaption className="border-t px-4 py-3 text-sm text-slate-600">Pete: smug, deadpan, always fills the seats</figcaption>
+          </figure>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <figure className="overflow-hidden rounded-2xl border bg-white">
+              <img src="/strategy/pete/pete-character-sheet.jpg" alt="Pete character turnaround sheet: front, side and back views and details" className="mx-auto max-h-80 w-full object-contain sm:max-h-96" />
+              <figcaption className="border-t px-4 py-3 text-sm text-slate-600">Front, side, and back, plus the suit details.</figcaption>
+            </figure>
+            <figure className="overflow-hidden rounded-2xl border bg-white">
+              <img src="/strategy/pete/pete-convertible.jpg" alt="Pete and his chihuahua sidekick in a matching blue bow tie, driving a convertible" className="mx-auto max-h-80 w-full object-contain sm:max-h-96" />
+              <figcaption className="border-t px-4 py-3 text-sm text-slate-600">His sidekick never leaves his side.</figcaption>
+            </figure>
+          </div>
+        </section>
+
         <div className="mt-6 grid gap-3 sm:grid-cols-3">
           <article className="rounded-xl border border-orange-200 bg-orange-50 p-4">
             <p className="text-[11px] font-bold uppercase tracking-wide text-brand-orange">CalOPS leads</p>
