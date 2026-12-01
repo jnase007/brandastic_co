@@ -373,6 +373,11 @@ function ScoreCardRoute({ children }) {
   return <AreaRoute allowed={canSeeScoreCard}>{children}</AreaRoute>
 }
 
+function FinancialsRoute({ children }) {
+  const { canSeeCompanyFinancials } = useAuth()
+  return <AreaRoute allowed={canSeeCompanyFinancials}>{children}</AreaRoute>
+}
+
 function RetainersRoute({ children }) {
   const { canSeeProfitability } = useAuth()
   return <AreaRoute allowed={canSeeProfitability}>{children}</AreaRoute>
@@ -1478,9 +1483,9 @@ function App() {
               <Route
                 path="/financials"
                 element={
-                  <AdminRoute>
+                  <FinancialsRoute>
                     <Financials />
-                  </AdminRoute>
+                  </FinancialsRoute>
                 }
               />
 

@@ -101,6 +101,7 @@ const simpleNavItems = [
   { path: '/ideal-target-client', icon: Crosshair, label: 'Target Client(s)', group: 'Company' },
   { path: '/brand-care', icon: Heart, label: 'Brand Care', group: 'Company' },
   { path: '/announcements', icon: Megaphone, label: 'Announcements', group: 'Company' },
+  { path: '/financials', icon: BarChart3, label: 'Financials', group: 'Company' },
   { path: '/education/v1-overview', icon: GraduationCap, label: 'Masterclass', group: 'Education' },
   { path: '/education/agency-academy-course', icon: BookOpen, label: 'Courses', group: 'Education' },
   { path: '/education/course-downloads', icon: BookOpen, label: 'Course downloads', group: 'Education' },
@@ -132,7 +133,7 @@ export default function Sidebar({
 }) {
   const location = useLocation()
   const navigate = useNavigate()
-  const { user, signOut, isAdmin, isActualAdmin, canSeePeople, canSeeScoreCard, canSeeProfitability, canManageUsers, viewMode, toggleViewMode, toggleClientPreview, clientPreviewMode } = useAuth()
+  const { user, signOut, isAdmin, isActualAdmin, canSeePeople, canSeeScoreCard, canSeeProfitability, canSeeCompanyFinancials, canManageUsers, viewMode, toggleViewMode, toggleClientPreview, clientPreviewMode } = useAuth()
   const billingAllowed = useBillingAllowed()
   const canRevealNav = String(user?.email || '').toLowerCase() === 'justin@brandastic.com'
   const [fullNav, setFullNavState] = useState(false)
@@ -160,6 +161,7 @@ export default function Sidebar({
     if (item.group === 'Team') return canManageUsers
     if (item.path === '/people') return canSeePeople
     if (item.path === '/score-card') return canSeeScoreCard
+    if (item.path === '/financials') return canSeeCompanyFinancials
     if (item.path === '/profitability') return canSeeProfitability
     if (item.path === '/admin' || item.path === '/new_admin') return canManageUsers
     return true

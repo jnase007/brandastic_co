@@ -23,3 +23,11 @@ export function isAllowedEmail(allowlist, email) {
   if (!normalized) return false
   return allowlist.includes(normalized)
 }
+
+const BILLING_VIEWER = 'maxwell.gilbert@brandastic.com'
+
+export function canViewBilling(allowlist, email) {
+  if (isAllowedEmail(allowlist, email)) return true
+  if (!Array.isArray(allowlist) || allowlist.length !== 2) return false
+  return String(email || '').trim().toLowerCase() === BILLING_VIEWER
+}

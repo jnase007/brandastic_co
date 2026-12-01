@@ -103,6 +103,7 @@ const MOBILE_MENU = [
       { path: '/ideal-target-client', icon: Crosshair, label: 'Target Client(s)' },
       { path: '/brand-care', icon: Heart, label: 'Brand Care' },
       { path: '/announcements', icon: Megaphone, label: 'Announcements' },
+      { path: '/financials', icon: BarChart3, label: 'Financials' },
     ],
   },
   {
@@ -157,7 +158,7 @@ function pathActive(path, pathname) {
 // Bottom tab bar for quick access
 export function MobileTabBar({ onOpenTimer, onOpenActivity, billingAllowedOverride = false }) {
   const location = useLocation()
-  const { user, isAdmin, profile, canSeePeople, canSeeScoreCard, canSeeProfitability, canManageUsers } = useAuth()
+  const { user, isAdmin, profile, canSeePeople, canSeeScoreCard, canSeeProfitability, canSeeCompanyFinancials, canManageUsers } = useAuth()
   const billingFromHook = useBillingAllowed()
   const billingAllowed = billingAllowedOverride || billingFromHook
   const canSeePath = (path) => {
@@ -165,6 +166,7 @@ export function MobileTabBar({ onOpenTimer, onOpenActivity, billingAllowedOverri
     if (['/people', '/new_admin', '/admin', '/profitability/team', '/scenarios', '/working', '/org-structure'].includes(path)) return canManageUsers
     if (path === '/people') return canSeePeople
     if (path === '/score-card') return canSeeScoreCard
+    if (path === '/financials') return canSeeCompanyFinancials
     if (path === '/profitability') return canSeeProfitability
     return true
   }

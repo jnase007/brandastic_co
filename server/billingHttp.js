@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
-import { isAllowedEmail, parseAllowlist } from './billingGate.js'
+import { canViewBilling, parseAllowlist } from './billingGate.js'
 import { emptyBillingSummary, loadBillingDataset, summarizeBilling } from './billingData.js'
 import { emptySubscriptions, loadBillingSubscriptions } from './billingSubscriptions.js'
 
@@ -56,7 +56,7 @@ export async function handleBilling(env, token, kind, options = {}) {
 
   const allowlist = parseAllowlist(env?.BILLING_ALLOWED_EMAILS)
   if (!allowlist) return denied(403, 'not_configured')
-  if (!isAllowedEmail(allowlist, user.email)) return denied(403, 'forbidden')
+  if (!canViewBilling(allowlist, user.email)) return denied(403, 'forbidden')
 
   if (kind === 'access') return { status: 200, body: { allowed: true } }
 

@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react'
 import { supabase } from '../lib/supabase'
-import { hasAreaAccess, isAccessManager } from '../lib/pageAccess'
+import { canViewCompanyFinancials, hasAreaAccess, isAccessManager } from '../lib/pageAccess'
 
 const AuthContext = createContext({})
 
@@ -428,6 +428,7 @@ export function AuthProvider({ children }) {
   const canSeePeople = hasAreaAccess(user, profile, 'people')
   const canSeeScoreCard = hasAreaAccess(user, profile, 'score_card')
   const canSeeProfitability = hasAreaAccess(user, profile, 'profitability')
+  const canSeeCompanyFinancials = canViewCompanyFinancials(user, profile)
   const isActualAdmin = actualRole === 'admin' || isEmailAdmin
 
   // Auto-set admin role if email is in whitelist
@@ -465,6 +466,7 @@ export function AuthProvider({ children }) {
     canSeePeople,
     canSeeScoreCard,
     canSeeProfitability,
+    canSeeCompanyFinancials,
     isClient: actualRole === 'client',
     // View mode
     viewMode,
