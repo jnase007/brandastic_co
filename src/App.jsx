@@ -56,6 +56,7 @@ const StrategySeatsFilled = lazy(() => import('./pages/StrategySeatsFilled'))
 const StrategyColdEmail = lazy(() => import('./pages/StrategyColdEmail'))
 const StrategyFunAds = lazy(() => import('./pages/StrategyFunAds'))
 const StrategyAdToSeat = lazy(() => import('./pages/StrategyAdToSeat'))
+const StrategySeniorLiving = lazy(() => import('./pages/StrategySeniorLiving'))
 const StrategyReddit2027 = lazy(() => import('./pages/StrategyReddit2027'))
 const CompanyGoals2027 = lazy(() => import('./pages/CompanyGoals2027'))
 const IdealTargetClient = lazy(() => import('./pages/IdealTargetClient'))
@@ -1339,6 +1340,7 @@ function App() {
                 <Route path="cold-email-2027" element={<StrategyColdEmail />} />
                 <Route path="fun-education-ads-2027" element={<StrategyFunAds />} />
                 <Route path="adtoseat-2027" element={<StrategyAdToSeat />} />
+                <Route path="senior-living-2027" element={<StrategySeniorLiving />} />
                 <Route path="reddit-2027" element={<StrategyReddit2027 />} />
               </Route>
               <Route

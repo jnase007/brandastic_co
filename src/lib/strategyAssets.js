@@ -73,6 +73,13 @@ export const STRATEGY_ASSETS = [
     tag: 'Product / SaaS',
     description: 'Brandastic’s live product that follows a family from the ad click to the enrolled student.',
   },
+  {
+    title: 'Senior Living 2027',
+    href: '/strategy/senior-living-2027',
+    internal: true,
+    tag: 'Vertical / Senior living',
+    description: 'Operators in assisted living, memory care, and independent living, with the live senior living posts and the Move-ins offer.',
+  },
 ]
 
 // Clickable sections. The left nav stays put; the right panel loads the page.
@@ -84,4 +91,5 @@ export const STRATEGY_SECTIONS = [
   { title: 'Cold Email Playbook', href: '/strategy/cold-email-2027' },
   { title: 'Fun Education Ads', href: '/strategy/fun-education-ads-2027' },
   { title: 'AdToSeat', href: '/strategy/adtoseat-2027' },
+  { title: 'Senior Living 2027', href: '/strategy/senior-living-2027' },
 ]
