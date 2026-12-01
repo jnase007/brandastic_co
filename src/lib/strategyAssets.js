@@ -66,6 +66,13 @@ export const STRATEGY_ASSETS = [
     tag: 'Creative',
     description: 'Eight short, funny school-leader ad concepts made as Higgsfield video, tested two or three at a time.',
   },
+  {
+    title: 'AdToSeat',
+    href: '/strategy/adtoseat-2027',
+    internal: true,
+    tag: 'Product / SaaS',
+    description: 'Brandastic’s live product that follows a family from the ad click to the enrolled student.',
+  },
 ]
 
 // Clickable sections. The left nav stays put; the right panel loads the page.
@@ -76,4 +83,5 @@ export const STRATEGY_SECTIONS = [
   { title: 'Seats Filled Offer', href: '/strategy/seats-filled-offer-2027' },
   { title: 'Cold Email Playbook', href: '/strategy/cold-email-2027' },
   { title: 'Fun Education Ads', href: '/strategy/fun-education-ads-2027' },
+  { title: 'AdToSeat', href: '/strategy/adtoseat-2027' },
 ]
