@@ -15,7 +15,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|api/|education-content/|org-content/|sitemap\\.xml$|robots\\.txt$|sw\\.js$|version\\.json$|favicon\\.svg$|favicon\\.ico$|manifest\\.json$|og-image\\.png$).*)",
+      "source": "/((?!assets/|api/|education-content/|org-content/|sitemap\\.xml$|robots\\.txt$|sw\\.js$|version\\.json$|favicon\\.svg$|favicon\\.ico$|manifest\\.json$|og-image\\.png$|og-image-v2\\.png$).*)",
       "destination": "/index.html"
     }
   ],
