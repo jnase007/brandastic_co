@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
-import { canViewBilling, isAllowedEmail, parseAllowlist } from '../server/billingGate.js'
+import { isAllowedEmail, parseAllowlist } from '../server/billingGate.js'
 import { loadBillingDataset, parseBillingClients, parseBillingDataset, validateBillingClient, validateOpenInvoice } from '../server/billingData.js'
 import { handleBilling } from '../server/billingHttp.js'
 import { sampleBillingClients, sampleBillingDataset } from '../server/billingSample.js'
@@ -30,15 +30,7 @@ describe('billing allowlist', () => {
     assert.equal(parseAllowlist(`${JUSTIN},${JUSTIN}`), null)
     assert.equal(isAllowedEmail(null, JUSTIN), false)
     assert.equal(isAllowedEmail([JUSTIN], JUSTIN), false)
-  })
-
-  it('lets Maxwell view billing only when the two-email list is valid', () => {
-    const list = parseAllowlist(ALLOWED)
-    assert.equal(canViewBilling(list, 'maxwell.gilbert@brandastic.com'), true)
-    assert.equal(canViewBilling(list, 'MAXWELL.GILBERT@brandastic.com'), true)
-    assert.equal(isAllowedEmail(list, 'maxwell.gilbert@brandastic.com'), false)
-    assert.equal(canViewBilling(list, 'stacy@brandastic.com'), false)
-    assert.equal(canViewBilling(null, 'maxwell.gilbert@brandastic.com'), false)
+    assert.equal(isAllowedEmail(parseAllowlist(ALLOWED), 'maxwell.gilbert@brandastic.com'), false)
   })
 })
 

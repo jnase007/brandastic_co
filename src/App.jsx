@@ -363,11 +363,6 @@ function AreaRoute({ allowed, children }) {
   return children
 }
 
-function PeopleRoute({ children }) {
-  const { canSeePeople } = useAuth()
-  return <AreaRoute allowed={canSeePeople}>{children}</AreaRoute>
-}
-
 function ScoreCardRoute({ children }) {
   const { canSeeScoreCard } = useAuth()
   return <AreaRoute allowed={canSeeScoreCard}>{children}</AreaRoute>
@@ -383,9 +378,9 @@ function RetainersRoute({ children }) {
   return <AreaRoute allowed={canSeeProfitability}>{children}</AreaRoute>
 }
 
-function UsersRoute({ children }) {
-  const { canManageUsers } = useAuth()
-  return <AreaRoute allowed={canManageUsers}>{children}</AreaRoute>
+function JustinSandyRoute({ children }) {
+  const { canSeeTeamSection } = useAuth()
+  return <AreaRoute allowed={canSeeTeamSection}>{children}</AreaRoute>
 }
 
 function DefaultHome() {
@@ -1118,33 +1113,33 @@ function App() {
               <Route
                 path="/billing"
                 element={
-                  <TeamRoute>
+                  <JustinSandyRoute>
                     <Billing />
-                  </TeamRoute>
+                  </JustinSandyRoute>
                 }
               />
               <Route
                 path="/billing/subscriptions"
                 element={
-                  <TeamRoute>
+                  <JustinSandyRoute>
                     <Billing view="subscriptions" />
-                  </TeamRoute>
+                  </JustinSandyRoute>
                 }
               />
               <Route
                 path="/team/billing"
                 element={
-                  <TeamRoute>
+                  <JustinSandyRoute>
                     <Billing />
-                  </TeamRoute>
+                  </JustinSandyRoute>
                 }
               />
               <Route
                 path="/team/billing/subscriptions"
                 element={
-                  <TeamRoute>
+                  <JustinSandyRoute>
                     <Billing view="subscriptions" />
-                  </TeamRoute>
+                  </JustinSandyRoute>
                 }
               />
               <Route
@@ -1308,17 +1303,17 @@ function App() {
               <Route
                 path="/admin"
                 element={
-                  <UsersRoute>
+                  <JustinSandyRoute>
                     <Admin />
-                  </UsersRoute>
+                  </JustinSandyRoute>
                 }
               />
               <Route
                 path="/new_admin"
                 element={
-                  <UsersRoute>
+                  <JustinSandyRoute>
                     <NewAdmin />
-                  </UsersRoute>
+                  </JustinSandyRoute>
                 }
               />
 
@@ -1408,9 +1403,9 @@ function App() {
               <Route
                 path="/org-structure"
                 element={
-                  <UsersRoute>
+                  <JustinSandyRoute>
                     <OrgStructure />
-                  </UsersRoute>
+                  </JustinSandyRoute>
                 }
               />
               <Route
@@ -1432,30 +1427,30 @@ function App() {
               <Route
                 path="/profitability/team/:member"
                 element={
-                  <UsersRoute>
+                  <JustinSandyRoute>
                     <ProfitabilityTeam />
-                  </UsersRoute>
+                  </JustinSandyRoute>
                 }
               />
               <Route
                 path="/people"
                 element={
-                  <PeopleRoute>
+                  <JustinSandyRoute>
                     <ProfitabilityCosts />
-                  </PeopleRoute>
+                  </JustinSandyRoute>
                 }
               />
-              <Route path="/retainers" element={<PeopleRoute><Navigate to="/profitability" replace /></PeopleRoute>} />
+              <Route path="/retainers" element={<JustinSandyRoute><Navigate to="/profitability" replace /></JustinSandyRoute>} />
               <Route
                 path="/scenarios"
                 element={
-                  <PeopleRoute>
+                  <JustinSandyRoute>
                     <Scenarios />
-                  </PeopleRoute>
+                  </JustinSandyRoute>
                 }
               />
-              <Route path="/profitability/costs" element={<PeopleRoute><Navigate to="/people" replace /></PeopleRoute>} />
-              <Route path="/costs" element={<PeopleRoute><Navigate to="/people" replace /></PeopleRoute>} />
+              <Route path="/profitability/costs" element={<JustinSandyRoute><Navigate to="/people" replace /></JustinSandyRoute>} />
+              <Route path="/costs" element={<JustinSandyRoute><Navigate to="/people" replace /></JustinSandyRoute>} />
               <Route
                 path="/profitability/websites"
                 element={
@@ -1467,9 +1462,9 @@ function App() {
               <Route
                 path="/profitability/team"
                 element={
-                  <UsersRoute>
+                  <JustinSandyRoute>
                     <ProfitabilityTeam />
-                  </UsersRoute>
+                  </JustinSandyRoute>
                 }
               />
               <Route
@@ -1493,9 +1488,9 @@ function App() {
               <Route
                 path="/working"
                 element={
-                  <AdminRoute>
+                  <JustinSandyRoute>
                     <WorkingNotWorking />
-                  </AdminRoute>
+                  </JustinSandyRoute>
                 }
               />
 

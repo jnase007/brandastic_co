@@ -158,13 +158,12 @@ function pathActive(path, pathname) {
 // Bottom tab bar for quick access
 export function MobileTabBar({ onOpenTimer, onOpenActivity, billingAllowedOverride = false }) {
   const location = useLocation()
-  const { user, isAdmin, profile, canSeePeople, canSeeScoreCard, canSeeProfitability, canSeeCompanyFinancials, canManageUsers } = useAuth()
+  const { user, profile, canSeeScoreCard, canSeeProfitability, canSeeCompanyFinancials, canSeeTeamSection } = useAuth()
   const billingFromHook = useBillingAllowed()
   const billingAllowed = billingAllowedOverride || billingFromHook
   const canSeePath = (path) => {
-    if (path === '/billing' || path === '/team/billing' || path === '/billing/subscriptions' || path === '/team/billing/subscriptions') return billingAllowed
-    if (['/people', '/new_admin', '/admin', '/profitability/team', '/scenarios', '/working', '/org-structure'].includes(path)) return canManageUsers
-    if (path === '/people') return canSeePeople
+    if (path === '/billing' || path === '/team/billing' || path === '/billing/subscriptions' || path === '/team/billing/subscriptions') return canSeeTeamSection && billingAllowed
+    if (['/people', '/new_admin', '/admin', '/profitability/team', '/scenarios', '/working', '/org-structure'].includes(path)) return canSeeTeamSection
     if (path === '/score-card') return canSeeScoreCard
     if (path === '/financials') return canSeeCompanyFinancials
     if (path === '/profitability') return canSeeProfitability
@@ -494,7 +493,7 @@ export function MobileTabBar({ onOpenTimer, onOpenActivity, billingAllowedOverri
                     </div>
                   ) : null}
 
-                  {isAdmin && adminNavItems.map((item) => {
+                  {canSeeTeamSection && adminNavItems.map((item) => {
                     const Icon = item.icon
                     return (
                       <Link

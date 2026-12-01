@@ -133,7 +133,7 @@ export default function Sidebar({
 }) {
   const location = useLocation()
   const navigate = useNavigate()
-  const { user, signOut, isAdmin, isActualAdmin, canSeePeople, canSeeScoreCard, canSeeProfitability, canSeeCompanyFinancials, canManageUsers, viewMode, toggleViewMode, toggleClientPreview, clientPreviewMode } = useAuth()
+  const { user, signOut, isActualAdmin, canSeeScoreCard, canSeeProfitability, canSeeCompanyFinancials, canSeeTeamSection, viewMode, toggleViewMode, toggleClientPreview, clientPreviewMode } = useAuth()
   const billingAllowed = useBillingAllowed()
   const canRevealNav = String(user?.email || '').toLowerCase() === 'justin@brandastic.com'
   const [fullNav, setFullNavState] = useState(false)
@@ -157,13 +157,13 @@ export default function Sidebar({
     ...simpleNavItems,
     ...(showFullNav ? navItems.filter((item) => !simplePaths.has(item.path)) : []),
   ].filter((item) => {
-    if (item.billingOnly) return billingAllowed
-    if (item.group === 'Team') return canManageUsers
-    if (item.path === '/people') return canSeePeople
+    if (item.group === 'Team') return canSeeTeamSection && (!item.billingOnly || billingAllowed)
+    if (item.billingOnly) return canSeeTeamSection && billingAllowed
+    if (item.path === '/people') return canSeeTeamSection
     if (item.path === '/score-card') return canSeeScoreCard
     if (item.path === '/financials') return canSeeCompanyFinancials
     if (item.path === '/profitability') return canSeeProfitability
-    if (item.path === '/admin' || item.path === '/new_admin') return canManageUsers
+    if (item.path === '/admin' || item.path === '/new_admin') return canSeeTeamSection
     return true
   })
   const featureNav = useFeatureListNav()?.nav
