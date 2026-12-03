@@ -65,6 +65,15 @@
       ]
     },
     {
+      "source": "/rfps",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store, no-cache, must-revalidate" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    },
+    {
       "source": "/analytics",
       "headers": [
         { "key": "Cache-Control", "value": "private, no-store, no-cache, must-revalidate" },

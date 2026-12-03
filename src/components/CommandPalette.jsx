@@ -34,6 +34,7 @@ import {
   Sparkles,
   ListChecks,
   Server,
+  FileText,
 } from 'lucide-react'
 import { cn } from '../lib/utils'
 import { supabase } from '../lib/supabase'
@@ -47,6 +48,7 @@ const COMMANDS = [
   { id: 'feature-list', label: 'Go to Feature List', icon: ListChecks, action: 'navigate', path: '/feature-list', category: 'Navigation' },
   { id: 'hosting', label: 'Go to Hosting', icon: Server, action: 'navigate', path: '/hosting', category: 'Navigation' },
   { id: 'pipeline', label: 'Go to Sales Pipeline', icon: Target, action: 'navigate', path: '/pipeline', category: 'Navigation' },
+  { id: 'rfps', label: 'Go to RFPs', icon: FileText, action: 'navigate', path: '/rfps', category: 'Navigation' },
   { id: 'docs', label: 'Go to Internal Docs', icon: HelpCircle, shortcut: 'G N', action: 'navigate', path: '/docs', category: 'Navigation' },
   { id: 'reports', label: 'Go to Reports', icon: BarChart3, shortcut: 'G R', action: 'navigate', path: '/reports', category: 'Navigation' },
   { id: 'payroll', label: 'Go to Payroll Report', icon: Wallet, action: 'navigate', path: '/reports?tab=payroll', category: 'Navigation' },

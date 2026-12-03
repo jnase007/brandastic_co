@@ -26,6 +26,7 @@ const loaders = {
   '/deals': () => import('../pages/ScoreCardPipeline'),
   '/analytics': () => import('../pages/Analytics'),
   '/competitor-ads': () => import('../pages/CompetitorAds'),
+  '/rfps': () => import('../pages/Rfps'),
   '/deals/reporting': () => import('../pages/DealReporting'),
   '/pipeline': () => import('../pages/SalesPipeline'),
 }

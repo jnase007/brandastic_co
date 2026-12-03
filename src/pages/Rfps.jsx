@@ -1,0 +1,550 @@
+import { useEffect, useMemo, useState } from 'react'
+import { ExternalLink, Phone } from 'lucide-react'
+import { educationRfps } from '../data/educationRfps'
+import { cn } from '../lib/utils'
+import {
+  RFP_STATUSES,
+  daysLeftLabel,
+  formatCountdown,
+  formatMonth,
+  formatRfpDate,
+  formatWeekday,
+  groupEventsByDate,
+  localIso,
+  matchesRfpFilters,
+  monthMatrix,
+  monthsSpanned,
+  sortRfps,
+  summarizeRfps,
+  telHref,
+  upcomingEvents,
+} from '../lib/rfps'
+
+const URGENCY = {
+  red: {
+    dot: 'bg-red-500',
+    text: 'text-red-700',
+    soft: 'bg-red-50',
+    border: 'border-red-200',
+    bar: 'bg-red-500',
+    chip: 'bg-red-100 text-red-800',
+    label: '10 days or less',
+  },
+  amber: {
+    dot: 'bg-amber-500',
+    text: 'text-amber-800',
+    soft: 'bg-amber-50',
+    border: 'border-amber-200',
+    bar: 'bg-amber-500',
+    chip: 'bg-amber-100 text-amber-900',
+    label: '11–30 days',
+  },
+  green: {
+    dot: 'bg-emerald-500',
+    text: 'text-emerald-800',
+    soft: 'bg-emerald-50',
+    border: 'border-emerald-200',
+    bar: 'bg-emerald-500',
+    chip: 'bg-emerald-100 text-emerald-800',
+    label: 'More than 30 days',
+  },
+  closed: {
+    dot: 'bg-slate-400',
+    text: 'text-slate-500',
+    soft: 'bg-slate-50',
+    border: 'border-slate-200',
+    bar: 'bg-slate-300',
+    chip: 'bg-slate-100 text-slate-600',
+    label: 'Past due',
+  },
+}
+
+const STATUS_CHIP = {
+  New: 'bg-slate-100 text-slate-700',
+  Reviewing: 'bg-sky-100 text-sky-800',
+  'In progress': 'bg-orange-100 text-orange-800',
+  Submitted: 'bg-violet-100 text-violet-800',
+  Won: 'bg-emerald-100 text-emerald-800',
+  Lost: 'bg-red-100 text-red-700',
+  Pass: 'bg-slate-100 text-slate-500',
+}
+
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+
+function tone(urgency) {
+  return URGENCY[urgency] || URGENCY.closed
+}
+
+function FitMeter({ fit }) {
+  return (
+    <span className="inline-flex items-center gap-1" aria-label={`Fit ${fit} of 5`} title={`Fit ${fit} of 5`}>
+      <span className="inline-flex gap-0.5" aria-hidden="true">
+        {[1, 2, 3, 4, 5].map((step) => (
+          <span key={step} className={cn('h-2 w-2 rounded-full', step <= fit ? 'bg-brand-orange' : 'bg-slate-200')} />
+        ))}
+      </span>
+      <span className="text-xs font-semibold tabular-nums text-slate-700">{fit}</span>
+    </span>
+  )
+}
+
+function StatusPill({ status }) {
+  return (
+    <span className={cn('inline-flex rounded-full px-2 py-0.5 text-xs font-semibold', STATUS_CHIP[status] || STATUS_CHIP.New)}>
+      {status}
+    </span>
+  )
+}
+
+function ContactLines({ contact }) {
+  if (!contact?.name && !contact?.email && !contact?.phone) {
+    return <span className="text-slate-400">Not listed</span>
+  }
+  const phone = telHref(contact.phone)
+  return (
+    <span className="flex flex-col gap-0.5">
+      {contact.name ? <span className="font-medium text-slate-800">{contact.name}</span> : null}
+      {contact.email ? (
+        <a href={`mailto:${contact.email}`} className="break-words text-[#1644ED] hover:underline">{contact.email}</a>
+      ) : null}
+      {phone ? (
+        <a href={phone} className="inline-flex items-center gap-1 text-[#1644ED] hover:underline">
+          <Phone className="h-3 w-3" aria-hidden="true" />
+          {contact.phone}
+        </a>
+      ) : null}
+    </span>
+  )
+}
+
+function RegistrationChips({ items }) {
+  if (!items?.length) return <span className="text-slate-400">None stated</span>
+  return (
+    <span className="flex flex-wrap gap-1">
+      {items.map((item) => (
+        <span key={item} className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">{item}</span>
+      ))}
+    </span>
+  )
+}
+
+function DueBlock({ rfp }) {
+  const upcoming = (rfp.milestones || []).filter((item) => item.date >= localIso())
+  return (
+    <span className="flex flex-col gap-0.5">
+      <span className="font-medium text-slate-900">{formatRfpDate(rfp.dueDate)}</span>
+      <span className="text-slate-600">{rfp.dueTimeLocal}</span>
+      {rfp.dueTimePt !== rfp.dueTimeLocal ? <span className="font-semibold text-slate-800">{rfp.dueTimePt}</span> : null}
+      {upcoming.map((item) => (
+        <span key={item.id} className="text-[11px] text-slate-500">{item.label} {formatRfpDate(item.date)}</span>
+      ))}
+    </span>
+  )
+}
+
+function DaysBadge({ rfp }) {
+  const style = tone(rfp.urgency)
+  return (
+    <span className={cn('inline-flex rounded-full px-2 py-0.5 text-xs font-bold tabular-nums', style.chip)}>
+      {daysLeftLabel(rfp.past ? -1 : rfp.daysLeft)}
+    </span>
+  )
+}
+
+function PortalLink({ url }) {
+  if (!url) return <span className="text-slate-400">No link</span>
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-[#1644ED] hover:underline">
+      Portal
+      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+    </a>
+  )
+}
+
+function FilterSelect({ label, value, onChange, children, testId }) {
+  return (
+    <label className="text-xs font-semibold text-slate-500">
+      {label}
+      <select
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        data-testid={testId}
+        className="mt-1 block h-11 w-full rounded-full border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800 sm:h-9"
+      >
+        {children}
+      </select>
+    </label>
+  )
+}
+
+function RfpCard({ rfp }) {
+  const style = tone(rfp.urgency)
+  return (
+    <article data-testid="rfp-card" data-rfp-id={rfp.id} className={cn('rounded-2xl border bg-white p-4 shadow-sm', style.border)}>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{rfp.state} · {rfp.solicitationNumber}</p>
+          <h3 className="mt-1 text-base font-semibold leading-snug text-slate-900">{rfp.title}</h3>
+          <p className="mt-1 text-sm font-medium text-slate-700">{rfp.agency}</p>
+        </div>
+        <DaysBadge rfp={rfp} />
+      </div>
+      <div className={cn('mt-3 rounded-xl px-3 py-2', style.soft)}>
+        <DueBlock rfp={rfp} />
+      </div>
+      <p className="mt-3 text-sm leading-5 text-slate-600">{rfp.scope}</p>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <FitMeter fit={rfp.fit} />
+        <StatusPill status={rfp.status} />
+        <PortalLink url={rfp.url} />
+      </div>
+      <div className="mt-3 text-sm">
+        <ContactLines contact={rfp.contact} />
+      </div>
+      <div className="mt-3">
+        <RegistrationChips items={rfp.registrations} />
+      </div>
+      {rfp.notes ? <p className="mt-3 text-sm leading-5 text-slate-600">{rfp.notes}</p> : null}
+    </article>
+  )
+}
+
+const COLUMNS = [
+  { key: 'agency', label: 'Agency' },
+  { key: 'title', label: 'Title' },
+  { key: 'state', label: 'State' },
+  { key: 'solicitation', label: 'Solicitation' },
+  { key: 'due', label: 'Due' },
+  { key: 'days', label: 'Days left' },
+  { key: 'fit', label: 'Fit' },
+  { key: 'status', label: 'Status' },
+]
+
+export default function Rfps() {
+  const [now, setNow] = useState(() => new Date())
+  const [fit, setFit] = useState('all')
+  const [status, setStatus] = useState('all')
+  const [state, setState] = useState('all')
+  const [date, setDate] = useState('')
+  const [sortKey, setSortKey] = useState('due')
+  const [sortDir, setSortDir] = useState('asc')
+
+  useEffect(() => {
+    const previous = document.title
+    document.title = 'RFPs'
+    let robots = document.querySelector('meta[name="robots"]')
+    const created = !robots
+    if (!robots) {
+      robots = document.createElement('meta')
+      robots.setAttribute('name', 'robots')
+      document.head.appendChild(robots)
+    }
+    const prior = robots.getAttribute('content')
+    robots.setAttribute('content', 'noindex, nofollow, noarchive')
+    return () => {
+      document.title = previous
+      if (created) robots.remove()
+      else if (prior == null) robots.removeAttribute('content')
+      else robots.setAttribute('content', prior)
+    }
+  }, [])
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 30000)
+    return () => clearInterval(timer)
+  }, [])
+
+  const summary = useMemo(() => summarizeRfps(educationRfps, now), [now])
+  const open = useMemo(
+    () => sortRfps(summary.open.filter((rfp) => matchesRfpFilters(rfp, { fit, status, state, date })), sortKey, sortDir),
+    [summary.open, fit, status, state, date, sortKey, sortDir],
+  )
+  const closed = useMemo(
+    () => sortRfps(summary.closed.filter((rfp) => matchesRfpFilters(rfp, { fit, status, state, date })), sortKey, sortDir),
+    [summary.closed, fit, status, state, date, sortKey, sortDir],
+  )
+  const events = useMemo(() => groupEventsByDate(upcomingEvents(educationRfps, now)), [now])
+  const months = useMemo(() => monthsSpanned(events.map((group) => group.date)), [events])
+  const eventsByDate = useMemo(() => {
+    const map = new Map(events.map((group) => [group.date, group]))
+    return map
+  }, [events])
+  const states = useMemo(
+    () => [...new Set(educationRfps.map((rfp) => rfp.state))].sort(),
+    [],
+  )
+  const fits = useMemo(
+    () => [...new Set(educationRfps.map((rfp) => rfp.fit))].sort((a, b) => b - a),
+    [],
+  )
+  const today = localIso(now)
+  const filtersActive = fit !== 'all' || status !== 'all' || state !== 'all' || Boolean(date)
+
+  const toggleSort = (key) => {
+    if (sortKey === key) setSortDir((dir) => (dir === 'asc' ? 'desc' : 'asc'))
+    else {
+      setSortKey(key)
+      setSortDir(key === 'fit' ? 'desc' : 'asc')
+    }
+  }
+
+  const toggleDate = (iso) => setDate((current) => (current === iso ? '' : iso))
+
+  return (
+    <div className="min-h-full min-w-0 bg-[#f6f7fb] px-4 py-6 lg:px-8">
+      <div className="mx-auto flex w-full min-w-0 max-w-[1440px] flex-col gap-6">
+        <header>
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-orange">Sales</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Education RFPs</h1>
+          <p className="mt-1 max-w-2xl text-sm text-slate-500">
+            Open higher-ed and school solicitations. Days left update from today. Times are shown in Pacific.
+          </p>
+        </header>
+
+        <section aria-label="RFP summary" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <Kpi label="Open RFPs" value={summary.open.length} hint="Still before the deadline" testId="rfp-kpi-open" />
+          <Kpi
+            label="Due in 14 days"
+            value={summary.dueSoon.length}
+            hint={summary.dueSoon.map((rfp) => rfp.shortName).join(', ') || 'None this window'}
+            testId="rfp-kpi-soon"
+            accent="red"
+          />
+          <Kpi
+            label="In progress"
+            value={summary.inProgress.length}
+            hint={summary.inProgress.map((rfp) => rfp.shortName).join(', ') || 'No decks started'}
+            testId="rfp-kpi-progress"
+            accent="orange"
+          />
+          <Kpi
+            label="Next deadline"
+            value={summary.next ? formatCountdown(summary.next.dueAt, now) : 'None'}
+            hint={summary.next ? `${summary.next.shortName} · ${formatRfpDate(summary.next.dueDate)} · ${summary.next.dueTimePt}` : 'No open deadlines'}
+            testId="rfp-kpi-next"
+            accent="blue"
+          />
+        </section>
+
+        <section aria-labelledby="rfp-timeline-title" className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="rfp-timeline-title" className="text-base font-semibold text-slate-900">Deadline timeline</h2>
+              <p className="mt-1 text-sm text-slate-500">Proposal due dates plus pre-proposal and question dates. Click a day to filter the list.</p>
+            </div>
+            <ul className="flex flex-wrap gap-3 text-xs font-semibold text-slate-600">
+              {['red', 'amber', 'green'].map((key) => (
+                <li key={key} className="inline-flex items-center gap-1.5">
+                  <span className={cn('h-2.5 w-2.5 rounded-full', URGENCY[key].dot)} />
+                  {URGENCY[key].label}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-4 flex gap-3 overflow-x-auto pb-2" data-testid="rfp-timeline">
+            {events.map((group) => {
+              const style = tone(group.urgency)
+              const selected = date === group.date
+              return (
+                <button
+                  key={group.date}
+                  type="button"
+                  onClick={() => toggleDate(group.date)}
+                  aria-pressed={selected}
+                  className={cn(
+                    'w-44 shrink-0 rounded-2xl border p-3 text-left transition',
+                    selected ? 'border-brand-orange bg-orange-50' : cn(style.border, 'bg-white hover:bg-slate-50'),
+                  )}
+                >
+                  <span className={cn('mb-2 block h-1.5 rounded-full', style.bar)} />
+                  <span className={cn('block text-lg font-semibold tabular-nums leading-none', style.text)}>{daysLeftLabel(group.daysLeft)}</span>
+                  <span className="mt-1 block text-xs font-bold text-slate-800">{formatWeekday(group.date)}</span>
+                  <ul className="mt-2 space-y-1">
+                    {group.items.map((item) => (
+                      <li key={item.id} className="text-[11px] leading-4 text-slate-600">
+                        <span className="font-semibold text-slate-800">{item.shortName}</span>
+                        {' · '}
+                        {item.label}
+                        {item.timeLabel ? ` · ${item.timeLabel}` : ''}
+                      </li>
+                    ))}
+                  </ul>
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="mt-4 grid gap-4 lg:grid-cols-2" data-testid="rfp-calendar">
+            {months.map((yearMonth) => (
+              <div key={yearMonth}>
+                <h3 className="mb-2 text-sm font-semibold text-slate-800">{formatMonth(yearMonth)}</h3>
+                <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                  {WEEKDAYS.map((day) => <div key={day}>{day}</div>)}
+                </div>
+                <div className="mt-1 grid grid-cols-7 gap-1">
+                  {monthMatrix(yearMonth).map((iso, index) => {
+                    if (!iso) return <div key={`${yearMonth}-empty-${index}`} />
+                    const group = eventsByDate.get(iso)
+                    const style = group ? tone(group.urgency) : null
+                    const selected = date === iso
+                    const dayNumber = Number(iso.slice(-2))
+                    return (
+                      <button
+                        key={iso}
+                        type="button"
+                        disabled={!group}
+                        onClick={() => toggleDate(iso)}
+                        aria-pressed={selected}
+                        aria-label={group ? `${formatRfpDate(iso)}, ${group.items.length} deadlines` : formatRfpDate(iso)}
+                        className={cn(
+                          'flex h-11 flex-col items-center justify-center rounded-lg text-xs disabled:opacity-100',
+                          selected && 'bg-brand-orange font-semibold text-white',
+                          !selected && iso === today && 'ring-2 ring-brand-orange',
+                          !selected && style && cn(style.soft, style.text, 'font-semibold'),
+                          !group && 'text-slate-400',
+                        )}
+                      >
+                        <span>{dayNumber}</span>
+                        {group ? <span className={cn('mt-0.5 h-1.5 w-1.5 rounded-full', selected ? 'bg-white' : style.dot)} /> : null}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="rfp-list-title" className="space-y-3">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 id="rfp-list-title" className="text-base font-semibold text-slate-900">
+              Open solicitations
+              <span className="ml-2 text-sm font-medium text-slate-500" data-testid="rfp-open-count">{open.length}</span>
+            </h2>
+            {filtersActive ? (
+              <button
+                type="button"
+                onClick={() => { setFit('all'); setStatus('all'); setState('all'); setDate('') }}
+                className="h-9 rounded-full px-3 text-sm font-semibold text-slate-600 hover:bg-white"
+              >
+                Clear filters
+              </button>
+            ) : null}
+          </div>
+          <div className="grid gap-2 sm:grid-cols-3">
+            <FilterSelect label="Fit" value={fit} onChange={setFit} testId="rfp-filter-fit">
+              <option value="all">All fits</option>
+              {fits.map((value) => <option key={value} value={value}>{value} of 5</option>)}
+            </FilterSelect>
+            <FilterSelect label="Status" value={status} onChange={setStatus} testId="rfp-filter-status">
+              <option value="all">All statuses</option>
+              {RFP_STATUSES.map((value) => <option key={value} value={value}>{value}</option>)}
+            </FilterSelect>
+            <FilterSelect label="State" value={state} onChange={setState} testId="rfp-filter-state">
+              <option value="all">All states</option>
+              {states.map((value) => <option key={value} value={value}>{value}</option>)}
+            </FilterSelect>
+          </div>
+          {date ? (
+            <p className="text-sm font-semibold text-slate-700">Showing deadlines on {formatRfpDate(date)}.</p>
+          ) : null}
+
+          {open.length ? (
+            <>
+              <div className="space-y-3 md:hidden">
+                {open.map((rfp) => <RfpCard key={rfp.id} rfp={rfp} />)}
+              </div>
+              <div className="hidden overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm md:block">
+                <table className="w-full min-w-[1180px] border-collapse text-left text-sm">
+                  <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                    <tr>
+                      {COLUMNS.map((column) => {
+                        const active = sortKey === column.key
+                        return (
+                          <th key={column.key} scope="col" aria-sort={active ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'} className={cn('px-3 py-3 font-semibold', column.key === 'agency' && 'sticky left-0 z-10 bg-slate-50 shadow-[1px_0_0_0_rgb(226,232,240)]')}>
+                            <button type="button" onClick={() => toggleSort(column.key)} className="inline-flex items-center gap-1">
+                              {column.label}
+                              <span aria-hidden="true">{active ? (sortDir === 'asc' ? '↑' : '↓') : ''}</span>
+                            </button>
+                          </th>
+                        )
+                      })}
+                      <th scope="col" className="px-3 py-3 font-semibold">Contact</th>
+                      <th scope="col" className="px-3 py-3 font-semibold">Portal</th>
+                      <th scope="col" className="px-3 py-3 font-semibold">Registrations</th>
+                      <th scope="col" className="px-3 py-3 font-semibold">Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {open.map((rfp) => (
+                      <tr key={rfp.id} data-testid="rfp-row" data-rfp-id={rfp.id} className="border-t border-slate-100 align-top">
+                        <td className="sticky left-0 z-10 bg-white px-3 py-3 font-semibold text-slate-900 shadow-[1px_0_0_0_rgb(241,245,249)]">{rfp.agency}</td>
+                        <td className="max-w-xs px-3 py-3">
+                          <span className="font-medium text-slate-900">{rfp.title}</span>
+                          <span className="mt-1 line-clamp-3 text-xs leading-5 text-slate-500" title={rfp.scope}>{rfp.scope}</span>
+                        </td>
+                        <td className="px-3 py-3 font-semibold text-slate-700">{rfp.state}</td>
+                        <td className="px-3 py-3 font-mono text-xs text-slate-700">{rfp.solicitationNumber}</td>
+                        <td className="whitespace-nowrap px-3 py-3"><DueBlock rfp={rfp} /></td>
+                        <td className="px-3 py-3"><DaysBadge rfp={rfp} /></td>
+                        <td className="px-3 py-3"><FitMeter fit={rfp.fit} /></td>
+                        <td className="px-3 py-3"><StatusPill status={rfp.status} /></td>
+                        <td className="min-w-[16rem] px-3 py-3"><ContactLines contact={rfp.contact} /></td>
+                        <td className="px-3 py-3"><PortalLink url={rfp.url} /></td>
+                        <td className="min-w-[8rem] px-3 py-3"><RegistrationChips items={rfp.registrations} /></td>
+                        <td className="max-w-xs px-3 py-3 text-xs leading-5 text-slate-600" title={rfp.notes}><span className="line-clamp-4">{rfp.notes}</span></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          ) : (
+            <p className="rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-8 text-sm text-slate-600">No open RFPs match these filters.</p>
+          )}
+        </section>
+
+        <details className="rounded-2xl border border-slate-200 bg-white shadow-sm" data-testid="rfp-closed">
+          <summary className="cursor-pointer list-none px-4 py-3 text-sm font-semibold text-slate-800">
+            <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full bg-slate-400" aria-hidden="true" />
+            Closed
+            <span className="ml-2 font-medium text-slate-500">{closed.length}</span>
+            <span className="mt-1 block text-xs font-normal text-slate-500">Past-due solicitations move here on their own.</span>
+          </summary>
+          <div className="space-y-3 border-t border-slate-100 px-4 py-4">
+            {closed.length ? closed.map((rfp) => (
+              <article key={rfp.id} data-testid="rfp-closed-card" className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-sm font-semibold text-slate-800">{rfp.agency}</h3>
+                    <p className="text-sm text-slate-600">{rfp.title}</p>
+                  </div>
+                  <DaysBadge rfp={rfp} />
+                </div>
+                <p className="mt-2 text-xs text-slate-500">{formatRfpDate(rfp.dueDate)} · {rfp.dueTimeLocal}{rfp.dueTimePt !== rfp.dueTimeLocal ? ` · ${rfp.dueTimePt}` : ''}</p>
+                <div className="mt-2"><PortalLink url={rfp.url} /></div>
+              </article>
+            )) : <p className="text-sm text-slate-500">Nothing is past due.</p>}
+          </div>
+        </details>
+      </div>
+    </div>
+  )
+}
+
+function Kpi({ label, value, hint, testId, accent = 'slate' }) {
+  const bar = {
+    slate: 'bg-slate-900',
+    red: 'bg-red-500',
+    orange: 'bg-brand-orange',
+    blue: 'bg-brand-blue',
+  }[accent]
+  return (
+    <article className="flex h-full min-h-[132px] min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" data-testid={testId}>
+      <span className={cn('mb-3 block h-1 w-10 rounded-full', bar)} />
+      <p className="truncate text-[11px] font-bold uppercase tracking-wide text-slate-400">{label}</p>
+      <p className="mt-1 truncate text-3xl font-semibold leading-none tracking-tight text-slate-900 tabular-nums">{value}</p>
+      {hint ? <p className="mt-auto pt-3 text-[11px] leading-4 text-slate-500">{hint}</p> : null}
+    </article>
+  )
+}

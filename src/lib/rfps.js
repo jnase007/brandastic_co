@@ -1,0 +1,243 @@
+export const RFP_STATUSES = ['New', 'Reviewing', 'In progress', 'Submitted', 'Won', 'Lost', 'Pass']
+
+const URGENCY_RANK = { red: 0, amber: 1, green: 2 }
+
+export function calendarDaysUntil(isoDate, now = new Date()) {
+  const [year, month, day] = isoDate.split('-').map(Number)
+  const due = new Date(year, month - 1, day)
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  return Math.round((due.getTime() - today.getTime()) / 86400000)
+}
+
+export function urgencyForDays(days) {
+  if (days <= 10) return 'red'
+  if (days <= 30) return 'amber'
+  return 'green'
+}
+
+export function localIso(now = new Date()) {
+  const month = String(now.getMonth() + 1).padStart(2, '0')
+  const day = String(now.getDate()).padStart(2, '0')
+  return `${now.getFullYear()}-${month}-${day}`
+}
+
+function zoneOffset(date, timeZone) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    hourCycle: 'h23',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  }).formatToParts(date)
+  const map = {}
+  for (const part of parts) {
+    if (part.type !== 'literal') map[part.type] = part.value
+  }
+  const asUtc = Date.UTC(+map.year, +map.month - 1, +map.day, +map.hour % 24, +map.minute, +map.second)
+  return asUtc - date.getTime()
+}
+
+export function pacificEndOfDay(isoDate) {
+  const [year, month, day] = isoDate.split('-').map(Number)
+  let utc = Date.UTC(year, month - 1, day, 23, 59, 59)
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const next = Date.UTC(year, month - 1, day, 23, 59, 59) - zoneOffset(new Date(utc), 'America/Los_Angeles')
+    if (next === utc) break
+    utc = next
+  }
+  return utc
+}
+
+export function deadlineInstant(rfp) {
+  if (rfp.dueAt) return Date.parse(rfp.dueAt)
+  return pacificEndOfDay(rfp.dueDate)
+}
+
+export function isPastDue(rfp, now = new Date()) {
+  return now.getTime() >= deadlineInstant(rfp)
+}
+
+function instantPast(at, date, now) {
+  if (at) return now.getTime() >= Date.parse(at)
+  return calendarDaysUntil(date, now) < 0
+}
+
+export function decorateRfp(rfp, now = new Date()) {
+  const past = isPastDue(rfp, now)
+  const daysLeft = calendarDaysUntil(rfp.dueDate, now)
+  return {
+    ...rfp,
+    past,
+    daysLeft,
+    urgency: past ? 'closed' : urgencyForDays(daysLeft),
+  }
+}
+
+export function summarizeRfps(rfps, now = new Date()) {
+  const decorated = rfps.map((rfp) => decorateRfp(rfp, now))
+  const open = decorated.filter((rfp) => !rfp.past)
+  const closed = decorated.filter((rfp) => rfp.past)
+  const dueSoon = open.filter((rfp) => rfp.daysLeft <= 14)
+  const inProgress = open.filter((rfp) => rfp.status === 'In progress')
+  const next = [...open].sort((a, b) => String(a.dueAt || a.dueDate).localeCompare(String(b.dueAt || b.dueDate)))[0] || null
+  return { open, closed, dueSoon, inProgress, next }
+}
+
+export function matchesRfpFilters(rfp, filters) {
+  if (filters.fit && filters.fit !== 'all' && String(rfp.fit) !== String(filters.fit)) return false
+  if (filters.status && filters.status !== 'all' && rfp.status !== filters.status) return false
+  if (filters.state && filters.state !== 'all' && rfp.state !== filters.state) return false
+  if (filters.date && rfp.dueDate !== filters.date && !(rfp.milestones || []).some((item) => item.date === filters.date)) return false
+  return true
+}
+
+export function sortRfps(rows, key, direction) {
+  const factor = direction === 'desc' ? -1 : 1
+  const value = {
+    agency: (row) => row.agency,
+    title: (row) => row.title,
+    state: (row) => row.state,
+    solicitation: (row) => row.solicitationNumber,
+    due: (row) => row.dueAt || row.dueDate,
+    days: (row) => row.daysLeft,
+    fit: (row) => row.fit,
+    status: (row) => row.status,
+  }[key] || ((row) => row.dueAt || row.dueDate)
+  return [...rows].sort((a, b) => {
+    const left = value(a)
+    const right = value(b)
+    if (typeof left === 'number' && typeof right === 'number') return (left - right) * factor
+    return String(left).localeCompare(String(right), undefined, { numeric: true }) * factor
+  })
+}
+
+export function formatCountdown(targetIso, now = new Date()) {
+  const remaining = Date.parse(targetIso) - now.getTime()
+  if (!Number.isFinite(remaining) || remaining <= 0) return 'Due now'
+  const totalMinutes = Math.floor(remaining / 60000)
+  const days = Math.floor(totalMinutes / (60 * 24))
+  const hours = Math.floor((totalMinutes % (60 * 24)) / 60)
+  const minutes = totalMinutes % 60
+  if (days > 0) return `${days}d ${hours}h`
+  if (hours > 0) return `${hours}h ${minutes}m`
+  return `${minutes}m`
+}
+
+export function daysLeftLabel(days) {
+  if (days < 0) return 'Past due'
+  if (days === 0) return 'Due today'
+  if (days === 1) return '1 day'
+  return `${days} days`
+}
+
+export function formatRfpDate(isoDate) {
+  const [year, month, day] = isoDate.split('-').map(Number)
+  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(year, month - 1, day))
+}
+
+export function formatWeekday(isoDate) {
+  const [year, month, day] = isoDate.split('-').map(Number)
+  return new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).format(new Date(year, month - 1, day))
+}
+
+export function formatMonth(yearMonth) {
+  const [year, month] = yearMonth.split('-').map(Number)
+  return new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(new Date(year, month - 1, 1))
+}
+
+export function telHref(phone) {
+  const digits = String(phone || '').replace(/[^\d+]/g, '')
+  return digits ? `tel:${digits}` : ''
+}
+
+export function upcomingEvents(rfps, now = new Date()) {
+  const events = []
+  for (const rfp of rfps) {
+    if (!isPastDue(rfp, now)) {
+      const daysLeft = calendarDaysUntil(rfp.dueDate, now)
+      events.push({
+        id: `${rfp.id}-due`,
+        rfpId: rfp.id,
+        shortName: rfp.shortName,
+        kind: 'proposal',
+        label: 'Proposal due',
+        date: rfp.dueDate,
+        timeLabel: rfp.dueTimePt,
+        daysLeft,
+        urgency: urgencyForDays(daysLeft),
+      })
+    }
+    for (const milestone of rfp.milestones || []) {
+      if (instantPast(milestone.at, milestone.date, now)) continue
+      const daysLeft = calendarDaysUntil(milestone.date, now)
+      events.push({
+        id: `${rfp.id}-${milestone.id}`,
+        rfpId: rfp.id,
+        shortName: rfp.shortName,
+        kind: milestone.kind,
+        label: milestone.label,
+        date: milestone.date,
+        timeLabel: milestone.timeLabel || '',
+        daysLeft,
+        urgency: urgencyForDays(daysLeft),
+      })
+    }
+  }
+  events.sort((a, b) => a.date.localeCompare(b.date) || a.label.localeCompare(b.label) || a.shortName.localeCompare(b.shortName))
+  return events
+}
+
+export function groupEventsByDate(events) {
+  const groups = []
+  for (const event of events) {
+    let group = groups.find((item) => item.date === event.date)
+    if (!group) {
+      group = { date: event.date, daysLeft: event.daysLeft, urgency: event.urgency, items: [] }
+      groups.push(group)
+    }
+    group.items.push(event)
+    if (URGENCY_RANK[event.urgency] < URGENCY_RANK[group.urgency]) group.urgency = event.urgency
+  }
+  return groups
+}
+
+export function monthsSpanned(dates) {
+  if (!dates.length) return []
+  const sorted = [...dates].sort()
+  let [year, month] = sorted[0].slice(0, 7).split('-').map(Number)
+  const [endYear, endMonth] = sorted[sorted.length - 1].slice(0, 7).split('-').map(Number)
+  const months = []
+  while (year < endYear || (year === endYear && month <= endMonth)) {
+    months.push(`${year}-${String(month).padStart(2, '0')}`)
+    month += 1
+    if (month === 13) {
+      month = 1
+      year += 1
+    }
+  }
+  return months
+}
+
+export function monthMatrix(yearMonth) {
+  const [year, month] = yearMonth.split('-').map(Number)
+  const firstWeekday = new Date(year, month - 1, 1).getDay()
+  const count = new Date(year, month, 0).getDate()
+  const cells = Array(firstWeekday).fill(null)
+  for (let day = 1; day <= count; day += 1) {
+    cells.push(`${yearMonth}-${String(day).padStart(2, '0')}`)
+  }
+  while (cells.length % 7 !== 0) cells.push(null)
+  return cells
+}
+
+export function pacificClock(isoInstant) {
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZoneName: 'short',
+  }).format(new Date(isoInstant))
+}

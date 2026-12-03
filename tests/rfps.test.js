@@ -1,0 +1,133 @@
+import assert from 'node:assert/strict'
+import { describe, it } from 'node:test'
+import { educationRfps } from '../src/data/educationRfps.js'
+import {
+  calendarDaysUntil,
+  decorateRfp,
+  formatCountdown,
+  groupEventsByDate,
+  isPastDue,
+  monthMatrix,
+  pacificClock,
+  pacificEndOfDay,
+  summarizeRfps,
+  upcomingEvents,
+  urgencyForDays,
+} from '../src/lib/rfps.js'
+
+const dec3 = new Date(2026, 11, 3, 15, 0, 0)
+
+describe('education RFP tracker', () => {
+  it('lists the 14 open solicitations with the recorded deadlines', () => {
+    assert.equal(educationRfps.length, 14)
+    const byId = Object.fromEntries(educationRfps.map((rfp) => [rfp.id, rfp]))
+    assert.equal(byId['longwood-lu214-27-008'].dueDate, '2026-12-11')
+    assert.equal(byId['longwood-lu214-27-008'].dueTimePt, '11:00 AM PT')
+    assert.equal(byId['rio-hondo-2125'].dueTimePt, '2:30 PM PT')
+    assert.equal(byId['uthsc-pharmacy-bid1000359'].dueDate, '2026-12-21')
+    assert.equal(byId['uthsc-pharmacy-bid1000359'].dueTimePt, '4:00 PM PT')
+    assert.equal(byId['tamusa-rfp-27-4013'].dueTimePt, '12:00 PM PT')
+    assert.equal(byId['suny-albany-2140160'].dueDate, '2027-01-07')
+    assert.equal(byId['suny-albany-2140160'].dueTimePt, '11:30 AM PT')
+    assert.equal(byId['dsu-27001-marketing'].dueTimePt, '3:00 PM PT')
+    assert.equal(byId['umd-bpm059967'].dueDate, '2027-01-15')
+    assert.equal(byId['umd-bpm059967'].dueTimePt, '12:00 PM PT')
+    assert.equal(byId['poudre-27-62f-001'].dueTimePt, '1:00 PM PT')
+    assert.equal(byId['uic-ewm198'].dueTimePt, '12:00 PM PT')
+    assert.equal(byId['coast-rfp-2218'].dueTimePt, '2:00 PM PT')
+    assert.equal(byId['katy-rfp-2606ab'].dueDate, '2027-01-04')
+    assert.equal(byId['katy-rfp-2606ab'].dueTimePt, '12:00 PM PT')
+    assert.equal(byId['usc-gs-rfp-270086-01'].dueTimePt, '8:00 AM PT')
+    assert.equal(byId['garrison-rfp-2026-111601'].dueDate, '2027-01-11')
+    assert.equal(pacificClock(byId['longwood-lu214-27-008'].dueAt), '11:00 AM PST')
+    assert.equal(pacificClock(byId['rio-hondo-2125'].dueAt), '2:30 PM PST')
+    assert.equal(pacificClock(byId['coast-rfp-2218'].dueAt), '2:00 PM PST')
+    assert.equal(pacificClock(byId['usc-gs-rfp-270086-01'].dueAt), '8:00 AM PST')
+  })
+
+  it('keeps the known buyers and the two decks already in progress', () => {
+    const byId = Object.fromEntries(educationRfps.map((rfp) => [rfp.id, rfp]))
+    assert.deepEqual(byId['longwood-lu214-27-008'].contact, {
+      name: 'Crystal Havens',
+      email: 'havenscl@longwood.edu',
+      phone: '434-395-2316',
+    })
+    assert.equal(byId['longwood-lu214-27-008'].status, 'In progress')
+    assert.equal(byId['tamusa-rfp-27-4013'].contact.email, 'ctoler@tamu.edu')
+    assert.equal(byId['tamusa-rfp-27-4013'].contact.phone, '(979) 845-5887')
+    assert.match(byId['tamusa-rfp-27-4013'].notes, /VSM\/XLEagle/)
+    assert.equal(byId['tamusa-rfp-27-4013'].status, 'In progress')
+    assert.equal(byId['suny-albany-2140160'].contact.email, 'kurure-cruz@albany.edu')
+    assert.equal(byId['dsu-27001-marketing'].contact.email, 'Andrew.Sogn@dsu.edu')
+    assert.equal(byId['umich-ross-rfp-0012471'].contact.email, 'pricejff@umich.edu')
+    assert.ok(byId['longwood-lu214-27-008'].registrations.includes('SWaM'))
+    assert.ok(byId['suny-albany-2140160'].registrations.includes('MWBE'))
+    assert.ok(byId['rio-hondo-2125'].registrations.includes('PlanetBids'))
+    assert.ok(byId['longwood-lu214-27-008'].registrations.includes('eVA'))
+  })
+
+  it('counts days left from a fixed today and colors the window', () => {
+    assert.equal(urgencyForDays(10), 'red')
+    assert.equal(urgencyForDays(11), 'amber')
+    assert.equal(urgencyForDays(30), 'amber')
+    assert.equal(urgencyForDays(31), 'green')
+    const summary = summarizeRfps(educationRfps, dec3)
+    assert.equal(summary.open.length, 14)
+    assert.equal(summary.closed.length, 0)
+    assert.deepEqual(summary.dueSoon.map((rfp) => rfp.shortName), ['Longwood', 'Rio Hondo', 'Coast CCD'])
+    assert.deepEqual(summary.inProgress.map((rfp) => rfp.shortName), ['Longwood', 'Texas A&M–San Antonio'])
+    assert.equal(summary.next.shortName, 'Longwood')
+    const days = Object.fromEntries(summary.open.map((rfp) => [rfp.id, rfp.daysLeft]))
+    assert.equal(days['longwood-lu214-27-008'], 8)
+    assert.equal(days['uthsc-pharmacy-bid1000359'], 18)
+    assert.equal(days['tamusa-rfp-27-4013'], 19)
+    assert.equal(days['katy-rfp-2606ab'], 32)
+    assert.equal(days['suny-albany-2140160'], 35)
+    assert.equal(days['poudre-27-62f-001'], 35)
+    assert.equal(days['uic-ewm198'], 36)
+    assert.equal(days['usc-gs-rfp-270086-01'], 36)
+    assert.equal(days['dsu-27001-marketing'], 39)
+    assert.equal(days['garrison-rfp-2026-111601'], 39)
+    assert.equal(days['umd-bpm059967'], 43)
+    assert.equal(days['umich-ross-rfp-0012471'], 57)
+    assert.equal(decorateRfp(educationRfps[0], dec3).urgency, 'red')
+    assert.equal(decorateRfp(educationRfps[2], dec3).urgency, 'amber')
+    assert.equal(decorateRfp(educationRfps[11], dec3).urgency, 'green')
+  })
+
+  it('puts a proposal in Closed once its deadline instant has passed', () => {
+    const justAfterLongwood = new Date('2026-12-11T19:00:01.000Z')
+    assert.equal(isPastDue(educationRfps[0], justAfterLongwood), true)
+    assert.equal(isPastDue(educationRfps[1], justAfterLongwood), false)
+    const summary = summarizeRfps(educationRfps, justAfterLongwood)
+    assert.deepEqual(summary.closed.map((rfp) => rfp.shortName), ['Longwood'])
+    assert.equal(summary.open.length, 13)
+    assert.equal(summary.next.shortName, 'Coast CCD')
+  })
+
+  it('includes the known pre-proposal and question dates on the timeline', () => {
+    const groups = groupEventsByDate(upcomingEvents(educationRfps, dec3))
+    const on = (iso) => groups.find((group) => group.date === iso)
+    assert.deepEqual(on('2026-12-08').items.map((item) => item.shortName), ['Katy ISD'])
+    assert.equal(on('2026-12-08').urgency, 'red')
+    assert.deepEqual(on('2026-12-09').items.map((item) => item.shortName).sort(), ['UMD', 'USC'])
+    assert.equal(on('2026-12-11').items.length, 3)
+    assert.equal(on('2026-12-11').urgency, 'red')
+    assert.deepEqual(on('2026-12-14').items.map((item) => item.shortName).sort(), ['Katy ISD', 'UMD'])
+    assert.equal(on('2026-12-14').urgency, 'amber')
+    assert.equal(on('2026-12-15').items[0].shortName, 'Poudre')
+    assert.equal(on('2026-12-15').items[0].timeLabel, '2:00 PM MST · 1:00 PM PT')
+    assert.equal(groups.some((group) => group.date === '2026-12-02'), false)
+    assert.equal(formatCountdown('2026-12-11T19:00:00.000Z', new Date('2026-12-03T19:00:00.000Z')), '8d 0h')
+  })
+
+  it('builds December 2026 as a Sunday-start month and ends an unknown clock time in Pacific', () => {
+    const december = monthMatrix('2026-12')
+    assert.equal(december[0], null)
+    assert.equal(december[1], null)
+    assert.equal(december[2], '2026-12-01')
+    assert.equal(december.filter(Boolean).at(-1), '2026-12-31')
+    assert.equal(december.length % 7, 0)
+    assert.equal(new Date(pacificEndOfDay('2026-12-11')).toISOString(), '2026-12-12T07:59:59.000Z')
+  })
+})
