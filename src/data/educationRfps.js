@@ -11,6 +11,9 @@
  * confirmation note and set dueAt to 11:59:59 PM Pacific on dueDate.
  * milestones are optional key dates (pre-proposal, questions, interviews).
  * contact is optional: { name, email, phone }.
+ * docs is { title, url, type }[] for files in Drive, Docs, Canva, or a public portal.
+ * Skip local-only files and null URLs. folder is an optional Drive folder URL.
+ * sharedRfpDocs lists templates and folders used across proposals.
  */
 export const educationRfps = [
   {
@@ -36,6 +39,39 @@ export const educationRfps = [
     },
     registrations: ['eVA', 'SWaM'],
     milestones: [],
+    docs: [
+      {
+        title: 'Brandastic – Longwood RFP LU214-27-008 Proposal (Vol 1 Technical)',
+        url: 'https://docs.google.com/document/d/1aZn6Q0FnpzDZB_W7XGfWyJKG93jpSa8YhDoUsC-NOAs/edit',
+        type: 'response draft',
+      },
+      {
+        title: 'Brandastic x Longwood University | Enrollment & University Marketing Proposal',
+        url: 'https://www.canva.com/design/DAHctJTv46A/edit',
+        type: 'deck',
+      },
+      {
+        title: 'Longwood RFP LU214-27-008 (official RFP PDF, eVA)',
+        url: 'https://procure.cgieva.com/page.aspx/en/fil/download_public/E74063E7-3B9F-493E-AE8B-97C384D72B66',
+        type: 'RFP document',
+      },
+      {
+        title: 'Brandastic – Longwood LU214-27-008 Vol 2 Pricing (DRAFT)',
+        url: 'https://docs.google.com/document/d/1Y2AnR1xs_SB2MrNgeQiLLDIkr1znkWR_1rqBmz5MUK0/edit',
+        type: 'pricing',
+      },
+      {
+        title: 'Brandastic – Longwood LU214-27-008 Vol 3 Required Forms',
+        url: 'https://docs.google.com/document/d/19V1ZHmyhvnDnf-2pauwXpN6h2aN_9XdfThxGIGDDnjE/edit',
+        type: 'forms',
+      },
+      {
+        title: 'Brandastic – Longwood LU214-27-008 Vol 4 Creative Appendix',
+        url: 'https://docs.google.com/document/d/1_DD4exiUXC8kAmOoQq0y1_K9ElDav-JwRL3KWhoxIog/edit',
+        type: 'response draft (creative appendix)',
+      },
+    ],
+    folder: 'https://drive.google.com/drive/folders/1J6xtTbFTfSEyJSQ_DG0ODU7iqjHw_RLi',
   },
   {
     id: 'rio-hondo-2125',
@@ -63,6 +99,7 @@ export const educationRfps = [
       { id: 'pre-proposal', kind: 'pre-proposal', label: 'Pre-proposal', date: '2026-11-30', timeLabel: 'Optional, already held', at: '2026-12-01T07:59:59.000Z' },
       { id: 'questions', kind: 'questions', label: 'Questions due', date: '2026-12-02', timeLabel: 'Already passed', at: '2026-12-03T07:59:59.000Z' },
     ],
+    docs: [],
   },
   {
     id: 'uthsc-pharmacy-bid1000359',
@@ -83,6 +120,7 @@ export const educationRfps = [
     contact: null,
     registrations: ['Oracle supplier portal', 'PaymentWorks'],
     milestones: [],
+    docs: [],
   },
   {
     id: 'tamusa-rfp-27-4013',
@@ -107,6 +145,19 @@ export const educationRfps = [
     },
     registrations: ['AggieBid'],
     milestones: [],
+    docs: [
+      {
+        title: 'Brandastic x Texas A&M-San Antonio | Enrollment Marketing Proposal',
+        url: 'https://www.canva.com/design/DAHctCH-rRs/edit',
+        type: 'deck',
+      },
+      {
+        title: 'TAMUSA-RFP-27-4013 ESBD notice',
+        url: 'https://drive.google.com/file/d/1PGIxyJ-OWrPSL8eof5GvifDrf7LcvC69/view',
+        type: 'RFP document',
+      },
+    ],
+    folder: 'https://drive.google.com/drive/folders/1r5_DrtoJ6fL5OVRktouMM46KA7R6aB5m',
   },
   {
     id: 'suny-albany-2140160',
@@ -131,6 +182,7 @@ export const educationRfps = [
     },
     registrations: ['NYSCR', 'MWBE'],
     milestones: [],
+    docs: [],
   },
   {
     id: 'dsu-27001-marketing',
@@ -156,6 +208,7 @@ export const educationRfps = [
     milestones: [
       { id: 'questions', kind: 'questions', label: 'Questions due', date: '2026-11-09', timeLabel: 'Window closed', at: '2026-11-10T07:59:59.000Z' },
     ],
+    docs: [],
   },
   {
     id: 'umd-bpm059967',
@@ -179,6 +232,7 @@ export const educationRfps = [
       { id: 'pre-proposal', kind: 'pre-proposal', label: 'Pre-proposal', date: '2026-12-09', timeLabel: 'Time not stated', at: '2026-12-10T07:59:59.000Z' },
       { id: 'questions', kind: 'questions', label: 'Questions due', date: '2026-12-14', timeLabel: 'Time not stated', at: '2026-12-15T07:59:59.000Z' },
     ],
+    docs: [],
   },
   {
     id: 'umich-ross-rfp-0012471',
@@ -203,6 +257,7 @@ export const educationRfps = [
     },
     registrations: ['Jaggaer'],
     milestones: [],
+    docs: [],
   },
   {
     id: 'poudre-27-62f-001',
@@ -229,6 +284,7 @@ export const educationRfps = [
     milestones: [
       { id: 'questions', kind: 'questions', label: 'Questions due', date: '2026-12-15', timeLabel: '2:00 PM MST · 1:00 PM PT', at: '2026-12-15T21:00:00.000Z' },
     ],
+    docs: [],
   },
   {
     id: 'uic-ewm198',
@@ -252,6 +308,7 @@ export const educationRfps = [
     },
     registrations: ['Illinois Higher Ed', 'BEP', 'IDHR'],
     milestones: [],
+    docs: [],
   },
   {
     id: 'coast-rfp-2218',
@@ -276,6 +333,7 @@ export const educationRfps = [
     milestones: [
       { id: 'interviews', kind: 'interview', label: 'Finalist interviews', date: '2027-01-06', timeLabel: 'Time not stated', at: '2027-01-07T07:59:59.000Z' },
     ],
+    docs: [],
   },
   {
     id: 'katy-rfp-2606ab',
@@ -302,6 +360,89 @@ export const educationRfps = [
       { id: 'pre-proposal', kind: 'pre-proposal', label: 'Pre-proposal', date: '2026-12-08', timeLabel: 'Time not stated', at: '2026-12-09T07:59:59.000Z' },
       { id: 'questions', kind: 'questions', label: 'Questions due', date: '2026-12-14', timeLabel: 'Time not stated', at: '2026-12-15T07:59:59.000Z' },
     ],
+    docs: [
+      {
+        title: 'Katy ISD RFP #2606AB Consulting Services (OpenGov project 320743)',
+        url: 'https://procurement.opengov.com/portal/katyisd/projects/320743',
+        type: 'RFP document',
+      },
+      {
+        title: 'Brandastic – Katy ISD RFP 2606AB Response (DRAFT)',
+        url: 'https://docs.google.com/document/d/11sYLspXeY_Lm0lCy3P8c3z_C81nrvL4YBD5zm_8Qy9c/edit',
+        type: 'response draft',
+      },
+      {
+        title: 'Katy ISD 2606AB – Questions for Dec 14 (DRAFT)',
+        url: 'https://docs.google.com/document/d/1WyuBZQ0Z4Kpqc0CM8f4zDnekvGj2iGjUbd-Uk4I7cFw/edit',
+        type: 'questions draft',
+      },
+      {
+        title: 'Katy ISD response working folder',
+        url: 'https://drive.google.com/drive/folders/1vQiIiBDQQ3sOxFaMcPAF7Ue134GLxjoW',
+        type: 'folder',
+      },
+      {
+        title: 'Katy ISD RFP #2606AB Consulting Services (PDF, 44 pages)',
+        url: 'https://drive.google.com/file/d/1M1GOZW0BztIH3HysqXN3jKkWO82eS2BJ/view',
+        type: 'RFP document',
+      },
+      {
+        title: 'Katy ISD form — Form 1295 (DRAFT) — upload with proposal Jan 4',
+        url: 'https://drive.google.com/file/d/1UkeRelQ4Bxu3nw7VMqorCbZ8PrgkS0IF/view',
+        type: 'forms',
+      },
+      {
+        title: 'Katy ISD form — Acknowledgement Form',
+        url: 'https://drive.google.com/file/d/15tH8RPA6LG5UHGGqw5wpyw7_4_9F4gfJ/view',
+        type: 'forms',
+      },
+      {
+        title: 'Katy ISD form — Bodily Injury Damage Waiver',
+        url: 'https://drive.google.com/file/d/1esBQXm3CMy2MAEUvVyRnHtHsdcla_1gs/view',
+        type: 'forms',
+      },
+      {
+        title: 'Katy ISD form — Conflict of Interest Questionnaire (CIQ)',
+        url: 'https://drive.google.com/file/d/1akAIdqYpjZr3Ft4wxCRDB8tK5wVgpHcb/view',
+        type: 'forms',
+      },
+      {
+        title: 'Katy ISD form — Confidentiality Form',
+        url: 'https://drive.google.com/file/d/10_nYAdF57sbMcaQkxbAx9jz3bE05cXM-/view',
+        type: 'forms',
+      },
+      {
+        title: 'Katy ISD form — Deviation Form',
+        url: 'https://drive.google.com/file/d/1SfTk6fB0yhVGlGVh--UWyDiUT1nn1con/view',
+        type: 'forms',
+      },
+      {
+        title: 'Katy ISD form — Data Privacy Agreement (TxDPA v2)',
+        url: 'https://drive.google.com/file/d/1pTESaxPr90s9w5-lYSdM6g6xYAb_V3V3/view',
+        type: 'forms',
+      },
+      {
+        title: 'Katy ISD form — KISD Standard Terms and Conditions 2025',
+        url: 'https://drive.google.com/file/d/1wkt5A3vGSzjlBMtGku8rhqty1aBxhyeW/view',
+        type: 'forms',
+      },
+      {
+        title: 'Katy ISD form — Vendor Certifications 2025',
+        url: 'https://drive.google.com/file/d/1zP8X1GaPKAebOuv-PAPhDXvYQVgvdcv3/view',
+        type: 'forms',
+      },
+      {
+        title: 'Katy ISD form — W-9 (2024)',
+        url: 'https://drive.google.com/file/d/1wVHOCI-7Y0kH-lXdDfBDFTeqSESHd2n5/view',
+        type: 'forms',
+      },
+      {
+        title: 'Katy ISD form — Pre-employment / Pre-service Affidavit (TEC 22.0835)',
+        url: 'https://drive.google.com/file/d/1D1AkzY_c0OIwXFqpk3k_odwb8Gq5D6G2/view',
+        type: 'forms',
+      },
+    ],
+    folder: 'https://drive.google.com/drive/folders/1XAzxB1U7OKlJt026mJyEUQdoEtn8LqgO',
   },
   {
     id: 'usc-gs-rfp-270086-01',
@@ -327,6 +468,7 @@ export const educationRfps = [
     milestones: [
       { id: 'pre-proposal', kind: 'pre-proposal', label: 'Pre-proposal', date: '2026-12-09', timeLabel: 'Optional', at: '2026-12-10T07:59:59.000Z' },
     ],
+    docs: [],
   },
   {
     id: 'garrison-rfp-2026-111601',
@@ -350,5 +492,34 @@ export const educationRfps = [
     },
     registrations: [],
     milestones: [],
+    docs: [],
+  },
+]
+
+export const sharedRfpDocs = [
+  {
+    title: 'Brandastic Education RFPs 2027 (top Drive folder, private to Justin)',
+    url: 'https://drive.google.com/drive/folders/13G2kbpUKi5_2Ya5c1Lfq3LM2HD4oJpRF',
+    type: 'folder',
+  },
+  {
+    title: 'Brandastic RFP Response Template',
+    url: 'https://docs.google.com/document/d/1wlzkilTJmDrc-h_Q7QKmfzsPkiQSUvG1fM2SZqw9tPE/edit',
+    type: 'template',
+  },
+  {
+    title: 'Brandastic 2027 School Target List (education tracker sheet; no RFP tab)',
+    url: 'https://docs.google.com/spreadsheets/d/1yYH9HL9553Hq-ZwqlHrtTp3VC-rXKKAPSRRx5OijdDA/edit',
+    type: 'tracker',
+  },
+  {
+    title: 'RonaldReaganSecondarySchool_MarketingProposal_2026 (template source for TAMUSA deck)',
+    url: 'https://www.canva.com/design/DAHbekv4wzU/edit',
+    type: 'deck template',
+  },
+  {
+    title: 'Brandastic_RFP_TEMPLATE (older Slides template)',
+    url: 'https://docs.google.com/presentation/d/1uGwu5CulTOumLQ0AaI21uA1bbvcax9iT38OnyTHytEI/edit',
+    type: 'deck template',
   },
 ]

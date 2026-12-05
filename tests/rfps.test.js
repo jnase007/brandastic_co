@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { educationRfps } from '../src/data/educationRfps.js'
+import { educationRfps, sharedRfpDocs } from '../src/data/educationRfps.js'
 import {
   calendarDaysUntil,
   decorateRfp,
   formatCountdown,
+  groupDocEntries,
   groupEventsByDate,
+  groupRfpDocs,
   isPastDue,
   monthMatrix,
   pacificClock,
@@ -119,6 +121,67 @@ describe('education RFP tracker', () => {
     assert.equal(on('2026-12-15').items[0].timeLabel, '2:00 PM MST · 1:00 PM PT')
     assert.equal(groups.some((group) => group.date === '2026-12-02'), false)
     assert.equal(formatCountdown('2026-12-11T19:00:00.000Z', new Date('2026-12-03T19:00:00.000Z')), '8d 0h')
+  })
+
+  it('links each RFP to its Drive docs and keeps local-only files off the page data', () => {
+    const byId = Object.fromEntries(educationRfps.map((rfp) => [rfp.id, rfp]))
+    for (const rfp of educationRfps) {
+      assert.ok(Array.isArray(rfp.docs))
+      assert.equal(rfp.localOnly, undefined)
+      for (const doc of rfp.docs) {
+        assert.deepEqual(Object.keys(doc).sort(), ['title', 'type', 'url'])
+        assert.ok(doc.title)
+        assert.ok(doc.url)
+        assert.equal(doc.url, doc.url.trim())
+      }
+    }
+    assert.equal(JSON.stringify(educationRfps).includes('/workspace/'), false)
+    assert.equal(byId['longwood-lu214-27-008'].docs.length, 6)
+    assert.equal(byId['longwood-lu214-27-008'].docs[0].type, 'response draft')
+    assert.equal(byId['longwood-lu214-27-008'].docs[0].url, 'https://docs.google.com/document/d/1aZn6Q0FnpzDZB_W7XGfWyJKG93jpSa8YhDoUsC-NOAs/edit')
+    assert.equal(byId['longwood-lu214-27-008'].folder, 'https://drive.google.com/drive/folders/1J6xtTbFTfSEyJSQ_DG0ODU7iqjHw_RLi')
+    assert.equal(byId['tamusa-rfp-27-4013'].docs.length, 2)
+    assert.equal(byId['tamusa-rfp-27-4013'].docs[0].url, 'https://www.canva.com/design/DAHctCH-rRs/edit')
+    assert.equal(byId['tamusa-rfp-27-4013'].folder, 'https://drive.google.com/drive/folders/1r5_DrtoJ6fL5OVRktouMM46KA7R6aB5m')
+    assert.equal(byId['katy-rfp-2606ab'].docs.length, 16)
+    assert.equal(byId['katy-rfp-2606ab'].docs.filter((doc) => doc.type === 'forms').length, 11)
+    assert.equal(byId['katy-rfp-2606ab'].folder, 'https://drive.google.com/drive/folders/1XAzxB1U7OKlJt026mJyEUQdoEtn8LqgO')
+    assert.equal(byId['rio-hondo-2125'].docs.length, 0)
+    assert.equal(byId['rio-hondo-2125'].folder, undefined)
+    assert.equal(byId['garrison-rfp-2026-111601'].docs.length, 0)
+
+    const longwood = groupRfpDocs(byId['longwood-lu214-27-008'])
+    assert.deepEqual(longwood.map((group) => group.label), ['RFP document', 'Response draft', 'Deck', 'Pricing', 'Forms', 'Folder'])
+    assert.equal(longwood.find((group) => group.label === 'Response draft').docs.length, 2)
+    assert.equal(longwood.find((group) => group.label === 'Folder').docs[0].title, 'Longwood folder')
+    assert.equal(longwood.every((group) => group.collapsed === false), true)
+
+    const katy = groupRfpDocs(byId['katy-rfp-2606ab'])
+    assert.equal(katy.find((group) => group.label === 'Forms').docs.length, 11)
+    assert.equal(katy.find((group) => group.label === 'Forms').collapsed, true)
+    assert.equal(katy.find((group) => group.label === 'Questions').docs.length, 1)
+    assert.equal(katy.find((group) => group.label === 'Folder').docs.length, 2)
+
+    const dropped = groupRfpDocs({
+      shortName: 'Sample',
+      docs: [
+        { title: 'Kept', url: 'https://example.com/a', type: 'deck' },
+        { title: 'Missing', url: null, type: 'forms' },
+        { title: '', url: 'https://example.com/empty', type: 'pricing' },
+      ],
+      folder: 'https://drive.google.com/drive/folders/abc',
+    })
+    assert.deepEqual(dropped.map((group) => [group.label, group.docs.length]), [['Deck', 1], ['Folder', 1]])
+
+    const shared = groupDocEntries(sharedRfpDocs)
+    assert.deepEqual(shared.map((group) => [group.label, group.docs.length]), [
+      ['Folder', 1],
+      ['Template', 1],
+      ['Tracker', 1],
+      ['Deck template', 2],
+    ])
+    assert.equal(sharedRfpDocs[1].url, 'https://docs.google.com/document/d/1wlzkilTJmDrc-h_Q7QKmfzsPkiQSUvG1fM2SZqw9tPE/edit')
+    assert.equal(sharedRfpDocs.some((doc) => doc.url == null), false)
   })
 
   it('builds December 2026 as a Sunday-start month and ends an unknown clock time in Pacific', () => {
