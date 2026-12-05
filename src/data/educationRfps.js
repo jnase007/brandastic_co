@@ -362,19 +362,19 @@ export const educationRfps = [
     ],
     docs: [
       {
-        title: 'Katy ISD RFP #2606AB Consulting Services (OpenGov project 320743)',
-        url: 'https://procurement.opengov.com/portal/katyisd/projects/320743',
-        type: 'RFP document',
-      },
-      {
         title: 'Brandastic – Katy ISD RFP 2606AB Response (DRAFT)',
-        url: 'https://docs.google.com/document/d/11sYLspXeY_Lm0lCy3P8c3z_C81nrvL4YBD5zm_8Qy9c/edit',
+        url: 'https://docs.google.com/document/d/1wDdWb9xEegn9BZLKa0cePZzw_r5pQ0EjCas3390jxBk/edit',
         type: 'response draft',
       },
       {
         title: 'Katy ISD 2606AB – Questions for Dec 14 (DRAFT)',
-        url: 'https://docs.google.com/document/d/1WyuBZQ0Z4Kpqc0CM8f4zDnekvGj2iGjUbd-Uk4I7cFw/edit',
+        url: 'https://docs.google.com/document/d/1uo87FB4iUag-hYDR0BOc6B-785JXiCDvoD9CPWu4DxA/edit',
         type: 'questions draft',
+      },
+      {
+        title: 'Katy ISD RFP #2606AB Consulting Services (OpenGov project 320743)',
+        url: 'https://procurement.opengov.com/portal/katyisd/projects/320743',
+        type: 'RFP document',
       },
       {
         title: 'Katy ISD response working folder',

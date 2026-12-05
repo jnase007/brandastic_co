@@ -60,6 +60,10 @@ test.describe('education RFPs', () => {
     await expect(page.locator('tr[data-rfp-id="rio-hondo-2125"]')).toContainText('No docs yet')
 
     const katy = page.locator('tr[data-rfp-id="katy-rfp-2606ab"]')
+    const katyDocs = katy.getByTestId('rfp-docs')
+    await expect(katyDocs.getByRole('link').first()).toHaveAttribute('href', 'https://docs.google.com/document/d/1wDdWb9xEegn9BZLKa0cePZzw_r5pQ0EjCas3390jxBk/edit')
+    await expect(katyDocs.getByRole('link').first()).toHaveAttribute('target', '_blank')
+    await expect(katy.getByRole('link', { name: /Questions for Dec 14/ })).toHaveAttribute('href', 'https://docs.google.com/document/d/1uo87FB4iUag-hYDR0BOc6B-785JXiCDvoD9CPWu4DxA/edit')
     const formsToggle = katy.getByRole('button', { name: 'Forms (11)' })
     await expect(formsToggle).toHaveAttribute('aria-expanded', 'false')
     await expect(katy.getByRole('link', { name: /Form 1295/ })).toHaveCount(0)
