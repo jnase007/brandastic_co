@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ExternalLink, Phone } from 'lucide-react'
-import { educationRfps } from '../data/educationRfps'
+import { ChevronDown, ClipboardList, DollarSign, ExternalLink, FileText, Folder, HelpCircle, LayoutTemplate, PenLine, Phone, Presentation, Sheet } from 'lucide-react'
+import { educationRfps, sharedRfpDocs } from '../data/educationRfps'
 import { cn } from '../lib/utils'
 import {
   RFP_STATUSES,
@@ -9,7 +9,9 @@ import {
   formatMonth,
   formatRfpDate,
   formatWeekday,
+  groupDocEntries,
   groupEventsByDate,
+  groupRfpDocs,
   localIso,
   matchesRfpFilters,
   monthMatrix,
@@ -161,6 +163,139 @@ function PortalLink({ url }) {
   )
 }
 
+const DOC_META = {
+  'RFP document': { icon: FileText, chip: 'bg-slate-100 text-slate-700', accent: 'border-l-slate-400' },
+  'Response draft': { icon: PenLine, chip: 'bg-orange-100 text-orange-800', accent: 'border-l-orange-400' },
+  Questions: { icon: HelpCircle, chip: 'bg-sky-100 text-sky-800', accent: 'border-l-sky-400' },
+  Deck: { icon: Presentation, chip: 'bg-violet-100 text-violet-800', accent: 'border-l-violet-400' },
+  Pricing: { icon: DollarSign, chip: 'bg-emerald-100 text-emerald-800', accent: 'border-l-emerald-400' },
+  Forms: { icon: ClipboardList, chip: 'bg-amber-100 text-amber-900', accent: 'border-l-amber-400' },
+  Folder: { icon: Folder, chip: 'bg-slate-100 text-slate-700', accent: 'border-l-slate-500' },
+  Template: { icon: PenLine, chip: 'bg-orange-100 text-orange-800', accent: 'border-l-orange-400' },
+  Tracker: { icon: Sheet, chip: 'bg-sky-100 text-sky-800', accent: 'border-l-sky-400' },
+  'Deck template': { icon: LayoutTemplate, chip: 'bg-violet-100 text-violet-800', accent: 'border-l-violet-400' },
+}
+
+function docMeta(label) {
+  return DOC_META[label] || { icon: FileText, chip: 'bg-slate-100 text-slate-700', accent: 'border-l-slate-300' }
+}
+
+function DocLink({ doc, label }) {
+  const meta = docMeta(label)
+  return (
+    <a
+      href={doc.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn(
+        'flex min-w-0 items-start gap-1.5 rounded-lg border border-slate-200 border-l-2 bg-white px-2 py-1.5 text-left text-xs font-semibold leading-4 text-slate-800 hover:border-[#1644ED]/40 hover:bg-slate-50 hover:text-[#1644ED]',
+        meta.accent,
+      )}
+    >
+      <span className="min-w-0 flex-1 break-words">{doc.title}</span>
+      <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+    </a>
+  )
+}
+
+function DocGroup({ group }) {
+  const [open, setOpen] = useState(false)
+  const meta = docMeta(group.label)
+  if (group.collapsed) {
+    return (
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+          className={cn('inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold hover:opacity-90', meta.chip)}
+        >
+          {group.label} ({group.docs.length})
+          <ChevronDown className={cn('h-3.5 w-3.5 transition', open && 'rotate-180')} aria-hidden="true" />
+        </button>
+        {open ? (
+          <ul className="flex min-w-0 flex-col gap-1.5">
+            {group.docs.map((doc) => (
+              <li key={doc.url} className="min-w-0">
+                <DocLink doc={doc} label={group.label} />
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    )
+  }
+  return (
+    <div className="min-w-0">
+      <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-slate-400">{group.label}</p>
+      <ul className="flex min-w-0 flex-col gap-1.5">
+        {group.docs.map((doc) => (
+          <li key={doc.url} className="min-w-0">
+            <DocLink doc={doc} label={group.label} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function RfpDocs({ rfp }) {
+  const groups = groupRfpDocs(rfp)
+  if (!groups.length) {
+    return <p className="text-xs font-medium text-slate-400">No docs yet</p>
+  }
+  return (
+    <div className="flex min-w-0 flex-col gap-2" data-testid="rfp-docs">
+      {groups.map((group) => <DocGroup key={group.label} group={group} />)}
+    </div>
+  )
+}
+
+function SharedRfpDocsCard() {
+  const groups = groupDocEntries(sharedRfpDocs)
+  return (
+    <section aria-labelledby="shared-rfp-docs-title" className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" data-testid="rfp-shared-docs">
+      <h2 id="shared-rfp-docs-title" className="text-base font-semibold text-slate-900">Shared RFP docs</h2>
+      <p className="mt-1 text-sm text-slate-500">Drive folder, response template, school tracker, and deck templates used across education proposals.</p>
+      <div className="mt-4 space-y-4">
+        {groups.map((group) => {
+          const meta = docMeta(group.label)
+          const Icon = meta.icon
+          return (
+            <div key={group.label}>
+              <p className="mb-1.5 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-400">
+                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                {group.label}
+              </p>
+              <ul className={cn('grid gap-2', group.docs.length > 1 && 'lg:grid-cols-2')}>
+                {group.docs.map((doc) => (
+                  <li key={doc.url} className="min-w-0">
+                    <a
+                      href={doc.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={cn(
+                        'flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 border-l-2 bg-slate-50 px-3 py-2.5 text-left hover:border-[#1644ED]/40 hover:bg-white',
+                        meta.accent,
+                      )}
+                    >
+                      <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-lg', meta.chip)}>
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0 flex-1 break-words text-sm font-semibold leading-5 text-slate-900">{doc.title}</span>
+                      <ExternalLink className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
 function FilterSelect({ label, value, onChange, children, testId }) {
   return (
     <label className="text-xs font-semibold text-slate-500">
@@ -205,6 +340,10 @@ function RfpCard({ rfp }) {
         <RegistrationChips items={rfp.registrations} />
       </div>
       {rfp.notes ? <p className="mt-3 text-sm leading-5 text-slate-600">{rfp.notes}</p> : null}
+      <div className="mt-3 border-t border-slate-100 pt-3">
+        <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-400">Docs</p>
+        <RfpDocs rfp={rfp} />
+      </div>
     </article>
   )
 }
@@ -300,6 +439,8 @@ export default function Rfps() {
             Open higher-ed and school solicitations. Days left update from today. Times are shown in Pacific.
           </p>
         </header>
+
+        <SharedRfpDocsCard />
 
         <section aria-label="RFP summary" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <Kpi label="Open RFPs" value={summary.open.length} hint="Still before the deadline" testId="rfp-kpi-open" />
@@ -415,7 +556,7 @@ export default function Rfps() {
           </div>
         </section>
 
-        <section aria-labelledby="rfp-list-title" className="space-y-3">
+        <section aria-labelledby="rfp-list-title" className="min-w-0 space-y-3">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 id="rfp-list-title" className="text-base font-semibold text-slate-900">
               Open solicitations
@@ -454,8 +595,8 @@ export default function Rfps() {
               <div className="space-y-3 md:hidden">
                 {open.map((rfp) => <RfpCard key={rfp.id} rfp={rfp} />)}
               </div>
-              <div className="hidden overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm md:block">
-                <table className="w-full min-w-[1180px] border-collapse text-left text-sm">
+              <div className="hidden min-w-0 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm md:block">
+                <table className="w-full min-w-[1480px] border-collapse text-left text-sm">
                   <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                     <tr>
                       {COLUMNS.map((column) => {
@@ -469,6 +610,7 @@ export default function Rfps() {
                           </th>
                         )
                       })}
+                      <th scope="col" className="px-3 py-3 font-semibold">Docs</th>
                       <th scope="col" className="px-3 py-3 font-semibold">Contact</th>
                       <th scope="col" className="px-3 py-3 font-semibold">Portal</th>
                       <th scope="col" className="px-3 py-3 font-semibold">Registrations</th>
@@ -489,6 +631,7 @@ export default function Rfps() {
                         <td className="px-3 py-3"><DaysBadge rfp={rfp} /></td>
                         <td className="px-3 py-3"><FitMeter fit={rfp.fit} /></td>
                         <td className="px-3 py-3"><StatusPill status={rfp.status} /></td>
+                        <td className="w-[20rem] min-w-[20rem] px-3 py-3"><RfpDocs rfp={rfp} /></td>
                         <td className="min-w-[16rem] px-3 py-3"><ContactLines contact={rfp.contact} /></td>
                         <td className="px-3 py-3"><PortalLink url={rfp.url} /></td>
                         <td className="min-w-[8rem] px-3 py-3"><RegistrationChips items={rfp.registrations} /></td>
@@ -523,6 +666,7 @@ export default function Rfps() {
                 </div>
                 <p className="mt-2 text-xs text-slate-500">{formatRfpDate(rfp.dueDate)} · {rfp.dueTimeLocal}{rfp.dueTimePt !== rfp.dueTimeLocal ? ` · ${rfp.dueTimePt}` : ''}</p>
                 <div className="mt-2"><PortalLink url={rfp.url} /></div>
+                <div className="mt-3"><RfpDocs rfp={rfp} /></div>
               </article>
             )) : <p className="text-sm text-slate-500">Nothing is past due.</p>}
           </div>

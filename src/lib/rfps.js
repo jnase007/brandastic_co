@@ -241,3 +241,68 @@ export function pacificClock(isoInstant) {
     timeZoneName: 'short',
   }).format(new Date(isoInstant))
 }
+
+const DOC_GROUP_RULES = [
+  { label: 'RFP document', test: (type) => type === 'rfp document' },
+  { label: 'Response draft', test: (type) => type.startsWith('response draft') },
+  { label: 'Questions', test: (type) => type.startsWith('question') },
+  { label: 'Deck', test: (type) => type === 'deck' },
+  { label: 'Pricing', test: (type) => type === 'pricing' },
+  { label: 'Forms', test: (type) => type === 'form' || type === 'forms' },
+  { label: 'Folder', test: (type) => type === 'folder' },
+  { label: 'Template', test: (type) => type === 'template' },
+  { label: 'Tracker', test: (type) => type === 'tracker' },
+  { label: 'Deck template', test: (type) => type === 'deck template' },
+]
+
+/** Groups longer than this collapse behind a "Forms (11)" style toggle. */
+export const DOC_GROUP_COLLAPSE_MIN = 4
+
+function cleanDoc(doc) {
+  if (!doc || typeof doc !== 'object' || doc.url == null) return null
+  const url = String(doc.url).trim()
+  const title = String(doc.title || '').trim()
+  if (!url || !title) return null
+  return { title, url, type: String(doc.type || '').trim() }
+}
+
+export function rfpDocEntries(rfp) {
+  const docs = (Array.isArray(rfp?.docs) ? rfp.docs : []).map(cleanDoc).filter(Boolean)
+  const folder = rfp?.folder == null ? '' : String(rfp.folder).trim()
+  if (folder && !docs.some((doc) => doc.url === folder)) {
+    docs.push({
+      title: rfp.shortName ? `${rfp.shortName} folder` : 'Drive folder',
+      url: folder,
+      type: 'folder',
+    })
+  }
+  return docs
+}
+
+export function groupDocEntries(docs) {
+  const clean = (Array.isArray(docs) ? docs : []).map(cleanDoc).filter(Boolean)
+  const buckets = new Map()
+  const extras = []
+  for (const doc of clean) {
+    const type = doc.type.toLowerCase()
+    const rule = DOC_GROUP_RULES.find((item) => item.test(type))
+    const label = rule ? rule.label : (doc.type || 'Docs')
+    if (!buckets.has(label)) buckets.set(label, [])
+    buckets.get(label).push(doc)
+    if (!rule && !extras.includes(label)) extras.push(label)
+  }
+  const groups = []
+  for (const rule of DOC_GROUP_RULES) {
+    const items = buckets.get(rule.label)
+    if (items?.length) groups.push({ label: rule.label, docs: items, collapsed: items.length >= DOC_GROUP_COLLAPSE_MIN })
+  }
+  for (const label of extras) {
+    const items = buckets.get(label)
+    groups.push({ label, docs: items, collapsed: items.length >= DOC_GROUP_COLLAPSE_MIN })
+  }
+  return groups
+}
+
+export function groupRfpDocs(rfp) {
+  return groupDocEntries(rfpDocEntries(rfp))
+}
