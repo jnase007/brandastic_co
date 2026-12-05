@@ -157,6 +157,12 @@ describe('education RFP tracker', () => {
     assert.equal(longwood.every((group) => group.collapsed === false), true)
 
     const katy = groupRfpDocs(byId['katy-rfp-2606ab'])
+    assert.equal(katy[0].label, 'Response draft')
+    assert.equal(katy[0].docs[0].title, 'Brandastic – Katy ISD RFP 2606AB Response (DRAFT)')
+    assert.equal(katy[0].docs[0].url, 'https://docs.google.com/document/d/1wDdWb9xEegn9BZLKa0cePZzw_r5pQ0EjCas3390jxBk/edit')
+    assert.equal(katy.find((group) => group.label === 'Questions').docs[0].url, 'https://docs.google.com/document/d/1uo87FB4iUag-hYDR0BOc6B-785JXiCDvoD9CPWu4DxA/edit')
+    assert.equal(JSON.stringify(byId['katy-rfp-2606ab']).includes('11sYLspXeY_Lm0lCy3P8c3z_C81nrvL4YBD5zm_8Qy9c'), false)
+    assert.equal(JSON.stringify(byId['katy-rfp-2606ab']).includes('1WyuBZQ0Z4Kpqc0CM8f4zDnekvGj2iGjUbd-Uk4I7cFw'), false)
     assert.equal(katy.find((group) => group.label === 'Forms').docs.length, 11)
     assert.equal(katy.find((group) => group.label === 'Forms').collapsed, true)
     assert.equal(katy.find((group) => group.label === 'Questions').docs.length, 1)

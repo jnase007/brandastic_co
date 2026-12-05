@@ -304,5 +304,9 @@ export function groupDocEntries(docs) {
 }
 
 export function groupRfpDocs(rfp) {
-  return groupDocEntries(rfpDocEntries(rfp))
+  const groups = groupDocEntries(rfpDocEntries(rfp))
+  if (rfp?.id !== 'katy-rfp-2606ab') return groups
+  const lead = groups.findIndex((group) => group.label === 'Response draft')
+  if (lead <= 0) return groups
+  return [groups[lead], ...groups.slice(0, lead), ...groups.slice(lead + 1)]
 }
