@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { Compass, ExternalLink, Target, TrendingUp } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
+import { schoolHeadline } from '../lib/schoolVerticalsData'
+import { formatCount } from '../lib/schoolVerticals'
 
 const PILLARS = [
   {
@@ -114,6 +116,40 @@ export default function Strategy() {
           ))}
         </ul>
       </div>
+      <section id="school-verticals" className="mt-8" aria-labelledby="school-verticals-heading">
+        <h2 id="school-verticals-heading" className="font-semibold">School Verticals</h2>
+        <p className="mt-2 text-sm text-muted-foreground">For Justin and Maxwell to review.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <article className="rounded-xl border border-orange-200 bg-orange-50 p-4">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-brand-orange">Private schools</p>
+            <p className="mt-1 text-2xl font-semibold">{formatCount(schoolHeadline.privateSchools)}</p>
+            <p className="mt-1 text-xs text-muted-foreground">Private 2-year and less-than-2-year Title IV schools.</p>
+          </article>
+          <article className="rounded-xl border border-blue-200 bg-blue-50 p-4">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-[#1644ED]">Students</p>
+            <p className="mt-1 text-2xl font-semibold">~819K</p>
+            <p className="mt-1 text-xs text-muted-foreground">{formatCount(schoolHeadline.students)} students, 12-month unduplicated, 2023–24.</p>
+          </article>
+          <article className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-emerald-700">For-profit</p>
+            <p className="mt-1 text-2xl font-semibold">{formatCount(schoolHeadline.forProfitSchools)}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{formatCount(schoolHeadline.forProfitStudents)} students in those for-profit schools.</p>
+          </article>
+          <article className="rounded-xl border border-violet-200 bg-violet-50 p-4">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-violet-700">Health schools</p>
+            <p className="mt-1 text-2xl font-semibold">{formatCount(schoolHeadline.healthSchools)}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{formatCount(schoolHeadline.healthPrivate)} private ({formatCount(schoolHeadline.healthNonprofit)} nonprofit, {formatCount(schoolHeadline.healthForProfit)} for-profit).</p>
+          </article>
+        </div>
+        <Link to="/strategy/school-verticals" className="mt-4 flex flex-col gap-3 rounded-xl border bg-card p-5 hover:border-brand-orange/40 sm:flex-row sm:items-center sm:justify-between">
+          <span>
+            <span className="text-[11px] font-bold uppercase tracking-wide text-brand-orange">Research</span>
+            <span className="mt-1 block font-semibold">School verticals</span>
+            <span className="mt-1 block text-sm text-muted-foreground">For-profit credentials by vertical, ad spend with sources, and the full table.</span>
+          </span>
+          <span className="inline-flex shrink-0 rounded-full bg-brand-orange px-4 py-2 text-sm font-semibold text-white">Open the research</span>
+        </Link>
+      </section>
       <Link to="/company/2027-goals" className="mt-8 inline-block text-sm font-medium text-brand-orange hover:underline">
         Brandastic top goals 2027
       </Link>

@@ -80,6 +80,13 @@ export const STRATEGY_ASSETS = [
     tag: 'Vertical / Senior living',
     description: 'Operators in assisted living, memory care, and independent living, with the live senior living posts and the Move-ins offer.',
   },
+  {
+    title: 'School Verticals',
+    href: '/strategy/school-verticals',
+    internal: true,
+    tag: 'Vertical / Schools',
+    description: 'Trade and career-college counts, for-profit credentials, and ad-spend strength. For Justin and Maxwell to review.',
+  },
 ]
 
 // Clickable sections. The left nav stays put; the right panel loads the page.
@@ -92,4 +99,5 @@ export const STRATEGY_SECTIONS = [
   { title: 'Fun Education Ads', href: '/strategy/fun-education-ads-2027' },
   { title: 'AdToSeat', href: '/strategy/adtoseat-2027' },
   { title: 'Senior Living 2027', href: '/strategy/senior-living-2027' },
+  { title: 'School Verticals', href: '/strategy/school-verticals' },
 ]
