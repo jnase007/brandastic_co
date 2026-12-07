@@ -84,6 +84,23 @@ const COLUMNS = [
 
 const SPEND_FILTERS = ['All', 'Strong', 'Medium', 'Weak-Medium', 'Weak']
 
+const HYGIENE_SECTORS = [
+  { label: 'Public 2-year', value: '156' },
+  { label: 'Public 4-year', value: '124' },
+  { label: 'Nonprofit', value: '22' },
+  { label: 'For-profit', value: '32' },
+]
+
+const ASSISTING_OPERATORS = [
+  { name: 'UEI College', campuses: '16', awards: '~1,480', hygiene: '—' },
+  { name: 'Concorde', campuses: '17', awards: '~1,320', hygiene: '+11 hygiene' },
+  { name: 'Carrington', campuses: '13', awards: '~790', hygiene: '+4 hygiene' },
+  { name: 'Pima Medical', campuses: '15', awards: '~660', hygiene: '—' },
+  { name: 'Fortis', campuses: '24', awards: '~600', hygiene: '—' },
+  { name: 'Ross Medical', campuses: '32', awards: '~420', hygiene: '—' },
+  { name: 'American Career College', campuses: '3', awards: '~245', hygiene: '—' },
+]
+
 function LinkedText({ text }) {
   if (!text) return '—'
   return linkParts(text).map((part, index) => (
@@ -163,6 +180,7 @@ export default function StrategySchoolVerticals() {
           <a href="#school-vertical-chart" className="text-brand-orange hover:underline">Chart</a>
           <a href="#school-vertical-spend" className="text-brand-orange hover:underline">Ad spend</a>
           <a href="#school-vertical-priorities" className="text-brand-orange hover:underline">Priorities</a>
+          <a href="#school-vertical-dental" className="text-brand-orange hover:underline">Dental</a>
           <a href="#school-vertical-table" className="text-brand-orange hover:underline">Full table</a>
         </nav>
 
@@ -323,36 +341,101 @@ export default function StrategySchoolVerticals() {
           </div>
         </section>
 
-        <section className="mt-8">
+        <section id="school-vertical-dental" className="mt-8 scroll-mt-6">
           <h2 className="text-lg font-semibold">Dental hygiene vs dental assisting</h2>
+          <p className="mt-1 max-w-2xl text-sm text-slate-500">IPEDS 2023–24, Title IV schools. Essentially no standalone dental-only schools. Programs sit inside multi-program allied health colleges.</p>
           <div className="mt-3 grid gap-3 md:grid-cols-2">
             <article className="rounded-xl border bg-card p-5">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="font-semibold text-slate-900">Dental hygiene</h3>
                 <SpendBadge spend={hygiene?.marketingSpend} />
               </div>
-              <p className="mt-2 text-sm leading-6 text-slate-600">Mostly inside public community colleges and universities. Capped seats.</p>
+              <p className="mt-2 text-2xl font-semibold text-slate-900">{formatCount(hygiene?.instTotal)} schools</p>
+              <p className="text-sm font-medium text-slate-500">~8,800 awards/yr</p>
+              <p className="mt-2 text-sm leading-6 text-slate-600">Mostly inside public community colleges and universities. Capped seats and waitlists. They rarely buy marketing. For-profit schools are 17% of awards.</p>
               <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
-                <div><dt className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Programs</dt><dd className="tabular-nums font-semibold">{formatCount(hygiene?.instTotal)}</dd></div>
-                <div><dt className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Public</dt><dd className="tabular-nums font-semibold">{formatCount(hygiene?.instPublic)}</dd></div>
-                <div><dt className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Nonprofit</dt><dd className="tabular-nums font-semibold">{formatCount(hygiene?.instNonprofit)}</dd></div>
-                <div><dt className="text-[11px] font-bold uppercase tracking-wide text-slate-400">For-profit</dt><dd className="tabular-nums font-semibold">{formatCount(hygiene?.instForprofit)}</dd></div>
+                {HYGIENE_SECTORS.map((item) => (
+                  <div key={item.label}><dt className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{item.label}</dt><dd className="tabular-nums font-semibold">{item.value}</dd></div>
+                ))}
               </dl>
+              <p className="mt-3 text-xs leading-5 text-slate-500">Vertical table: {formatCount(hygiene?.instPublic)} public, {formatCount(hygiene?.instNonprofit)} nonprofit, {formatCount(hygiene?.instForprofit)} for-profit. That public count is the 156 two-year and 124 four-year schools above. CODA accredits 339 hygiene programs (17,717 students, 2024–25).</p>
             </article>
             <article className="rounded-xl border border-emerald-200 bg-emerald-50 p-5">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="font-semibold text-slate-900">Dental assisting</h3>
                 <SpendBadge spend={assisting?.marketingSpend} />
               </div>
-              <p className="mt-2 text-sm leading-6 text-slate-600">The segment that actually buys marketing. Examples: Carrington, Concorde, Fortis.</p>
+              <p className="mt-2 text-2xl font-semibold text-slate-900">546 schools</p>
+              <p className="text-sm font-medium text-slate-600">~15,400 awards/yr</p>
+              <p className="mt-2 text-sm leading-6 text-slate-700">The segment that actually buys marketing. Examples: Carrington, Concorde, Fortis. For-profit schools: 237, and those schools are 61% of awards. CODA accredits 223 assisting programs. Most are state-approved.</p>
               <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
-                <div><dt className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Programs</dt><dd className="tabular-nums font-semibold">{formatCount(assisting?.instTotal)}</dd></div>
-                <div><dt className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Public</dt><dd className="tabular-nums font-semibold">{formatCount(assisting?.instPublic)}</dd></div>
-                <div><dt className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Nonprofit</dt><dd className="tabular-nums font-semibold">{formatCount(assisting?.instNonprofit)}</dd></div>
-                <div><dt className="text-[11px] font-bold uppercase tracking-wide text-slate-400">For-profit</dt><dd className="tabular-nums font-semibold">{formatCount(assisting?.instForprofit)}</dd></div>
+                <div><dt className="text-[11px] font-bold uppercase tracking-wide text-slate-500">In the full table</dt><dd className="tabular-nums font-semibold">{formatCount(assisting?.instTotal)}</dd></div>
+                <div><dt className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Public</dt><dd className="tabular-nums font-semibold">{formatCount(assisting?.instPublic)}</dd></div>
+                <div><dt className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Nonprofit</dt><dd className="tabular-nums font-semibold">{formatCount(assisting?.instNonprofit)}</dd></div>
+                <div><dt className="text-[11px] font-bold uppercase tracking-wide text-slate-500">For-profit</dt><dd className="tabular-nums font-semibold">{formatCount(assisting?.instForprofit)}</dd></div>
               </dl>
+              <p className="mt-3 text-xs leading-5 text-slate-600">The vertical table row counts {formatCount(assisting?.instTotal)} schools and {formatCount(assisting?.completionsTotal)} awards. This section uses the later cut: 546 schools and about 15,400 awards.</p>
             </article>
           </div>
+
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            <article className="rounded-xl border bg-card p-5">
+              <h3 className="font-semibold text-slate-900">Where hygiene programs are</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">Largest states: Texas 26, California 24, Florida 20, Georgia 15. The West Coast is 15% of awards.</p>
+            </article>
+            <article className="rounded-xl border bg-card p-5">
+              <h3 className="font-semibold text-slate-900">Where assisting programs are</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">California has 80 schools and 25% of U.S. awards. 49 of those are for-profit, and they are 80% of California awards. Florida 37. Texas 33. The West Coast is 28% of awards.</p>
+            </article>
+          </div>
+
+          <h3 className="mt-6 font-semibold text-slate-900">Largest assisting operators</h3>
+          <p className="mt-1 text-sm text-slate-500">Campuses and assisting awards. Hygiene campuses are listed only where this cut includes them. Swipe sideways on a phone.</p>
+          <div className="mt-3 overflow-x-auto rounded-xl border">
+            <table className="min-w-full text-left text-sm">
+              <thead className="bg-muted">
+                <tr>
+                  <th className="px-3 py-2 font-semibold">Operator</th>
+                  <th className="px-3 py-2 text-right font-semibold">Campuses</th>
+                  <th className="px-3 py-2 text-right font-semibold">Assisting awards</th>
+                  <th className="px-3 py-2 font-semibold">Hygiene</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ASSISTING_OPERATORS.map((row) => (
+                  <tr key={row.name} className="border-t">
+                    <th className="px-3 py-2 text-left font-medium text-slate-900">{row.name}</th>
+                    <td className="px-3 py-2 text-right tabular-nums">{row.campuses}</td>
+                    <td className="px-3 py-2 text-right tabular-nums">{row.awards}</td>
+                    <td className="px-3 py-2 text-slate-600">{row.hygiene}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h3 className="mt-6 font-semibold text-slate-900">Weekend in-office assisting schools</h3>
+          <p className="mt-1 text-sm text-slate-500">Not in IPEDS.</p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <article className="rounded-xl border bg-card p-4">
+              <p className="text-2xl font-semibold text-slate-900">190+</p>
+              <p className="mt-1 font-semibold text-slate-900">Zollege in-practice schools</p>
+              <a href="https://zollege.com/partnerships/" target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm font-semibold text-[#1644ED] hover:underline">zollege.com/partnerships</a>
+            </article>
+            <article className="rounded-xl border bg-card p-4">
+              <p className="text-2xl font-semibold text-slate-900">100+</p>
+              <p className="mt-1 font-semibold text-slate-900">Accelerated Academy locations</p>
+              <p className="mt-2 text-sm text-slate-600">In 24 states.</p>
+            </article>
+          </div>
+
+          <div className="mt-4 rounded-xl border border-orange-200 bg-orange-50 p-5">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-brand-orange">Take</p>
+            <p className="mt-2 text-sm leading-6 text-slate-700">Buyers are for-profit assisting chains, especially in California. In-office schools market to both students and host practices. Brandastic’s Salvin Dental work is a proof point.</p>
+          </div>
+          <p className="mt-3 text-xs leading-5 text-slate-500">
+            Sources: IPEDS C2024_A / HD2024 (<a href="https://nces.ed.gov/ipeds/datacenter/data/C2024_A.zip" target="_blank" rel="noreferrer" className="font-medium text-[#1644ED] hover:underline">nces.ed.gov</a>), CODA annual report (<a href="https://www.ada.org/-/media/project/ada-organization/ada/coda/files/annual_report_2025.pdf" target="_blank" rel="noreferrer" className="font-medium text-[#1644ED] hover:underline">ada.org</a>), <a href="https://zollege.com/partnerships/" target="_blank" rel="noreferrer" className="font-medium text-[#1644ED] hover:underline">zollege.com/partnerships</a>.
+          </p>
         </section>
 
         <section className="mt-8">
