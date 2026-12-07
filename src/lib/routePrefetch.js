@@ -18,6 +18,7 @@ const loaders = {
   '/strategy/fun-education-ads-2027': () => Promise.all([import('../pages/StrategyLayout'), import('../pages/StrategyFunAds')]),
   '/strategy/adtoseat-2027': () => Promise.all([import('../pages/StrategyLayout'), import('../pages/StrategyAdToSeat')]),
   '/strategy/senior-living-2027': () => Promise.all([import('../pages/StrategyLayout'), import('../pages/StrategySeniorLiving')]),
+  '/strategy/school-verticals': () => Promise.all([import('../pages/StrategyLayout'), import('../pages/StrategySchoolVerticals')]),
   '/strategy/reddit': () => Promise.all([import('../pages/StrategyLayout'), import('../pages/StrategyReddit')]),
   '/strategy/reddit-2027': () => Promise.all([import('../pages/StrategyLayout'), import('../pages/StrategyReddit2027')]),
   '/ideal-target-client': () => import('../pages/IdealTargetClient'),

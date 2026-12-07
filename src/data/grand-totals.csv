@@ -1,0 +1,8 @@
+group,institutions,enrollment_12mo_unduplicated_2023_24,source
+"Private 2-yr + <2-yr Title IV institutions (sectors 5,6,8,9) = core trade school/career college proxy",2015,819312.0,"IPEDS HD2024 + EFFY2024 (12-month unduplicated headcount), PSET4FLG=1 & CYACTIVE=1"
+  of which for-profit 2-yr + <2-yr,1839,733054.0,"IPEDS HD2024 + EFFY2024 (12-month unduplicated headcount), PSET4FLG=1 & CYACTIVE=1"
+Private for-profit 4-yr (incl. large online universities),301,1398226.0,"IPEDS HD2024 + EFFY2024 (12-month unduplicated headcount), PSET4FLG=1 & CYACTIVE=1"
+"Non-degree-granting sub-baccalaureate (INSTCAT 6), all controls",1836,632868.0,"IPEDS HD2024 + EFFY2024 (12-month unduplicated headcount), PSET4FLG=1 & CYACTIVE=1"
+  of which for-profit,1477,,"IPEDS HD2024 + EFFY2024 (12-month unduplicated headcount), PSET4FLG=1 & CYACTIVE=1"
+"Public 2-yr + <2-yr (community/technical colleges, context)",1025,6596138.0,"IPEDS HD2024 + EFFY2024 (12-month unduplicated headcount), PSET4FLG=1 & CYACTIVE=1"
+All active Title IV institutions,5800,25892646.0,"IPEDS HD2024 + EFFY2024 (12-month unduplicated headcount), PSET4FLG=1 & CYACTIVE=1"
