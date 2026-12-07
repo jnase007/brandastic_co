@@ -164,6 +164,98 @@ const MORE = [
   },
 ]
 
+const WFS_URL = 'https://brandastic.com/we_fill_seats/'
+
+const WFS_ADS = [
+  {
+    id: 'a',
+    label: 'Ad A · The pain question (lead with this)',
+    img: '/strategy/we-fill-seats/ad-a.jpg',
+    alt: 'Guy with arms crossed and dog sitting, headline “Is your marketing actually filling seats?”',
+    headline: 'See how Brandastic fills seats. Book a consult.',
+    visible: 'Is your marketing actually filling seats? Book a free strategy consult, and see the case studies.',
+    full: [
+      'Is your marketing actually filling seats?',
+      'Inquiry counts can look healthy while seats stay empty, and one underperforming channel can hide inside the totals.',
+      'Brandastic runs the Google and Meta campaigns that bring families in, and traces each enrollment back to the ad that produced it.',
+      'See the CalOPS, Heart Christian Academy and Think Together case studies, then book a free strategy consultation. No obligation. No long-term contract required.',
+      'Empty seats? Not on my watch. Brandastic. We fill seats.',
+    ],
+    cta: 'Learn More',
+  },
+  {
+    id: 'b',
+    label: 'Ad B · The turnaround line',
+    img: '/strategy/we-fill-seats/ad-b.jpg',
+    alt: 'Guy and dog pointing, headline “Empty seats? Not on my watch.”',
+    headline: 'Empty seats? Not on my watch.',
+    visible: 'Empty seats? Not on my watch. Book a free strategy consult, or start with the case studies.',
+    full: [
+      'Empty seats? Not on my watch.',
+      'Brandastic is the enrollment marketing team that fills them. We run the campaigns, and we show which ads produced the enrolled students, not just the inquiries.',
+      'Start with the case studies, or book a free strategy consultation. No obligation. No long-term contract required.',
+      'Brandastic. We fill seats.',
+    ],
+    cta: 'Register',
+  },
+  {
+    id: 'c',
+    label: 'Ad C · The proof',
+    img: '/strategy/we-fill-seats/ad-c.jpg',
+    alt: 'Guy giving a thumbs-up with a happy dog, headline “We fill seats.” and the three CalOPS figures',
+    headline: 'We fill seats. See the CalOPS results.',
+    visible: 'We fill seats. CalOPS: 1,500+ leads a month, 118x ROAS, and enrollment 7+ percent over target.',
+    full: [
+      'We fill seats.',
+      'At California Online Public Schools (CalOPS), the work produced 1,500+ leads a month, 118x ROAS, and enrollment 7+ percent over target.',
+      "Heart Christian Academy's published case study shows 497 family inquiries and 13,217 landing-page visits across 3 campus markets. The Think Together case study is on the page as well.",
+      'Watch the commercial, look at the case studies, and book a free strategy consultation. No obligation. No long-term contract required.',
+      'Brandastic. We fill seats.',
+    ],
+    cta: 'Learn More',
+  },
+]
+
+const WFS_CAROUSEL = {
+  intro: 'Is your marketing actually filling seats? Swipe to see the proof, then book a free strategy consult.',
+  cta: 'Register',
+  cards: [
+    { n: 1, headline: 'Is your marketing filling seats?', alt: 'Is your marketing actually filling seats? Swipe to see the proof.' },
+    { n: 2, headline: 'Inquiries aren\'t enrollments', alt: 'Inquiry counts aren\'t enrollments. A channel can send plenty of inquiries and still leave seats empty.' },
+    { n: 3, headline: 'Empty seats? Not on my watch.', alt: 'Empty seats? Not on my watch. Brandastic runs the campaigns that fill them.' },
+    { n: 4, headline: 'The CalOPS results.', alt: 'The CalOPS results: 1,500+ leads a month, 118x ROAS, enrollment 7+ percent over target.' },
+    { n: 5, headline: 'Heart Christian Academy results', alt: 'Heart Christian Academy: 497 family inquiries, 13,217 landing-page visits, 3 campus markets.' },
+    { n: 6, headline: 'Book a free strategy consult.', alt: 'Book a free strategy consult. No obligation. No long-term contract required.' },
+  ],
+}
+
+function WfsAdCard({ ad }) {
+  return (
+    <article className="flex flex-col overflow-hidden rounded-2xl border bg-white">
+      <div className="flex items-center gap-2 border-b px-4 py-2.5">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-orange text-[11px] font-bold text-white">B</span>
+        <div className="leading-tight">
+          <p className="text-xs font-semibold text-slate-900">Brandastic</p>
+          <p className="text-[10px] text-slate-400">Promoted</p>
+        </div>
+      </div>
+      <p className="px-4 pt-3 text-[11px] font-bold uppercase tracking-wide text-brand-orange">{ad.label}</p>
+      <p className="px-4 pt-1 text-sm leading-6 text-slate-700">{ad.visible}</p>
+      <details className="px-4 pb-2 text-sm text-slate-700">
+        <summary className="cursor-pointer text-xs font-medium text-[#1644ED] hover:underline">Full intro text</summary>
+        <div className="mt-2 space-y-2 rounded-lg bg-slate-50 p-3 leading-6">
+          {ad.full.map((line) => <p key={line}>{line}</p>)}
+        </div>
+      </details>
+      <img src={ad.img} alt={ad.alt} loading="lazy" className="mt-1 aspect-square w-full border-y object-cover" />
+      <div className="mt-auto flex items-center justify-between gap-3 bg-slate-50 px-4 py-3">
+        <p className="text-sm font-semibold leading-5 text-slate-900">{ad.headline}</p>
+        <span className="shrink-0 rounded-full border border-[#1644ED] px-3 py-1 text-xs font-semibold text-[#1644ED]">{ad.cta}</span>
+      </div>
+    </article>
+  )
+}
+
 const STEPS = [
   { id: 'pick', date: 'Dec 1, 2026', owner: 'Justin', task: 'Pick the first 2 or 3 concepts. Do not make all 8 yet.' },
   { id: 'account', date: 'Dec 8, 2026', owner: 'Brandastic team', task: 'Open Higgsfield and check the current price on higgsfield.ai/pricing. Do not guess it.' },
@@ -333,6 +425,40 @@ export default function StrategyFunAds() {
               <p className="mt-2 text-sm leading-6 text-slate-700">{body}</p>
             </article>
           ))}
+        </section>
+
+        <section className="mt-8">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Drafted Dec 2, 2026 · LinkedIn</p>
+          <h2 className="mt-1 text-lg font-semibold">We Fill Seats LinkedIn ads</h2>
+          <p className="mt-1 max-w-2xl text-sm text-slate-500">
+            Three single-image ads and a six-card carousel. Every ad offers a free strategy consult and points to{' '}
+            <a href={WFS_URL} target="_blank" rel="noreferrer" className="font-medium text-brand-orange hover:underline">brandastic.com/we_fill_seats</a>.
+          </p>
+          <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {WFS_ADS.map((ad) => <WfsAdCard key={ad.id} ad={ad} />)}
+          </div>
+
+          <article className="mt-6 rounded-2xl border bg-card p-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-[11px] font-bold uppercase tracking-wide text-brand-orange">Carousel · 6 cards</p>
+              <span className="rounded-full border border-[#1644ED] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#1644ED]">CTA: {WFS_CAROUSEL.cta}</span>
+            </div>
+            <p className="mt-2 text-sm leading-6 text-slate-700">{WFS_CAROUSEL.intro}</p>
+            <div className="-mx-5 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3">
+              {WFS_CAROUSEL.cards.map((card) => (
+                <figure key={card.n} className="w-56 shrink-0 snap-start overflow-hidden rounded-xl border bg-white sm:w-64">
+                  <img src={`/strategy/we-fill-seats/carousel-card-${card.n}.jpg`} alt={card.alt} loading="lazy" className="aspect-square w-full object-cover" />
+                  <figcaption className="border-t px-3 py-2.5">
+                    <span className="block text-[10px] font-bold uppercase tracking-wide text-slate-400">Card {card.n}</span>
+                    <span className="block text-sm font-semibold leading-5 text-slate-900">{card.headline}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            <p className="mt-1 text-xs text-slate-500">Scroll sideways for all six cards.</p>
+          </article>
+
+          <a href={WFS_URL} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center rounded-full bg-brand-orange px-4 py-2 text-sm font-semibold text-white hover:opacity-90">Open the We Fill Seats landing page</a>
         </section>
 
         <section className="mt-8">
