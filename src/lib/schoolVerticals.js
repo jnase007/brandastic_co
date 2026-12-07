@@ -190,6 +190,112 @@ function domainParts(text) {
   return parts
 }
 
+const CIP_NOTE = /^(assoc|all levels|sub-bacc)\b/i
+
+export function splitProgram(vertical) {
+  const source = String(vertical || '')
+  const match = source.match(/^(.*?)\s+\(([^)]+)\)\s*$/)
+  if (!match) return { program: source, cip: '' }
+  const inside = match[2].trim()
+  if (!/^CIP\s+\d/i.test(inside) && !/^\d{2}\.\d/.test(inside)) {
+    return { program: source, cip: '' }
+  }
+  return { program: match[1].trim(), cip: formatCip(inside) }
+}
+
+function formatCip(inside) {
+  const body = inside.replace(/^CIP\s+/i, '').trim()
+  const range = body.match(/^(\d{2}\.\d{4})-\.(\d{4})$/)
+  if (range) return `${range[1]}–${range[1].slice(0, 3)}${range[2]}`
+  if (/^\d{2}\.\d{2}xx$/i.test(body)) return body
+
+  const codes = []
+  let family = ''
+  body.split(',').map((part) => part.trim()).filter(Boolean).forEach((part) => {
+    if (CIP_NOTE.test(part)) return
+    if (/^\d{2}\.\d/.test(part)) {
+      codes.push(part)
+      family = part.slice(0, 3)
+      return
+    }
+    if (/^\.\d{4}$/.test(part) && family) {
+      codes.push(`${family}${part.slice(1)}`)
+      return
+    }
+    if (/^\d{2}$/.test(part)) codes.push(part)
+  })
+  return codes.join(', ')
+}
+
+const IDEAL_PROGRAMS = new Set([
+  'Registered nursing',
+  'LPN/LVN',
+  'Medical assisting',
+  'Radiologic tech / imaging',
+  'Dental assisting',
+  'Massage therapy',
+  'Acupuncture/Oriental med',
+  'HVAC',
+  'Welding',
+  'Electrician',
+  'Automotive/diesel/collision',
+  'Aviation maintenance A&P/avionics',
+])
+
+const WHY_IT_MATTERS = {
+  'ALL health professions': 'High tuition, year-round starts, big multi-campus chains',
+  'Health professions sub-bacc only': 'Same as all health: high tuition, year-round starts, big chains',
+  'Registered nursing': 'High-tuition programs and multi-state campus rollouts',
+  'LPN/LVN': 'Core for-profit program with frequent cohorts',
+  'Nursing assistant/CNA': 'Short programs under $2K, mostly public or employer-run',
+  'Medical assisting': 'Highest for-profit volume in allied health',
+  'Dental hygiene': 'High tuition, but seats are capped',
+  'Dental assisting': 'For-profit-heavy short programs',
+  'Radiologic tech / imaging': 'High-tuition imaging programs',
+  'Surgical tech': 'Mid tuition, often bundled on multi-program campuses',
+  'Pharmacy tech': 'Short, cheaper program inside multi-program campaigns',
+  'Phlebotomy': 'Short and cheap, mostly public',
+  'EMT/paramedic': '96% public or fire academies',
+  'Massage therapy': 'For-profit-dominated, with lower tuition',
+  'Acupuncture/Oriental med': 'Small market, graduate-level tuition',
+  'Medical billing/coding/admin': 'Online-heavy, with national search competition',
+  'Veterinary tech': 'Mixed public and for-profit, moderate tuition',
+  HVAC: 'Public-company operators spending heavily on new campuses',
+  Welding: 'Same operators; Tulsa Welding School is expanding to Atlanta in 2026',
+  Electrician: 'Fast-growing for-profit programs',
+  'Plumbing/pipefitting': 'Mostly union apprenticeships and public schools',
+  'Automotive/diesel/collision': 'UTI and Lincoln are the biggest trade-school advertisers',
+  'Motorcycle/marine': 'Niche, dominated by UTI',
+  'Cosmetology/barber/esthetics/nails': 'Many for-profit schools, but most are small and low-tuition',
+  'IT/cybersecurity/computing': 'Heavy search competition; many bootcamps are outside IPEDS',
+  Culinary: 'Fewer for-profits after closures',
+  'Aviation maintenance A&P/avionics': 'High tuition and a multi-campus national operator',
+  'Pilot/flight': 'Programs over $100K; IPEDS misses most flight schools',
+  'Truck/bus driver CDL': 'Low ticket ($3–10K) and often carrier-sponsored',
+  'Court reporting': 'Tiny market',
+  Paralegal: 'Mostly public, low lead value',
+  'Real estate': 'Low ticket, but online providers buy a lot of search',
+}
+
+export function isIdealFit(program) {
+  return IDEAL_PROGRAMS.has(program)
+}
+
+export function whyItMatters(program) {
+  return WHY_IT_MATTERS[program] || ''
+}
+
+export function presentVertical(row) {
+  const { program, cip } = splitProgram(row.vertical)
+  return {
+    ...row,
+    program,
+    cip,
+    ideal: isIdealFit(program),
+    why: whyItMatters(program),
+  }
+}
+
 export const SPEND_COLORS = {
   Strong: '#059669',
   Medium: '#1644ED',
