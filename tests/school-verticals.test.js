@@ -68,4 +68,28 @@ describe('school vertical research', () => {
       .map((part) => part.href)
     assert.deepEqual(schools, ['https://chamberlain.edu', 'https://galencollege.edu'])
   })
+
+  it('keeps the dental assisting add-on figures', () => {
+    const page = readFileSync(new URL('../src/pages/StrategySchoolVerticals.jsx', import.meta.url), 'utf8')
+    const figures = [
+      '~8,800', '156', '124', '17% of awards', '339 hygiene programs', '17,717',
+      '546', '~15,400', '61% of awards', '223 assisting programs',
+      'Texas 26', 'California 24', 'Florida 20', 'Georgia 15', '15% of awards',
+      '80 schools', '25% of U.S. awards', '49 of those are for-profit', '80% of California awards',
+      'Florida 37', 'Texas 33', '28% of awards',
+      'UEI College', '~1,480', 'Concorde', '~1,320', '+11 hygiene',
+      'Carrington', '~790', '+4 hygiene', 'Pima Medical', '~660',
+      'Fortis', '~600', 'Ross Medical', '~420', 'American Career College', '~245',
+      '190+', '100+', '24 states',
+      'https://www.ada.org/-/media/project/ada-organization/ada/coda/files/annual_report_2025.pdf',
+      'https://zollege.com/partnerships/',
+      'Salvin Dental',
+    ]
+    figures.forEach((figure) => assert.ok(page.includes(figure), figure))
+    assert.equal(assistingCount(trade), 545)
+  })
 })
+
+function assistingCount(rows) {
+  return rows.find((row) => row.vertical.startsWith('Dental assisting')).instTotal
+}
