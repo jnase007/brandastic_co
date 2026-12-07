@@ -8,6 +8,8 @@ import {
   linkParts,
   parseTotalsCsv,
   parseTradeCsv,
+  presentVertical,
+  splitProgram,
 } from '../src/lib/schoolVerticals.js'
 
 const trade = parseTradeCsv(readFileSync(new URL('../src/data/trade-tam.csv', import.meta.url), 'utf8'))
@@ -93,3 +95,57 @@ describe('school vertical research', () => {
 function assistingCount(rows) {
   return rows.find((row) => row.vertical.startsWith('Dental assisting')).instTotal
 }
+
+describe('readable vertical table', () => {
+  const presented = trade.map(presentVertical)
+
+  it('moves CIP codes out of the program name without changing counts', () => {
+    assert.deepEqual(splitProgram('Registered nursing (51.3801, assoc+bachelor)'), {
+      program: 'Registered nursing',
+      cip: '51.3801',
+    })
+    assert.equal(splitProgram('Medical billing/coding/admin (51.07xx)').cip, '51.07xx')
+    assert.equal(splitProgram('Cosmetology/barber/esthetics/nails (12.04xx)').cip, '12.04xx')
+    assert.equal(splitProgram('Acupuncture/Oriental med (51.33xx, all levels)').cip, '51.33xx')
+    assert.equal(
+      splitProgram('Radiologic tech / imaging (51.0907,.0910,.0911,.0920)').cip,
+      '51.0907, 51.0910, 51.0911, 51.0920',
+    )
+    assert.equal(splitProgram('Automotive/diesel/collision (47.0603,.0604,.0605,.0613)').cip, '47.0603, 47.0604, 47.0605, 47.0613')
+    assert.equal(splitProgram('Aviation maintenance A&P/avionics (47.0607-.0609)').cip, '47.0607–47.0609')
+    assert.equal(splitProgram('ALL health professions (CIP 51, sub-bacc + bachelor)').cip, '51')
+    assert.equal(splitProgram('IT/cybersecurity/computing (CIP 11, sub-bacc)').cip, '11')
+    const cdl = splitProgram('CDL training providers (FMCSA Training Provider Registry; all provider types)')
+    assert.equal(cdl.cip, '')
+    assert.equal(cdl.program, 'CDL training providers (FMCSA Training Provider Registry; all provider types)')
+    presented.forEach((row, index) => {
+      assert.equal(row.compForprofit, trade[index].compForprofit)
+      assert.equal(row.instTotal, trade[index].instTotal)
+    })
+  })
+
+  it('stars only the ideal-fit programs', () => {
+    const starred = presented.filter((row) => row.ideal).map((row) => row.program)
+    assert.deepEqual(starred, [
+      'Registered nursing',
+      'LPN/LVN',
+      'Medical assisting',
+      'Dental assisting',
+      'Radiologic tech / imaging',
+      'Massage therapy',
+      'Acupuncture/Oriental med',
+      'HVAC',
+      'Welding',
+      'Electrician',
+      'Automotive/diesel/collision',
+      'Aviation maintenance A&P/avionics',
+    ])
+    assert.equal(presented.find((row) => row.program === 'Dental hygiene').ideal, false)
+    assert.equal(presented.find((row) => row.program === 'Pilot/flight').ideal, false)
+    assert.equal(presented.find((row) => row.program.startsWith('CDL training')).ideal, false)
+    presented.forEach((row) => {
+      if (row.spendReason) assert.ok(row.why, row.program)
+      else assert.equal(row.why, '')
+    })
+  })
+})

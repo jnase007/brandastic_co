@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHeader from '../components/PageHeader'
 import { findTotal, findVertical, forProfitCredentialBars, grandTotals, schoolHeadline, tradeVerticals } from '../lib/schoolVerticalsData'
-import { SPEND_COLORS, formatCount, isHealthRollup, linkParts } from '../lib/schoolVerticals'
+import { SPEND_COLORS, formatCount, isHealthRollup, linkParts, presentVertical } from '../lib/schoolVerticals'
 import './education.css'
 
 const PRIORITIES = [
@@ -65,21 +65,11 @@ const K12_DIFFERENCES = [
 ]
 
 const COLUMNS = [
-  { key: 'vertical', label: 'Vertical' },
-  { key: 'instTotal', label: 'Schools', numeric: true },
-  { key: 'instPublic', label: 'Public', numeric: true },
-  { key: 'instNonprofit', label: 'Nonprofit', numeric: true },
-  { key: 'instForprofit', label: 'For-profit schools', numeric: true },
-  { key: 'completionsTotal', label: 'Credentials / yr', numeric: true },
-  { key: 'compPublic', label: 'Public credentials', numeric: true },
-  { key: 'compNonprofit', label: 'Nonprofit credentials', numeric: true },
-  { key: 'compForprofit', label: 'For-profit credentials', numeric: true },
-  { key: 'metric', label: 'What the count is' },
-  { key: 'marketingSpend', label: 'Ad spend' },
-  { key: 'spendReason', label: 'Why this spend' },
-  { key: 'exampleSchools', label: 'Example schools' },
-  { key: 'brandasticPriorWork', label: 'Brandastic prior work' },
-  { key: 'source', label: 'Source' },
+  { key: 'program', label: 'Program' },
+  { key: 'cip', label: 'CIP code' },
+  { key: 'compForprofit', label: 'Credentials awarded per year (for-profit schools)', numeric: true },
+  { key: 'marketingSpend', label: 'Ad-spend rating' },
+  { key: 'why', label: 'Why it matters' },
 ]
 
 const SPEND_FILTERS = ['All', 'Strong', 'Medium', 'Weak-Medium', 'Weak']
@@ -125,6 +115,52 @@ function SpendBadge({ spend }) {
   return <span className={`inline-flex whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide ${tone}`}>{spend}</span>
 }
 
+function CountLine({ label, value }) {
+  return (
+    <div>
+      <dt className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{label}</dt>
+      <dd className="tabular-nums font-semibold text-slate-900">{formatCount(value)}</dd>
+    </div>
+  )
+}
+
+function Breakdown({ row }) {
+  return (
+    <details className="mt-2 text-sm text-slate-600">
+      <summary className="cursor-pointer text-xs font-semibold text-[#1644ED]">Schools, totals, and sources</summary>
+      <div className="mt-2 grid gap-3 sm:grid-cols-2">
+        <dl className="grid grid-cols-2 gap-2">
+          <CountLine label="Schools" value={row.instTotal} />
+          <CountLine label="Public schools" value={row.instPublic} />
+          <CountLine label="Nonprofit schools" value={row.instNonprofit} />
+          <CountLine label="For-profit schools" value={row.instForprofit} />
+        </dl>
+        <dl className="grid grid-cols-2 gap-2">
+          <CountLine label="All credentials / yr" value={row.completionsTotal} />
+          <CountLine label="Public credentials" value={row.compPublic} />
+          <CountLine label="Nonprofit credentials" value={row.compNonprofit} />
+          <CountLine label="For-profit credentials" value={row.compForprofit} />
+        </dl>
+      </div>
+      {row.metric ? <p className="mt-2 text-xs leading-5">{row.metric}</p> : null}
+      {row.spendReason ? <p className="mt-2 text-xs leading-5"><span className="font-semibold text-slate-700">Full reason. </span>{row.spendReason}</p> : null}
+      {row.exampleSchools ? <p className="mt-2 text-xs leading-5"><span className="font-semibold text-slate-700">Examples. </span><LinkedText text={row.exampleSchools} /></p> : null}
+      {row.brandasticPriorWork ? <p className="mt-2 text-xs leading-5"><span className="font-semibold text-slate-700">Brandastic prior work. </span><LinkedText text={row.brandasticPriorWork} /></p> : null}
+      {row.source ? <p className="mt-2 text-xs leading-5"><span className="font-semibold text-slate-700">Source. </span><LinkedText text={row.source} /></p> : null}
+    </details>
+  )
+}
+
+function ProgramName({ row }) {
+  return (
+    <span>
+      {row.ideal ? <span className="text-brand-orange" aria-hidden="true">★ </span> : null}
+      {row.ideal ? <span className="sr-only">Ideal fit. </span> : null}
+      {row.program}
+    </span>
+  )
+}
+
 function compareValues(a, b, key, dir) {
   const left = a[key]
   const right = b[key]
@@ -150,7 +186,9 @@ export default function StrategySchoolVerticals() {
 
   const maxCredentials = forProfitCredentialBars[0]?.compForprofit || 1
   const rows = useMemo(() => {
-    const filtered = tradeVerticals.filter((row) => spend === 'All' || row.marketingSpend === spend)
+    const filtered = tradeVerticals
+      .filter((row) => spend === 'All' || row.marketingSpend === spend)
+      .map(presentVertical)
     return filtered.slice().sort((a, b) => compareValues(a, b, sort.key, sort.dir))
   }, [sort, spend])
 
@@ -452,9 +490,25 @@ export default function StrategySchoolVerticals() {
 
         <section id="school-vertical-table" className="mt-8 scroll-mt-6">
           <h2 className="text-lg font-semibold">Vertical table</h2>
-          <p className="mt-1 max-w-2xl text-sm text-slate-500">
-            Every row from the research file. Health rollup rows overlap the program rows under them. On a phone, swipe the table sideways.
-          </p>
+          <p className="mt-2 text-sm leading-6 text-slate-700">★ = ideal fit for Brandastic (strong ad spend plus related Brandastic proof).</p>
+          <p className="mt-1 text-sm leading-6 text-slate-600">Credentials Awarded Per Year = certificates and degrees for-profit schools awarded in 2023-24 (IPEDS). Ad-Spend Rating = how much schools in this category typically spend on advertising, i.e. budget potential for Brandastic.</p>
+          <p className="mt-2 max-w-2xl text-sm text-slate-500">Every row from the research file. Health rollup rows overlap the program rows under them. Open a row for the school counts and the public and nonprofit split.</p>
+          <label className="mt-3 block text-xs font-semibold uppercase tracking-wide text-slate-500 md:hidden">
+            Sort
+            <select
+              className="mt-1 h-10 w-full rounded-lg border bg-white px-3 text-sm font-medium normal-case tracking-normal text-slate-900"
+              value={`${sort.key}:${sort.dir}`}
+              onChange={(event) => {
+                const [key, dir] = event.target.value.split(':')
+                setSort({ key, dir })
+              }}
+            >
+              <option value="compForprofit:desc">Credentials, high to low</option>
+              <option value="compForprofit:asc">Credentials, low to high</option>
+              <option value="program:asc">Program, A to Z</option>
+              <option value="cip:asc">CIP code</option>
+            </select>
+          </label>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filter by ad spend">
             {SPEND_FILTERS.map((option) => (
               <button
@@ -468,15 +522,30 @@ export default function StrategySchoolVerticals() {
               </button>
             ))}
           </div>
-          <div className="mt-3 max-h-[70vh] overflow-auto rounded-xl border">
-            <table className="min-w-[1680px] border-separate border-spacing-0 text-left text-sm">
+          <ul className="mt-3 space-y-3 md:hidden">
+            {rows.map((row) => (
+              <li key={row.vertical} className={`rounded-xl border p-4 ${isHealthRollup(row.vertical) ? 'border-orange-200 bg-orange-50/70' : 'bg-white'}`}>
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="font-semibold text-slate-900"><ProgramName row={row} /></h3>
+                  <SpendBadge spend={row.marketingSpend} />
+                </div>
+                <p className="mt-1 text-xs text-slate-500">CIP code {row.cip || '—'}</p>
+                <p className="mt-3 text-2xl font-semibold tabular-nums text-slate-900">{formatCount(row.compForprofit)}</p>
+                <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Credentials awarded per year, for-profit schools</p>
+                <p className="mt-3 text-sm leading-6 text-slate-700">{row.why || '—'}</p>
+                <Breakdown row={row} />
+              </li>
+            ))}
+          </ul>
+          <div className="mt-3 hidden max-h-[70vh] overflow-auto rounded-xl border md:block">
+            <table className="min-w-[760px] border-separate border-spacing-0 text-left text-sm">
               <thead className="sticky top-0 z-10 bg-muted">
                 <tr>
                   {COLUMNS.map((column) => {
                     const active = sort.key === column.key
                     return (
-                      <th key={column.key} className={`whitespace-nowrap px-3 py-2 font-semibold ${column.numeric ? 'text-right' : 'text-left'}`} aria-sort={active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
-                        <button type="button" onClick={() => toggleSort(column.key)} className={`inline-flex items-center gap-1 hover:text-brand-orange ${column.numeric ? 'ml-auto' : ''}`}>
+                      <th key={column.key} className={`px-3 py-2 align-bottom font-semibold ${column.numeric ? 'text-right' : 'text-left'} ${column.key === 'why' ? 'min-w-[16rem]' : ''}`} aria-sort={active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
+                        <button type="button" onClick={() => toggleSort(column.key)} className={`inline-flex items-center gap-1 text-left hover:text-brand-orange ${column.numeric ? 'ml-auto' : ''}`}>
                           {column.label}
                           <span className="text-[10px] text-slate-400" aria-hidden="true">{active ? (sort.dir === 'asc' ? '▲' : '▼') : '↕'}</span>
                         </button>
@@ -487,23 +556,21 @@ export default function StrategySchoolVerticals() {
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <tr key={row.vertical} className={`border-t ${isHealthRollup(row.vertical) ? 'bg-orange-50/60' : 'bg-white'}`}>
-                    <th className="min-w-[16rem] border-t px-3 py-2 text-left align-top font-medium text-slate-900">{row.vertical}</th>
-                    {['instTotal', 'instPublic', 'instNonprofit', 'instForprofit', 'completionsTotal', 'compPublic', 'compNonprofit', 'compForprofit'].map((key) => (
-                      <td key={key} className="whitespace-nowrap border-t px-3 py-2 text-right align-top tabular-nums">{formatCount(row[key])}</td>
-                    ))}
-                    <td className="min-w-[16rem] border-t px-3 py-2 align-top text-slate-600">{row.metric || '—'}</td>
-                    <td className="border-t px-3 py-2 align-top"><SpendBadge spend={row.marketingSpend} /></td>
-                    <td className="min-w-[18rem] border-t px-3 py-2 align-top text-slate-600">{row.spendReason || '—'}</td>
-                    <td className="min-w-[16rem] border-t px-3 py-2 align-top text-slate-600"><LinkedText text={row.exampleSchools} /></td>
-                    <td className="min-w-[16rem] border-t px-3 py-2 align-top text-slate-600"><LinkedText text={row.brandasticPriorWork} /></td>
-                    <td className="min-w-[18rem] border-t px-3 py-2 align-top text-slate-600"><LinkedText text={row.source} /></td>
+                  <tr key={row.vertical} className={isHealthRollup(row.vertical) ? 'bg-orange-50/60' : 'bg-white'}>
+                    <th className="min-w-[12rem] border-t px-3 py-3 text-left align-top font-medium text-slate-900">
+                      <ProgramName row={row} />
+                      <Breakdown row={row} />
+                    </th>
+                    <td className="whitespace-nowrap border-t px-3 py-3 align-top text-slate-600">{row.cip || '—'}</td>
+                    <td className="whitespace-nowrap border-t px-3 py-3 text-right align-top text-base font-semibold tabular-nums text-slate-900">{formatCount(row.compForprofit)}</td>
+                    <td className="border-t px-3 py-3 align-top"><SpendBadge spend={row.marketingSpend} /></td>
+                    <td className="border-t px-3 py-3 align-top leading-6 text-slate-700">{row.why || '—'}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mt-2 text-xs text-slate-500">{rows.length} rows. Highlighted rows are the health rollups.</p>
+          <p className="mt-2 text-xs text-slate-500">{rows.length} rows. Highlighted rows are the health rollups. The large number is for-profit credentials per year.</p>
         </section>
       </div>
     </div>
