@@ -115,6 +115,14 @@ function SpendBadge({ spend }) {
   return <span className={`inline-flex whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide ${tone}`}>{spend}</span>
 }
 
+function ChartProgram({ name }) {
+  return String(name).split(/(\/|,|\(|\))/).map((bit, index) => {
+    if (bit === '/' || bit === ',') return <span key={index}>{bit}<wbr /></span>
+    if (bit === '(') return <span key={index}><wbr />{bit}</span>
+    return bit
+  })
+}
+
 function CountLine({ label, value }) {
   return (
     <div>
@@ -280,7 +288,7 @@ export default function StrategySchoolVerticals() {
         <section id="school-vertical-chart" className="mt-8 scroll-mt-6">
           <h2 className="text-lg font-semibold">For-profit credentials per year</h2>
           <p className="mt-1 max-w-2xl text-sm text-slate-500">
-            Bar length is for-profit credentials (awards) in 2023–24. Color is ad-spend strength from the research file. The two health totals overlap these programs, so they stay in the table and off this chart. CDL and NACCAS rows have no for-profit credential count.
+            Bar length is for-profit credentials (awards) in 2023–24. Color is ad-spend strength from the research file. The two health totals overlap these programs, so they stay in the table and off this chart. CDL and NACCAS rows have no for-profit credential count. These are certificates and degrees awarded, not the number of schools.
           </p>
           <ul className="mt-3 flex flex-wrap gap-3 text-xs font-semibold">
             {Object.entries(SPEND_COLORS).map(([label, color]) => (
@@ -290,12 +298,19 @@ export default function StrategySchoolVerticals() {
               </li>
             ))}
           </ul>
-          <ul className="mt-4 space-y-3">
+          <div className="mt-4 flex items-end justify-between gap-3 border-b border-slate-200 pb-1.5">
+            <span className="text-[11px] font-semibold text-slate-500">Program</span>
+            <span className="shrink-0 text-right text-[11px] font-semibold leading-tight text-slate-500">Credentials awarded (2023-24)</span>
+          </div>
+          <ul className="mt-3 space-y-3">
             {forProfitCredentialBars.map((row) => (
               <li key={row.vertical}>
                 <div className="flex items-baseline justify-between gap-3 text-sm">
-                  <span className="min-w-0 break-words text-slate-800">{row.vertical}</span>
-                  <span className="shrink-0 tabular-nums font-semibold text-slate-900">{formatCount(row.compForprofit)}</span>
+                  <span className="min-w-0 break-words text-slate-800"><ChartProgram name={row.vertical} /></span>
+                  <span className="inline-flex shrink-0 items-baseline justify-end gap-1 whitespace-nowrap">
+                    <span className="tabular-nums font-semibold text-slate-900">{formatCount(row.compForprofit)}</span>
+                    <span className="text-xs font-normal text-slate-500">credentials</span>
+                  </span>
                 </div>
                 <div className="mt-1 flex items-center gap-2">
                   <div className="h-2.5 min-w-0 flex-1 rounded-full bg-slate-100">
@@ -313,6 +328,7 @@ export default function StrategySchoolVerticals() {
               </li>
             ))}
           </ul>
+          <p className="mt-3 text-xs leading-5 text-slate-500">Dental hygiene, radiologic tech and pilot rows include bachelor’s awards. All other rows follow the definition in their label.</p>
         </section>
 
         <section id="school-vertical-spend" className="mt-8 scroll-mt-6">
