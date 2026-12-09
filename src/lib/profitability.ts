@@ -45,6 +45,20 @@ export type DateBounds = {
   monthStart: string;
 };
 
+export type MonthlyHourRow = {
+  member: string;
+  month: string;
+  clientSlug: string;
+  clientName: string;
+  minutes: number;
+};
+
+export type MonthlyHours = {
+  from: string;
+  to: string;
+  rows: MonthlyHourRow[];
+};
+
 export type TempoCoverage = {
   projectCount: number;
   entryCount: number;
@@ -78,6 +92,9 @@ export type ProfitabilityData = {
   roster: string[];
   /** Brand Care slugs that have a client report. Set on the team page, which also lists other Tempo projects. */
   reportSlugs?: string[];
+  /** Hours worked by month, using the same Tempo rows as `entries`. */
+  monthly?: MonthlyHours;
+  generatedAt?: string;
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

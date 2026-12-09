@@ -1,5 +1,5 @@
 const PROFIT_KEY = 'brd-profit-data-v1'
-const TEAM_KEY = 'brd-team-data-v1'
+const TEAM_KEY = 'brd-team-data-v2'
 
 function readCache(key) {
   try {
@@ -23,8 +23,12 @@ export function cachedProfitability() {
   return readCache(PROFIT_KEY)
 }
 
-export function cachedTeam() {
-  return readCache(TEAM_KEY)
+export function cachedTeam(fromMonth) {
+  return readCache(teamCacheKey(fromMonth))
+}
+
+function teamCacheKey(fromMonth) {
+  return fromMonth ? `${TEAM_KEY}:${fromMonth}` : TEAM_KEY
 }
 
 function dashDataUrl(path) {
@@ -39,10 +43,13 @@ export async function fetchProfitability() {
   return body
 }
 
-export async function fetchTeam() {
-  const res = await fetch(dashDataUrl('/api/team-performance-data'))
+export async function fetchTeam(fromMonth) {
+  const params = new URLSearchParams()
+  if (fromMonth) params.set('from', fromMonth)
+  const query = params.toString()
+  const res = await fetch(`/api/team-performance-data${query ? `?${query}` : ''}`)
   const body = await res.json()
   if (!res.ok) throw new Error(body.error || 'Could not load team')
-  writeCache(TEAM_KEY, body)
+  writeCache(teamCacheKey(fromMonth), body)
   return body
 }

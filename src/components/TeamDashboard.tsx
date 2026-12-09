@@ -1,6 +1,6 @@
 "use client";
 
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useEffect, useMemo, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import {
   findCostRate,
@@ -8,23 +8,48 @@ import {
   formatHoursMinutes,
   formatMoney,
   formatPct,
+  type CostRate,
+  type MonthlyHourRow,
   type ProfitabilityData,
 } from "@/lib/profitability";
 import {
+  clampSpan,
+  hoursNumber,
+  lastYearMonths,
+  monthAxisLabel,
+  monthlySeries,
+  presetFor,
+  spanMonths,
+  thisYearMonths,
+  topClientLabel,
+  trailingMonths,
+} from "@/lib/teamMonths.js";
+import {
   TEAM_RANGES,
   buildAllocation,
+  clientColor,
   statusLabel,
+  teamRange,
   type AllocationPerson,
   type AllocationReport,
   type HourSegment,
   type TeamRange,
 } from "@/lib/team";
 
-function teamHref(range: TeamRange, slug?: string, client?: string) {
+function teamHref(range: TeamRange, slug?: string, client?: string, hours?: { from?: string; to?: string }) {
   const params = new URLSearchParams({ range });
   if (client) params.set("client", client);
+  if (hours?.from) params.set("hoursFrom", hours.from);
+  if (hours?.to) params.set("hoursTo", hours.to);
   const query = `?${params.toString()}`;
   return slug ? `/profitability/team/${slug}${query}` : `/profitability/team${query}`;
+}
+
+function useHoursQuery() {
+  const [searchParams] = useSearchParams();
+  const from = searchParams.get("hoursFrom") || "";
+  const to = searchParams.get("hoursTo") || "";
+  return from && to ? { from, to } : undefined;
 }
 
 function profitHref(slug: string, range: TeamRange) {
@@ -49,6 +74,7 @@ export function TeamDashboard({
   showMoney?: boolean;
 }) {
   const navigate = useNavigate();
+  const hours = useHoursQuery();
   const report = useMemo(
     () => buildAllocation(data.entries, data.clients, data.costRates || [], data.roster || [], range, data.bounds),
     [data, range]
@@ -61,12 +87,12 @@ export function TeamDashboard({
 
   function chooseRange(next: TeamRange) {
     if (next === range) return;
-    navigate(teamHref(next, person?.slug, client), { replace: true });
+    navigate(teamHref(next, person?.slug, client, hours), { replace: true });
   }
 
   function openPerson(slug: string) {
     if (!slug) return;
-    navigate(teamHref(range, slug, client));
+    navigate(teamHref(range, slug, client, hours));
   }
 
   return (
@@ -109,7 +135,7 @@ export function TeamDashboard({
       </header>
 
       {view === "overview" ? (
-        <Overview report={report} range={range} />
+        <Overview report={report} range={range} data={data} />
       ) : person ? (
         <PersonView
           person={person}
@@ -121,11 +147,11 @@ export function TeamDashboard({
           clientName={clientName}
           showMoney={showMoney}
           compareLabel={report.compareLabel}
-          onClearClient={() => navigate(teamHref(range, person.slug), { replace: true })}
+          onClearClient={() => navigate(teamHref(range, person.slug, undefined, hours), { replace: true })}
         />
       ) : (
         <section className="pr-dashboard">
-          <Link to={teamHref(range)} className="pr-back">
+          <Link to={teamHref(range, undefined, undefined, hours)} className="pr-back">
             ← All team members
           </Link>
           <p className="pr-note">That person has no hours in this period.</p>
@@ -135,7 +161,8 @@ export function TeamDashboard({
   );
 }
 
-function Overview({ report, range }: { report: AllocationReport; range: TeamRange }) {
+function Overview({ report, range, data }: { report: AllocationReport; range: TeamRange; data: ProfitabilityData }) {
+  const people = [...report.employees, ...report.contractors];
   return (
     <section className="pr-dashboard" aria-label="Team performance">
       <Link to={`/profitability?range=${range === "week" ? "month" : range}`} className="pr-back">
@@ -212,16 +239,25 @@ function Overview({ report, range }: { report: AllocationReport; range: TeamRang
           <p className="pr-note">No contractors yet. On People, set Type to Contractor for anyone who is not an employee.</p>
         )}
       </section>
+
+      <MonthlyHours
+        asOf={data.bounds.asOf}
+        rows={data.monthly?.rows || []}
+        rates={data.costRates || []}
+        people={people.map((person) => person.name)}
+        mode="overview"
+      />
     </section>
   );
 }
 
 function ContractorRow({ person, range }: { person: AllocationPerson; range: TeamRange }) {
   const navigate = useNavigate();
+  const hours = useHoursQuery();
   return (
-    <tr className="tm-row" onClick={(event) => openRow(event, () => navigate(teamHref(range, person.slug)))}>
+    <tr className="tm-row" onClick={(event) => openRow(event, () => navigate(teamHref(range, person.slug, undefined, hours)))}>
       <td>
-        <Link to={teamHref(range, person.slug)}>{person.name}</Link>
+        <Link to={teamHref(range, person.slug, undefined, hours)}>{person.name}</Link>
       </td>
       <td>{hoursLabel(person.minutes)}</td>
       <td className="tm-bar-cell">
@@ -237,12 +273,13 @@ function ContractorRow({ person, range }: { person: AllocationPerson; range: Tea
 
 function EmployeeCard({ person, range }: { person: AllocationPerson; range: TeamRange }) {
   const navigate = useNavigate();
+  const hours = useHoursQuery();
   const slices = person.segments.filter((segment) => segment.minutes > 0);
   return (
-    <article className="tm-emp-card" onClick={(event) => openRow(event, () => navigate(teamHref(range, person.slug)))}>
+    <article className="tm-emp-card" onClick={(event) => openRow(event, () => navigate(teamHref(range, person.slug, undefined, hours)))}>
       <header>
         <div className="tm-person">
-          <Link to={teamHref(range, person.slug)}>{person.name}</Link>
+          <Link to={teamHref(range, person.slug, undefined, hours)}>{person.name}</Link>
         </div>
         {person.status ? <span className={`tm-status tm-status-${person.status}`}>{statusLabel(person.status)}</span> : null}
       </header>
@@ -426,9 +463,10 @@ function PersonView({
     });
   }, [data.entries, data.costRates, person.name, window]);
 
+  const hours = useHoursQuery();
   return (
     <section className="pr-dashboard" aria-label={`${person.name} allocation`}>
-      <Link to={teamHref(range)} className="pr-back">
+      <Link to={teamHref(range, undefined, undefined, hours)} className="pr-back">
         ← All team members
       </Link>
       <div className="tm-person-head">
@@ -527,6 +565,14 @@ function PersonView({
         </div>
       </article>
 
+      <MonthlyHours
+        asOf={data.bounds.asOf}
+        rows={data.monthly?.rows || []}
+        rates={data.costRates || []}
+        people={[person.name]}
+        mode="person"
+      />
+
       <TimeLog
         entries={entries}
         names={names}
@@ -537,6 +583,336 @@ function PersonView({
         onClearClient={onClearClient}
       />
     </section>
+  );
+}
+
+function personDisplayName(member: string, rates: CostRate[]) {
+  return findCostRate(member, rates)?.name || member || "Unassigned";
+}
+
+function MonthlyHours({
+  asOf,
+  rows,
+  rates,
+  people,
+  mode,
+}: {
+  asOf: string;
+  rows: MonthlyHourRow[];
+  rates: CostRate[];
+  people: string[];
+  mode: "person" | "overview";
+}) {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const range = teamRange(searchParams.get("range") || undefined);
+  const hours = useHoursQuery();
+  const requestedStart = searchParams.get("hoursFrom") || "";
+  const requestedEnd = searchParams.get("hoursTo") || "";
+  const span = clampSpan(
+    requestedStart && requestedEnd ? { start: requestedStart, end: requestedEnd } : trailingMonths(asOf),
+    asOf
+  );
+  const preset = presetFor(span, asOf);
+  const [customOpen, setCustomOpen] = useState(preset === "custom");
+  const [draftStart, setDraftStart] = useState(span.start);
+  const [draftEnd, setDraftEnd] = useState(span.end);
+  useEffect(() => {
+    setDraftStart(span.start);
+    setDraftEnd(span.end);
+  }, [span.start, span.end]);
+
+  const series = useMemo(() => {
+    const built = monthlySeries(rows, span, asOf, (member: string) => personDisplayName(member, rates));
+    const byName = new Map(built.map((person) => [person.name, person]));
+    const ordered = people.map((name) => byName.get(name) || { name, months: emptyMonths(span, asOf) });
+    if (mode === "person") return ordered.filter((person) => people.includes(person.name));
+    const extras = built.filter((person) => !people.includes(person.name));
+    return [...ordered, ...extras];
+  }, [rows, span, asOf, rates, people, mode]);
+
+  function chooseSpan(next: { start: string; end: string }) {
+    const clamped = clampSpan(next, asOf);
+    const params = new URLSearchParams(searchParams);
+    const trailing = trailingMonths(asOf);
+    if (clamped.start === trailing.start && clamped.end === trailing.end) {
+      params.delete("hoursFrom");
+      params.delete("hoursTo");
+    } else {
+      params.set("hoursFrom", clamped.start);
+      params.set("hoursTo", clamped.end);
+    }
+    navigate({ search: params.toString() }, { replace: true });
+  }
+
+  const presets = [
+    { id: "last-12", label: "Last 12 months", span: trailingMonths(asOf) },
+    { id: "this-year", label: "This year", span: thisYearMonths(asOf) },
+    { id: "last-year", label: "Last year", span: lastYearMonths(asOf) },
+    { id: "custom", label: "Custom", span },
+  ];
+  const shown = mode === "person" ? series.slice(0, 1) : series;
+  const months = shown[0]?.months || emptyMonths(span, asOf);
+  const max = Math.max(1, ...shown.flatMap((person) => person.months.map((month) => month.minutes)));
+
+  return (
+    <article className="pr-panel" aria-label="Monthly hours">
+      <div className="tm-section">
+        <h3>{mode === "person" && preset === "last-12" ? "Monthly hours, last 12 months" : "Monthly hours"}</h3>
+        <p>
+          Hours worked each month
+          {span.start.slice(0, 4) === span.end.slice(0, 4)
+            ? `, ${months[0]?.label || span.start} through ${months[months.length - 1]?.label || span.end}`
+            : `, ${span.start} through ${span.end}`}
+          . The current month is marked to date.
+        </p>
+      </div>
+      <div className="tm-month-tools">
+        <div className="pr-segment" role="group" aria-label="Monthly hours range">
+          {presets.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={item.id === "custom" ? (customOpen || preset === "custom" ? "active" : "") : preset === item.id ? "active" : ""}
+              aria-pressed={item.id === "custom" ? customOpen || preset === "custom" : preset === item.id}
+              onClick={() => {
+                if (item.id === "custom") {
+                  setCustomOpen(true);
+                  return;
+                }
+                setCustomOpen(false);
+                chooseSpan(item.span);
+              }}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+        {customOpen || preset === "custom" ? (
+          <div className="tm-month-custom">
+            <label className="pr-field">
+              <span>Start month</span>
+              <input
+                type="month"
+                value={draftStart}
+                aria-label="Start month"
+                onChange={(event) => {
+                  setDraftStart(event.target.value);
+                  if (event.target.value && draftEnd) chooseSpan({ start: event.target.value, end: draftEnd });
+                }}
+              />
+            </label>
+            <label className="pr-field">
+              <span>End month</span>
+              <input
+                type="month"
+                value={draftEnd}
+                aria-label="End month"
+                onChange={(event) => {
+                  setDraftEnd(event.target.value);
+                  if (draftStart && event.target.value) chooseSpan({ start: draftStart, end: event.target.value });
+                }}
+              />
+            </label>
+          </div>
+        ) : null}
+      </div>
+      {!rows.length ? <p className="pr-note">Monthly hours are still loading.</p> : null}
+      {mode === "person" ? (
+        <PersonMonthChart months={shown[0]?.months || months} max={max} />
+      ) : (
+        <OverviewMonthChart
+          people={shown}
+          months={months}
+          max={max}
+          hrefFor={(slug) => teamHref(range, slug, undefined, hours)}
+        />
+      )}
+      {mode === "person" ? (
+        <div className="pr-table-wrap">
+          <table className="pr-table">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Hours worked</th>
+                <th>Top clients</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(shown[0]?.months || months).map((month) => (
+                <tr key={month.key}>
+                  <td>{month.label}</td>
+                  <td>{hoursNumber(month.minutes)}h</td>
+                  <td>{topClientLabel(month.clients)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div className="pr-table-wrap">
+          <table className="pr-table tm-month-table">
+            <thead>
+              <tr>
+                <th>Person</th>
+                {months.map((month) => (
+                  <th key={month.key}>{month.label}</th>
+                ))}
+                <th>Hours worked</th>
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map((person) => {
+                const total = person.months.reduce((sum, month) => sum + month.minutes, 0);
+                const slug = peopleSlug(person.name);
+                return (
+                  <tr key={person.name}>
+                    <td>
+                      <Link to={teamHref(range, slug, undefined, hours)}>{person.name}</Link>
+                    </td>
+                    {person.months.map((month) => (
+                      <td key={month.key}>{hoursNumber(month.minutes)}h</td>
+                    ))}
+                    <td>{hoursNumber(total)}h</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </article>
+  );
+}
+
+function emptyMonths(span: { start: string; end: string }, asOf: string) {
+  return spanMonths(span).map((key) => ({
+    key,
+    label: monthAxisLabel(key, asOf, span),
+    toDate: monthAxisLabel(key, asOf, span).includes("to date"),
+    minutes: 0,
+    clients: [] as { slug: string; name: string; minutes: number }[],
+  }));
+}
+
+function peopleSlug(name: string) {
+  return (
+    name
+      .toLowerCase()
+      .replace(/&/g, " and ")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "member"
+  );
+}
+
+function PersonMonthChart({
+  months,
+  max,
+}: {
+  months: { key: string; label: string; minutes: number; clients: { slug: string; name: string; minutes: number }[] }[];
+  max: number;
+}) {
+  const ranked = new Map<string, { name: string; minutes: number }>();
+  for (const month of months) {
+    for (const client of month.clients) {
+      const current = ranked.get(client.slug) || { name: client.name, minutes: 0 };
+      current.minutes += client.minutes;
+      ranked.set(client.slug, current);
+    }
+  }
+  const top = [...ranked.entries()].sort((a, b) => b[1].minutes - a[1].minutes).slice(0, 4);
+  const topSet = new Set(top.map(([slug]) => slug));
+  return (
+    <div className="tm-month-chart">
+      <div className="tm-month-axis">Hours worked</div>
+      <div className="tm-trend" style={{ minWidth: Math.max(months.length * 64, 320) }}>
+        {months.map((month) => {
+          const segments = top
+            .map(([slug, client]) => ({
+              key: slug,
+              name: client.name,
+              minutes: month.clients.find((item) => item.slug === slug)?.minutes || 0,
+              color: clientColor(slug),
+            }))
+            .filter((segment) => segment.minutes > 0);
+          const other = month.clients
+            .filter((client) => !topSet.has(client.slug))
+            .reduce((sum, client) => sum + client.minutes, 0);
+          if (other > 0) segments.push({ key: "other", name: "Other clients", minutes: other, color: "#cbd5e1" });
+          return (
+            <div className="tm-trend-col" key={month.key}>
+              <span>{hoursNumber(month.minutes)}h</span>
+              <div className="tm-trend-plot" aria-hidden="true">
+                <div
+                  className="tm-trend-stack"
+                  style={{ height: `${month.minutes > 0 ? Math.max((month.minutes / max) * 100, 6) : 0}%` }}
+                  title={`${month.label}: ${hoursNumber(month.minutes)} hours worked`}
+                >
+                  {segments.map((segment) => (
+                    <span key={segment.key} style={{ flexGrow: segment.minutes, background: segment.color }} />
+                  ))}
+                </div>
+              </div>
+              <span>{month.label}</span>
+            </div>
+          );
+        })}
+      </div>
+      <ul className="tm-emp-legend tm-month-legend">
+        {top.map(([slug, client]) => (
+          <li key={slug}>
+            <i style={{ background: clientColor(slug) }} />
+            <span>{client.name}</span>
+          </li>
+        ))}
+        <li>
+          <i style={{ background: "#cbd5e1" }} />
+          <span>Other clients</span>
+        </li>
+      </ul>
+    </div>
+  );
+}
+
+function OverviewMonthChart({
+  people,
+  months,
+  max,
+  hrefFor,
+}: {
+  people: { name: string; months: { key: string; label: string; minutes: number }[] }[];
+  months: { key: string; label: string }[];
+  max: number;
+  hrefFor: (slug: string) => string;
+}) {
+  return (
+    <div className="tm-spark" aria-label="Hours worked by team member and month">
+      <div className="tm-spark-row tm-spark-head">
+        <span>Person</span>
+        <div className="tm-spark-months">
+          {months.map((month) => (
+            <span key={month.key}>{month.label}</span>
+          ))}
+        </div>
+        <span>Hours worked</span>
+      </div>
+      {people.map((person) => {
+        const total = person.months.reduce((sum, month) => sum + month.minutes, 0);
+        return (
+          <div className="tm-spark-row" key={person.name}>
+            <Link to={hrefFor(peopleSlug(person.name))}>{person.name}</Link>
+            <div className="tm-spark-bars">
+              {person.months.map((month) => (
+                <span key={month.key} title={`${person.name}, ${month.label}: ${hoursNumber(month.minutes)} hours worked`}>
+                  <i style={{ height: `${month.minutes > 0 ? Math.max((month.minutes / max) * 100, 8) : 0}%` }} />
+                </span>
+              ))}
+            </div>
+            <strong>{hoursNumber(total)}h</strong>
+          </div>
+        );
+      })}
+    </div>
   );
 }
 
