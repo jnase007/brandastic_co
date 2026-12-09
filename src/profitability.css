@@ -1082,6 +1082,131 @@
   color: #64748b;
   font-size: 11px;
   font-weight: 700;
+  text-align: center;
+}
+
+.tm-month-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tm-month-custom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tm-month-custom input {
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #0f172a;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.tm-month-chart {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 12px;
+  align-items: end;
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+
+.tm-month-axis {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  align-self: center;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tm-month-legend {
+  grid-column: 2;
+  grid-template-columns: repeat(auto-fit, minmax(140px, max-content));
+}
+
+.tm-spark {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+
+.tm-spark-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 160px) minmax(280px, 1fr) 72px;
+  gap: 10px;
+  align-items: end;
+  min-width: 520px;
+}
+
+.tm-spark-row a,
+.tm-spark-row strong {
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tm-spark-head {
+  align-items: end;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tm-spark-head span {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tm-spark-months,
+.tm-spark-bars {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(28px, 1fr);
+  gap: 4px;
+  align-items: end;
+}
+
+.tm-spark-months span {
+  text-align: center;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tm-spark-bars span {
+  display: flex;
+  align-items: flex-end;
+  height: 36px;
+  background: #f1f5f9;
+  border-radius: 5px 5px 2px 2px;
+}
+
+.tm-spark-bars i {
+  display: block;
+  width: 100%;
+  background: #6d28d9;
+  border-radius: inherit;
+}
+
+.tm-month-table th,
+.tm-month-table td {
+  white-space: nowrap;
 }
 
 .tm-log {

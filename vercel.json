@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "api/team-performance-data.js": {
+      "maxDuration": 60
+    }
+  },
   "redirects": [
     {
       "source": "/",
