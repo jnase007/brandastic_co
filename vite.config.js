@@ -11,6 +11,7 @@ import { listCompetitors, loadCompetitorAds, removeCompetitor, saveCompetitor, S
 import { runRankCheckRequest } from './server/analyticsRankCheck.js'
 import { emptySubscriptions, loadBillingSubscriptions } from './server/billingSubscriptions.js'
 import { getTeamPerformance } from './server/teamPerformanceData.js'
+import { assertHoursAccess } from './server/teamAccess.js'
 
 // Generate a build version for cache busting
 const buildVersion = Date.now().toString(36)
@@ -261,8 +262,6 @@ function competitorPlugin(env) {
   }
 }
 
-const TEAM_ORIGINS = new Set(['http://localhost:5173', 'http://127.0.0.1:5173'])
-
 function teamPerformancePlugin(env) {
   return {
     name: 'team-performance-api',
@@ -270,17 +269,9 @@ function teamPerformancePlugin(env) {
       server.middlewares.use(async (req, res, next) => {
         const url = new URL(req.url || '', 'http://localhost')
         if (url.pathname !== '/api/team-performance-data') return next()
-        const origin = String(req.headers.origin || '')
         if (req.method === 'OPTIONS') {
-          if (!TEAM_ORIGINS.has(origin)) {
-            res.statusCode = 403
-            res.end()
-            return
-          }
           res.statusCode = 204
-          res.setHeader('Access-Control-Allow-Origin', origin)
-          res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS')
-          res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+          res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type')
           res.end()
           return
         }
@@ -289,17 +280,20 @@ function teamPerformancePlugin(env) {
           res.end()
           return
         }
-        if (origin && !TEAM_ORIGINS.has(origin)) {
-          res.statusCode = 403
+        const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '')
+        const gate = await assertHoursAccess(env, token)
+        if (!gate.ok) {
+          res.statusCode = gate.status
           res.setHeader('Content-Type', 'application/json')
-          res.end(JSON.stringify({ error: 'forbidden' }))
+          res.setHeader('Cache-Control', 'private, no-store')
+          res.end(JSON.stringify({ error: gate.error }))
           return
         }
         try {
           const data = await getTeamPerformance(env, url.searchParams.get('from') || '')
           res.statusCode = 200
           res.setHeader('Content-Type', 'application/json')
-          res.setHeader('Cache-Control', 'public, max-age=120')
+          res.setHeader('Cache-Control', 'private, no-store')
           res.end(JSON.stringify(data))
         } catch (error) {
           res.statusCode = 500

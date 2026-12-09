@@ -1,3 +1,5 @@
+import { supabase } from './supabase'
+
 const PROFIT_KEY = 'brd-profit-data-v1'
 const TEAM_KEY = 'brd-team-data-v2'
 
@@ -44,10 +46,15 @@ export async function fetchProfitability() {
 }
 
 export async function fetchTeam(fromMonth) {
+  const { data } = await supabase.auth.getSession()
+  const token = data.session?.access_token
+  if (!token) throw new Error('Sign in required')
   const params = new URLSearchParams()
   if (fromMonth) params.set('from', fromMonth)
   const query = params.toString()
-  const res = await fetch(`/api/team-performance-data${query ? `?${query}` : ''}`)
+  const res = await fetch(`/api/team-performance-data${query ? `?${query}` : ''}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  })
   const body = await res.json()
   if (!res.ok) throw new Error(body.error || 'Could not load team')
   writeCache(teamCacheKey(fromMonth), body)
