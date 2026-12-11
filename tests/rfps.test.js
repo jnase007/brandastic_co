@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { educationRfps, sharedRfpDocs } from '../src/data/educationRfps.js'
+import { educationRfps, expectedRfps, sharedRfpDocs } from '../src/data/educationRfps.js'
 import {
   calendarDaysUntil,
   decorateRfp,
   formatCountdown,
+  formatExpectedWindow,
   groupDocEntries,
   groupEventsByDate,
   groupRfpDocs,
@@ -12,6 +13,8 @@ import {
   monthMatrix,
   pacificClock,
   pacificEndOfDay,
+  parseMonthWindow,
+  shiftMonth,
   summarizeRfps,
   upcomingEvents,
   urgencyForDays,
@@ -20,8 +23,8 @@ import {
 const dec3 = new Date(2026, 11, 3, 15, 0, 0)
 
 describe('education RFP tracker', () => {
-  it('lists the 14 open solicitations with the recorded deadlines', () => {
-    assert.equal(educationRfps.length, 14)
+  it('lists the recorded solicitations with the recorded deadlines', () => {
+    assert.equal(educationRfps.length, 23)
     const byId = Object.fromEntries(educationRfps.map((rfp) => [rfp.id, rfp]))
     assert.equal(byId['longwood-lu214-27-008'].dueDate, '2026-12-11')
     assert.equal(byId['longwood-lu214-27-008'].dueTimePt, '11:00 AM PT')
@@ -74,7 +77,7 @@ describe('education RFP tracker', () => {
     assert.equal(urgencyForDays(30), 'amber')
     assert.equal(urgencyForDays(31), 'green')
     const summary = summarizeRfps(educationRfps, dec3)
-    assert.equal(summary.open.length, 14)
+    assert.equal(summary.open.length, 23)
     assert.equal(summary.closed.length, 0)
     assert.deepEqual(summary.dueSoon.map((rfp) => rfp.shortName), ['Longwood', 'Rio Hondo', 'Coast CCD'])
     assert.deepEqual(summary.inProgress.map((rfp) => rfp.shortName), ['Longwood', 'Texas A&M–San Antonio'])
@@ -103,7 +106,7 @@ describe('education RFP tracker', () => {
     assert.equal(isPastDue(educationRfps[1], justAfterLongwood), false)
     const summary = summarizeRfps(educationRfps, justAfterLongwood)
     assert.deepEqual(summary.closed.map((rfp) => rfp.shortName), ['Longwood'])
-    assert.equal(summary.open.length, 13)
+    assert.equal(summary.open.length, 22)
     assert.equal(summary.next.shortName, 'Coast CCD')
   })
 
@@ -195,6 +198,43 @@ describe('education RFP tracker', () => {
     assert.equal(JSON.stringify(sharedRfpDocs).includes('School Target List'), false)
     assert.equal(JSON.stringify(sharedRfpDocs).includes('RonaldReagan'), false)
     assert.equal(JSON.stringify(sharedRfpDocs).includes('Brandastic_RFP_TEMPLATE'), false)
+  })
+
+  it('adds the 2027 open solicitations and keeps expected leads off the deadline calendar', () => {
+    const byId = Object.fromEntries(educationRfps.map((rfp) => [rfp.id, rfp]))
+    assert.equal(byId['nc-state-poole-63-kgs1208619'].dueTimePt, '11:00 AM PT')
+    assert.equal(pacificClock(byId['nc-state-poole-63-kgs1208619'].dueAt), '11:00 AM PST')
+    assert.equal(byId['cpcc-88-270002-ph'].dueDate, '2027-02-19')
+    assert.equal(pacificClock(byId['cpcc-88-270002-ph'].dueAt), '11:00 AM PST')
+    assert.equal(byId['arizona-rfx0000043'].dueTimeLocal, '2:00 PM MST (4:00 PM EST on BidNet)')
+    assert.equal(byId['arizona-rfx0000043'].milestones[0].date, '2027-01-06')
+    assert.match(byId['arizona-rfx0000043'].notes, /search summary/)
+    assert.equal(byId['dallas-isd-sw-250461'].milestones[0].date, '2026-12-16')
+    assert.equal(byId['eastpointe-enrollment-growth'].dueTimePt, 'Not stated')
+    assert.match(byId['wku-10478'].notes, /Unverified time/)
+    assert.match(byId['enmu-rfp-388'].notes, /Unverified time/)
+    assert.match(byId['uw-madison-2027-uwmsn-01537'].notes, /Unverified time/)
+    assert.equal(byId['eos-website-rfq'].solicitationNumber, 'Not shown (login-gated on GovCB)')
+    assert.equal(byId['coast-rfp-2218'].folder, 'https://drive.google.com/drive/folders/1Ehh7NZMrUNtAE4ietpJBP4tHkzCrXp6P')
+
+    assert.equal(expectedRfps.length, 10)
+    assert.equal(expectedRfps[0].confidence, 'HIGH')
+    assert.equal(formatExpectedWindow(expectedRfps[0].expectedMonth), 'January 2027')
+    assert.equal(formatExpectedWindow('2027-02 to 2027-04'), 'February–April 2027')
+    assert.deepEqual(parseMonthWindow('2027-08 to 2027-10'), ['2027-08', '2027-09', '2027-10'])
+
+    const events = upcomingEvents(educationRfps, dec3)
+    assert.equal(events.some((event) => event.shortName === 'NC State'), true)
+    assert.equal(events.some((event) => event.shortName === 'Illinois System'), false)
+    let month = '2026-12'
+    const seen = []
+    while (month <= '2027-12') {
+      seen.push(month)
+      month = shiftMonth(month, 1)
+    }
+    assert.equal(seen[0], '2026-12')
+    assert.equal(seen.at(-1), '2027-12')
+    assert.equal(seen.includes('2027-02'), true)
   })
 
   it('builds December 2026 as a Sunday-start month and ends an unknown clock time in Pacific', () => {

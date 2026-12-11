@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ChevronDown, ClipboardList, DollarSign, ExternalLink, FileText, Folder, HelpCircle, PenLine, Phone, Presentation } from 'lucide-react'
-import { educationRfps, sharedRfpDocs } from '../data/educationRfps'
+import { educationRfps, expectedRfps, sharedRfpDocs } from '../data/educationRfps'
 import { cn } from '../lib/utils'
 import {
   RFP_STATUSES,
   daysLeftLabel,
   formatCountdown,
+  formatExpectedWindow,
   formatMonth,
   formatRfpDate,
   formatWeekday,
@@ -15,11 +16,13 @@ import {
   localIso,
   matchesRfpFilters,
   monthMatrix,
-  monthsSpanned,
+  parseMonthWindow,
+  shiftMonth,
   sortRfps,
   summarizeRfps,
   telHref,
   upcomingEvents,
+  visibleCalendarMonths,
 } from '../lib/rfps'
 
 const URGENCY = {
@@ -364,6 +367,7 @@ export default function Rfps() {
   const [date, setDate] = useState('')
   const [sortKey, setSortKey] = useState('due')
   const [sortDir, setSortDir] = useState('asc')
+  const [calendarStart, setCalendarStart] = useState('2026-12')
 
   useEffect(() => {
     const previous = document.title
@@ -400,7 +404,22 @@ export default function Rfps() {
     [summary.closed, fit, status, state, date, sortKey, sortDir],
   )
   const events = useMemo(() => groupEventsByDate(upcomingEvents(educationRfps, now)), [now])
-  const months = useMemo(() => monthsSpanned(events.map((group) => group.date)), [events])
+  const calendarLast = '2027-12'
+  const calendarMonths = useMemo(
+    () => visibleCalendarMonths(calendarStart, calendarLast),
+    [calendarStart],
+  )
+  const expectedByMonth = useMemo(() => {
+    const map = new Map()
+    for (const lead of expectedRfps) {
+      for (const month of parseMonthWindow(lead.expectedMonth)) {
+        const list = map.get(month) || []
+        list.push(lead)
+        map.set(month, list)
+      }
+    }
+    return map
+  }, [])
   const eventsByDate = useMemo(() => {
     const map = new Map(events.map((group) => [group.date, group]))
     return map
@@ -468,7 +487,7 @@ export default function Rfps() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2 id="rfp-timeline-title" className="text-base font-semibold text-slate-900">Deadline timeline</h2>
-              <p className="mt-1 text-sm text-slate-500">Proposal due dates plus pre-proposal and question dates. Click a day to filter the list.</p>
+              <p className="mt-1 text-sm text-slate-500">Proposal due dates plus pre-proposal and question dates, through December 2027. Click a day to filter the list. Expected leads are marked by month, not as deadlines.</p>
             </div>
             <ul className="flex flex-wrap gap-3 text-xs font-semibold text-slate-600">
               {['red', 'amber', 'green'].map((key) => (
@@ -512,10 +531,36 @@ export default function Rfps() {
             })}
           </div>
 
+          <div className="mt-4 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => setCalendarStart((month) => shiftMonth(month, -1))}
+              disabled={calendarStart <= '2026-12'}
+              className="h-9 rounded-full border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 disabled:opacity-40"
+            >
+              Previous months
+            </button>
+            <button
+              type="button"
+              onClick={() => setCalendarStart((month) => shiftMonth(month, 1))}
+              disabled={shiftMonth(calendarStart, 1) > calendarLast}
+              data-testid="rfp-calendar-next"
+              className="h-9 rounded-full border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 disabled:opacity-40"
+            >
+              Next months
+            </button>
+          </div>
           <div className="mt-4 grid gap-4 lg:grid-cols-2" data-testid="rfp-calendar">
-            {months.map((yearMonth) => (
+            {calendarMonths.map((yearMonth) => {
+              const expected = expectedByMonth.get(yearMonth) || []
+              return (
               <div key={yearMonth}>
-                <h3 className="mb-2 text-sm font-semibold text-slate-800">{formatMonth(yearMonth)}</h3>
+                <h3 className="mb-1 text-sm font-semibold text-slate-800">{formatMonth(yearMonth)}</h3>
+                {expected.length ? (
+                  <p className="mb-2 text-xs font-medium text-slate-400" data-testid="rfp-expected-marker">
+                    Expected · {expected.map((lead) => lead.shortName).join(', ')}
+                  </p>
+                ) : <span className="mb-2 block" />}
                 <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase tracking-wide text-slate-400">
                   {WEEKDAYS.map((day) => <div key={day}>{day}</div>)}
                 </div>
@@ -549,7 +594,8 @@ export default function Rfps() {
                   })}
                 </div>
               </div>
-            ))}
+              )
+            })}
           </div>
         </section>
 
@@ -642,6 +688,31 @@ export default function Rfps() {
           ) : (
             <p className="rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-8 text-sm text-slate-600">No open RFPs match these filters.</p>
           )}
+        </section>
+
+        <section aria-labelledby="rfp-expected-title" className="rounded-2xl border border-dashed border-slate-300 bg-white p-4 shadow-sm" data-testid="rfp-expected">
+          <h2 id="rfp-expected-title" className="text-base font-semibold text-slate-900">
+            Expected in 2027 (not yet posted)
+            <span className="ml-2 text-sm font-medium text-slate-500">{expectedRfps.length}</span>
+          </h2>
+          <p className="mt-1 text-sm text-slate-500">Leads from prior solicitations. These are not posted deadlines.</p>
+          <ul className="mt-4 grid gap-3 lg:grid-cols-2">
+            {expectedRfps.map((lead) => (
+              <li key={lead.id} data-testid="rfp-expected-card" className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-slate-900">{lead.agency}</p>
+                    <p className="mt-1 text-sm text-slate-600">{lead.title}</p>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-slate-200 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-slate-600">{lead.confidence}</span>
+                </div>
+                <p className="mt-2 text-xs font-semibold text-slate-500">{formatExpectedWindow(lead.expectedMonth)}</p>
+                <a href={lead.priorUrl} target="_blank" rel="noopener noreferrer" className="mt-2 block break-words text-sm font-semibold text-[#1644ED] hover:underline">
+                  {lead.priorSolicitation}
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <details className="rounded-2xl border border-slate-200 bg-white shadow-sm" data-testid="rfp-closed">
