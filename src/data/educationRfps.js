@@ -13,7 +13,7 @@
  * contact is optional: { name, email, phone }.
  * docs is { title, url, type }[] for files in Drive, Docs, Canva, or a public portal.
  * Skip local-only files and null URLs. folder is an optional Drive folder URL.
- * sharedRfpDocs lists templates and folders used across proposals.
+ * sharedRfpDocs lists folders used across proposals.
  */
 export const educationRfps = [
   {
@@ -501,25 +501,5 @@ export const sharedRfpDocs = [
     title: 'Brandastic Education RFPs 2027 (top Drive folder, private to Justin)',
     url: 'https://drive.google.com/drive/folders/13G2kbpUKi5_2Ya5c1Lfq3LM2HD4oJpRF',
     type: 'folder',
-  },
-  {
-    title: 'Brandastic RFP Response Template',
-    url: 'https://docs.google.com/document/d/1wlzkilTJmDrc-h_Q7QKmfzsPkiQSUvG1fM2SZqw9tPE/edit',
-    type: 'template',
-  },
-  {
-    title: 'Brandastic 2027 School Target List (education tracker sheet; no RFP tab)',
-    url: 'https://docs.google.com/spreadsheets/d/1yYH9HL9553Hq-ZwqlHrtTp3VC-rXKKAPSRRx5OijdDA/edit',
-    type: 'tracker',
-  },
-  {
-    title: 'RonaldReaganSecondarySchool_MarketingProposal_2026 (template source for TAMUSA deck)',
-    url: 'https://www.canva.com/design/DAHbekv4wzU/edit',
-    type: 'deck template',
-  },
-  {
-    title: 'Brandastic_RFP_TEMPLATE (older Slides template)',
-    url: 'https://docs.google.com/presentation/d/1uGwu5CulTOumLQ0AaI21uA1bbvcax9iT38OnyTHytEI/edit',
-    type: 'deck template',
   },
 ]

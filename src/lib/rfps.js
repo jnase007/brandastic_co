@@ -250,9 +250,6 @@ const DOC_GROUP_RULES = [
   { label: 'Pricing', test: (type) => type === 'pricing' },
   { label: 'Forms', test: (type) => type === 'form' || type === 'forms' },
   { label: 'Folder', test: (type) => type === 'folder' },
-  { label: 'Template', test: (type) => type === 'template' },
-  { label: 'Tracker', test: (type) => type === 'tracker' },
-  { label: 'Deck template', test: (type) => type === 'deck template' },
 ]
 
 /** Groups longer than this collapse behind a "Forms (11)" style toggle. */
