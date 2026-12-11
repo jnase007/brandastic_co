@@ -498,8 +498,8 @@ export const educationRfps = [
 
 export const sharedRfpDocs = [
   {
-    title: 'Brandastic Education RFPs 2027 (top Drive folder, private to Justin)',
-    url: 'https://drive.google.com/drive/folders/13G2kbpUKi5_2Ya5c1Lfq3LM2HD4oJpRF',
+    title: 'Brandastic Education RFPs 2027 (top Drive folder)',
+    url: 'https://drive.google.com/drive/folders/0AGpPJ-xd6EmcUk9PVA',
     type: 'folder',
   },
 ]

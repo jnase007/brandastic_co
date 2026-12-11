@@ -50,7 +50,7 @@ test.describe('education RFPs', () => {
     const shared = page.getByTestId('rfp-shared-docs')
     await expect(shared.getByRole('heading', { name: 'Shared RFP docs' })).toBeVisible()
     const folder = shared.getByRole('link', { name: /Education RFPs 2027/ })
-    await expect(folder).toHaveAttribute('href', 'https://drive.google.com/drive/folders/13G2kbpUKi5_2Ya5c1Lfq3LM2HD4oJpRF')
+    await expect(folder).toHaveAttribute('href', 'https://drive.google.com/drive/folders/0AGpPJ-xd6EmcUk9PVA')
     await expect(folder).toHaveAttribute('target', '_blank')
     await expect(shared.getByText('Template', { exact: true })).toHaveCount(0)
     await expect(shared.getByText('Tracker', { exact: true })).toHaveCount(0)

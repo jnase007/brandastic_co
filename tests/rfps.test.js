@@ -183,7 +183,8 @@ describe('education RFP tracker', () => {
     assert.deepEqual(shared.map((group) => [group.label, group.docs.length]), [
       ['Folder', 1],
     ])
-    assert.equal(sharedRfpDocs[0].url, 'https://drive.google.com/drive/folders/13G2kbpUKi5_2Ya5c1Lfq3LM2HD4oJpRF')
+    assert.equal(sharedRfpDocs[0].title, 'Brandastic Education RFPs 2027 (top Drive folder)')
+    assert.equal(sharedRfpDocs[0].url, 'https://drive.google.com/drive/folders/0AGpPJ-xd6EmcUk9PVA')
     assert.equal(sharedRfpDocs.some((doc) => doc.url == null), false)
     assert.equal(JSON.stringify(sharedRfpDocs).includes('RFP Response Template'), false)
     assert.equal(JSON.stringify(sharedRfpDocs).includes('School Target List'), false)
