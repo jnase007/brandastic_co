@@ -221,6 +221,46 @@ export function monthsSpanned(dates) {
   return months
 }
 
+export function shiftMonth(yearMonth, delta) {
+  let [year, month] = yearMonth.split('-').map(Number)
+  month += delta
+  while (month > 12) {
+    month -= 12
+    year += 1
+  }
+  while (month < 1) {
+    month += 12
+    year -= 1
+  }
+  return `${year}-${String(month).padStart(2, '0')}`
+}
+
+/** Two months at a time, never past the last month. */
+export function visibleCalendarMonths(startMonth, lastMonth, count = 2) {
+  const months = []
+  let current = startMonth
+  for (let index = 0; index < count && current <= lastMonth; index += 1) {
+    months.push(current)
+    current = shiftMonth(current, 1)
+  }
+  return months
+}
+
+export function parseMonthWindow(label) {
+  const match = String(label || '').match(/(\d{4}-\d{2})(?:\s+to\s+(\d{4}-\d{2}))?/)
+  if (!match) return []
+  if (!match[2]) return [match[1]]
+  return monthsSpanned([`${match[1]}-01`, `${match[2]}-01`])
+}
+
+export function formatExpectedWindow(label) {
+  const months = parseMonthWindow(label)
+  if (months.length === 0) return String(label || '')
+  if (months.length === 1) return formatMonth(months[0])
+  const start = formatMonth(months[0]).replace(/ \d{4}$/, '')
+  return `${start}–${formatMonth(months[months.length - 1])}`
+}
+
 export function monthMatrix(yearMonth) {
   const [year, month] = yearMonth.split('-').map(Number)
   const firstWeekday = new Date(year, month - 1, 1).getDay()
