@@ -146,6 +146,10 @@ describe('education RFP tracker', () => {
     assert.equal(byId['katy-rfp-2606ab'].docs.length, 16)
     assert.equal(byId['katy-rfp-2606ab'].docs.filter((doc) => doc.type === 'forms').length, 11)
     assert.equal(byId['katy-rfp-2606ab'].folder, 'https://drive.google.com/drive/folders/19uyQKgC7jTlJKlkghKRfv8izgb9jJ4UY')
+    assert.equal(
+      byId['katy-rfp-2606ab'].docs.find((doc) => doc.title === 'Katy ISD response working folder').url,
+      'https://drive.google.com/drive/folders/1dJ1q4OILrr7weCGIMqWbYstHELMzB_mv',
+    )
     assert.equal(byId['coast-rfp-2218'].folder, 'https://drive.google.com/drive/folders/1Ehh7NZMrUNtAE4ietpJBP4tHkzCrXp6P')
     assert.equal(byId['rio-hondo-2125'].docs.length, 0)
     assert.equal(byId['rio-hondo-2125'].folder, undefined)
