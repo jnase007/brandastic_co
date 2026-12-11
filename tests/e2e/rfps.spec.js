@@ -63,7 +63,7 @@ test.describe('education RFPs', () => {
     const proposal = longwood.getByRole('link', { name: /Vol 1 Technical/ })
     await expect(proposal).toHaveAttribute('href', 'https://docs.google.com/document/d/1aZn6Q0FnpzDZB_W7XGfWyJKG93jpSa8YhDoUsC-NOAs/edit')
     await expect(proposal).toHaveAttribute('target', '_blank')
-    await expect(longwood.getByRole('link', { name: 'Longwood folder' })).toHaveAttribute('href', 'https://drive.google.com/drive/folders/1J6xtTbFTfSEyJSQ_DG0ODU7iqjHw_RLi')
+    await expect(longwood.getByRole('link', { name: 'Longwood folder' })).toHaveAttribute('href', 'https://drive.google.com/drive/folders/1a3HmUSiL1sx-GEdDEfCwF-EJryAvci0Z')
     await expect(page.locator('tr[data-rfp-id="rio-hondo-2125"]')).toContainText('No docs yet')
 
     const katy = page.locator('tr[data-rfp-id="katy-rfp-2606ab"]')
