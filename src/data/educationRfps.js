@@ -71,7 +71,7 @@ export const educationRfps = [
         type: 'response draft (creative appendix)',
       },
     ],
-    folder: 'https://drive.google.com/drive/folders/1J6xtTbFTfSEyJSQ_DG0ODU7iqjHw_RLi',
+    folder: 'https://drive.google.com/drive/folders/1a3HmUSiL1sx-GEdDEfCwF-EJryAvci0Z',
   },
   {
     id: 'rio-hondo-2125',
@@ -157,7 +157,7 @@ export const educationRfps = [
         type: 'RFP document',
       },
     ],
-    folder: 'https://drive.google.com/drive/folders/1r5_DrtoJ6fL5OVRktouMM46KA7R6aB5m',
+    folder: 'https://drive.google.com/drive/folders/1IY87SWZ1WxvxQt-QAm33AoDd-3JVUrKx',
   },
   {
     id: 'suny-albany-2140160',
@@ -334,6 +334,7 @@ export const educationRfps = [
       { id: 'interviews', kind: 'interview', label: 'Finalist interviews', date: '2027-01-06', timeLabel: 'Time not stated', at: '2027-01-07T07:59:59.000Z' },
     ],
     docs: [],
+    folder: 'https://drive.google.com/drive/folders/1Ehh7NZMrUNtAE4ietpJBP4tHkzCrXp6P',
   },
   {
     id: 'katy-rfp-2606ab',
@@ -442,7 +443,7 @@ export const educationRfps = [
         type: 'forms',
       },
     ],
-    folder: 'https://drive.google.com/drive/folders/1XAzxB1U7OKlJt026mJyEUQdoEtn8LqgO',
+    folder: 'https://drive.google.com/drive/folders/19uyQKgC7jTlJKlkghKRfv8izgb9jJ4UY',
   },
   {
     id: 'usc-gs-rfp-270086-01',
