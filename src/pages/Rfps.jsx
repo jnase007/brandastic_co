@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ChevronDown, ClipboardList, DollarSign, ExternalLink, FileText, Folder, HelpCircle, LayoutTemplate, PenLine, Phone, Presentation, Sheet } from 'lucide-react'
+import { ChevronDown, ClipboardList, DollarSign, ExternalLink, FileText, Folder, HelpCircle, PenLine, Phone, Presentation } from 'lucide-react'
 import { educationRfps, sharedRfpDocs } from '../data/educationRfps'
 import { cn } from '../lib/utils'
 import {
@@ -171,9 +171,6 @@ const DOC_META = {
   Pricing: { icon: DollarSign, chip: 'bg-emerald-100 text-emerald-800', accent: 'border-l-emerald-400' },
   Forms: { icon: ClipboardList, chip: 'bg-amber-100 text-amber-900', accent: 'border-l-amber-400' },
   Folder: { icon: Folder, chip: 'bg-slate-100 text-slate-700', accent: 'border-l-slate-500' },
-  Template: { icon: PenLine, chip: 'bg-orange-100 text-orange-800', accent: 'border-l-orange-400' },
-  Tracker: { icon: Sheet, chip: 'bg-sky-100 text-sky-800', accent: 'border-l-sky-400' },
-  'Deck template': { icon: LayoutTemplate, chip: 'bg-violet-100 text-violet-800', accent: 'border-l-violet-400' },
 }
 
 function docMeta(label) {
@@ -256,7 +253,7 @@ function SharedRfpDocsCard() {
   return (
     <section aria-labelledby="shared-rfp-docs-title" className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" data-testid="rfp-shared-docs">
       <h2 id="shared-rfp-docs-title" className="text-base font-semibold text-slate-900">Shared RFP docs</h2>
-      <p className="mt-1 text-sm text-slate-500">Drive folder, response template, school tracker, and deck templates used across education proposals.</p>
+      <p className="mt-1 text-sm text-slate-500">Drive folder used across education proposals.</p>
       <div className="mt-4 space-y-4">
         {groups.map((group) => {
           const meta = docMeta(group.label)

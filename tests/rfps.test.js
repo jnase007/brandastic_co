@@ -182,12 +182,13 @@ describe('education RFP tracker', () => {
     const shared = groupDocEntries(sharedRfpDocs)
     assert.deepEqual(shared.map((group) => [group.label, group.docs.length]), [
       ['Folder', 1],
-      ['Template', 1],
-      ['Tracker', 1],
-      ['Deck template', 2],
     ])
-    assert.equal(sharedRfpDocs[1].url, 'https://docs.google.com/document/d/1wlzkilTJmDrc-h_Q7QKmfzsPkiQSUvG1fM2SZqw9tPE/edit')
+    assert.equal(sharedRfpDocs[0].url, 'https://drive.google.com/drive/folders/13G2kbpUKi5_2Ya5c1Lfq3LM2HD4oJpRF')
     assert.equal(sharedRfpDocs.some((doc) => doc.url == null), false)
+    assert.equal(JSON.stringify(sharedRfpDocs).includes('RFP Response Template'), false)
+    assert.equal(JSON.stringify(sharedRfpDocs).includes('School Target List'), false)
+    assert.equal(JSON.stringify(sharedRfpDocs).includes('RonaldReagan'), false)
+    assert.equal(JSON.stringify(sharedRfpDocs).includes('Brandastic_RFP_TEMPLATE'), false)
   })
 
   it('builds December 2026 as a Sunday-start month and ends an unknown clock time in Pacific', () => {
