@@ -483,6 +483,18 @@ export default function Sidebar({
                   >
                     Proposals
                   </Link>
+                  <Link
+                    to="/deals/chamber-events"
+                    onMouseEnter={() => prefetchRoute('/deals/chamber-events')}
+                    className={cn(
+                      "flex w-full rounded-lg px-2 py-1.5 text-left text-sm",
+                      location.pathname === '/deals/chamber-events'
+                        ? "bg-[#e8eeff] font-medium text-[#1644ED]"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    )}
+                  >
+                    Chamber events
+                  </Link>
                 </div>
               ) : null}
               {item.path === '/score-card' && isActive && !collapsed ? (

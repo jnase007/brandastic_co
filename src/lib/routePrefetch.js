@@ -30,6 +30,7 @@ const loaders = {
   '/rfps': () => import('../pages/Rfps'),
   '/deals/reporting': () => import('../pages/DealReporting'),
   '/deals/proposals': () => import('../pages/Proposals'),
+  '/deals/chamber-events': () => import('../pages/ChamberEvents'),
   '/pipeline': () => import('../pages/SalesPipeline'),
 }
 
