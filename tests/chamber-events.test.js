@@ -14,15 +14,15 @@ const events = JSON.parse(readFileSync(new URL('../src/data/chamberEvents.json',
 const dec12 = new Date('2026-12-12T21:00:00.000Z')
 
 describe('events', () => {
-  it('keeps the 41 listings and hides dates before today in Pacific', () => {
-    assert.equal(events.length, 41)
+  it('keeps the listings and hides dates before today in Pacific', () => {
+    assert.equal(events.length, 43)
     assert.equal(events.filter((event) => event.category === 'Chamber').length, 23)
-    assert.equal(events.filter((event) => event.category === 'Education Conference').length, 18)
+    assert.equal(events.filter((event) => event.category === 'Education Conference').length, 20)
     assert.equal(events.every((event) => event.signup_url && !event.signup_url.endsWith('/calendar')), true)
     assert.equal(isUpcomingEvent({ date: '2026-12-11' }, dec12), false)
     assert.equal(isUpcomingEvent({ date: '2026-12-16', end_date: '2026-12-20' }, new Date('2026-12-18T20:00:00.000Z')), true)
     assert.equal(isUpcomingEvent({ date: null }, dec12), true)
-    assert.equal(filterChamberEvents(events, 'all', dec12).length, 41)
+    assert.equal(filterChamberEvents(events, 'all', dec12).length, 43)
     const later = filterChamberEvents(events, 'all', new Date('2027-02-01T20:00:00.000Z'))
     assert.equal(later.some((event) => event.date && event.date < '2027-02-01' && (event.end_date || event.date) < '2027-02-01'), false)
     assert.equal(later.some((event) => !event.date), true)
@@ -39,6 +39,16 @@ describe('events', () => {
     assert.equal(filterChamberEvents(events, 'Irvine', dec12).every((event) => event.chamber === 'Irvine'), true)
     assert.equal(filterChamberEvents(events, 'education', dec12).every((event) => event.category === 'Education Conference'), true)
     assert.equal(filterChamberEvents(events, 'recommended', dec12).every((event) => event.recommended), true)
+    const starred = filterChamberEvents(events, 'starred', dec12).map((event) => event.title).sort()
+    assert.deepEqual(starred, [
+      'CAIS 2027 Trustee/School Head Conference',
+      'CCSA California Charter Schools Conference 2027',
+      'EMA 2027 Annual Conference',
+      'National Charter Schools Conference (NCSC27)',
+      'TABS Annual Conference 2027',
+      'Thrive 2027: NAIS Annual Conference',
+    ])
+    assert.equal(events.filter((event) => event.starred).length, 6)
   })
 
   it('shows a multi-day range and leaves an all-day event as a date', () => {

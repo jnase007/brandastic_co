@@ -922,6 +922,16 @@ function App() {
     )
   }
 
+  if (import.meta.env.DEV && location.pathname === '/dev/events') {
+    return (
+      <div className="min-h-screen bg-[#f6f7fb]">
+        <Suspense fallback={<PageLoader />}>
+          <ChamberEvents />
+        </Suspense>
+      </div>
+    )
+  }
+
   if (import.meta.env.DEV && location.pathname === '/dev/rfps') {
     return (
       <div className="min-h-screen bg-[#f6f7fb]">

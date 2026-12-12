@@ -40,6 +40,7 @@ export function filterChamberEvents(events, filter, now = new Date()) {
   return events.filter((event) => {
     if (!isUpcomingEvent(event, now)) return false
     if (filter === 'recommended') return event.recommended === true
+    if (filter === 'starred') return event.starred === true
     if (filter === 'education') return event.category === 'Education Conference'
     if (filter === 'chamber') return event.category === 'Chamber'
     if (filter === 'Newport Beach' || filter === 'Irvine') return event.category === 'Chamber' && event.chamber === filter
