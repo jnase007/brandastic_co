@@ -413,15 +413,20 @@ export default function ScoreCardPipeline({ previewRows = null, previewNow = nul
                                           {dealAlert(row, clock)?.kind === 'reason-needed' ? 'Add lost reason' : 'Review Deal Lost'}
                                         </button>
                                       ) : null}
-                                      {link ? (
-                                        <a className="text-[#1644ED] hover:underline" href={link} target="_blank" rel="noreferrer">
-                                          {row.jira_key}
-                                        </a>
-                                      ) : null}
-                                      {proposal ? (
-                                        <a className="text-[#1644ED] hover:underline" href={proposal} target="_blank" rel="noreferrer">
-                                          Proposal
-                                        </a>
+                                      {link || proposal ? (
+                                        <div className="flex flex-wrap items-center gap-x-3">
+                                          {link ? (
+                                            <a className="text-[#1644ED] hover:underline" href={link} target="_blank" rel="noreferrer">
+                                              {row.jira_key}
+                                            </a>
+                                          ) : null}
+                                          {link && proposal ? <span className="select-none text-slate-300" aria-hidden="true">|</span> : null}
+                                          {proposal ? (
+                                            <a className="text-[#1644ED] hover:underline" href={proposal} target="_blank" rel="noreferrer">
+                                              Proposal
+                                            </a>
+                                          ) : null}
+                                        </div>
                                       ) : null}
                                     </div>
                                   </div>
