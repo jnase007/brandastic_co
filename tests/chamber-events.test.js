@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 import {
   filterChamberEvents,
+  eventDates,
+  eventsByDate,
   formatEventWhen,
   groupChamberEventsByMonth,
   isUpcomingEvent,
@@ -45,5 +47,15 @@ describe('events', () => {
     const tour = events.find((event) => event.title.includes('Balboa Island'))
     assert.equal(formatEventWhen(tour), 'Sun, Dec 13, 2026')
     assert.equal(formatEventWhen({ date: null }), 'Date TBA')
+  })
+
+  it('marks every day of a multi-day event and keeps TBA off the calendar', () => {
+    const parade = events.find((event) => event.title.startsWith('118th'))
+    assert.deepEqual(eventDates(parade), ['2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20'])
+    const visible = filterChamberEvents(events, 'education', dec12)
+    const map = eventsByDate(visible)
+    assert.equal(map.get('2026-12-16'), undefined)
+    const tabs = events.find((event) => event.title.startsWith('TABS'))
+    assert.deepEqual(eventDates(tabs), [])
   })
 })

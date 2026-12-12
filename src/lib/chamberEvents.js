@@ -82,6 +82,45 @@ function formatDay(iso) {
   }).format(new Date(year, month - 1, day))
 }
 
+function nextIso(iso) {
+  const [year, month, day] = String(iso).split('-').map(Number)
+  const date = new Date(year, month - 1, day + 1)
+  const nextMonth = String(date.getMonth() + 1).padStart(2, '0')
+  const nextDay = String(date.getDate()).padStart(2, '0')
+  return `${date.getFullYear()}-${nextMonth}-${nextDay}`
+}
+
+/** Every calendar day an event occupies, including multi-day ranges. */
+export function eventDates(event) {
+  if (!event?.date) return []
+  const end = event.end_date && event.end_date > event.date ? event.end_date : event.date
+  const dates = []
+  let cursor = event.date
+  while (cursor <= end && dates.length < 40) {
+    dates.push(cursor)
+    if (cursor === end) break
+    cursor = nextIso(cursor)
+  }
+  return dates
+}
+
+export function eventsByDate(events) {
+  const map = new Map()
+  for (const event of events) {
+    for (const iso of eventDates(event)) {
+      const list = map.get(iso) || []
+      list.push(event)
+      map.set(iso, list)
+    }
+  }
+  return map
+}
+
+export function eventDomId(event) {
+  const slug = String(event.title || 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  return `event-${event.date || 'tba'}-${slug}`
+}
+
 export function formatEventWhen(event) {
   if (!event?.date) return 'Date TBA'
   const range = event.end_date && event.end_date !== event.date
