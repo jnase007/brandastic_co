@@ -7,8 +7,13 @@ export function pacificDate(now = new Date()) {
   }).format(now)
 }
 
+export function eventLastDate(event) {
+  return event?.end_date || event?.date || ''
+}
+
 export function isUpcomingEvent(event, now = new Date()) {
-  return String(event?.date || '') >= pacificDate(now)
+  if (!event?.date) return true
+  return eventLastDate(event) >= pacificDate(now)
 }
 
 function minutes(clock) {
@@ -22,7 +27,9 @@ function minutes(clock) {
 export function sortChamberEvents(events) {
   return [...events].sort((a, b) => {
     if (Boolean(a.recommended) !== Boolean(b.recommended)) return a.recommended ? -1 : 1
-    if (a.date !== b.date) return a.date < b.date ? -1 : 1
+    const left = a.date || '9999-99-99'
+    const right = b.date || '9999-99-99'
+    if (left !== right) return left < right ? -1 : 1
     const start = minutes(a.start_time) - minutes(b.start_time)
     if (start) return start
     return String(a.title).localeCompare(String(b.title))
@@ -33,14 +40,21 @@ export function filterChamberEvents(events, filter, now = new Date()) {
   return events.filter((event) => {
     if (!isUpcomingEvent(event, now)) return false
     if (filter === 'recommended') return event.recommended === true
-    if (filter === 'Newport Beach' || filter === 'Irvine') return event.chamber === filter
+    if (filter === 'education') return event.category === 'Education Conference'
+    if (filter === 'chamber') return event.category === 'Chamber'
+    if (filter === 'Newport Beach' || filter === 'Irvine') return event.category === 'Chamber' && event.chamber === filter
     return true
   })
 }
 
 export function groupChamberEventsByMonth(events) {
   const groups = []
+  const tba = []
   for (const event of sortChamberEvents(events)) {
+    if (!event.date) {
+      tba.push(event)
+      continue
+    }
     const month = String(event.date).slice(0, 7)
     let group = groups.find((item) => item.month === month)
     if (!group) {
@@ -50,7 +64,7 @@ export function groupChamberEventsByMonth(events) {
     group.events.push(event)
   }
   groups.sort((a, b) => a.month.localeCompare(b.month))
-  return groups
+  return { groups, tba }
 }
 
 export function formatMonthLabel(yearMonth) {
@@ -58,15 +72,22 @@ export function formatMonthLabel(yearMonth) {
   return new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(new Date(year, month - 1, 1))
 }
 
-export function formatEventWhen(event) {
-  const [year, month, day] = String(event.date).split('-').map(Number)
-  const date = new Intl.DateTimeFormat('en-US', {
+function formatDay(iso) {
+  const [year, month, day] = String(iso).split('-').map(Number)
+  return new Intl.DateTimeFormat('en-US', {
     weekday: 'short',
     month: 'short',
     day: 'numeric',
     year: 'numeric',
   }).format(new Date(year, month - 1, day))
-  if (event.start_time && event.end_time) return `${date} · ${event.start_time}–${event.end_time} PT`
-  if (event.start_time) return `${date} · ${event.start_time} PT`
-  return date
+}
+
+export function formatEventWhen(event) {
+  if (!event?.date) return 'Date TBA'
+  const range = event.end_date && event.end_date !== event.date
+    ? `${formatDay(event.date)} – ${formatDay(event.end_date)}`
+    : formatDay(event.date)
+  if (event.start_time && event.end_time) return `${range} · ${event.start_time}–${event.end_time} PT`
+  if (event.start_time) return `${range} · ${event.start_time} PT`
+  return range
 }

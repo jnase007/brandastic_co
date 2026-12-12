@@ -1256,8 +1256,9 @@ function App() {
                   </TeamRoute>
                 }
               />
+              <Route path="/deals/chamber-events" element={<Navigate to="/deals/events" replace />} />
               <Route
-                path="/deals/chamber-events"
+                path="/deals/events"
                 element={
                   <TeamRoute>
                     <ChamberEvents />
