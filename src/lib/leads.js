@@ -79,6 +79,12 @@ export function jiraUrl(key) {
   return `https://brandastic.atlassian.net/browse/${parsed}`
 }
 
+export function proposalHref(value) {
+  const url = String(value || '').trim()
+  if (!/^https?:\/\//i.test(url)) return ''
+  return url
+}
+
 export function monthLabel(isoDate) {
   if (!isoDate) return ''
   const month = Number(String(isoDate).slice(5, 7))

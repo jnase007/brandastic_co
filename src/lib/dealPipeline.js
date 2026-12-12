@@ -16,7 +16,7 @@ export const PIPELINE_ALERTS_ENABLED = false
 
 export const DEFAULT_LOST_REASON = 'Other'
 
-export const OPTIONAL_DEAL_COLUMNS = ['lost_reason', 'lost_note', 'follow_up_recommendation', 'won_checklist']
+export const OPTIONAL_DEAL_COLUMNS = ['lost_reason', 'lost_note', 'follow_up_recommendation', 'won_checklist', 'proposal_url']
 
 export const LOST_REASONS = [
   'No Response',

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { proposals } from '../src/data/proposals.js'
+import { proposalHref } from '../src/lib/leads.js'
 
 describe('proposal links', () => {
   it('lists each client once, opening the given deck', () => {
@@ -24,5 +25,12 @@ describe('proposal links', () => {
     ])
     assert.equal(new Set(proposals.map((item) => item.href)).size, proposals.length)
     assert.equal(JSON.stringify(proposals).includes('$'), false)
+  })
+
+  it('shows a proposal link only when the deal has an http url', () => {
+    assert.equal(proposalHref(''), '')
+    assert.equal(proposalHref('   '), '')
+    assert.equal(proposalHref('not a link'), '')
+    assert.equal(proposalHref(' https://www.canva.com/d/s8ub-FUtnhepifZ '), 'https://www.canva.com/d/s8ub-FUtnhepifZ')
   })
 })

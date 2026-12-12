@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd'
 import { GripVertical, Loader2, Plus, RefreshCw, Target } from 'lucide-react'
 import { supabase, ensureValidSession } from '../lib/supabase'
-import { CHANNEL_COLORS, chipClass, displayDate, formatMoney, jiraUrl } from '../lib/leads'
+import { CHANNEL_COLORS, chipClass, displayDate, formatMoney, jiraUrl, proposalHref } from '../lib/leads'
 import { DEFAULT_LOST_REASON, PIPELINE_ALERTS_ENABLED, PIPELINE_STAGES as STAGES, contractMonths, dealAlert, dealAmount, dropUnavailableDealColumns, qualityForLostReason, stageFromLead } from '../lib/dealPipeline'
 import { Button } from '../components/ui/button'
 import LeadContactDialog from '../components/LeadContactDialog'
@@ -338,6 +338,7 @@ export default function ScoreCardPipeline({ previewRows = null, previewNow = nul
                         >
                           {cards.map((row, index) => {
                             const link = jiraUrl(row.jira_key)
+                            const proposal = proposalHref(row.proposal_url)
                             return (
                               <Draggable draggableId={String(row.id)} index={index} key={row.id}>
                                 {(drag, snap) => (
@@ -415,6 +416,11 @@ export default function ScoreCardPipeline({ previewRows = null, previewNow = nul
                                       {link ? (
                                         <a className="text-[#1644ED] hover:underline" href={link} target="_blank" rel="noreferrer">
                                           {row.jira_key}
+                                        </a>
+                                      ) : null}
+                                      {proposal ? (
+                                        <a className="text-[#1644ED] hover:underline" href={proposal} target="_blank" rel="noreferrer">
+                                          Proposal
                                         </a>
                                       ) : null}
                                     </div>

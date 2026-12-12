@@ -39,6 +39,7 @@ const EMPTY = {
   lost_reason: '',
   lost_note: '',
   follow_up_recommendation: '',
+  proposal_url: '',
 }
 
 function draftFromLead(lead, defaultStage) {
@@ -73,6 +74,7 @@ function draftFromLead(lead, defaultStage) {
     lost_reason: lead.lost_reason || (String(lead.pipeline_stage || defaultStage || '').toLowerCase() === 'lost' ? DEFAULT_LOST_REASON : ''),
     lost_note: lead.lost_note || '',
     follow_up_recommendation: lead.follow_up_recommendation || '',
+    proposal_url: lead.proposal_url || '',
   }
 }
 
@@ -115,6 +117,7 @@ export default function LeadContactDialog({ open, onOpenChange, lead, defaultSta
       value_2026: amount(draft.value_2026),
       contract_months: draft.deal_type === 'Monthly' ? Number(draft.contract_months) || 12 : null,
       pipeline_stage: stage,
+      proposal_url: draft.proposal_url.trim() || null,
       updated_at: new Date().toISOString(),
     }
     if (stage === 'lost') {
@@ -234,6 +237,9 @@ export default function LeadContactDialog({ open, onOpenChange, lead, defaultSta
               </Field>
               <Field label="Jira (optional)">
                 <Input value={draft.jira_key} placeholder="CCE-1 or paste a Jira link" onChange={(event) => updateDraft('jira_key', event.target.value)} />
+              </Field>
+              <Field label="Proposal">
+                <Input value={draft.proposal_url} placeholder="https://" onChange={(event) => updateDraft('proposal_url', event.target.value)} />
               </Field>
             </div>
           </section>
