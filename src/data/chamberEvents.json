@@ -461,7 +461,9 @@
   "signup_url": "https://www.nais.org/events/thrive-nais-annual-conference",
   "description": "The National Association of Independent Schools' main annual conference for independent school leaders.",
   "why": "Heads of school and admissions and marketing leaders from private K-12 schools nationwide.",
-  "recommended": true
+  "recommended": true,
+  "starred": true,
+  "star_reason": "The largest gathering of private K-12 heads of school (nearly 3,000 attendees in 2024), with an expo of up to 200 exhibitors, so it reaches the top decision-makers nationally."
  },
  {
   "category": "Education Conference",
@@ -529,7 +531,9 @@
   "signup_url": "https://connect.caisca.org/events/event-description?CalendarEventKey=a9de3420-7b6d-4638-90bf-019c4375431e",
   "description": "The California Association of Independent Schools' governance conference for school heads and trustees, covering AI, enrollment pressure and finances.",
   "why": "California private-school heads and board members. Attendance is restricted to CAIS member heads and trustees, so Justin would need a sponsor or exhibitor role.",
-  "recommended": false
+  "recommended": false,
+  "starred": true,
+  "star_reason": "Puts California private-school heads and trustees in one room near home; attendance is limited to CAIS members, so access means sponsoring or exhibiting."
  },
  {
   "category": "Education Conference",
@@ -546,7 +550,9 @@
   "signup_url": "https://ac.enrollment.org/",
   "description": "The annual conference of independent-school admission and enrollment professionals (the former SSATB).",
   "why": "Private K-12 admission directors and enrollment managers, Brandastic's private-school buyers.",
-  "recommended": false
+  "recommended": false,
+  "starred": true,
+  "star_reason": "Built entirely for independent-school admission and enrollment leaders: 1,600+ in person, about 90% school employees, and a sponsor hall. The single best room for meeting enrollment decision-makers."
  },
  {
   "category": "Education Conference",
@@ -667,6 +673,46 @@
   "description": "The annual conference for boarding school professionals. Date TBA, usually early November (2026 was Nov 4-6 in Washington, DC).",
   "why": "Boarding school admission and marketing staff.",
   "recommended": false,
-  "notes": "2027 date not posted; usually early November."
+  "notes": "2027 date not posted; usually early November.",
+  "starred": true,
+  "star_reason": "North America's largest boarding-school gathering: 800+ attendees, nearly 75% of member schools, and heads, admissions and marketing staff at exhibit tables from $4,290."
+ },
+ {
+  "category": "Education Conference",
+  "organizer": "California Charter Schools Association",
+  "chamber": null,
+  "title": "CCSA California Charter Schools Conference 2027",
+  "description": "California charter school leaders, operators and board members gather for sessions and an exhibit hall.",
+  "date": "2027-03-08",
+  "end_date": "2027-03-11",
+  "start_time": null,
+  "end_time": null,
+  "location": "SAFE Credit Union Convention Center, Sacramento, CA",
+  "member_cost": "Non-member attendee $650 to $850 depending on registration date",
+  "exhibit": "Exhibit hall; CCSA vendor membership takes 10 to 20% off booth fees",
+  "signup_url": "https://www.charterconference.org/2027/",
+  "why": "Best room for California charter school decision-makers.",
+  "recommended": true,
+  "starred": true,
+  "star_reason": "The biggest gathering of California charter school leaders and operators, with an exhibit hall, so it is the top pick for charter outreach close to home."
+ },
+ {
+  "category": "Education Conference",
+  "organizer": "National Alliance for Public Charter Schools",
+  "chamber": null,
+  "title": "National Charter Schools Conference (NCSC27)",
+  "description": "The national conference for charter school leaders, operators and board members.",
+  "date": "2027-06-28",
+  "end_date": "2027-06-30",
+  "start_time": null,
+  "end_time": null,
+  "location": "Greater Columbus Convention Center, Columbus, OH",
+  "member_cost": null,
+  "exhibit": "Sponsor tiers include a 10x10 booth and the attendee mailing list",
+  "signup_url": "https://conference.publiccharters.org/2027/exhibitors/",
+  "why": "Largest charter decision-maker audience nationally.",
+  "recommended": true,
+  "starred": true,
+  "star_reason": "4,000+ charter leaders each year (34% school leaders, 20% operations, 18% board members), plus booth and mailing-list sponsorships."
  }
 ]

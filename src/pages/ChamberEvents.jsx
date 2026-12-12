@@ -17,6 +17,7 @@ const FILTERS = [
   { id: 'recommended', label: 'Recommended' },
   { id: 'chamber', label: 'Chamber' },
   { id: 'education', label: 'Education Conferences' },
+  { id: 'starred', label: 'Starred only' },
 ]
 
 const CHAMBERS = [
@@ -46,11 +47,15 @@ function EventList({ events }) {
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
+                  {event.starred ? <span className="text-base leading-none text-[#C9A227]" aria-hidden="true">★</span> : null}
                   <h3 className="text-base font-semibold text-slate-900">{event.title}</h3>
                   {event.recommended ? (
                     <span className="rounded-full bg-orange-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-orange-800">Recommended</span>
                   ) : null}
                 </div>
+                {event.starred && event.star_reason ? (
+                  <p className="mt-1 text-xs leading-4 text-[#C9A227]">★ Recommended: {event.star_reason}</p>
+                ) : null}
                 <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-slate-400">
                   {education ? event.organizer : event.chamber}
                 </p>
@@ -162,6 +167,7 @@ export default function ChamberEvents() {
               <li className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-sky-500" />Chamber</li>
               <li className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-violet-500" />Education</li>
               <li className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-md ring-2 ring-amber-500" />Recommended</li>
+              <li className="inline-flex items-center gap-1.5 text-[#C9A227]">★ Recommended</li>
               <li className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-md ring-2 ring-brand-orange" />Today</li>
             </ul>
           </div>
@@ -198,6 +204,7 @@ export default function ChamberEvents() {
                     const education = items.some((event) => event.category === 'Education Conference')
                     const chamber = items.some((event) => event.category !== 'Education Conference')
                     const recommended = items.some((event) => event.recommended)
+                    const starred = items.some((event) => event.starred)
                     const selected = selectedDay === iso
                     const dayNumber = Number(iso.slice(-2))
                     return (
@@ -221,7 +228,10 @@ export default function ChamberEvents() {
                           !items.length && 'text-slate-400',
                         )}
                       >
-                        <span>{dayNumber}</span>
+                        <span className="inline-flex items-center gap-0.5">
+                          {dayNumber}
+                          {starred ? <span className={cn('text-[10px] leading-none', selected ? 'text-white' : 'text-[#C9A227]')} aria-hidden="true">★</span> : null}
+                        </span>
                         {items.length ? (
                           <span className="mt-0.5 flex gap-0.5">
                             {chamber ? <span className={cn('h-1.5 w-1.5 rounded-full', selected ? 'bg-white' : 'bg-sky-500')} /> : null}
