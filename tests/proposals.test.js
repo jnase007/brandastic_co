@@ -15,7 +15,7 @@ describe('proposal links', () => {
       'Longwood University',
     ])
     assert.deepEqual(proposals.map((item) => item.href), [
-      'https://www.canva.com/d/s8ub-FUtnhepifZ',
+      'https://www.canva.com/design/DAHdijxDF50/BWb6ZQp3U1EZrRlUffDovw/edit',
       'https://www.canva.com/d/XUJUbH4a8dcAj3l',
       'https://www.canva.com/design/DAHcm_NCG5E/Dp9mN6ASezVHXQAnpM2o0w/edit',
       'https://www.canva.com/d/vAetaZsKzjiUxHA',
@@ -31,6 +31,6 @@ describe('proposal links', () => {
     assert.equal(proposalHref(''), '')
     assert.equal(proposalHref('   '), '')
     assert.equal(proposalHref('not a link'), '')
-    assert.equal(proposalHref(' https://www.canva.com/d/s8ub-FUtnhepifZ '), 'https://www.canva.com/d/s8ub-FUtnhepifZ')
+    assert.equal(proposalHref(' https://www.canva.com/design/DAHdijxDF50/BWb6ZQp3U1EZrRlUffDovw/edit '), 'https://www.canva.com/design/DAHdijxDF50/BWb6ZQp3U1EZrRlUffDovw/edit')
   })
 })
