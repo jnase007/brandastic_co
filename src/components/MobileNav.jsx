@@ -77,7 +77,10 @@ const MOBILE_MENU = [
         path: '/deals',
         icon: Target,
         label: 'Deal Pipeline',
-        children: [{ path: '/deals/reporting', label: 'Reporting' }],
+        children: [
+          { path: '/deals/reporting', label: 'Reporting' },
+          { path: '/deals/proposals', label: 'Proposals' },
+        ],
       },
       { path: '/analytics', icon: LineChart, label: 'Analytics' },
       { path: '/competitor-ads', icon: Radar, label: 'Competitor ads' },

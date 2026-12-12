@@ -471,6 +471,18 @@ export default function Sidebar({
                   >
                     Reporting
                   </Link>
+                  <Link
+                    to="/deals/proposals"
+                    onMouseEnter={() => prefetchRoute('/deals/proposals')}
+                    className={cn(
+                      "flex w-full rounded-lg px-2 py-1.5 text-left text-sm",
+                      location.pathname === '/deals/proposals'
+                        ? "bg-[#e8eeff] font-medium text-[#1644ED]"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    )}
+                  >
+                    Proposals
+                  </Link>
                 </div>
               ) : null}
               {item.path === '/score-card' && isActive && !collapsed ? (
