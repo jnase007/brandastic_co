@@ -80,6 +80,7 @@ const MOBILE_MENU = [
         children: [
           { path: '/deals/reporting', label: 'Reporting' },
           { path: '/deals/proposals', label: 'Proposals' },
+          { path: '/deals/chamber-events', label: 'Chamber events' },
         ],
       },
       { path: '/analytics', icon: LineChart, label: 'Analytics' },
