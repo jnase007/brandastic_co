@@ -66,6 +66,7 @@ const ScoreCard = lazy(() => import('./pages/ScoreCard'))
 const ScoreCardFinancials = lazy(() => import('./pages/ScoreCardFinancials'))
 const ScoreCardPipeline = lazy(() => import('./pages/ScoreCardPipeline'))
 const DealReporting = lazy(() => import('./pages/DealReporting'))
+const Proposals = lazy(() => import('./pages/Proposals'))
 const Financials = lazy(() => import('./pages/Financials'))
 const FeatureList = lazy(() => import('./pages/FeatureList'))
 const Announcements = lazy(() => import('./pages/Announcements'))
@@ -1243,6 +1244,14 @@ function App() {
                 element={
                   <TeamRoute>
                     <DealReporting />
+                  </TeamRoute>
+                }
+              />
+              <Route
+                path="/deals/proposals"
+                element={
+                  <TeamRoute>
+                    <Proposals />
                   </TeamRoute>
                 }
               />
