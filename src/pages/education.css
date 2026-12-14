@@ -330,5 +330,36 @@
 }
 
 .dark .strategy-nav.education-nav {
-  background: #0f172a;
+  background: transparent;
 }
+
+.dark .ed-card,
+.dark .ed-card-title,
+.dark .ed-link {
+  color: #e8eef7;
+}
+
+.dark .ed-card.v1,
+.dark .ed-card.sales { background: #0e2940; border-color: #075985; }
+.dark .ed-card.v2,
+.dark .ed-card.mkt { background: #2a1844; border-color: #6d28d9; }
+.dark .ed-card.v3,
+.dark .ed-card.ops { background: #3a2a10; border-color: #b45309; }
+.dark .ed-card.v4,
+.dark .ed-card.fin { background: #0f2e26; border-color: #047857; }
+.dark .ed-card.hub { background: #152033; border-color: #334155; }
+.dark .ed-card.people { background: #3a1630; border-color: #9d174d; }
+
+.dark .ed-link:hover,
+.dark .ed-link.on { background: rgba(255, 255, 255, 0.08); }
+
+.dark .ed-kicker.v1,
+.dark .ed-kicker.sales { color: #7dd3fc; }
+.dark .ed-kicker.v2,
+.dark .ed-kicker.mkt { color: #d8b4fe; }
+.dark .ed-kicker.v3,
+.dark .ed-kicker.ops { color: #fdba74; }
+.dark .ed-kicker.v4,
+.dark .ed-kicker.fin { color: #6ee7b7; }
+.dark .ed-kicker.hub { color: #cbd5e1; }
+.dark .ed-kicker.people { color: #f9a8d4; }

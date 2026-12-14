@@ -276,10 +276,10 @@ export default function ScoreCardPipeline({ previewRows = null, previewNow = nul
             <p className="text-sm text-slate-500">Prospects</p>
             <p className="text-2xl font-bold text-purple-500">{rows.length}</p>
           </div>
-          <div className="rounded-xl border border-green-200 bg-green-50 p-4">
-            <p className="text-sm text-slate-500">Pipeline</p>
-            <p className="text-2xl font-bold text-green-700">{formatMoney(pipelineTally) || '$0'}</p>
-            <p className="mt-1 text-xs text-slate-500">Lead + kickoff + proposal</p>
+          <div className="rounded-xl border border-green-200 bg-green-50 p-4 dark:border-emerald-800/70 dark:bg-emerald-950/55">
+            <p className="text-sm text-slate-500 dark:text-emerald-100/80">Pipeline</p>
+            <p className="text-2xl font-bold text-green-700 dark:text-emerald-100">{formatMoney(pipelineTally) || '$0'}</p>
+            <p className="mt-1 text-xs text-slate-500 dark:text-emerald-100/70">Lead + kickoff + proposal</p>
           </div>
           <div className="rounded-xl border bg-white p-4">
             <p className="text-sm text-slate-500">Closed won</p>
@@ -289,7 +289,7 @@ export default function ScoreCardPipeline({ previewRows = null, previewNow = nul
         </div>
 
         {selected.size ? (
-          <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-purple-200 bg-purple-50 px-3 py-2 text-sm">
+          <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-purple-200 bg-purple-50 px-3 py-2 text-sm dark:border-purple-800/60 dark:bg-purple-950/45">
             <span className="font-semibold">{selected.size} selected</span>
             <span className="text-slate-500">Drag one into another column to move all</span>
             <Button size="sm" className="rounded-full bg-green-600 text-white hover:bg-green-700" onClick={() => persistStages([...selected], 'won')}>Closed won</Button>
@@ -447,16 +447,16 @@ export default function ScoreCardPipeline({ previewRows = null, previewNow = nul
         )}
       </div>
 
-      <div className="sticky bottom-0 z-20 -mx-4 mt-4 overflow-x-auto border-t border-slate-200 bg-white/95 px-4 py-3 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur">
+      <div className="sticky bottom-0 z-20 -mx-4 mt-4 overflow-x-auto border-t border-slate-200 bg-white/95 px-4 py-3 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur dark:border-slate-700 dark:bg-slate-950/95">
         <div className="flex gap-4">
           {stageStats.map((stage) => (
-            <div key={stage.id} className="w-[260px] min-w-[260px] shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-2">
+            <div key={stage.id} className="w-[260px] min-w-[260px] shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-900">
               <div className="flex items-center gap-1.5">
                 <span className={cn('h-2 w-2 rounded-full', stage.color)} />
-                <p className="truncate text-xs font-medium text-slate-600">{stage.title}</p>
+                <p className="truncate text-xs font-medium text-slate-600 dark:text-slate-300">{stage.title}</p>
               </div>
               <p className="mt-1 text-sm font-bold">{formatMoney(stage.amount) || '$0'}</p>
-              <p className="text-xs text-slate-500">{stage.count} {stage.count === 1 ? 'deal' : 'deals'}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{stage.count} {stage.count === 1 ? 'deal' : 'deals'}</p>
             </div>
           ))}
         </div>

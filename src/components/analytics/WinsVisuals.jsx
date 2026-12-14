@@ -8,7 +8,7 @@ function KeywordChip({ row, emphasize = false }) {
   const ranked = !label
   return (
     <li
-      className={`inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-sm ${emphasize ? 'border-emerald-300 bg-emerald-50 font-semibold text-emerald-900 shadow-sm' : ranked ? 'border-slate-200 bg-white text-slate-800' : 'border-dashed border-slate-300 bg-slate-50 text-slate-600'}`}
+      className={`inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-sm ${emphasize ? 'border-emerald-300 bg-emerald-50 font-semibold text-emerald-900 shadow-sm dark:border-emerald-700/50 dark:bg-emerald-950/70 dark:text-emerald-100' : ranked ? 'border-slate-200 bg-white text-slate-800 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100' : 'border-dashed border-slate-300 bg-slate-50 text-slate-600 dark:border-slate-600 dark:bg-slate-800/80 dark:text-slate-300'}`}
       title={ranked ? `Google mobile position ${row.position} in Orange County` : label}
     >
       <span className={`inline-flex min-w-[2.25rem] justify-center rounded-full px-1.5 py-0.5 text-xs font-bold tabular-nums ${ranked ? rankTone(row.position) : 'bg-slate-200 text-slate-600'}`}>
@@ -59,13 +59,13 @@ export function WinsSection({ report }) {
   const best = bestSearchQueries(report?.searchExtras?.best || [], 10)
   const checked = report?.keywords?.lastCheckedAt ? new Date(report.keywords.lastCheckedAt).toLocaleString() : null
   return (
-    <section id="wins" className="space-y-3 rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-sky-50 p-4 lg:p-5" aria-labelledby="wins-title" data-testid="wins-section">
+    <section id="wins" className="space-y-3 rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-sky-50 p-4 lg:p-5 dark:border-emerald-900/60 dark:from-emerald-950 dark:via-slate-950 dark:to-sky-950" aria-labelledby="wins-title" data-testid="wins-section">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-700">Team wins</p>
-          <h2 id="wins-title" className="text-xl font-semibold tracking-tight text-slate-900">Where we're winning on Google</h2>
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-200">Team wins</p>
+          <h2 id="wins-title" className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">Where we're winning on Google</h2>
         </div>
-        <p className="text-xs text-slate-500">{checked ? `Ranks from the latest mobile check, Orange County · ${checked}` : 'Ranks fill in after a completed rank check'}</p>
+        <p className="text-xs text-slate-500 dark:text-slate-300">{checked ? `Ranks from the latest mobile check, Orange County · ${checked}` : 'Ranks fill in after a completed rank check'}</p>
       </div>
       <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard label="Top 3 on Google" value={formatCount(summary.top3)} hint={`of ${formatCount(summary.tracked)} tracked`} color="#059669" testId="wins-top3" />

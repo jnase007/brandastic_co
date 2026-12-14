@@ -32,28 +32,28 @@ export const DEAL_TYPE_LABELS = {
 export const DEAL_INTERESTS = ['SEO', 'Google PPC', 'Paid Social', 'Email', 'Website', 'Organic Social', 'Creative']
 
 export const CHANNEL_COLORS = {
-  Direct: 'bg-[#cfe8f8] text-[#23637d]',
-  'Chamber + Events': 'bg-[#c2e4e1] text-[#07514a]',
-  Meta: 'bg-[#e9d4fd] text-[#5c2e87]',
-  'SEO (organic)': 'bg-[#c7f0d6] text-[#126432]',
-  'Google Ads': 'bg-[#fddcc4] text-[#883c0c]',
-  Referral: 'bg-[#f9ecc1] text-[#80620a]',
-  'Outbound (LinkedIn + Email)': 'bg-[#d8dce2] text-[#374151]',
-  'OpenAI/ChatGPT': 'bg-[#facfe5] text-[#812854]',
-  'Existing client': 'bg-[#e5e7eb] text-[#374151]',
+  Direct: 'bg-[#cfe8f8] text-[#23637d] dark:bg-sky-900/70 dark:text-sky-100',
+  'Chamber + Events': 'bg-[#c2e4e1] text-[#07514a] dark:bg-teal-900/70 dark:text-teal-100',
+  Meta: 'bg-[#e9d4fd] text-[#5c2e87] dark:bg-purple-900/70 dark:text-purple-100',
+  'SEO (organic)': 'bg-[#c7f0d6] text-[#126432] dark:bg-emerald-900/70 dark:text-emerald-100',
+  'Google Ads': 'bg-[#fddcc4] text-[#883c0c] dark:bg-orange-900/70 dark:text-orange-100',
+  Referral: 'bg-[#f9ecc1] text-[#80620a] dark:bg-amber-900/70 dark:text-amber-100',
+  'Outbound (LinkedIn + Email)': 'bg-[#d8dce2] text-[#374151] dark:bg-slate-700 dark:text-slate-100',
+  'OpenAI/ChatGPT': 'bg-[#facfe5] text-[#812854] dark:bg-pink-900/70 dark:text-pink-100',
+  'Existing client': 'bg-[#e5e7eb] text-[#374151] dark:bg-slate-700 dark:text-slate-100',
 }
 
 export const QUALITY_COLORS = {
-  'New lead': 'bg-[#dbeafe] text-[#1e3a8a]',
-  'Good Lead': 'bg-[#b6d7a8] text-[#234d1a]',
-  'Proposal sent': 'bg-[#fee6b8] text-[#92400e]',
-  Closed: 'bg-[#bbf7d0] text-[#166534]',
-  'No response from emails & calls': 'bg-[#e5e7eb] text-[#4b5563]',
-  'No show at KO': 'bg-[#fecaca] text-[#991b1b]',
-  'No show for KO': 'bg-[#fecaca] text-[#991b1b]',
-  'Vendor selling to us': 'bg-[#e5e7eb] text-[#4b5563]',
-  'Looking for a job': 'bg-[#e5e7eb] text-[#4b5563]',
-  Spam: 'bg-[#f3f4f6] text-[#6b7280]',
+  'New lead': 'bg-[#dbeafe] text-[#1e3a8a] dark:bg-blue-900/70 dark:text-blue-100',
+  'Good Lead': 'bg-[#b6d7a8] text-[#234d1a] dark:bg-green-900/70 dark:text-green-100',
+  'Proposal sent': 'bg-[#fee6b8] text-[#92400e] dark:bg-amber-900/70 dark:text-amber-100',
+  Closed: 'bg-[#bbf7d0] text-[#166534] dark:bg-emerald-900/70 dark:text-emerald-100',
+  'No response from emails & calls': 'bg-[#e5e7eb] text-[#4b5563] dark:bg-slate-700 dark:text-slate-100',
+  'No show at KO': 'bg-[#fecaca] text-[#991b1b] dark:bg-red-900/70 dark:text-red-100',
+  'No show for KO': 'bg-[#fecaca] text-[#991b1b] dark:bg-red-900/70 dark:text-red-100',
+  'Vendor selling to us': 'bg-[#e5e7eb] text-[#4b5563] dark:bg-slate-700 dark:text-slate-100',
+  'Looking for a job': 'bg-[#e5e7eb] text-[#4b5563] dark:bg-slate-700 dark:text-slate-100',
+  Spam: 'bg-[#f3f4f6] text-[#6b7280] dark:bg-slate-700 dark:text-slate-200',
 }
 
 export function chipClass(map, value) {
