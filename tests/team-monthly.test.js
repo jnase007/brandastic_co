@@ -5,8 +5,12 @@ import {
   hoursNumber,
   lastYearMonths,
   monthAxisLabel,
+  monthChipLabel,
   monthlySeries,
   presetFor,
+  rangeLabel,
+  recentMonthKeys,
+  resolveTeamQuery,
   thisYearMonths,
   trailingMonths,
 } from "../src/lib/teamMonths.js";
@@ -54,6 +58,54 @@ test("monthly hours use the same display name as the week and month cards", () =
   assert.equal(hoursNumber(december.minutes), "2");
   assert.equal(series.some((person) => person.name === "Sandy Ortiz"), true);
   assert.equal(series.some((person) => person.name === "Sandy O"), false);
+});
+
+test("one range resolves a month, the presets, and a custom day span", () => {
+  const month = resolveTeamQuery({ range: "2026-11" }, "2026-12-14");
+  assert.equal(month.start, "2026-11-01");
+  assert.equal(month.end, "2026-11-30");
+  assert.equal(month.label, "Nov 2026");
+  assert.equal(month.fetchFrom, "2026-11");
+
+  const current = resolveTeamQuery({ range: "month" }, "2026-12-14");
+  assert.equal(current.start, "2026-12-01");
+  assert.equal(current.end, "2026-12-14");
+  assert.equal(current.label, "Dec 2026");
+
+  const lastMonth = resolveTeamQuery({ range: "last-month" }, "2026-12-14");
+  assert.equal(lastMonth.start, "2026-11-01");
+  assert.equal(lastMonth.end, "2026-11-30");
+
+  const quarter = resolveTeamQuery({ range: "quarter" }, "2026-12-14");
+  assert.equal(quarter.start, "2026-10-01");
+  assert.equal(quarter.end, "2026-12-14");
+
+  const thisYear = resolveTeamQuery({ range: "this-year" }, "2026-12-14");
+  assert.equal(thisYear.start, "2026-01-01");
+  assert.equal(thisYear.fetchFrom, "2026-01");
+  assert.notEqual(thisYear.id, "year");
+
+  const lastYear = resolveTeamQuery({ range: "last-year" }, "2026-12-14");
+  assert.equal(lastYear.start, "2025-01-01");
+  assert.equal(lastYear.end, "2025-12-31");
+  assert.equal(lastYear.fetchFrom, "2025-01");
+
+  const last12 = resolveTeamQuery({ range: "last-12" }, "2026-12-14");
+  assert.equal(last12.start, "2026-01-01");
+  assert.equal(last12.end, "2026-12-14");
+  assert.equal(last12.fetchFrom, "2026-01");
+
+  const swapped = resolveTeamQuery({ range: "custom", from: "2026-11-20", to: "2026-11-10" }, "2026-12-14");
+  assert.equal(swapped.start, "2026-11-10");
+  assert.equal(swapped.end, "2026-11-20");
+  assert.equal(swapped.label, "Nov 10, 2026 – Nov 20, 2026");
+  assert.equal(rangeLabel("2026-11-01", "2026-11-30", "2026-11"), "Nov 2026");
+
+  const chips = recentMonthKeys("2026-12-14");
+  assert.equal(chips.length, 12);
+  assert.deepEqual([chips[0], chips[10], chips[11]], ["2026-01", "2026-11", "2026-12"]);
+  assert.equal(monthChipLabel("2026-11", "2026-12-14"), "Nov");
+  assert.equal(monthChipLabel("2025-12", "2026-12-14"), "Dec ’25");
 });
 
 test("the hours feed asks for the earlier of the trailing year and a custom start", () => {

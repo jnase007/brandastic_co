@@ -9,51 +9,44 @@ import {
   formatMoney,
   formatPct,
   type CostRate,
-  type MonthlyHourRow,
   type ProfitabilityData,
 } from "@/lib/profitability";
 import {
-  clampSpan,
+  RANGE_PRESETS,
   hoursNumber,
-  lastYearMonths,
-  monthAxisLabel,
+  monthChipLabel,
   monthlySeries,
-  presetFor,
-  spanMonths,
-  thisYearMonths,
+  recentMonthKeys,
+  resolveTeamQuery,
   topClientLabel,
-  trailingMonths,
 } from "@/lib/teamMonths.js";
+import DateRangeCalendar from "@/components/DateRangeCalendar.jsx";
 import {
-  TEAM_RANGES,
   buildAllocation,
-  clientColor,
+  colorForSlug,
   statusLabel,
-  teamRange,
   type AllocationPerson,
   type AllocationReport,
   type HourSegment,
   type TeamRange,
 } from "@/lib/team";
 
-function teamHref(range: TeamRange, slug?: string, client?: string, hours?: { from?: string; to?: string }) {
-  const params = new URLSearchParams({ range });
+type Selection = { id: string; start: string; end: string; label: string; compareLabel: string };
+
+function teamHref(selection: { id: string; start?: string; end?: string }, slug?: string, client?: string) {
+  const params = new URLSearchParams({ range: selection.id });
+  if (selection.id === "custom" && selection.start && selection.end) {
+    params.set("from", selection.start);
+    params.set("to", selection.end);
+  }
   if (client) params.set("client", client);
-  if (hours?.from) params.set("hoursFrom", hours.from);
-  if (hours?.to) params.set("hoursTo", hours.to);
   const query = `?${params.toString()}`;
   return slug ? `/profitability/team/${slug}${query}` : `/profitability/team${query}`;
 }
 
-function useHoursQuery() {
-  const [searchParams] = useSearchParams();
-  const from = searchParams.get("hoursFrom") || "";
-  const to = searchParams.get("hoursTo") || "";
-  return from && to ? { from, to } : undefined;
-}
-
-function profitHref(slug: string, range: TeamRange) {
-  return `/profitability/${slug}?range=${range === "week" ? "month" : range}`;
+function profitHref(slug: string, rangeId: string) {
+  const profit = rangeId === "quarter" ? "quarter" : "month";
+  return `/profitability/${slug}?range=${profit}`;
 }
 
 export function TeamDashboard({
@@ -74,10 +67,22 @@ export function TeamDashboard({
   showMoney?: boolean;
 }) {
   const navigate = useNavigate();
-  const hours = useHoursQuery();
+  const [searchParams] = useSearchParams();
+  const selection = useMemo(
+    () =>
+      resolveTeamQuery(
+        {
+          range: searchParams.get("range") || range || "month",
+          from: searchParams.get("from") || "",
+          to: searchParams.get("to") || "",
+        },
+        data.bounds.asOf
+      ),
+    [searchParams, range, data.bounds.asOf]
+  );
   const report = useMemo(
-    () => buildAllocation(data.entries, data.clients, data.costRates || [], data.roster || [], range, data.bounds),
-    [data, range]
+    () => buildAllocation(data.entries, data.clients, data.costRates || [], data.roster || [], range, data.bounds, selection),
+    [data, range, selection]
   );
   const people = useMemo(() => [...report.employees, ...report.contractors], [report]);
   const person = view === "person" ? people.find((item) => item.slug === member) : undefined;
@@ -85,14 +90,13 @@ export function TeamDashboard({
   const reportSlugs = useMemo(() => new Set(data.reportSlugs || []), [data.reportSlugs]);
   const clientName = client ? names.get(client) : undefined;
 
-  function chooseRange(next: TeamRange) {
-    if (next === range) return;
-    navigate(teamHref(next, person?.slug, client, hours), { replace: true });
+  function chooseSelection(next: { id: string; start?: string; end?: string }) {
+    navigate(teamHref(next, person?.slug, client), { replace: true });
   }
 
   function openPerson(slug: string) {
     if (!slug) return;
-    navigate(teamHref(range, slug, client, hours));
+    navigate(teamHref(selection, slug, client));
   }
 
   return (
@@ -118,40 +122,28 @@ export function TeamDashboard({
               </select>
             </label>
           ) : null}
-          <div className="pr-segment" role="group" aria-label="Date range">
-            {TEAM_RANGES.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={range === item.id ? "active" : ""}
-                aria-pressed={range === item.id}
-                onClick={() => chooseRange(item.id)}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
         </div>
       </header>
+      <RangeBar asOf={data.bounds.asOf} selection={selection} onChoose={chooseSelection} />
 
       {view === "overview" ? (
-        <Overview report={report} range={range} data={data} />
+        <Overview report={report} selection={selection} data={data} />
       ) : person ? (
         <PersonView
           person={person}
           data={data}
-          range={range}
+          selection={selection}
           names={names}
           reportSlugs={reportSlugs}
           client={clientName ? client : undefined}
           clientName={clientName}
           showMoney={showMoney}
           compareLabel={report.compareLabel}
-          onClearClient={() => navigate(teamHref(range, person.slug, undefined, hours), { replace: true })}
+          onClearClient={() => navigate(teamHref(selection, person.slug), { replace: true })}
         />
       ) : (
         <section className="pr-dashboard">
-          <Link to={teamHref(range, undefined, undefined, hours)} className="pr-back">
+          <Link to={teamHref(selection)} className="pr-back">
             ← All team members
           </Link>
           <p className="pr-note">That person has no hours in this period.</p>
@@ -161,11 +153,77 @@ export function TeamDashboard({
   );
 }
 
-function Overview({ report, range, data }: { report: AllocationReport; range: TeamRange; data: ProfitabilityData }) {
+function RangeBar({
+  asOf,
+  selection,
+  onChoose,
+}: {
+  asOf: string;
+  selection: Selection;
+  onChoose: (next: { id: string; start?: string; end?: string }) => void;
+}) {
+  const [customOpen, setCustomOpen] = useState(selection.id === "custom");
+  const months = recentMonthKeys(asOf, 12);
+  return (
+    <div className="tm-range-sticky">
+      <div className="pr-segment" role="group" aria-label="Date range">
+        {RANGE_PRESETS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={selection.id === item.id ? "active" : ""}
+            aria-pressed={selection.id === item.id}
+            onClick={() => {
+              setCustomOpen(false);
+              onChoose({ id: item.id });
+            }}
+          >
+            {item.label}
+          </button>
+        ))}
+        <button
+          type="button"
+          className={selection.id === "custom" || customOpen ? "active" : ""}
+          aria-pressed={selection.id === "custom"}
+          onClick={() => setCustomOpen(true)}
+        >
+          Custom
+        </button>
+      </div>
+      <div className="tm-month-chips" role="group" aria-label="Pick a month">
+        {months.map((key) => (
+          <button
+            key={key}
+            type="button"
+            className={selection.id === key ? "active" : ""}
+            aria-pressed={selection.id === key}
+            onClick={() => {
+              setCustomOpen(false);
+              onChoose({ id: key });
+            }}
+          >
+            {monthChipLabel(key, asOf)}
+          </button>
+        ))}
+      </div>
+      <p className="tm-range-status">Showing {selection.label}</p>
+      {customOpen || selection.id === "custom" ? (
+        <DateRangeCalendar
+          start={selection.start}
+          end={selection.end}
+          max={asOf}
+          onChange={(start: string, end: string) => onChoose({ id: "custom", start, end })}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function Overview({ report, selection, data }: { report: AllocationReport; selection: Selection; data: ProfitabilityData }) {
   const people = [...report.employees, ...report.contractors];
   return (
     <section className="pr-dashboard" aria-label="Team performance">
-      <Link to={`/profitability?range=${range === "week" ? "month" : range}`} className="pr-back">
+      <Link to="/profitability?range=month" className="pr-back">
         ← Marketing retainers
       </Link>
       <div className="tm-kpis">
@@ -198,12 +256,12 @@ function Overview({ report, range, data }: { report: AllocationReport; range: Te
       <section className="pr-panel" aria-label="Employees">
         <div className="tm-section">
           <h2>Employees</h2>
-          <p>Who is overbooked and who has room?</p>
+          <p>Who is overbooked and who has room? {selection.label}.</p>
         </div>
         {report.employees.length ? (
           <div className="tm-emp-grid">
             {report.employees.map((person) => (
-              <EmployeeCard key={person.slug} person={person} range={range} />
+              <EmployeeCard key={person.slug} person={person} selection={selection} />
             ))}
           </div>
         ) : (
@@ -214,7 +272,7 @@ function Overview({ report, range, data }: { report: AllocationReport; range: Te
       <section className="pr-panel" aria-label="Contractors">
         <div className="tm-section">
           <h2>Contractors</h2>
-          <p>Where is contractor time going?</p>
+          <p>Where is contractor time going? {selection.label}.</p>
         </div>
         {report.contractors.length ? (
           <div className="pr-table-wrap">
@@ -230,7 +288,7 @@ function Overview({ report, range, data }: { report: AllocationReport; range: Te
               </thead>
               <tbody>
                 {report.contractors.map((person) => (
-                  <ContractorRow key={person.slug} person={person} range={range} />
+                  <ContractorRow key={person.slug} person={person} selection={selection} />
                 ))}
               </tbody>
             </table>
@@ -242,8 +300,10 @@ function Overview({ report, range, data }: { report: AllocationReport; range: Te
 
       <MonthlyHours
         asOf={data.bounds.asOf}
-        rows={data.monthly?.rows || []}
+        entries={data.entries}
+        names={new Map(data.clients.map((item) => [item.slug, item.name]))}
         rates={data.costRates || []}
+        selection={selection}
         people={people.map((person) => person.name)}
         mode="overview"
       />
@@ -251,13 +311,12 @@ function Overview({ report, range, data }: { report: AllocationReport; range: Te
   );
 }
 
-function ContractorRow({ person, range }: { person: AllocationPerson; range: TeamRange }) {
+function ContractorRow({ person, selection }: { person: AllocationPerson; selection: Selection }) {
   const navigate = useNavigate();
-  const hours = useHoursQuery();
   return (
-    <tr className="tm-row" onClick={(event) => openRow(event, () => navigate(teamHref(range, person.slug, undefined, hours)))}>
+    <tr className="tm-row" onClick={(event) => openRow(event, () => navigate(teamHref(selection, person.slug)))}>
       <td>
-        <Link to={teamHref(range, person.slug, undefined, hours)}>{person.name}</Link>
+        <Link to={teamHref(selection, person.slug)}>{person.name}</Link>
       </td>
       <td>{hoursLabel(person.minutes)}</td>
       <td className="tm-bar-cell">
@@ -271,15 +330,14 @@ function ContractorRow({ person, range }: { person: AllocationPerson; range: Tea
   );
 }
 
-function EmployeeCard({ person, range }: { person: AllocationPerson; range: TeamRange }) {
+function EmployeeCard({ person, selection }: { person: AllocationPerson; selection: Selection }) {
   const navigate = useNavigate();
-  const hours = useHoursQuery();
   const slices = person.segments.filter((segment) => segment.minutes > 0);
   return (
-    <article className="tm-emp-card" onClick={(event) => openRow(event, () => navigate(teamHref(range, person.slug, undefined, hours)))}>
+    <article className="tm-emp-card" onClick={(event) => openRow(event, () => navigate(teamHref(selection, person.slug)))}>
       <header>
         <div className="tm-person">
-          <Link to={teamHref(range, person.slug, undefined, hours)}>{person.name}</Link>
+          <Link to={teamHref(selection, person.slug)}>{person.name}</Link>
         </div>
         {person.status ? <span className={`tm-status tm-status-${person.status}`}>{statusLabel(person.status)}</span> : null}
       </header>
@@ -422,7 +480,7 @@ function StackBar({ segments, markerPct }: { segments: HourSegment[]; markerPct?
 function PersonView({
   person,
   data,
-  range,
+  selection,
   names,
   reportSlugs,
   client,
@@ -433,7 +491,7 @@ function PersonView({
 }: {
   person: AllocationPerson;
   data: ProfitabilityData;
-  range: TeamRange;
+  selection: Selection;
   names: Map<string, string>;
   reportSlugs: Set<string>;
   client?: string;
@@ -442,31 +500,18 @@ function PersonView({
   compareLabel: string;
   onClearClient: () => void;
 }) {
-  const window = useMemo(() => {
-    const asOf = data.bounds.asOf;
-    if (range === "week") {
-      const [year, month, day] = asOf.split("-").map(Number);
-      const date = new Date(Date.UTC(year, month - 1, day));
-      const weekday = date.getUTCDay();
-      date.setUTCDate(date.getUTCDate() - (weekday === 0 ? 6 : weekday - 1));
-      return { start: date.toISOString().slice(0, 10), end: asOf };
-    }
-    if (range === "month") return { start: data.bounds.monthStart, end: asOf };
-    return { start: data.bounds.quarterStart, end: asOf };
-  }, [data.bounds, range]);
   const entries = useMemo(() => {
     const rates = data.costRates || [];
     return data.entries.filter((entry) => {
-      if (entry.date < window.start || entry.date > window.end) return false;
+      if (entry.date < selection.start || entry.date > selection.end) return false;
       const rate = findCostRate(entry.member, rates);
       return (rate?.name || entry.member) === person.name;
     });
-  }, [data.entries, data.costRates, person.name, window]);
+  }, [data.entries, data.costRates, person.name, selection.start, selection.end]);
 
-  const hours = useHoursQuery();
   return (
     <section className="pr-dashboard" aria-label={`${person.name} allocation`}>
-      <Link to={teamHref(range, undefined, undefined, hours)} className="pr-back">
+      <Link to={teamHref(selection)} className="pr-back">
         ← All team members
       </Link>
       <div className="tm-person-head">
@@ -525,7 +570,7 @@ function PersonView({
       <article className="pr-panel">
         <div className="tm-section">
           <h3>Hours by Jira client</h3>
-          <p>Every client this person logged time to.</p>
+          <p>{selection.label}. Every client this person logged time to in Tempo, including shared projects.</p>
         </div>
         {person.kind === "employee" ? <StackBar segments={person.segments} markerPct={person.markerPct} /> : <StackBar segments={person.segments} />}
         <div className="pr-table-wrap">
@@ -543,7 +588,7 @@ function PersonView({
                 <tr key={slice.slug}>
                   <td>
                     {reportSlugs.has(slice.slug) ? (
-                      <Link to={profitHref(slice.slug, range)}>{slice.name}</Link>
+                      <Link to={profitHref(slice.slug, selection.id)}>{slice.name}</Link>
                     ) : (
                       <span className="tm-project">{slice.name}</span>
                     )}
@@ -567,8 +612,10 @@ function PersonView({
 
       <MonthlyHours
         asOf={data.bounds.asOf}
-        rows={data.monthly?.rows || []}
+        entries={entries}
+        names={names}
         rates={data.costRates || []}
+        selection={selection}
         people={[person.name]}
         mode="person"
       />
@@ -576,7 +623,7 @@ function PersonView({
       <TimeLog
         entries={entries}
         names={names}
-        range={range}
+        selection={selection}
         reportSlugs={reportSlugs}
         client={client}
         clientName={clientName}
@@ -592,36 +639,35 @@ function personDisplayName(member: string, rates: CostRate[]) {
 
 function MonthlyHours({
   asOf,
-  rows,
+  entries,
+  names,
   rates,
+  selection,
   people,
   mode,
 }: {
   asOf: string;
-  rows: MonthlyHourRow[];
+  entries: { date: string; clientSlug: string; minutes: number; member: string }[];
+  names: Map<string, string>;
   rates: CostRate[];
+  selection: Selection;
   people: string[];
   mode: "person" | "overview";
 }) {
-  const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const range = teamRange(searchParams.get("range") || undefined);
-  const hours = useHoursQuery();
-  const requestedStart = searchParams.get("hoursFrom") || "";
-  const requestedEnd = searchParams.get("hoursTo") || "";
-  const span = clampSpan(
-    requestedStart && requestedEnd ? { start: requestedStart, end: requestedEnd } : trailingMonths(asOf),
-    asOf
+  const span = { start: selection.start.slice(0, 7), end: selection.end.slice(0, 7) };
+  const rows = useMemo(
+    () =>
+      entries
+        .filter((entry) => entry.date >= selection.start && entry.date <= selection.end)
+        .map((entry) => ({
+          member: entry.member,
+          month: entry.date.slice(0, 7),
+          clientSlug: entry.clientSlug,
+          clientName: names.get(entry.clientSlug) || entry.clientSlug,
+          minutes: entry.minutes,
+        })),
+    [entries, names, selection.start, selection.end]
   );
-  const preset = presetFor(span, asOf);
-  const [customOpen, setCustomOpen] = useState(preset === "custom");
-  const [draftStart, setDraftStart] = useState(span.start);
-  const [draftEnd, setDraftEnd] = useState(span.end);
-  useEffect(() => {
-    setDraftStart(span.start);
-    setDraftEnd(span.end);
-  }, [span.start, span.end]);
-
   const series = useMemo(() => {
     const built = monthlySeries(rows, span, asOf, (member: string) => personDisplayName(member, rates));
     const byName = new Map(built.map((person) => [person.name, person]));
@@ -630,27 +676,6 @@ function MonthlyHours({
     const extras = built.filter((person) => !people.includes(person.name));
     return [...ordered, ...extras];
   }, [rows, span, asOf, rates, people, mode]);
-
-  function chooseSpan(next: { start: string; end: string }) {
-    const clamped = clampSpan(next, asOf);
-    const params = new URLSearchParams(searchParams);
-    const trailing = trailingMonths(asOf);
-    if (clamped.start === trailing.start && clamped.end === trailing.end) {
-      params.delete("hoursFrom");
-      params.delete("hoursTo");
-    } else {
-      params.set("hoursFrom", clamped.start);
-      params.set("hoursTo", clamped.end);
-    }
-    navigate({ search: params.toString() }, { replace: true });
-  }
-
-  const presets = [
-    { id: "last-12", label: "Last 12 months", span: trailingMonths(asOf) },
-    { id: "this-year", label: "This year", span: thisYearMonths(asOf) },
-    { id: "last-year", label: "Last year", span: lastYearMonths(asOf) },
-    { id: "custom", label: "Custom", span },
-  ];
   const shown = mode === "person" ? series.slice(0, 1) : series;
   const months = shown[0]?.months || emptyMonths(span, asOf);
   const max = Math.max(1, ...shown.flatMap((person) => person.months.map((month) => month.minutes)));
@@ -658,66 +683,14 @@ function MonthlyHours({
   return (
     <article className="pr-panel" aria-label="Monthly hours">
       <div className="tm-section">
-        <h3>{mode === "person" && preset === "last-12" ? "Monthly hours, last 12 months" : "Monthly hours"}</h3>
+        <h3>Monthly hours, {selection.label}</h3>
         <p>
-          Hours worked each month
-          {span.start.slice(0, 4) === span.end.slice(0, 4)
-            ? `, ${months[0]?.label || span.start} through ${months[months.length - 1]?.label || span.end}`
-            : `, ${span.start} through ${span.end}`}
-          . The current month is marked to date.
+          {mode === "person"
+            ? "Each color is a client. Hours are time this person logged in Tempo, including shared projects, not only issues assigned to them."
+            : `Hours logged in Tempo for ${selection.label}, including time on shared projects.`}
+          {months.some((month) => month.label.includes("to date")) ? " The current month is marked to date." : ""}
         </p>
       </div>
-      <div className="tm-month-tools">
-        <div className="pr-segment" role="group" aria-label="Monthly hours range">
-          {presets.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={item.id === "custom" ? (customOpen || preset === "custom" ? "active" : "") : preset === item.id ? "active" : ""}
-              aria-pressed={item.id === "custom" ? customOpen || preset === "custom" : preset === item.id}
-              onClick={() => {
-                if (item.id === "custom") {
-                  setCustomOpen(true);
-                  return;
-                }
-                setCustomOpen(false);
-                chooseSpan(item.span);
-              }}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-        {customOpen || preset === "custom" ? (
-          <div className="tm-month-custom">
-            <label className="pr-field">
-              <span>Start month</span>
-              <input
-                type="month"
-                value={draftStart}
-                aria-label="Start month"
-                onChange={(event) => {
-                  setDraftStart(event.target.value);
-                  if (event.target.value && draftEnd) chooseSpan({ start: event.target.value, end: draftEnd });
-                }}
-              />
-            </label>
-            <label className="pr-field">
-              <span>End month</span>
-              <input
-                type="month"
-                value={draftEnd}
-                aria-label="End month"
-                onChange={(event) => {
-                  setDraftEnd(event.target.value);
-                  if (draftStart && event.target.value) chooseSpan({ start: draftStart, end: event.target.value });
-                }}
-              />
-            </label>
-          </div>
-        ) : null}
-      </div>
-      {!rows.length ? <p className="pr-note">Monthly hours are still loading.</p> : null}
       {mode === "person" ? (
         <PersonMonthChart months={shown[0]?.months || months} max={max} />
       ) : (
@@ -725,7 +698,7 @@ function MonthlyHours({
           people={shown}
           months={months}
           max={max}
-          hrefFor={(slug) => teamHref(range, slug, undefined, hours)}
+          hrefFor={(slug) => teamHref(selection, slug)}
         />
       )}
       {mode === "person" ? (
@@ -768,7 +741,7 @@ function MonthlyHours({
                 return (
                   <tr key={person.name}>
                     <td>
-                      <Link to={teamHref(range, slug, undefined, hours)}>{person.name}</Link>
+                      <Link to={teamHref(selection, slug)}>{person.name}</Link>
                     </td>
                     {person.months.map((month) => (
                       <td key={month.key}>{hoursNumber(month.minutes)}h</td>
@@ -820,56 +793,84 @@ function PersonMonthChart({
       ranked.set(client.slug, current);
     }
   }
-  const top = [...ranked.entries()].sort((a, b) => b[1].minutes - a[1].minutes).slice(0, 4);
+  const [tip, setTip] = useState<string | null>(null);
+  const usedColors = new Set<string>();
+  const top = [...ranked.entries()]
+    .sort((a, b) => b[1].minutes - a[1].minutes)
+    .slice(0, 5)
+    .map(([slug, client]) => [slug, client, colorForSlug(slug, usedColors)] as const);
   const topSet = new Set(top.map(([slug]) => slug));
+  const otherTotal = months.reduce(
+    (sum, month) => sum + month.clients.filter((client) => !topSet.has(client.slug)).reduce((inner, client) => inner + client.minutes, 0),
+    0
+  );
   return (
-    <div className="tm-month-chart">
-      <div className="tm-month-axis">Hours worked</div>
-      <div className="tm-trend" style={{ minWidth: Math.max(months.length * 64, 320) }}>
-        {months.map((month) => {
-          const segments = top
-            .map(([slug, client]) => ({
-              key: slug,
-              name: client.name,
-              minutes: month.clients.find((item) => item.slug === slug)?.minutes || 0,
-              color: clientColor(slug),
-            }))
-            .filter((segment) => segment.minutes > 0);
-          const other = month.clients
-            .filter((client) => !topSet.has(client.slug))
-            .reduce((sum, client) => sum + client.minutes, 0);
-          if (other > 0) segments.push({ key: "other", name: "Other clients", minutes: other, color: "#cbd5e1" });
-          return (
-            <div className="tm-trend-col" key={month.key}>
-              <span>{hoursNumber(month.minutes)}h</span>
-              <div className="tm-trend-plot" aria-hidden="true">
-                <div
-                  className="tm-trend-stack"
-                  style={{ height: `${month.minutes > 0 ? Math.max((month.minutes / max) * 100, 6) : 0}%` }}
-                  title={`${month.label}: ${hoursNumber(month.minutes)} hours worked`}
-                >
-                  {segments.map((segment) => (
-                    <span key={segment.key} style={{ flexGrow: segment.minutes, background: segment.color }} />
-                  ))}
-                </div>
-              </div>
-              <span>{month.label}</span>
-            </div>
-          );
-        })}
-      </div>
-      <ul className="tm-emp-legend tm-month-legend">
-        {top.map(([slug, client]) => (
+    <div>
+      <ul className="tm-client-legend" aria-label="Clients in this chart">
+        {top.map(([slug, client, color]) => (
           <li key={slug}>
-            <i style={{ background: clientColor(slug) }} />
+            <i style={{ background: color }} />
             <span>{client.name}</span>
+            <em>{hoursNumber(client.minutes)}h</em>
           </li>
         ))}
-        <li>
-          <i style={{ background: "#cbd5e1" }} />
-          <span>Other clients</span>
-        </li>
+        {otherTotal > 0 ? (
+          <li>
+            <i style={{ background: "#64748b" }} />
+            <span>Other clients</span>
+            <em>{hoursNumber(otherTotal)}h</em>
+          </li>
+        ) : null}
       </ul>
+      <div className="tm-month-chart">
+        <div className="tm-month-axis">Hours worked</div>
+        <div className="tm-trend" style={{ minWidth: Math.max(months.length * 72, 320) }}>
+          {months.map((month) => {
+            const segments = top
+              .map(([slug, client, color]) => ({
+                key: slug,
+                name: client.name,
+                minutes: month.clients.find((item) => item.slug === slug)?.minutes || 0,
+                color,
+              }))
+              .filter((segment) => segment.minutes > 0);
+            const other = month.clients
+              .filter((client) => !topSet.has(client.slug))
+              .reduce((sum, client) => sum + client.minutes, 0);
+            if (other > 0) segments.push({ key: "other", name: "Other clients", minutes: other, color: "#64748b" });
+            const active = segments.find((segment) => tip === `${month.key}:${segment.key}`);
+            return (
+              <div className="tm-trend-col" key={month.key}>
+                <div className={`tm-seg-tip ${active ? "is-on" : ""}`} role="tooltip">
+                  {active ? `${active.name}: ${hoursNumber(active.minutes)}h` : ""}
+                </div>
+                <span>{hoursNumber(month.minutes)}h</span>
+                <div className="tm-trend-plot">
+                  <div
+                    className="tm-trend-stack"
+                    style={{ height: `${month.minutes > 0 ? Math.max((month.minutes / max) * 100, 8) : 0}%` }}
+                  >
+                    {segments.map((segment) => (
+                      <span
+                        key={segment.key}
+                        style={{ flexGrow: segment.minutes, flexBasis: 0, background: segment.color }}
+                        tabIndex={0}
+                        aria-label={`${month.label}, ${segment.name}, ${hoursNumber(segment.minutes)} hours`}
+                        onMouseEnter={() => setTip(`${month.key}:${segment.key}`)}
+                        onMouseLeave={() => setTip(null)}
+                        onFocus={() => setTip(`${month.key}:${segment.key}`)}
+                        onBlur={() => setTip(null)}
+                        onClick={() => setTip((current) => (current === `${month.key}:${segment.key}` ? null : `${month.key}:${segment.key}`))}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <span>{month.label}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }
@@ -932,7 +933,7 @@ function changeLabel(current: number, previous: number | null) {
 function TimeLog({
   entries,
   names,
-  range,
+  selection,
   reportSlugs,
   client,
   clientName,
@@ -940,7 +941,7 @@ function TimeLog({
 }: {
   entries: { date: string; clientSlug: string; minutes: number; description: string; member: string }[];
   names: Map<string, string>;
-  range: TeamRange;
+  selection: Selection;
   reportSlugs: Set<string>;
   client?: string;
   clientName?: string;
@@ -973,6 +974,7 @@ function TimeLog({
     <article className="pr-panel">
       <div className="pr-panel-head">
         <h3>Time entries</h3>
+        <p className="pr-note">{selection.label}. Time this person logged in Tempo.</p>
         <div className="tm-log-tools">
           <select aria-label="Filter by client" value={clientFilter} onChange={(event) => setClientFilter(event.target.value)}>
             <option value="">All clients</option>
@@ -1015,7 +1017,7 @@ function TimeLog({
                 <td>{formatEntryDate(entry.date)}</td>
                 <td>
                   {reportSlugs.has(entry.clientSlug) ? (
-                    <Link to={profitHref(entry.clientSlug, range)}>{names.get(entry.clientSlug) || entry.clientSlug}</Link>
+                    <Link to={profitHref(entry.clientSlug, selection.id)}>{names.get(entry.clientSlug) || entry.clientSlug}</Link>
                   ) : (
                     <span className="tm-project">{names.get(entry.clientSlug) || entry.clientSlug}</span>
                   )}

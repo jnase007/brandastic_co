@@ -135,7 +135,6 @@ async function loadTeamPerformance(env, asOf, historyStart) {
     bucket.minutes += minutes;
     bucket.clientName = project.name;
     monthly.set(bucketKey, bucket);
-    if (worklog.date < bounds.quarterStart) continue;
     entries.push({
       id: `team-${worklog.id}`,
       clientSlug: project.slug,
