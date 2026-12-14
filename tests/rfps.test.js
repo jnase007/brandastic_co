@@ -24,7 +24,7 @@ const dec3 = new Date(2026, 11, 3, 15, 0, 0)
 
 describe('education RFP tracker', () => {
   it('lists the recorded solicitations with the recorded deadlines', () => {
-    assert.equal(educationRfps.length, 23)
+    assert.equal(educationRfps.length, 22)
     const byId = Object.fromEntries(educationRfps.map((rfp) => [rfp.id, rfp]))
     assert.equal(byId['longwood-lu214-27-008'].dueDate, '2026-12-11')
     assert.equal(byId['longwood-lu214-27-008'].dueTimePt, '11:00 AM PT')
@@ -39,15 +39,12 @@ describe('education RFP tracker', () => {
     assert.equal(byId['umd-bpm059967'].dueTimePt, '12:00 PM PT')
     assert.equal(byId['poudre-27-62f-001'].dueTimePt, '1:00 PM PT')
     assert.equal(byId['uic-ewm198'].dueTimePt, '12:00 PM PT')
-    assert.equal(byId['coast-rfp-2218'].dueDate, '2026-12-15')
-    assert.equal(byId['coast-rfp-2218'].dueTimePt, '4:00 PM PT')
     assert.equal(byId['katy-rfp-2606ab'].dueDate, '2027-01-04')
     assert.equal(byId['katy-rfp-2606ab'].dueTimePt, '12:00 PM PT')
     assert.equal(byId['usc-gs-rfp-270086-01'].dueTimePt, '8:00 AM PT')
     assert.equal(byId['garrison-rfp-2026-111601'].dueDate, '2027-01-11')
     assert.equal(pacificClock(byId['longwood-lu214-27-008'].dueAt), '11:00 AM PST')
     assert.equal(pacificClock(byId['rio-hondo-2125'].dueAt), '2:30 PM PST')
-    assert.equal(pacificClock(byId['coast-rfp-2218'].dueAt), '4:00 PM PST')
     assert.equal(pacificClock(byId['usc-gs-rfp-270086-01'].dueAt), '8:00 AM PST')
   })
 
@@ -78,9 +75,9 @@ describe('education RFP tracker', () => {
     assert.equal(urgencyForDays(30), 'amber')
     assert.equal(urgencyForDays(31), 'green')
     const summary = summarizeRfps(educationRfps, dec3)
-    assert.equal(summary.open.length, 23)
+    assert.equal(summary.open.length, 22)
     assert.equal(summary.closed.length, 0)
-    assert.deepEqual(summary.dueSoon.map((rfp) => rfp.shortName), ['Longwood', 'Rio Hondo', 'Coast CCD'])
+    assert.deepEqual(summary.dueSoon.map((rfp) => rfp.shortName), ['Longwood', 'Rio Hondo'])
     assert.deepEqual(summary.inProgress.map((rfp) => rfp.shortName), ['Longwood', 'Texas A&M–San Antonio'])
     assert.equal(summary.next.shortName, 'Longwood')
     const days = Object.fromEntries(summary.open.map((rfp) => [rfp.id, rfp.daysLeft]))
@@ -107,7 +104,7 @@ describe('education RFP tracker', () => {
     assert.equal(isPastDue(educationRfps[1], justAfterLongwood), false)
     const summary = summarizeRfps(educationRfps, justAfterLongwood)
     assert.deepEqual(summary.closed.map((rfp) => rfp.shortName), ['Longwood'])
-    assert.equal(summary.open.length, 22)
+    assert.equal(summary.open.length, 21)
     assert.equal(summary.next.shortName, 'Rio Hondo')
   })
 
@@ -118,7 +115,7 @@ describe('education RFP tracker', () => {
     assert.equal(on('2026-12-08').urgency, 'red')
     assert.deepEqual(on('2026-12-09').items.map((item) => item.shortName).sort(), ['UMD', 'USC'])
     assert.equal(on('2026-12-11').items.length, 2)
-    assert.equal(on('2026-12-15').items.some((item) => item.shortName === 'Coast CCD' && item.label === 'Proposal due'), true)
+    assert.equal(on('2026-12-15').items.some((item) => item.shortName === 'Coast CCD'), false)
     assert.equal(on('2026-12-11').urgency, 'red')
     assert.deepEqual(on('2026-12-14').items.map((item) => item.shortName).sort(), ['Katy ISD', 'UMD'])
     assert.equal(on('2026-12-14').urgency, 'amber')
@@ -155,7 +152,6 @@ describe('education RFP tracker', () => {
       byId['katy-rfp-2606ab'].docs.find((doc) => doc.title === 'Katy ISD response working folder').url,
       'https://drive.google.com/drive/folders/1dJ1q4OILrr7weCGIMqWbYstHELMzB_mv',
     )
-    assert.equal(byId['coast-rfp-2218'].folder, 'https://drive.google.com/drive/folders/1Ehh7NZMrUNtAE4ietpJBP4tHkzCrXp6P')
     assert.equal(byId['rio-hondo-2125'].docs.length, 0)
     assert.equal(byId['rio-hondo-2125'].folder, undefined)
     assert.equal(byId['garrison-rfp-2026-111601'].docs.length, 0)
@@ -217,8 +213,6 @@ describe('education RFP tracker', () => {
     assert.match(byId['enmu-rfp-388'].notes, /Unverified time/)
     assert.match(byId['uw-madison-2027-uwmsn-01537'].notes, /Unverified time/)
     assert.equal(byId['eos-website-rfq'].solicitationNumber, 'Not shown (login-gated on GovCB)')
-    assert.equal(byId['coast-rfp-2218'].folder, 'https://drive.google.com/drive/folders/1Ehh7NZMrUNtAE4ietpJBP4tHkzCrXp6P')
-
     assert.equal(expectedRfps.length, 10)
     assert.equal(expectedRfps[0].confidence, 'HIGH')
     assert.equal(formatExpectedWindow(expectedRfps[0].expectedMonth), 'January 2027')
