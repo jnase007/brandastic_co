@@ -434,7 +434,7 @@ export default function Sidebar({
           return (
             <div key={item.path}>
               {showGroup ? (
-                <p className={cn('px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400', index > 0 && 'mt-3 pt-2')}>{item.group}</p>
+                <p className={cn('px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground', index > 0 && 'mt-3 pt-2')}>{item.group}</p>
               ) : null}
               {item.href ? (
                 <a href={item.href} target="_blank" rel="noreferrer" className={linkClass}>{inner}</a>

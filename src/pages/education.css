@@ -290,3 +290,45 @@
 .education-body.tone-fin { box-shadow: inset 4px 0 0 #059669; }
 .education-body.tone-ops { box-shadow: inset 4px 0 0 #c2410c; }
 .education-body.tone-people { box-shadow: inset 4px 0 0 #db2777; }
+
+.dark .education-shell,
+.dark .education-body {
+  --ed-line: #2c3e55;
+  --ed-muted: #94a3b8;
+  --ed-text: #e8eef7;
+}
+
+.dark .education-body p,
+.dark .education-body .lead {
+  color: #cbd5e1;
+}
+
+.dark .education-body .card,
+.dark .education-body .vid,
+.dark .education-body .step {
+  background: #152033;
+  color: #e8eef7;
+}
+
+.dark .education-body .card p,
+.dark .education-body .vid p,
+.dark .education-body .step p {
+  color: #cbd5e1;
+}
+
+.dark .education-body .callout {
+  background: #1a2744;
+}
+
+.dark .education-body .badge {
+  background: #1e2a4a;
+}
+
+.dark .education-body .btn.g {
+  background: #152033;
+  color: #e8eef7 !important;
+}
+
+.dark .strategy-nav.education-nav {
+  background: #0f172a;
+}

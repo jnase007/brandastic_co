@@ -2105,3 +2105,499 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* theme:dark-overrides
+   Light surfaces become dark when html.dark is set. Status chips are left as-is.
+*/
+.dark .pr-page {
+  color: #e2e8f0;
+}
+
+.dark .pr-header {
+  background: #152033;
+  border: 1px solid #2c3e55;
+}
+
+.dark .pr-brand strong {
+  color: #c4b5fd;
+}
+
+.dark .pr-field {
+  color: #94a3b8;
+}
+
+.dark .pr-field select,
+.dark .pr-search input {
+  border: 1px solid #2c3e55;
+  background: #152033;
+  color: #f1f5f9;
+}
+
+.dark .pr-segment {
+  background: #12263a;
+  border: 1px solid #2c3e55;
+}
+
+.dark .pr-segment button {
+  color: #94a3b8;
+}
+
+.dark .pr-segment button.active {
+  background: #152033;
+  color: #c4b5fd;
+}
+
+.dark .pr-note {
+  color: #94a3b8;
+}
+
+.dark .pr-card.pr-card-total:hover {
+  border-color: #2c3e55;
+}
+
+.dark .pr-card-sort {
+  color: #94a3b8;
+}
+
+.dark .pr-internal {
+  background: #1a3048;
+  color: #94a3b8;
+}
+
+.dark .pr-card {
+  background: #152033;
+  border: 1px solid #2c3e55;
+}
+
+.dark .pr-card-hours span {
+  color: #94a3b8;
+}
+
+.dark .pr-card-hours em {
+  color: #f1f5f9;
+}
+
+.dark .pr-track {
+  background: #1a3048;
+}
+
+.dark .pr-back {
+  color: #c4b5fd;
+}
+
+.dark .pr-back:hover {
+  color: #c4b5fd;
+}
+
+.dark .pr-section-label h2 span {
+  color: #94a3b8;
+}
+
+.dark .pr-clear {
+  color: #c4b5fd;
+}
+
+.dark .pr-profit > p {
+  color: #94a3b8;
+}
+
+.dark .pr-profit-kpis strong.over {
+  color: #fca5a5;
+}
+
+.dark .pr-burn-note {
+  color: #94a3b8;
+}
+
+.dark .pr-burn-grid {
+  stroke: #334155;
+}
+
+.dark .pr-burn-legend {
+  color: #94a3b8;
+}
+
+.dark .pr-burn-legend b {
+  color: #f1f5f9;
+}
+
+.dark .pr-kpi,
+.dark .pr-panel {
+  background: #152033;
+  border: 1px solid #2c3e55;
+}
+
+.dark .pr-kpi span,
+.dark .pr-panel-head h3 {
+  color: #94a3b8;
+}
+
+.dark .pr-kpi small,
+.dark .pr-kpi em {
+  color: #94a3b8;
+}
+
+.dark .pr-kpi small.over {
+  color: #fcd34d;
+}
+
+.dark .pr-kpi small.under {
+  color: #86efac;
+}
+
+.dark .pr-legend {
+  color: #94a3b8;
+}
+
+.dark .pr-bar-col .pr-bar-value {
+  color: #f1f5f9;
+}
+
+.dark .pr-bar-value {
+  color: #c4b5fd;
+}
+
+.dark .pr-bar-label {
+  color: #94a3b8;
+}
+
+.dark .pr-donut-value {
+  fill: #f1f5f9;
+}
+
+.dark .pr-donut-sub {
+  fill: #94a3b8;
+}
+
+.dark .pr-donut-legend button {
+  color: #cbd5e1;
+}
+
+.dark .pr-donut-legend em {
+  color: #94a3b8;
+}
+
+.dark .pr-donut-legend b {
+  color: #f1f5f9;
+}
+
+.dark .pr-donut-legend .pr-member-link {
+  color: #c4b5fd;
+}
+
+.dark .tm-alloc-donut .pr-donut-legend .tm-project,
+.dark .tm-alloc-donut .pr-donut-legend a {
+  color: #f1f5f9;
+}
+
+.dark .tm-alloc-donut .pr-donut-legend a:hover {
+  color: #c4b5fd;
+}
+
+.dark .tm-bar-row > a {
+  color: #f1f5f9;
+}
+
+.dark .tm-bar-row > a:hover {
+  color: #c4b5fd;
+}
+
+.dark .tm-bar-row > em {
+  color: #94a3b8;
+}
+
+.dark .tm-bar {
+  background: #1a3048;
+}
+
+.dark .tm-search,
+.dark .tm-log-tools select {
+  border: 1px solid #2c3e55;
+  background: #152033;
+  color: #cbd5e1;
+}
+
+.dark .pr-table th button {
+  color: #94a3b8;
+}
+
+.dark .tm-row a {
+  color: #f1f5f9;
+}
+
+.dark .tm-note {
+  color: #94a3b8;
+}
+
+.dark .tm-note button {
+  color: #c4b5fd;
+}
+
+.dark .tm-alloc-row a,
+.dark .tm-alloc-row .tm-project {
+  color: #f1f5f9;
+}
+
+.dark .tm-alloc-row a:hover {
+  color: #c4b5fd;
+}
+
+.dark .tm-alloc-track {
+  background: #1a3048;
+}
+
+.dark .tm-alloc-row em,
+.dark .tm-alloc-row b {
+  color: #94a3b8;
+}
+
+.dark .tm-alloc-row b {
+  color: #f1f5f9;
+}
+
+.dark .tm-trend-col > span {
+  color: #94a3b8;
+}
+
+.dark .tm-month-custom input {
+  border: 1px solid #2c3e55;
+  background: #152033;
+  color: #f1f5f9;
+}
+
+.dark .tm-month-axis {
+  color: #94a3b8;
+}
+
+.dark .tm-spark-row a,
+.dark .tm-spark-row strong {
+  color: #f1f5f9;
+}
+
+.dark .tm-spark-head {
+  color: #94a3b8;
+}
+
+.dark .tm-spark-months span {
+  color: #94a3b8;
+}
+
+.dark .tm-spark-bars span {
+  background: #1a3048;
+}
+
+.dark .tm-note-cell {
+  color: #94a3b8;
+}
+
+.dark .pr-table td a {
+  color: #c4b5fd;
+}
+
+.dark .pr-table td .tm-project {
+  color: #f1f5f9;
+}
+
+.dark .pr-table th {
+  color: #94a3b8;
+  border-bottom: 1px solid #2c3e55;
+}
+
+.dark .pr-table td {
+  border-bottom: 1px solid #2c3e55;
+}
+
+.dark .pr-table tbody tr:nth-child(even) td {
+  background: #12263a;
+}
+
+.dark .pr-status.non {
+  background: #1a3048;
+  color: #94a3b8;
+}
+
+.dark .pr-empty {
+  color: #94a3b8;
+}
+
+.dark .pr-pager {
+  color: #94a3b8;
+}
+
+.dark .pr-pager button {
+  border: 1px solid #2c3e55;
+  background: #152033;
+}
+
+.dark .pr-rates-toggle,
+.dark .pr-rates-actions button,
+.dark .pr-rates-remove {
+  border: 1px solid #2c3e55;
+  background: #152033;
+  color: #f1f5f9;
+}
+
+.dark .pr-rates-overhead {
+  color: #94a3b8;
+}
+
+.dark .pr-rates-overhead input {
+  border: 1px solid #2c3e55;
+  background: #152033;
+  color: #f1f5f9;
+}
+
+.dark .pr-rates-label {
+  color: #94a3b8;
+}
+
+.dark .pr-rates-head {
+  color: #94a3b8;
+}
+
+.dark .pr-rates-row input,
+.dark .pr-rates-row select {
+  border: 1px solid #2c3e55;
+  background: #152033;
+  color: #f1f5f9;
+}
+
+.dark .pr-rates-row select:disabled,
+.dark .pr-rates-row input:disabled {
+  background: #12263a;
+}
+
+.dark .an-holiday {
+  border-bottom: 1px solid #2c3e55;
+}
+
+.dark .an-holiday-fields label {
+  color: #94a3b8;
+}
+
+.dark .an-holiday-fields input,
+.dark .an-holiday-fields select {
+  border: 1px solid #2c3e55;
+  background: #152033;
+  color: #f1f5f9;
+}
+
+.dark .an-holiday-fields input:disabled,
+.dark .an-holiday-fields select:disabled {
+  background: #12263a;
+}
+
+.dark .an-holiday-preview {
+  color: #cbd5e1;
+}
+
+.dark .pr-rates-more label {
+  color: #94a3b8;
+}
+
+.dark .pr-rates-more input[type="date"] {
+  border: 1px solid #2c3e55;
+  background: #152033;
+  color: #f1f5f9;
+}
+
+.dark .pr-rates-more label.pr-rates-check {
+  color: #cbd5e1;
+}
+
+.dark .pr-rates-error {
+  color: #fca5a5;
+}
+
+.dark .tm-section p {
+  color: #94a3b8;
+}
+
+.dark .tm-role,
+.dark .tm-people {
+  color: #94a3b8;
+}
+
+.dark .tm-emp-card {
+  border: 1px solid #2c3e55;
+  background: #12263a;
+}
+
+.dark .tm-emp-card:hover {
+  background: #152033;
+}
+
+.dark .tm-emp-legend li {
+  color: #cbd5e1;
+}
+
+.dark .tm-emp-legend em {
+  color: #94a3b8;
+}
+
+.dark .tm-emp-stats dt {
+  color: #94a3b8;
+}
+
+.dark .tm-emp-stats dd {
+  color: #f1f5f9;
+}
+
+.dark .tm-split-key {
+  color: #cbd5e1;
+}
+
+.dark .ws-toggle {
+  color: #cbd5e1;
+}
+
+.dark .ws-head a {
+  color: #f1f5f9;
+}
+
+.dark .ws-head a:hover {
+  color: #c4b5fd;
+}
+
+.dark .ws-head p,
+.dark .ws-people p {
+  color: #94a3b8;
+}
+
+.dark .ws-status {
+  color: #cbd5e1;
+}
+
+.dark .ws-badge {
+  background: #1a3048;
+  color: #94a3b8;
+}
+
+.dark .ws-pct {
+  color: #f1f5f9;
+}
+
+.dark .ws-metrics dt {
+  color: #94a3b8;
+}
+
+.dark .ws-metrics dd {
+  color: #f1f5f9;
+}
+
+.dark .ws-negative {
+  color: #fca5a5;
+}
+
+.dark .ws-actions button {
+  color: #94a3b8;
+}
+
+.dark .ws-note {
+  color: #cbd5e1;
+}
+
+.dark .tm-cap-track {
+  background: #1a3048;
+}

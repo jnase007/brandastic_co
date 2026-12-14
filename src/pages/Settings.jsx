@@ -17,6 +17,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs'
 import { Badge } from '../components/ui/badge'
 import { Progress } from '../components/ui/progress'
 import { useToast } from '../hooks/useToast'
+import { applyTheme, isTheme, readStoredTheme, resolveTheme } from '../lib/theme'
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -29,6 +30,50 @@ const containerVariants = {
 const itemVariants = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0 },
+}
+
+const THEME_OPTIONS = [
+  { id: 'light', label: 'Light', hint: 'White', icon: Sun },
+  { id: 'dark', label: 'Dark', hint: 'Dark', icon: Moon },
+  { id: 'system', label: 'System', hint: 'Device', icon: Monitor },
+]
+
+function ThemePicker({ theme, onChange }) {
+  const resolved = resolveTheme(theme)
+  return (
+    <div>
+      <div role="radiogroup" aria-label="Appearance" className="grid grid-cols-3 gap-3">
+        {THEME_OPTIONS.map((option) => {
+          const selected = theme === option.id
+          const Icon = option.icon
+          return (
+            <button
+              key={option.id}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              onClick={() => onChange(option.id)}
+              className={cn(
+                'flex flex-col items-center gap-2 rounded-xl border p-4 text-center transition-colors',
+                selected
+                  ? 'border-brand-orange bg-brand-orange/10 ring-2 ring-brand-orange/40'
+                  : 'border-border bg-card hover:border-brand-orange/40'
+              )}
+            >
+              <Icon className={cn('h-5 w-5', selected ? 'text-brand-orange' : 'text-muted-foreground')} />
+              <span className="text-sm font-semibold">{option.label}</span>
+              <span className="text-xs text-muted-foreground">{option.hint}</span>
+            </button>
+          )
+        })}
+      </div>
+      <p className="text-sm text-muted-foreground mt-3">
+        {theme === 'system'
+          ? `Following this device (${resolved} mode).`
+          : `${theme === 'dark' ? 'Dark' : 'Light'} mode is saved in this browser.`}
+      </p>
+    </div>
+  )
 }
 
 export default function Settings() {
@@ -48,8 +93,13 @@ export default function Settings() {
   }
 
   const getStoredTheme = useCallback((userId) => {
-    if (!userId) return localStorage.getItem('theme') || 'light'
-    return localStorage.getItem(`theme:${userId}`) || localStorage.getItem('theme') || 'light'
+    const stored = readStoredTheme()
+    if (stored) return stored
+    if (userId) {
+      const userTheme = localStorage.getItem(`theme:${userId}`)
+      if (isTheme(userTheme)) return userTheme
+    }
+    return 'light'
   }, [])
 
   const getStoredNotificationPrefs = useCallback((userId) => {
@@ -138,25 +188,29 @@ export default function Settings() {
   }, [user?.id, getStoredTheme, getStoredNotificationPrefs])
 
   useEffect(() => {
-    document.documentElement.classList.remove('dark')
-    setTheme('light')
-    if (user?.id) localStorage.setItem(`theme:${user.id}`, 'light')
-    localStorage.setItem('theme', 'light')
-  }, [user?.id])
+    const onTheme = (event) => {
+      if (isTheme(event.detail?.preference)) setTheme(event.detail.preference)
+    }
+    window.addEventListener('brandastic-theme', onTheme)
+    return () => window.removeEventListener('brandastic-theme', onTheme)
+  }, [])
 
-  // Handle theme change
   const handleThemeChange = (newTheme) => {
+    preferencesSnapshotRef.current = JSON.stringify({ theme: newTheme, notificationPrefs })
     setTheme(newTheme)
+    applyTheme(newTheme, user?.id)
+    const resolved = resolveTheme(newTheme)
     toast({
-      title: `🎨 Theme updated`,
-      description: `Switched to ${newTheme === 'system' ? 'system' : newTheme} mode`,
+      title: 'Theme updated',
+      description: newTheme === 'system'
+        ? `Following your device (${resolved} mode).`
+        : `Switched to ${newTheme} mode. This browser will keep ${newTheme} mode.`,
     })
   }
 
   const savePreferences = useCallback(async (prefs) => {
     if (!user?.id) return
-    localStorage.setItem(`theme:${user.id}`, prefs.theme)
-    localStorage.setItem('theme', prefs.theme)
+    applyTheme(prefs.theme, user.id)
     localStorage.setItem(`notification_prefs:${user.id}`, JSON.stringify(prefs.notificationPrefs))
   }, [user?.id])
 
@@ -470,6 +524,23 @@ export default function Settings() {
         <p className="text-muted-foreground mt-1">
           Manage your account and preferences
         </p>
+      </motion.div>
+
+      <motion.div variants={itemVariants} className="mb-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Palette className="h-5 w-5 text-brand-orange" />
+              Appearance
+            </CardTitle>
+            <CardDescription>
+              Light is the default. Your choice applies to the whole site and stays on this browser.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ThemePicker theme={theme} onChange={handleThemeChange} />
+          </CardContent>
+        </Card>
       </motion.div>
 
       {/* Profile Synced Banner */}
@@ -970,7 +1041,7 @@ export default function Settings() {
                 <div className="space-y-6">
                   <div>
                     <Label className="mb-3 block">Theme</Label>
-                    <p className="text-sm text-muted-foreground">Light mode only for now.</p>
+                    <ThemePicker theme={theme} onChange={handleThemeChange} />
                   </div>
 
                   {/* Autosave Toggle */}
