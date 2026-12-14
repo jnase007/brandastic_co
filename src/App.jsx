@@ -5,6 +5,7 @@ import { useAuth } from './contexts/AuthContext'
 import { GamificationProvider } from './contexts/GamificationContext'
 import PageLoadingBar from './components/PageLoadingBar'
 import { prefetchCommonRoutes } from './lib/routePrefetch'
+import { applyTheme, DEFAULT_THEME, isTheme, readStoredTheme, toggleTheme } from './lib/theme'
 
 // Pages - Lazy loaded for better performance
 const Login = lazy(() => import('./pages/Login'))
@@ -662,7 +663,6 @@ function App() {
   const { user, profile, loading } = useAuth()
   const location = useLocation()
   const { trigger: confettiTrigger, fire: fireConfetti } = useConfetti()
-  const [isDark, setIsDark] = useState(false)
   const [isNavigating, setIsNavigating] = useState(false)
   const prevPathRef = useRef(location.pathname)
 
@@ -813,60 +813,22 @@ function App() {
     }
   }, [])
 
-  // Initialize theme from localStorage (user-specific when available)
+  // Keep the document theme in sync with the per-browser preference. Light is the default.
   useEffect(() => {
-    const applyTheme = (themeName) => {
-      const root = document.documentElement
-
-      if (themeName === 'system') {
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-        if (prefersDark) {
-          root.classList.add('dark')
-        } else {
-          root.classList.remove('dark')
-        }
-      } else if (themeName === 'dark') {
-        root.classList.add('dark')
-      } else {
-        root.classList.remove('dark')
-      }
-    }
-
-    // Check user-specific theme first, then fall back to generic theme
+    const generic = readStoredTheme()
     const userTheme = user?.id ? localStorage.getItem(`theme:${user.id}`) : null
-    const genericTheme = localStorage.getItem('theme')
-    const themePreference = userTheme || genericTheme || 'light'
-    applyTheme(themePreference)
-    setIsDark(document.documentElement.classList.contains('dark'))
+    const preference = generic || (isTheme(userTheme) ? userTheme : DEFAULT_THEME)
+    applyTheme(preference, user?.id)
 
-    if (themePreference === 'system') {
-      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
-      const handleChange = () => {
-        applyTheme('system')
-        setIsDark(document.documentElement.classList.contains('dark'))
-      }
-      mediaQuery.addEventListener('change', handleChange)
-      return () => mediaQuery.removeEventListener('change', handleChange)
-    }
+    if (preference !== 'system') return undefined
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+    const handleChange = () => applyTheme('system', user?.id)
+    mediaQuery.addEventListener('change', handleChange)
+    return () => mediaQuery.removeEventListener('change', handleChange)
   }, [user?.id])
 
-  // Toggle dark mode
   const toggleDarkMode = useCallback(() => {
-    setIsDark(prev => {
-      const next = !prev
-      const nextTheme = next ? 'dark' : 'light'
-      if (next) {
-        document.documentElement.classList.add('dark')
-        localStorage.setItem('theme', 'dark')
-      } else {
-        document.documentElement.classList.remove('dark')
-        localStorage.setItem('theme', 'light')
-      }
-      if (user?.id) {
-        localStorage.setItem(`theme:${user.id}`, nextTheme)
-      }
-      return next
-    })
+    toggleTheme(user?.id)
   }, [user?.id])
 
   // Global keyboard shortcuts

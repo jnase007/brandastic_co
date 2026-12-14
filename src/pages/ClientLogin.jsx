@@ -76,7 +76,7 @@ export default function ClientLogin() {
   }
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
+    <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-sky-50 dark:from-slate-900 dark:via-blue-900 dark:to-slate-900">
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
@@ -116,7 +116,7 @@ export default function ClientLogin() {
           >
             <Link
               to="/login"
-              className="inline-flex items-center gap-2 text-white/60 hover:text-white transition-colors text-sm"
+              className="inline-flex items-center gap-2 text-slate-500 hover:text-slate-900 dark:text-white/60 dark:hover:text-white transition-colors text-sm"
             >
               <ArrowLeft className="h-4 w-4" />
               Team Login
@@ -124,7 +124,7 @@ export default function ClientLogin() {
           </motion.div>
 
           {/* Glass Card */}
-          <div className="relative backdrop-blur-xl bg-white/10 rounded-3xl border border-white/20 shadow-2xl overflow-hidden">
+          <div className="relative backdrop-blur-xl bg-white rounded-3xl border border-slate-200 shadow-xl dark:bg-white/10 dark:border-white/20 dark:shadow-2xl overflow-hidden">
             {/* Gleam effect */}
             <motion.div 
               className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"
@@ -155,15 +155,15 @@ export default function ClientLogin() {
                   />
                 </motion.div>
                 
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 mb-4">
-                  <Building2 className="h-4 w-4 text-blue-400" />
-                  <span className="text-sm font-medium text-blue-300">Client Portal</span>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 mb-4 dark:bg-blue-500/20 dark:border-blue-400/30">
+                  <Building2 className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                  <span className="text-sm font-medium text-blue-700 dark:text-blue-300">Client Portal</span>
                 </div>
                 
-                <h2 className="text-2xl font-display font-bold text-white">
+                <h2 className="text-2xl font-display font-bold text-slate-900 dark:text-white">
                   {magicLinkSent ? 'Check your email' : 'Welcome, Partner'}
                 </h2>
-                <p className="text-white/60 mt-2">
+                <p className="text-slate-500 dark:text-white/60 mt-2">
                   {magicLinkSent 
                     ? 'We sent you a magic link to sign in'
                     : 'Sign in to view your projects and request work'}
@@ -189,14 +189,14 @@ export default function ClientLogin() {
                       <CheckCircle className="h-10 w-10 text-green-400" />
                     </motion.div>
                     
-                    <p className="text-white/80 mb-6">
+                    <p className="text-slate-600 dark:text-white/80 mb-6">
                       We sent a login link to<br />
-                      <span className="font-semibold text-white">{email}</span>
+                      <span className="font-semibold text-slate-900 dark:text-white">{email}</span>
                     </p>
                     
                     <Button
                       variant="ghost"
-                      className="text-white/60 hover:text-white"
+                      className="text-slate-500 hover:text-slate-900 dark:text-white/60 dark:hover:text-white"
                       onClick={() => {
                         setMagicLinkSent(false)
                         setEmail('')
@@ -216,9 +216,9 @@ export default function ClientLogin() {
                     exit={{ opacity: 0 }}
                   >
                     <div>
-                      <Label htmlFor="email" className="text-white/80">Email Address</Label>
+                      <Label htmlFor="email" className="text-slate-700 dark:text-white/80">Email Address</Label>
                       <div className="relative mt-1.5">
-                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
+                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-white/40" />
                         <Input
                           id="email"
                           type="email"
@@ -226,10 +226,10 @@ export default function ClientLogin() {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           required
-                          className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-blue-400 focus:ring-blue-400/30"
+                          className="pl-10 dark:bg-white/10 dark:border-white/20 dark:text-white dark:placeholder:text-white/40 focus:border-blue-400 focus:ring-blue-400/30"
                         />
                       </div>
-                      <p className="text-xs text-white/40 mt-2">
+                      <p className="text-xs text-slate-600 dark:text-white/60 mt-2">
                         We'll send you a secure link to sign in - no password needed
                       </p>
                     </div>
@@ -264,9 +264,9 @@ export default function ClientLogin() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4 }}
-                  className="mt-8 pt-6 border-t border-white/10"
+                  className="mt-8 pt-6 border-t border-slate-200 dark:border-white/10"
                 >
-                  <p className="text-sm text-white/50 mb-4 text-center">In the Client Portal you can:</p>
+                  <p className="text-sm text-slate-500 dark:text-white/50 mb-4 text-center">In the Client Portal you can:</p>
                   <div className="grid grid-cols-2 gap-3">
                     {[
                       { icon: '📋', text: 'View projects' },
@@ -279,10 +279,10 @@ export default function ClientLogin() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.5 + i * 0.1 }}
-                        className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 border border-white/10"
+                        className="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 dark:bg-white/5 dark:border-white/10"
                       >
                         <span>{item.icon}</span>
-                        <span className="text-sm text-white/70">{item.text}</span>
+                        <span className="text-sm text-slate-700 dark:text-white/70">{item.text}</span>
                       </motion.div>
                     ))}
                   </div>
@@ -293,7 +293,7 @@ export default function ClientLogin() {
 
           {/* Bottom text */}
           <motion.p 
-            className="text-center text-white/40 text-xs mt-6"
+            className="text-center text-slate-600 dark:text-white/60 text-xs mt-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}

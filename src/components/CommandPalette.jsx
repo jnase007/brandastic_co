@@ -37,6 +37,7 @@ import {
   FileText,
 } from 'lucide-react'
 import { cn } from '../lib/utils'
+import { toggleTheme } from '../lib/theme'
 import { supabase } from '../lib/supabase'
 import { Badge } from './ui/badge'
 
@@ -390,7 +391,7 @@ export default function CommandPalette({ open, onOpenChange, onAction }) {
         navigate(cmd.path)
         break
       case 'theme':
-        document.documentElement.classList.toggle('dark')
+        toggleTheme()
         break
       case 'custom':
         // For "continue working" items, pass the client/ticket context
