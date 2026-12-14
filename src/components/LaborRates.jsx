@@ -287,25 +287,25 @@ export default function LaborRates({ rows, fallback, overhead, fallbackOverhead,
           onClick={() => setTypeFilter(typeFilter === 'employee' ? 'all' : 'employee')}
           className={cn(
             'rounded-2xl border p-4 text-left shadow-sm',
-            typeFilter === 'employee' ? 'border-blue-400 bg-blue-50' : 'border-blue-100 bg-blue-50/60'
+            typeFilter === 'employee' ? 'border-blue-400 bg-blue-50 dark:border-blue-500 dark:bg-blue-950/70' : 'border-blue-100 bg-blue-50/60 dark:border-blue-800 dark:bg-blue-950/50'
           )}
         >
-          <p className="text-xs font-semibold uppercase tracking-wide text-blue-600">Employees</p>
-          <p className="mt-1 text-xl font-semibold tabular-nums text-blue-950">{money(costs.employeeTrue)} / mo</p>
-          <p className="text-sm tabular-nums text-blue-700">{money(costs.employeeTrue * 12)} / yr true cost</p>
-          <p className="mt-1 text-xs text-blue-600">Wages {money(costs.employeeTotal)}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-blue-600 dark:text-blue-200">Employees</p>
+          <p className="mt-1 text-xl font-semibold tabular-nums text-blue-950 dark:text-blue-50">{money(costs.employeeTrue)} / mo</p>
+          <p className="text-sm tabular-nums text-blue-700 dark:text-blue-100">{money(costs.employeeTrue * 12)} / yr true cost</p>
+          <p className="mt-1 text-xs text-blue-600 dark:text-blue-200">Wages {money(costs.employeeTotal)}</p>
         </button>
         <button
           type="button"
           onClick={() => setTypeFilter(typeFilter === 'contractor' ? 'all' : 'contractor')}
           className={cn(
             'rounded-2xl border p-4 text-left shadow-sm',
-            typeFilter === 'contractor' ? 'border-amber-400 bg-amber-50' : 'border-amber-100 bg-amber-50/60'
+            typeFilter === 'contractor' ? 'border-amber-400 bg-amber-50 dark:border-amber-500 dark:bg-amber-950/70' : 'border-amber-100 bg-amber-50/60 dark:border-amber-800 dark:bg-amber-950/50'
           )}
         >
-          <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">Contractors</p>
-          <p className="mt-1 text-xl font-semibold tabular-nums text-amber-950">{money(costs.contractorTotal)} / mo</p>
-          <p className="text-sm tabular-nums text-amber-800">{money(costs.contractorTotal * 12)} / yr</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-200">Contractors</p>
+          <p className="mt-1 text-xl font-semibold tabular-nums text-amber-950 dark:text-amber-50">{money(costs.contractorTotal)} / mo</p>
+          <p className="text-sm tabular-nums text-amber-800 dark:text-amber-100">{money(costs.contractorTotal * 12)} / yr</p>
         </button>
       </div>
 

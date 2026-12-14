@@ -356,10 +356,10 @@ export default function Leads({ embedded = false }) {
         <>
           <div className="mb-4 grid gap-2 sm:grid-cols-4">
             {[
-              { label: 'Leads', value: counts.all, className: 'bg-[#cfe8f8]' },
-              { label: 'With Jira / pipeline', value: counts.jira, className: 'bg-[#b6d7a8]' },
-              { label: 'Proposals', value: counts.proposal, className: 'bg-[#fee6b8]' },
-              { label: 'Closed', value: counts.closed, className: 'bg-[#bbf7d0]' },
+              { label: 'Leads', value: counts.all, className: 'bg-[#cfe8f8] dark:bg-sky-950/80 dark:text-sky-50' },
+              { label: 'With Jira / pipeline', value: counts.jira, className: 'bg-[#b6d7a8] dark:bg-green-950/80 dark:text-green-50' },
+              { label: 'Proposals', value: counts.proposal, className: 'bg-[#fee6b8] dark:bg-amber-950/80 dark:text-amber-50' },
+              { label: 'Closed', value: counts.closed, className: 'bg-[#bbf7d0] dark:bg-emerald-950/80 dark:text-emerald-50' },
             ].map((card) => (
               <div key={card.label} className={`rounded-xl px-4 py-3 ${card.className}`}>
                 <div className="text-xs font-medium uppercase tracking-wide opacity-70">{card.label}</div>
@@ -441,13 +441,13 @@ export default function Leads({ embedded = false }) {
               const cell = 'border border-slate-300 px-2 py-1.5 align-middle'
               return (
                 <tr key={row.id} className="cursor-pointer" onClick={() => { if (!setupNeeded) openEdit(row) }}>
-                  <td className={`${cell} bg-white`} onClick={(event) => event.stopPropagation()}>
+                  <td className={`${cell} bg-white dark:bg-slate-900`} onClick={(event) => event.stopPropagation()}>
                     <input type="checkbox" checked={selected.has(row.id)} onChange={(event) => toggleSelected(row.id, event.target.checked)} />
                   </td>
-                  <td className={`${cell} whitespace-nowrap bg-slate-50`}>
-                    <input className="h-8 w-[132px] rounded border-0 bg-transparent px-1 text-sm" type="date" defaultValue={row.first_contact_date || ''} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { first_contact_date: event.target.value || null, month: monthLabel(event.target.value) })} />
+                  <td className={`${cell} whitespace-nowrap bg-slate-50 dark:bg-slate-900`}>
+                    <input className="h-8 w-[132px] rounded border-0 bg-transparent px-1 text-sm dark:text-slate-100" type="date" defaultValue={row.first_contact_date || ''} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { first_contact_date: event.target.value || null, month: monthLabel(event.target.value) })} />
                   </td>
-                  <td className={`${cell} bg-sky-50`}>
+                  <td className={`${cell} bg-sky-50 dark:bg-sky-950/45`}>
                     <CellSelect
                       className={`h-8 max-w-[170px] rounded-full px-2 text-xs font-semibold ${chipClass(CHANNEL_COLORS, row.source)}`}
                       value={row.source}
@@ -455,21 +455,21 @@ export default function Leads({ embedded = false }) {
                       onSave={(value) => patchRow(row.id, { source: value })}
                     />
                   </td>
-                  <td className={`${cell} whitespace-nowrap bg-indigo-50`}>
+                  <td className={`${cell} whitespace-nowrap bg-indigo-50 dark:bg-indigo-950/45`}>
                     <div className="flex items-center gap-1">
-                      <input className="h-8 w-24 rounded border bg-white px-1.5 text-sm" defaultValue={row.jira_key || ''} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { jira_key: event.target.value.trim() })} />
+                      <input className="h-8 w-24 rounded border bg-white px-1.5 text-sm dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100" defaultValue={row.jira_key || ''} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { jira_key: event.target.value.trim() })} />
                       {link ? <a className="text-[#1644ED]" href={link} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()}><ExternalLink className="h-3.5 w-3.5" /></a> : null}
                     </div>
                   </td>
-                  <td className={`${cell} bg-emerald-50`}><input className="h-8 w-full min-w-[110px] rounded border-0 bg-transparent px-1 font-medium" defaultValue={row.name || ''} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { name: event.target.value.trim() })} /></td>
-                  <td className={`${cell} bg-teal-50`}><input className="h-8 w-full min-w-[120px] rounded border-0 bg-transparent px-1" defaultValue={row.company || ''} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { company: event.target.value.trim() })} /></td>
-                  <td className={`${cell} bg-cyan-50`}><input className="h-8 w-full min-w-[110px] rounded border-0 bg-transparent px-1" defaultValue={row.telephone || ''} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { telephone: event.target.value.trim() })} /></td>
-                  <td className={`${cell} bg-blue-50`}><input className="h-8 w-full min-w-[150px] rounded border-0 bg-transparent px-1" defaultValue={row.email || ''} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { email: event.target.value.trim() })} /></td>
-                  <td className={`${cell} bg-violet-50`}>
+                  <td className={`${cell} bg-emerald-50 dark:bg-emerald-950/40`}><input className="h-8 w-full min-w-[110px] rounded border-0 bg-transparent px-1 font-medium dark:text-emerald-50" defaultValue={row.name || ''} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { name: event.target.value.trim() })} /></td>
+                  <td className={`${cell} bg-teal-50 dark:bg-teal-950/40`}><input className="h-8 w-full min-w-[120px] rounded border-0 bg-transparent px-1 dark:text-teal-50" defaultValue={row.company || ''} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { company: event.target.value.trim() })} /></td>
+                  <td className={`${cell} bg-cyan-50 dark:bg-cyan-950/40`}><input className="h-8 w-full min-w-[110px] rounded border-0 bg-transparent px-1 dark:text-cyan-50" defaultValue={row.telephone || ''} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { telephone: event.target.value.trim() })} /></td>
+                  <td className={`${cell} bg-blue-50 dark:bg-blue-950/40`}><input className="h-8 w-full min-w-[150px] rounded border-0 bg-transparent px-1 dark:text-blue-50" defaultValue={row.email || ''} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { email: event.target.value.trim() })} /></td>
+                  <td className={`${cell} bg-violet-50 dark:bg-violet-950/40`}>
                     <button type="button" className="max-w-[180px] truncate text-left text-muted-foreground hover:text-foreground" onClick={() => openEdit(row)}>{row.notes || 'Notes…'}</button>
                   </td>
-                  <td className={`${cell} bg-amber-50`}><input className="h-8 w-16 rounded border-0 bg-transparent px-1" defaultValue={row.month || ''} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { month: event.target.value.trim() })} /></td>
-                  <td className={`${cell} bg-orange-50`}>
+                  <td className={`${cell} bg-amber-50 dark:bg-amber-950/40`}><input className="h-8 w-16 rounded border-0 bg-transparent px-1 dark:text-amber-50" defaultValue={row.month || ''} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { month: event.target.value.trim() })} /></td>
+                  <td className={`${cell} bg-orange-50 dark:bg-orange-950/40`}>
                     <CellSelect
                       className={`h-8 max-w-[190px] rounded-full px-2 text-xs font-semibold ${chipClass(QUALITY_COLORS, row.quality)}`}
                       value={row.quality}
@@ -478,15 +478,15 @@ export default function Leads({ embedded = false }) {
                       onSave={(value) => patchRow(row.id, { quality: value })}
                     />
                   </td>
-                  <td className={`${cell} whitespace-nowrap bg-lime-50`}>
-                    <input className="h-8 w-24 rounded border-0 bg-transparent px-1" defaultValue={commaMoney(row.close_amount)} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { close_amount: parseMoney(event.target.value) })} />
+                  <td className={`${cell} whitespace-nowrap bg-lime-50 dark:bg-lime-950/40`}>
+                    <input className="h-8 w-24 rounded border-0 bg-transparent px-1 dark:text-lime-50" defaultValue={commaMoney(row.close_amount)} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { close_amount: parseMoney(event.target.value) })} />
                   </td>
-                  <td className={`${cell} bg-fuchsia-50`}><input className="h-8 w-full min-w-[110px] rounded border-0 bg-transparent px-1" defaultValue={row.referred_by || ''} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { referred_by: event.target.value.trim() })} /></td>
-                  <td className={`${cell} bg-rose-50`}>
-                    <CellSelect className="h-8 rounded bg-transparent text-sm" value={row.deal_type} options={DEAL_TYPES} allowBlank onSave={(value) => patchRow(row.id, { deal_type: value || null })} />
+                  <td className={`${cell} bg-fuchsia-50 dark:bg-fuchsia-950/40`}><input className="h-8 w-full min-w-[110px] rounded border-0 bg-transparent px-1 dark:text-fuchsia-50" defaultValue={row.referred_by || ''} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { referred_by: event.target.value.trim() })} /></td>
+                  <td className={`${cell} bg-rose-50 dark:bg-rose-950/40`}>
+                    <CellSelect className="h-8 rounded bg-transparent text-sm dark:text-rose-50" value={row.deal_type} options={DEAL_TYPES} allowBlank onSave={(value) => patchRow(row.id, { deal_type: value || null })} />
                   </td>
-                  <td className={`${cell} whitespace-nowrap bg-green-50`}>
-                    <input className="h-8 w-24 rounded border-0 bg-transparent px-1" defaultValue={commaMoney(row.value_2026)} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { value_2026: parseMoney(event.target.value) })} />
+                  <td className={`${cell} whitespace-nowrap bg-green-50 dark:bg-green-950/40`}>
+                    <input className="h-8 w-24 rounded border-0 bg-transparent px-1 dark:text-green-50" defaultValue={commaMoney(row.value_2026)} disabled={setupNeeded} onBlur={(event) => patchRow(row.id, { value_2026: parseMoney(event.target.value) })} />
                   </td>
                   <td className={`${cell} bg-white text-center`} onClick={(event) => event.stopPropagation()}>
                     <button
