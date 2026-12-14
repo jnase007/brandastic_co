@@ -3,29 +3,40 @@ import { useParams, useSearchParams } from 'react-router-dom'
 import '../profitability.css'
 import { TeamDashboard } from '../components/TeamDashboard'
 import { useAuth } from '../contexts/AuthContext'
-import { teamRange } from '../lib/team'
 import { cachedTeam, fetchTeam } from '../lib/profitabilityCache'
 import { applyProfitInputs, useLaborRateRows } from '../lib/laborRates'
+import { resolveTeamQuery } from '../lib/teamMonths.js'
+
+function todayInLosAngeles() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date())
+}
 
 export default function ProfitabilityTeam() {
   const { member } = useParams()
   const [searchParams] = useSearchParams()
   const { isAdmin } = useAuth()
-  const hoursFrom = searchParams.get('hoursFrom') || ''
-  const [data, setData] = useState(() => cachedTeam(hoursFrom))
+  const [data, setData] = useState(null)
   const [error, setError] = useState('')
   const [warning, setWarning] = useState('')
   const { rows, overhead } = useLaborRateRows()
-  const range = teamRange(searchParams.get('range') || undefined)
   const client = searchParams.get('client') || undefined
+  const asOf = data?.bounds?.asOf || todayInLosAngeles()
+  const fetchFrom = resolveTeamQuery(
+    {
+      range: searchParams.get('range') || 'month',
+      from: searchParams.get('from') || '',
+      to: searchParams.get('to') || '',
+    },
+    asOf
+  ).fetchFrom
 
   useEffect(() => {
     let cancelled = false
-    const cached = cachedTeam(hoursFrom)
+    const cached = cachedTeam(fetchFrom)
     setData(cached)
     setWarning('')
     setError('')
-    fetchTeam(hoursFrom)
+    fetchTeam(fetchFrom)
       .then((body) => {
         if (!cancelled) {
           setData(body)
@@ -42,7 +53,7 @@ export default function ProfitabilityTeam() {
     return () => {
       cancelled = true
     }
-  }, [hoursFrom])
+  }, [fetchFrom])
 
   if (!data && !error) {
     return (
@@ -72,7 +83,7 @@ export default function ProfitabilityTeam() {
       data={applyProfitInputs(data, rows, overhead)}
       view={member ? 'person' : 'overview'}
       member={member}
-      range={range}
+      range="month"
       client={client}
       showMoney={isAdmin}
     />

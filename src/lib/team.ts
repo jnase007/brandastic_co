@@ -24,7 +24,20 @@ export const TEAM_RANGES = [
 
 export type TeamRange = (typeof TEAM_RANGES)[number]["id"];
 
-const SEGMENT_COLORS = ["#5b21b6", "#6d28d9", "#7c3aed", "#2563eb", "#3b82f6", "#0f766e", "#0369a1", "#4c1d95"];
+const SEGMENT_COLORS = [
+  "#2563eb",
+  "#0f766e",
+  "#7c3aed",
+  "#ea580c",
+  "#e11d48",
+  "#65a30d",
+  "#0891b2",
+  "#d97706",
+  "#4f46e5",
+  "#db2777",
+  "#059669",
+  "#9333ea",
+];
 const MARKETING_COLOR = "#94a3b8";
 const ADMIN_COLOR = "#475569";
 const OTHER_CLIENT_COLOR = "#64748b";
@@ -50,6 +63,20 @@ export function clientColor(slug: string) {
   let hash = 0;
   for (const char of slug) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
   return SEGMENT_COLORS[hash % SEGMENT_COLORS.length];
+}
+
+/** Same starting color as clientColor, then the next free swatch so a chart can tell clients apart. */
+export function colorForSlug(slug: string, used: Set<string>) {
+  let hash = 0;
+  for (const char of slug) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  for (let step = 0; step < SEGMENT_COLORS.length; step += 1) {
+    const color = SEGMENT_COLORS[(hash + step) % SEGMENT_COLORS.length];
+    if (!used.has(color)) {
+      used.add(color);
+      return color;
+    }
+  }
+  return clientColor(slug);
 }
 
 export type ClientSlice = {
@@ -335,11 +362,12 @@ export function buildAllocation(
   rates: CostRate[],
   roster: string[],
   range: TeamRange,
-  bounds: DateBounds
+  bounds: DateBounds,
+  window?: { start: string; end: string; compareLabel: string }
 ): AllocationReport {
   const names = new Map(clients.map((client) => [client.slug, client.name]));
-  const currentWindow = periodWindow(range, bounds);
-  const previous = previousWindow(range, bounds);
+  const currentWindow = window ? { start: window.start, end: window.end } : periodWindow(range, bounds);
+  const previous = window ? previousSpan(currentWindow.start, currentWindow.end) : previousWindow(range, bounds);
   const currentEntries = entries.filter((entry) => entry.date >= currentWindow.start && entry.date <= currentWindow.end);
   const previousEntries = previous
     ? entries.filter((entry) => entry.date >= previous.start && entry.date <= previous.end)
@@ -360,6 +388,7 @@ export function buildAllocation(
 
   const currentByPerson = groupMinutes(currentEntries, rates);
   const previousByPerson = groupMinutes(previousEntries, rates);
+  const hasEarlier = entries.some((entry) => entry.date < currentWindow.start);
   const capacityMinutes = (weekly: number) => Math.round(weekly * (weekdays(currentWindow.start, currentWindow.end) / 5) * 60);
 
   const built: AllocationPerson[] = [];
@@ -383,7 +412,7 @@ export function buildAllocation(
       slug: memberSlug(person.name),
       kind,
       minutes,
-      previousMinutes: previous ? minutesIn(previousByPerson.get(key)) : null,
+      previousMinutes: previous && hasEarlier ? minutesIn(previousByPerson.get(key)) : null,
       capacityMinutes: cap,
       clientMinutes,
       internalMinutes,
@@ -423,8 +452,18 @@ export function buildAllocation(
     utilization: employeeCapacityMinutes > 0 ? (employeeMinutes / employeeCapacityMinutes) * 100 : null,
     clientPct: employeeMinutes > 0 ? (employeeClientMinutes / employeeMinutes) * 100 : null,
     internalPct: employeeMinutes > 0 ? (employeeInternalMinutes / employeeMinutes) * 100 : null,
-    compareLabel: range === "week" ? "last week" : range === "quarter" ? "last quarter" : "last month",
+    compareLabel: window?.compareLabel || (range === "week" ? "last week" : range === "quarter" ? "last quarter" : "last month"),
   };
+}
+
+function previousSpan(start: string, end: string) {
+  const [year, month, day] = start.split("-").map(Number);
+  const startDate = new Date(Date.UTC(year, month - 1, day));
+  const [endYear, endMonth, endDay] = end.split("-").map(Number);
+  const length = Math.round((Date.UTC(endYear, endMonth - 1, endDay) - startDate.getTime()) / 86400000) + 1;
+  const previousEnd = addDays(start, -1);
+  const previousStart = addDays(previousEnd, -(length - 1));
+  return { start: previousStart, end: previousEnd };
 }
 
 function periodWindow(range: TeamRange, bounds: DateBounds) {
@@ -476,12 +515,13 @@ function allocationSegments(slices: ClientSlice[], capacityMinutes: number, logg
   const work = slices.filter((slice) => slice.minutes > 0 && isClientWork(slice.slug, slice.name));
   const top = work.slice(0, 5);
   const rest = work.slice(5);
+  const usedColors = new Set<string>();
   const segments: HourSegment[] = top.map((slice) => ({
     key: slice.slug,
     name: slice.name,
     slug: slice.slug,
     minutes: slice.minutes,
-    color: clientColor(slice.slug),
+    color: colorForSlug(slice.slug, usedColors),
   }));
   const other = rest.reduce((sum, slice) => sum + slice.minutes, 0);
   if (other > 0) {
