@@ -14,10 +14,12 @@ import {
 import {
   RANGE_PRESETS,
   hoursNumber,
+  monthAxisLabel,
   monthChipLabel,
   monthlySeries,
   recentMonthKeys,
   resolveTeamQuery,
+  spanMonths,
   topClientLabel,
 } from "@/lib/teamMonths.js";
 import DateRangeCalendar from "@/components/DateRangeCalendar.jsx";
