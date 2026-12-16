@@ -664,6 +664,29 @@ export const educationRfps = [
     milestones: [],
     docs: [],
   },
+  {
+    id: 'jmu-rfp-133169-0',
+    title: 'KLM-1265 International Student Recruitment & Marketing Services',
+    agency: 'James Madison University',
+    shortName: 'JMU',
+    state: 'VA',
+    solicitationNumber: 'RFP 133169-0 (IV133169)',
+    dueDate: '2027-01-28',
+    dueTimeLocal: '2:00 PM EST',
+    dueTimePt: '11:00 AM PT',
+    dueAt: '2027-01-28T19:00:00.000Z',
+    url: 'https://mvendor.cgieva.com/Vendor/public/AllOpportunities?status=Open&agencyname=James%20Madison%20University',
+    scope: 'Comprehensive and integrated international student recruitment and marketing services.',
+    fit: 4,
+    status: 'New',
+    notes: 'Posted December 15, 2026. Category: Non-professional Services - Non-Technology. Public listings also show IV133169. Source is a Virginia eVA lead email. Submit through eVA. A public listing estimates $250,000 to $2,500,000; that is an unconfirmed listing estimate, not an official contract value.',
+    contact: {
+      name: 'Krista McDaniel',
+    },
+    registrations: ['eVA'],
+    milestones: [],
+    docs: [],
+  },
 ]
 
 export const expectedRfps = [
