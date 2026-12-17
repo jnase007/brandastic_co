@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ChevronDown, ClipboardList, DollarSign, ExternalLink, FileText, Folder, HelpCircle, PenLine, Phone, Presentation } from 'lucide-react'
+import { ClipboardList, DollarSign, ExternalLink, FileText, Folder, HelpCircle, PenLine, Phone, Presentation } from 'lucide-react'
 import { educationRfps, expectedRfps, sharedRfpDocs } from '../data/educationRfps'
 import { cn } from '../lib/utils'
 import {
@@ -12,7 +12,6 @@ import {
   formatWeekday,
   groupDocEntries,
   groupEventsByDate,
-  groupRfpDocs,
   localIso,
   matchesRfpFilters,
   monthMatrix,
@@ -215,74 +214,26 @@ function docMeta(label) {
   return DOC_META[label] || { icon: FileText, chip: 'bg-slate-100 text-slate-700', accent: 'border-l-slate-300' }
 }
 
-function DocLink({ doc, label }) {
-  const meta = docMeta(label)
+function DriveFolderLink({ rfp }) {
+  const folder = typeof rfp?.folder === 'string' ? rfp.folder.trim() : ''
+  if (!folder) {
+    return <span className="text-xs font-medium text-slate-400">No folder yet</span>
+  }
   return (
     <a
-      href={doc.url}
+      href={folder}
       target="_blank"
       rel="noopener noreferrer"
+      data-testid="rfp-folder"
       className={cn(
-        'flex min-w-0 items-start gap-1.5 rounded-lg border border-slate-200 border-l-2 bg-white px-2 py-1.5 text-left text-xs font-semibold leading-4 text-slate-800 hover:border-[#1644ED]/40 hover:bg-slate-50 hover:text-[#1644ED]',
-        meta.accent,
+        'inline-flex max-w-full items-center gap-1.5 rounded-lg border border-slate-200 border-l-2 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 hover:border-[#1644ED]/40 hover:bg-slate-50 hover:text-[#1644ED]',
+        'border-l-slate-500',
       )}
     >
-      <span className="min-w-0 flex-1 break-words">{doc.title}</span>
-      <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+      <Folder className="h-3.5 w-3.5 shrink-0 text-slate-500" aria-hidden="true" />
+      Drive Folder
+      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
     </a>
-  )
-}
-
-function DocGroup({ group }) {
-  const [open, setOpen] = useState(false)
-  const meta = docMeta(group.label)
-  if (group.collapsed) {
-    return (
-      <div className="flex min-w-0 flex-col gap-1.5">
-        <button
-          type="button"
-          aria-expanded={open}
-          onClick={() => setOpen((value) => !value)}
-          className={cn('inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold hover:opacity-90', meta.chip)}
-        >
-          {group.label} ({group.docs.length})
-          <ChevronDown className={cn('h-3.5 w-3.5 transition', open && 'rotate-180')} aria-hidden="true" />
-        </button>
-        {open ? (
-          <ul className="flex min-w-0 flex-col gap-1.5">
-            {group.docs.map((doc) => (
-              <li key={doc.url} className="min-w-0">
-                <DocLink doc={doc} label={group.label} />
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </div>
-    )
-  }
-  return (
-    <div className="min-w-0">
-      <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-slate-400">{group.label}</p>
-      <ul className="flex min-w-0 flex-col gap-1.5">
-        {group.docs.map((doc) => (
-          <li key={doc.url} className="min-w-0">
-            <DocLink doc={doc} label={group.label} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
-function RfpDocs({ rfp }) {
-  const groups = groupRfpDocs(rfp)
-  if (!groups.length) {
-    return <p className="text-xs font-medium text-slate-400">No docs yet</p>
-  }
-  return (
-    <div className="flex min-w-0 flex-col gap-2" data-testid="rfp-docs">
-      {groups.map((group) => <DocGroup key={group.label} group={group} />)}
-    </div>
   )
 }
 
@@ -379,8 +330,8 @@ function RfpCard({ rfp }) {
       </div>
       {rfp.notes ? <p className="mt-3 text-sm leading-5 text-slate-600">{rfp.notes}</p> : null}
       <div className="mt-3 border-t border-slate-100 pt-3">
-        <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-400">Docs</p>
-        <RfpDocs rfp={rfp} />
+        <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-400">Folder</p>
+        <DriveFolderLink rfp={rfp} />
       </div>
     </article>
   )
@@ -678,7 +629,7 @@ export default function Rfps() {
                 {open.map((rfp) => <RfpCard key={rfp.id} rfp={rfp} />)}
               </div>
               <div className="hidden min-w-0 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm md:block">
-                <table className="w-full min-w-[1780px] border-collapse text-left text-sm">
+                <table className="w-full min-w-[1520px] border-collapse text-left text-sm">
                   <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                     <tr>
                       {COLUMNS.map((column) => {
@@ -697,7 +648,7 @@ export default function Rfps() {
                           <th key="value" scope="col" className="min-w-[18rem] px-3 py-3 font-semibold">Est. Value</th>,
                         ]
                       })}
-                      <th scope="col" className="px-3 py-3 font-semibold">Docs</th>
+                      <th scope="col" className="px-3 py-3 font-semibold">Folder</th>
                       <th scope="col" className="px-3 py-3 font-semibold">Contact</th>
                       <th scope="col" className="px-3 py-3 font-semibold">Portal</th>
                       <th scope="col" className="px-3 py-3 font-semibold">Registrations</th>
@@ -719,7 +670,7 @@ export default function Rfps() {
                         <td className="px-3 py-3"><DaysBadge rfp={rfp} /></td>
                         <td className="px-3 py-3"><FitMeter fit={rfp.fit} /></td>
                         <td className="px-3 py-3"><StatusPill status={rfp.status} /></td>
-                        <td className="w-[20rem] min-w-[20rem] px-3 py-3"><RfpDocs rfp={rfp} /></td>
+                        <td className="whitespace-nowrap px-3 py-3"><DriveFolderLink rfp={rfp} /></td>
                         <td className="min-w-[16rem] px-3 py-3"><ContactLines contact={rfp.contact} /></td>
                         <td className="px-3 py-3"><PortalLink url={rfp.url} /></td>
                         <td className="min-w-[8rem] px-3 py-3"><RegistrationChips items={rfp.registrations} /></td>
@@ -782,7 +733,7 @@ export default function Rfps() {
                 </div>
                 <p className="mt-2 text-xs text-slate-500">{formatRfpDate(rfp.dueDate)} · {rfp.dueTimeLocal}{rfp.dueTimePt !== rfp.dueTimeLocal ? ` · ${rfp.dueTimePt}` : ''}</p>
                 <div className="mt-2"><PortalLink url={rfp.url} /></div>
-                <div className="mt-3"><RfpDocs rfp={rfp} /></div>
+                <div className="mt-3"><DriveFolderLink rfp={rfp} /></div>
               </article>
             )) : <p className="text-sm text-slate-500">Nothing is past due.</p>}
           </div>
