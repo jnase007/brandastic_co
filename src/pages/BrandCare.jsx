@@ -1,10 +1,22 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd'
 import { GripVertical, Trash2 } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
-import { BRAND_CARE_SEED } from '../lib/brandCareSeed'
+import { useAuth } from '../contexts/AuthContext'
+import { supabase } from '../lib/supabase'
+import {
+  applyPatch,
+  blankRosterRow,
+  brandCareApiForPage,
+  errorMessage,
+  forgetStaleRosterStorage,
+  insertRowAt,
+  moveRow,
+  rollbackPatch,
+  seedRosterRows,
+  sortOrderForNewClient,
+} from '../lib/brandCareRoster'
 
-const KEY = 'brandastic-brand-care-roster'
 const ROLES = [
   { key: 'marketingManager', label: 'Marketing Manager', head: 'bg-emerald-600', cell: 'bg-emerald-50' },
   { key: 'accountSpecialist', label: 'Account Specialist', head: 'bg-lime-600', cell: 'bg-lime-50' },
@@ -13,35 +25,6 @@ const ROLES = [
   { key: 'seo', label: 'SEO', head: 'bg-violet-600', cell: 'bg-violet-50' },
   { key: 'design', label: 'Design', head: 'bg-rose-500', cell: 'bg-rose-50' },
 ]
-
-function withIds(rows) {
-  return rows.map((row, index) => ({
-    id: row.id || `row-${index}-${row.client || 'new'}`,
-    client: row.client || '',
-    services: row.services || '',
-    hours: row.hours || '',
-    marketingManager: row.marketingManager || '',
-    accountSpecialist: row.accountSpecialist || '',
-    coordinator: row.coordinator || '',
-    paidMedia: row.paidMedia || '',
-    seo: row.seo || '',
-    design: row.design || '',
-    monday: row.monday || '',
-    jira: row.jira || '',
-  }))
-}
-
-function loadRows() {
-  try {
-    const raw = localStorage.getItem(KEY)
-    if (!raw) return withIds(BRAND_CARE_SEED)
-    const parsed = JSON.parse(raw)
-    if (!Array.isArray(parsed) || !parsed.length) return withIds(BRAND_CARE_SEED)
-    return withIds(parsed)
-  } catch {
-    return withIds(BRAND_CARE_SEED)
-  }
-}
 
 function Cell({ value, multiline, onSave, placeholder }) {
   const [on, setOn] = useState(false)
@@ -156,14 +139,76 @@ function PersonCell({ value, onSave }) {
   )
 }
 
-export default function BrandCare() {
-  const [rows, setRows] = useState(loadRows)
+export default function BrandCare({ preview = false }) {
+  const { user } = useAuth()
+  const userIdRef = useRef(user?.id ?? null)
+  userIdRef.current = user?.id ?? null
+  const aliveRef = useRef(true)
+  const [loadId, setLoadId] = useState(0)
+  const resolved = brandCareApiForPage({
+    preview,
+    client: supabase,
+    getUserId: () => userIdRef.current,
+  })
+  const mode = resolved.mode
+  const [loading, setLoading] = useState(() => mode !== 'seed')
+  const [loadError, setLoadError] = useState('')
+  const [rows, setRows] = useState(() => {
+    forgetStaleRosterStorage()
+    return mode === 'seed' ? seedRosterRows() : []
+  })
   const [q, setQ] = useState('')
   const [pendingRemove, setPendingRemove] = useState(null)
+  const [saveState, setSaveState] = useState({ status: 'idle', message: '' })
+  const rowsRef = useRef(rows)
+  const qRef = useRef(q)
+  const modeRef = useRef(mode)
+  const apiRef = useRef(resolved.api)
+  rowsRef.current = rows
+  qRef.current = q
+  modeRef.current = mode
+  apiRef.current = resolved.api
 
   useEffect(() => {
-    localStorage.setItem(KEY, JSON.stringify(rows))
-  }, [rows])
+    aliveRef.current = true
+    return () => {
+      aliveRef.current = false
+    }
+  }, [])
+
+  useEffect(() => {
+    forgetStaleRosterStorage()
+    let cancelled = false
+    const next = brandCareApiForPage({
+      preview,
+      client: supabase,
+      getUserId: () => userIdRef.current,
+    })
+    apiRef.current = next.api
+    if (next.mode === 'seed' || !next.api) {
+      setRows(seedRosterRows())
+      setLoading(false)
+      setLoadError('')
+      return undefined
+    }
+    setLoading(true)
+    setLoadError('')
+    next.api.load()
+      .then((data) => {
+        if (cancelled || !aliveRef.current) return
+        setRows(Array.isArray(data) ? data : [])
+        setLoading(false)
+      })
+      .catch((error) => {
+        if (cancelled || !aliveRef.current) return
+        setRows([])
+        setLoadError(errorMessage(error, 'Could not load Brand Care'))
+        setLoading(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [loadId, preview])
 
   const visible = useMemo(() => {
     const term = q.trim().toLowerCase()
@@ -171,42 +216,83 @@ export default function BrandCare() {
     return rows.filter((row) => Object.values(row).join(' ').toLowerCase().includes(term))
   }, [rows, q])
 
+  const statusLabel = mode === 'seed'
+    ? 'Offline preview'
+    : saveState.status === 'saving'
+      ? 'Saving…'
+      : saveState.status === 'saved'
+        ? 'Saved'
+        : saveState.status === 'error'
+          ? saveState.message
+          : ''
+
+  const persist = (work, { onError, onSuccess } = {}) => {
+    const api = apiRef.current
+    if (modeRef.current !== 'remote' || !api) return
+    setSaveState({ status: 'saving', message: '' })
+    work(api)
+      .then((result) => {
+        if (!aliveRef.current) return
+        onSuccess?.(result)
+        setSaveState({ status: 'saved', message: '' })
+      })
+      .catch((error) => {
+        if (!aliveRef.current) return
+        onError?.(error)
+        setSaveState({ status: 'error', message: errorMessage(error, 'Could not save Brand Care') })
+      })
+  }
+
   const update = (id, patch) => {
-    setRows((list) => list.map((row) => (row.id === id ? { ...row, ...patch } : row)))
+    const previous = rowsRef.current.find((row) => row.id === id)
+    setRows((list) => applyPatch(list, id, patch))
+    persist((api) => api.update(id, patch), {
+      onError: () => setRows((list) => rollbackPatch(list, id, patch, previous)),
+    })
   }
 
   const addClient = () => {
-    setRows((list) => [
-      {
-        id: `row-${Date.now()}`,
-        client: '',
-        services: '',
-        hours: '',
-        marketingManager: '',
-        accountSpecialist: '',
-        coordinator: '',
-        paidMedia: '',
-        seo: '',
-        design: '',
-        monday: '',
-        jira: '',
-      },
-      ...list,
-    ])
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    const sortOrder = sortOrderForNewClient(rowsRef.current)
+    const draft = blankRosterRow(sortOrder)
+    if (modeRef.current !== 'remote' || !apiRef.current) {
+      setRows((list) => [{ ...draft, id: `local-${Date.now()}` }, ...list])
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    setSaveState({ status: 'saving', message: '' })
+    apiRef.current.insert(draft)
+      .then((created) => {
+        if (!aliveRef.current) return
+        setRows((list) => [created, ...list])
+        setSaveState({ status: 'saved', message: '' })
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      })
+      .catch((error) => {
+        if (!aliveRef.current) return
+        setSaveState({ status: 'error', message: errorMessage(error, 'Could not add that client') })
+      })
   }
 
   const removeClient = (id) => {
-    setRows((list) => list.filter((row) => row.id !== id))
+    const previous = rowsRef.current
+    const index = previous.findIndex((row) => row.id === id)
+    const removed = previous[index]
     setPendingRemove(null)
+    if (!removed) return
+    setRows((list) => list.filter((row) => row.id !== id))
+    persist((api) => api.remove(id), {
+      onError: () => setRows((list) => insertRowAt(list, removed, index)),
+    })
   }
 
   const onDragEnd = (result) => {
-    if (!result.destination || q.trim()) return
-    const next = Array.from(rows)
-    const [moved] = next.splice(result.source.index, 1)
-    next.splice(result.destination.index, 0, moved)
+    if (!result.destination || result.destination.index === result.source.index || qRef.current.trim()) return
+    const previous = rowsRef.current
+    const next = moveRow(previous, result.source.index, result.destination.index)
     setRows(next)
+    persist((api) => api.reorder(next), {
+      onError: () => setRows(previous),
+    })
   }
 
   return (
@@ -215,7 +301,12 @@ export default function BrandCare() {
         title="Brand Care"
         description="Click any cell to edit. Add a client when you need a new row."
         actions={
-          <button type="button" onClick={addClient} className="rounded-lg bg-[#1644ED] px-4 py-2.5 text-sm font-semibold text-white">
+          <button
+            type="button"
+            onClick={addClient}
+            disabled={loading || Boolean(loadError)}
+            className="rounded-lg bg-[#1644ED] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+          >
             Add client
           </button>
         }
@@ -227,8 +318,42 @@ export default function BrandCare() {
           placeholder="Search clients…"
           className="h-10 w-full max-w-sm rounded-lg border px-3 text-sm"
         />
-        <p className="text-sm text-muted-foreground">{visible.length} clients</p>
+        {loading ? null : (
+          <p data-testid="brand-care-count" className="text-sm text-muted-foreground">{visible.length} clients</p>
+        )}
+        {statusLabel ? (
+          <p
+            data-testid="brand-care-status"
+            aria-live="polite"
+            className={`text-sm ${saveState.status === 'error' && mode !== 'seed' ? 'text-red-700' : 'text-slate-500'}`}
+          >
+            {statusLabel}
+          </p>
+        ) : null}
       </div>
+      {loading ? (
+        <div data-testid="brand-care-loading" className="mt-4 rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center text-sm text-slate-500">
+          Loading Brand Care…
+        </div>
+      ) : null}
+      {!loading && loadError ? (
+        <div
+          data-testid="brand-care-load-error"
+          role="alert"
+          className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+        >
+          <span>{loadError}</span>
+          <button
+            type="button"
+            data-testid="brand-care-retry"
+            onClick={() => setLoadId((value) => value + 1)}
+            className="rounded-lg border border-red-200 bg-white px-3 py-1.5 text-sm font-semibold text-red-700"
+          >
+            Retry
+          </button>
+        </div>
+      ) : null}
+      {!loading && !loadError ? (
       <div className="mt-4 max-h-[calc(100vh-220px)] overflow-auto rounded-2xl border border-slate-300 bg-white shadow-sm">
         <table className="w-full min-w-[1200px] border-separate border-spacing-0 text-sm">
           <thead className="brand-care-sticky-head sticky top-0 z-30 text-white">
@@ -251,7 +376,7 @@ export default function BrandCare() {
                   {visible.map((row, index) => (
                     <Draggable key={row.id} draggableId={String(row.id)} index={index} isDragDisabled={Boolean(q.trim())}>
                       {(drag) => (
-                        <tr ref={drag.innerRef} {...drag.draggableProps}>
+                        <tr ref={drag.innerRef} {...drag.draggableProps} data-testid="brand-care-row" data-client={row.client}>
                           <td className="brand-care-sticky-gutter sticky left-0 z-20 border border-slate-300 bg-white px-1 py-2 text-center">
                             <button type="button" {...drag.dragHandleProps} className="inline-flex cursor-grab rounded p-1 text-slate-400 hover:text-slate-700" title="Drag to reorder" aria-label="Drag to reorder">
                               <GripVertical className="h-4 w-4" />
@@ -296,6 +421,7 @@ export default function BrandCare() {
           </DragDropContext>
         </table>
       </div>
+      ) : null}
       {pendingRemove ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
           <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl">
