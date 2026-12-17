@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { educationRfps } from '../../src/data/educationRfps.js'
-import { daysLeftLabel, summarizeRfps } from '../../src/lib/rfps.js'
+import { daysLeftLabel, summarizeRfps, upcomingEvents } from '../../src/lib/rfps.js'
 
 test.describe('education RFPs', () => {
   test('tracker shows every open solicitation and the sales login gate', async ({ page }) => {
@@ -16,24 +16,60 @@ test.describe('education RFPs', () => {
     await expect(page.getByTestId('rfp-card').first()).toBeHidden()
     await expect(page.getByTestId('rfp-closed')).toContainText(String(summary.closed.length))
 
-    const longwood = page.locator('tr[data-rfp-id="longwood-lu214-27-008"]')
     const longwoodRecord = [...summary.open, ...summary.closed].find((rfp) => rfp.id === 'longwood-lu214-27-008')
-    await expect(longwood).toContainText('Crystal Havens')
+    const rioRecord = [...summary.open, ...summary.closed].find((rfp) => rfp.id === 'rio-hondo-2125')
+    if (longwoodRecord.past || rioRecord.past) {
+      await page.getByTestId('rfp-closed').locator('summary').click()
+    }
+    const longwood = longwoodRecord.past
+      ? page.locator('article[data-testid="rfp-closed-card"][data-rfp-id="longwood-lu214-27-008"]')
+      : page.locator('tr[data-rfp-id="longwood-lu214-27-008"]')
+    const rio = rioRecord.past
+      ? page.locator('article[data-testid="rfp-closed-card"][data-rfp-id="rio-hondo-2125"]')
+      : page.locator('tr[data-rfp-id="rio-hondo-2125"]')
     await expect(longwood).toContainText(daysLeftLabel(longwoodRecord.past ? -1 : longwoodRecord.daysLeft))
     await expect(longwood).toContainText('11:00 AM PT')
-    await expect(longwood.getByRole('link', { name: 'havenscl@longwood.edu' })).toHaveAttribute('href', 'mailto:havenscl@longwood.edu')
-    await expect(longwood.getByRole('link', { name: /434-395-2316/ })).toHaveAttribute('href', 'tel:4343952316')
+    await expect(longwood.getByTestId('rfp-value')).toContainText('Not stated ($36K–$108K/yr draft retainers)')
+    await expect(longwood.getByTestId('rfp-value')).toContainText('Brandastic draft')
+    if (!longwoodRecord.past) {
+      await expect(longwood).toContainText('Crystal Havens')
+      await expect(longwood.getByRole('link', { name: 'havenscl@longwood.edu' })).toHaveAttribute('href', 'mailto:havenscl@longwood.edu')
+      await expect(longwood.getByRole('link', { name: /434-395-2316/ })).toHaveAttribute('href', 'tel:4343952316')
+    }
+    await expect(rio.getByTestId('rfp-value')).toContainText('$450K total all-in (passed)')
+    await expect(rio.getByTestId('rfp-value')).toContainText('Official RFP')
+    await expect(rio.getByTestId('rfp-value')).toContainText('agency fee share not broken out')
 
     const tamusa = page.locator('tr[data-rfp-id="tamusa-rfp-27-4013"]')
     await expect(tamusa).toContainText('Cherise Toler')
     await expect(tamusa).toContainText('AggieBid')
     await expect(tamusa).toContainText('VSM/XLEagle')
     await expect(tamusa.getByRole('link', { name: 'ctoler@tamu.edu' })).toHaveAttribute('href', 'mailto:ctoler@tamu.edu')
+    const tamusaValue = tamusa.getByTestId('rfp-value')
+    await expect(tamusaValue).toContainText('Est. Value')
+    await expect(tamusaValue).toContainText('$530.4K fees / 3 yrs (Brandastic bid)')
+    await expect(tamusaValue).toContainText('Brandastic bid')
+    await expect(tamusaValue).toContainText('Paid media is pass-through at 0% markup.')
+
+    await expect(page.locator('tr[data-rfp-id="dsu-27001-marketing"]').getByTestId('rfp-value')).toContainText('Official Q&A')
+    await expect(page.locator('tr[data-rfp-id="dsu-27001-marketing"]').getByTestId('rfp-value')).toContainText('~$650K/yr all-in (3–5 yrs)')
+    await expect(page.locator('tr[data-rfp-id="umich-ross-rfp-0012471"]').getByTestId('rfp-value')).toContainText('Media only')
+    await expect(page.locator('tr[data-rfp-id="umich-ross-rfp-0012471"]').getByTestId('rfp-value')).toContainText('agency fees not stated')
+    await expect(page.locator('tr[data-rfp-id="katy-rfp-2606ab"]').getByTestId('rfp-value')).toContainText('Not disclosed')
+    await expect(page.locator('tr[data-rfp-id="arizona-rfx0000043"]').getByTestId('rfp-value')).toContainText('Unconfirmed est.')
+    await expect(page.locator('tr[data-rfp-id="dallas-isd-sw-250461"]').getByTestId('rfp-value')).toContainText('Prior pool cap')
 
     await expect(page.locator('tr[data-rfp-id="suny-albany-2140160"]')).toContainText('kurure-cruz@albany.edu')
     await expect(page.locator('tr[data-rfp-id="dsu-27001-marketing"]')).toContainText('Andrew.Sogn@dsu.edu')
     await expect(page.locator('tr[data-rfp-id="umich-ross-rfp-0012471"]')).toContainText('pricejff@umich.edu')
-    await expect(page.getByTestId('rfp-timeline')).toContainText('Pre-proposal')
+    const upcomingLabels = new Set(upcomingEvents(educationRfps, new Date()).map((event) => event.label))
+    await expect(page.getByTestId('rfp-timeline')).toContainText('Proposal due')
+    if (upcomingLabels.has('Pre-proposal')) {
+      await expect(page.getByTestId('rfp-timeline')).toContainText('Pre-proposal')
+    }
+    if (upcomingLabels.has('Questions due')) {
+      await expect(page.getByTestId('rfp-timeline')).toContainText('Questions due')
+    }
     await expect(page.getByTestId('rfp-calendar')).toContainText('December 2026')
 
     await page.getByTestId('rfp-filter-fit').selectOption('5')
@@ -64,7 +100,7 @@ test.describe('education RFPs', () => {
     await expect(proposal).toHaveAttribute('href', 'https://docs.google.com/document/d/1aZn6Q0FnpzDZB_W7XGfWyJKG93jpSa8YhDoUsC-NOAs/edit')
     await expect(proposal).toHaveAttribute('target', '_blank')
     await expect(longwood.getByRole('link', { name: 'Longwood folder' })).toHaveAttribute('href', 'https://drive.google.com/drive/folders/1a3HmUSiL1sx-GEdDEfCwF-EJryAvci0Z')
-    await expect(page.locator('tr[data-rfp-id="rio-hondo-2125"]')).toContainText('No docs yet')
+    await expect(rio).toContainText('No docs yet')
 
     const katy = page.locator('tr[data-rfp-id="katy-rfp-2606ab"]')
     const katyDocs = katy.getByTestId('rfp-docs')
@@ -93,6 +129,8 @@ test.describe('education RFPs', () => {
     await expect(page.getByTestId('rfp-card')).toHaveCount(summary.open.length)
     await expect(page.getByTestId('rfp-card').first()).toBeVisible()
     await expect(page.getByTestId('rfp-row').first()).toBeHidden()
+    await expect(page.locator('article[data-rfp-id="tamusa-rfp-27-4013"]').getByTestId('rfp-value')).toContainText('$530.4K fees / 3 yrs (Brandastic bid)')
+    await expect(page.locator('article[data-rfp-id="katy-rfp-2606ab"]').getByTestId('rfp-value')).toContainText('Budget not disclosed')
     await expect(page.locator('article[data-rfp-id="longwood-lu214-27-008"]').getByRole('link', { name: /Vol 1 Technical/ })).toBeVisible()
     await expect(page.locator('article[data-rfp-id="rio-hondo-2125"]')).toContainText('No docs yet')
     await expect(page.locator('article[data-rfp-id="katy-rfp-2606ab"]').getByRole('button', { name: 'Forms (11)' })).toBeVisible()

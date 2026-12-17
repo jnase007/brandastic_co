@@ -233,6 +233,104 @@ describe('education RFP tracker', () => {
     assert.equal(seen.includes('2027-02'), true)
   })
 
+  it('labels a sourced estimated value on every solicitation', () => {
+    const byId = Object.fromEntries(educationRfps.map((rfp) => [rfp.id, rfp]))
+    const expected = {
+      'dsu-27001-marketing': {
+        summary: '~$650K/yr all-in (3–5 yrs)',
+        detail: '~$650K/yr starting FY28 (~$1.95M initial 3 yrs / ~$3.25M w/ renewals); includes paid media, agency services, production & research (agency fee share not broken out)',
+        source: 'Official Q&A',
+      },
+      'tamusa-rfp-27-4013': {
+        summary: '$530.4K fees / 3 yrs (Brandastic bid)',
+        detail: 'RFP states no budget. Brandastic proposed $530,400 agency fees over 3 yrs ($164K Yr 1, $183.2K Yrs 2–3; $183.2K/renewal yr; $662,400 expanded tier). Paid media is pass-through at 0% markup.',
+        source: 'Brandastic bid',
+      },
+      'garrison-rfp-2026-111601': {
+        summary: '$40K–$61K Yr 1 (Brandastic draft)',
+        detail: 'District budget "not established" (1-yr renewable). Brandastic draft: $29.5K Foundation + $1,750/$3,500/$5,250/mo retainer ($40K / $50.5K / $61K Yr 1 w/ 6 retainer mos).',
+        source: 'Brandastic draft',
+      },
+      'uthsc-pharmacy-bid1000359': {
+        summary: '~$165K/yr all-in (~$495K / 3 yrs)',
+        detail: 'Anticipated ~$165K/yr (Jan 2027–Jan 2030, ~$495K total); agency fee share not broken out.',
+        source: 'RFP scope',
+      },
+      'longwood-lu214-27-008': {
+        summary: 'Not stated ($36K–$108K/yr draft retainers)',
+        detail: 'RFP states no budget (multi-award, no guaranteed volume, 1 yr + up to 7 renewals). Brandastic Vol 2 draft optional retainers $36K / $72K / $108K/yr.',
+        source: 'Brandastic draft',
+      },
+      'rio-hondo-2125': {
+        summary: '$450K total all-in (passed)',
+        detail: '$450K total all-in ($50K Mar–Jun 2027 + $200K/yr for FY27-28 & FY28-29); agency fee share not broken out.',
+        source: 'Official RFP',
+      },
+      'cpcc-88-270002-ph': {
+        summary: '$1.5M–$2M/yr media spend (fees TBD)',
+        detail: 'Media spend ~$1.5M–$2M/yr (up to $3M), 2 yrs + three 1-yr renewals. Media budget only; agency fees not stated.',
+        source: 'Media only',
+      },
+      'umich-ross-rfp-0012471': {
+        summary: '~$2.14M/yr net media (fees TBD)',
+        detail: '~$2.144M/yr representative net media spend (1 yr starting Jul 2027). Media spend only; agency fees not stated.',
+        source: 'Media only',
+      },
+      'nc-state-poole-63-kgs1208619': {
+        summary: '~$500K/yr media spend (fees TBD)',
+        detail: 'Est. $500K/yr media; 1-yr term extendable to 5 yrs. Media budget only; agency fees not stated.',
+        source: 'Media only',
+      },
+      'arizona-rfx0000043': {
+        summary: 'Est. $35M–$40M / 2 yrs (unconfirmed)',
+        detail: 'Third-party listing cites $35M–$40M over 2 yrs (conflicting $420K note); likely mostly media across university units.',
+        source: 'Unconfirmed est.',
+      },
+      'umd-bpm059967': {
+        summary: 'Est. $750K–$3.5M (unconfirmed)',
+        detail: 'Third-party estimate $750K–$3.5M (3 yrs + two 1-yr renewals); agency fee share unknown.',
+        source: 'Unconfirmed est.',
+      },
+      'suny-albany-2140160': {
+        summary: 'Est. $500K–$2M / 5 yrs (unconfirmed)',
+        detail: 'Third-party listing cites ~$550K/yr or $500K–$2M over 5 yrs; agency fee share unknown.',
+        source: 'Unconfirmed est.',
+      },
+      'usc-gs-rfp-270086-01': {
+        summary: 'Est. $500K–$1.5M (unconfirmed)',
+        detail: 'Third-party estimate $500K–$1.5M (Mar 2027–Jun 2028 + renewals); core scope is student-search fulfillment.',
+        source: 'Unconfirmed est.',
+      },
+      'dallas-isd-sw-250461': {
+        summary: 'Not stated (prior pool $14M / 5 yrs)',
+        detail: 'No new budget stated; prior multi-vendor pool was capped at $14M over 5 yrs shared across vendors.',
+        source: 'Prior pool cap',
+      },
+    }
+    const undisclosed = [
+      'katy-rfp-2606ab',
+      'poudre-27-62f-001',
+      'uic-ewm198',
+      'eastpointe-enrollment-growth',
+      'wku-10478',
+      'enmu-rfp-388',
+      'uw-madison-2027-uwmsn-01537',
+      'eos-website-rfq',
+    ]
+    for (const id of undisclosed) {
+      expected[id] = {
+        summary: 'Budget not disclosed',
+        detail: 'No budget stated in public RFP documents.',
+        source: 'Not disclosed',
+      }
+    }
+    assert.deepEqual(Object.keys(expected).sort(), educationRfps.map((rfp) => rfp.id).sort())
+    for (const [id, value] of Object.entries(expected)) {
+      assert.deepEqual(byId[id].value, value)
+      assert.equal(byId[id].notes === undefined, false)
+    }
+  })
+
   it('builds December 2026 as a Sunday-start month and ends an unknown clock time in Pacific', () => {
     const december = monthMatrix('2026-12')
     assert.equal(december[0], null)

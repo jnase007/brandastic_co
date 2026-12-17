@@ -156,6 +156,41 @@ function DaysBadge({ rfp }) {
   )
 }
 
+const VALUE_SOURCE = {
+  'Official Q&A': { chip: 'bg-emerald-100 text-emerald-800', panel: 'border-emerald-200 bg-emerald-50' },
+  'Official RFP': { chip: 'bg-emerald-100 text-emerald-800', panel: 'border-emerald-200 bg-emerald-50' },
+  'RFP scope': { chip: 'bg-emerald-100 text-emerald-800', panel: 'border-emerald-200 bg-emerald-50' },
+  'Brandastic bid': { chip: 'bg-orange-100 text-orange-800', panel: 'border-orange-200 bg-orange-50' },
+  'Brandastic draft': { chip: 'bg-orange-100 text-orange-800', panel: 'border-orange-200 bg-orange-50' },
+  'Media only': { chip: 'bg-amber-100 text-amber-900', panel: 'border-amber-200 bg-amber-50' },
+  'Unconfirmed est.': { chip: 'bg-violet-100 text-violet-800', panel: 'border-violet-200 bg-violet-50' },
+  'Prior pool cap': { chip: 'bg-sky-100 text-sky-800', panel: 'border-sky-200 bg-sky-50' },
+  'Not disclosed': { chip: 'bg-slate-200 text-slate-600', panel: 'border-slate-200 bg-slate-50' },
+}
+
+function valueMeta(source) {
+  return VALUE_SOURCE[source] || VALUE_SOURCE['Not disclosed']
+}
+
+function ValueBlock({ value }) {
+  if (!value?.summary) return null
+  const meta = valueMeta(value.source)
+  return (
+    <div className={cn('min-w-0 rounded-xl border px-3 py-2', meta.panel)} data-testid="rfp-value">
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Est. Value</p>
+        {value.source ? (
+          <span className={cn('inline-flex shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold', meta.chip)}>
+            {value.source}
+          </span>
+        ) : null}
+      </div>
+      <p className="mt-1 break-words text-sm font-semibold leading-snug text-slate-900 tabular-nums">{value.summary}</p>
+      {value.detail ? <p className="mt-1 break-words text-xs leading-5 text-slate-600">{value.detail}</p> : null}
+    </div>
+  )
+}
+
 function PortalLink({ url }) {
   if (!url) return <span className="text-slate-400">No link</span>
   return (
@@ -324,6 +359,9 @@ function RfpCard({ rfp }) {
         </div>
         <DaysBadge rfp={rfp} />
       </div>
+      <div className="mt-3">
+        <ValueBlock value={rfp.value} />
+      </div>
       <div className={cn('mt-3 rounded-xl px-3 py-2', style.soft)}>
         <DueBlock rfp={rfp} />
       </div>
@@ -453,6 +491,7 @@ export default function Rfps() {
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Education RFPs</h1>
           <p className="mt-1 max-w-2xl text-sm text-slate-500">
             Open higher-ed and school solicitations. Days left update from today. Times are shown in Pacific.
+            Est. Value on each card separates official budgets, Brandastic fees, pass-through media, and unconfirmed estimates.
           </p>
         </header>
 
@@ -639,12 +678,12 @@ export default function Rfps() {
                 {open.map((rfp) => <RfpCard key={rfp.id} rfp={rfp} />)}
               </div>
               <div className="hidden min-w-0 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm md:block">
-                <table className="w-full min-w-[1480px] border-collapse text-left text-sm">
+                <table className="w-full min-w-[1780px] border-collapse text-left text-sm">
                   <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                     <tr>
                       {COLUMNS.map((column) => {
                         const active = sortKey === column.key
-                        return (
+                        const header = (
                           <th key={column.key} scope="col" aria-sort={active ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'} className={cn('px-3 py-3 font-semibold', column.key === 'agency' && 'sticky left-0 z-10 bg-slate-50 shadow-[1px_0_0_0_rgb(226,232,240)]')}>
                             <button type="button" onClick={() => toggleSort(column.key)} className="inline-flex items-center gap-1">
                               {column.label}
@@ -652,6 +691,11 @@ export default function Rfps() {
                             </button>
                           </th>
                         )
+                        if (column.key !== 'agency') return header
+                        return [
+                          header,
+                          <th key="value" scope="col" className="min-w-[18rem] px-3 py-3 font-semibold">Est. Value</th>,
+                        ]
                       })}
                       <th scope="col" className="px-3 py-3 font-semibold">Docs</th>
                       <th scope="col" className="px-3 py-3 font-semibold">Contact</th>
@@ -664,6 +708,7 @@ export default function Rfps() {
                     {open.map((rfp) => (
                       <tr key={rfp.id} data-testid="rfp-row" data-rfp-id={rfp.id} className="border-t border-slate-100 align-top">
                         <td className="sticky left-0 z-10 bg-white px-3 py-3 font-semibold text-slate-900 shadow-[1px_0_0_0_rgb(241,245,249)]">{rfp.agency}</td>
+                        <td className="min-w-[18rem] max-w-sm px-3 py-3"><ValueBlock value={rfp.value} /></td>
                         <td className="max-w-xs px-3 py-3">
                           <span className="font-medium text-slate-900">{rfp.title}</span>
                           <span className="mt-1 line-clamp-3 text-xs leading-5 text-slate-500" title={rfp.scope}>{rfp.scope}</span>
@@ -724,13 +769,16 @@ export default function Rfps() {
           </summary>
           <div className="space-y-3 border-t border-slate-100 px-4 py-4">
             {closed.length ? closed.map((rfp) => (
-              <article key={rfp.id} data-testid="rfp-closed-card" className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <article key={rfp.id} data-testid="rfp-closed-card" data-rfp-id={rfp.id} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <h3 className="text-sm font-semibold text-slate-800">{rfp.agency}</h3>
                     <p className="text-sm text-slate-600">{rfp.title}</p>
                   </div>
                   <DaysBadge rfp={rfp} />
+                </div>
+                <div className="mt-3">
+                  <ValueBlock value={rfp.value} />
                 </div>
                 <p className="mt-2 text-xs text-slate-500">{formatRfpDate(rfp.dueDate)} · {rfp.dueTimeLocal}{rfp.dueTimePt !== rfp.dueTimeLocal ? ` · ${rfp.dueTimePt}` : ''}</p>
                 <div className="mt-2"><PortalLink url={rfp.url} /></div>
