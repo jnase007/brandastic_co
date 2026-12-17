@@ -1,0 +1,30 @@
+/* Thicker rule between Brand Care column groups.
+   Unlayered so the 2px left edge wins over Tailwind's 1px cell border.
+   The gutter is fixed at 40px so the sticky Client column sits flush against it. */
+.brand-care-table .brand-care-sticky-gutter {
+  left: 0;
+  width: 40px;
+  min-width: 40px;
+  max-width: 40px;
+}
+
+.brand-care-table .brand-care-sticky-client {
+  left: 40px;
+}
+
+.brand-care-table .brand-care-group-start {
+  border-left-width: 2px;
+  border-left-color: #cbd5e1;
+}
+
+.brand-care-table thead .brand-care-group-start {
+  border-left-color: #475569;
+}
+
+html.dark .brand-care-table tbody td.brand-care-group-start {
+  border-left-color: #475569;
+}
+
+html.dark .brand-care-table thead th.brand-care-group-start {
+  border-left-color: #94a3b8;
+}

@@ -59,6 +59,26 @@ function text(value) {
   return value == null ? '' : String(value)
 }
 
+const RENEWAL_SOON_DAYS = 60
+
+/** MTM and later dates stay neutral. Past dates and the next 60 days get a status tone. */
+export function renewalTone(value, now = new Date()) {
+  const raw = text(value).trim()
+  if (!raw || /^mtm$/i.test(raw)) return 'neutral'
+  const match = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
+  if (!match) return 'neutral'
+  const month = Number(match[1])
+  const day = Number(match[2])
+  const year = Number(match[3])
+  const date = new Date(year, month - 1, day)
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return 'neutral'
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  const diffDays = Math.round((date.getTime() - today.getTime()) / 86400000)
+  if (diffDays < 0) return 'past'
+  if (diffDays <= RENEWAL_SOON_DAYS) return 'soon'
+  return 'neutral'
+}
+
 export function rowFromDb(row) {
   return {
     id: row.id,
@@ -74,6 +94,9 @@ export function rowFromDb(row) {
     design: text(row.design),
     monday: text(row.monday),
     jira: text(row.jira),
+    allocated: text(row.allocated),
+    rate: text(row.rate),
+    renewal: text(row.renewal),
   }
 }
 
@@ -105,6 +128,9 @@ export function seedRosterRows() {
     design: text(row.design),
     monday: text(row.monday),
     jira: text(row.jira),
+    allocated: text(row.allocated),
+    rate: text(row.rate),
+    renewal: text(row.renewal),
   }))
 }
 
@@ -122,6 +148,9 @@ export function blankRosterRow(sortOrder) {
     design: '',
     monday: '',
     jira: '',
+    allocated: '',
+    rate: '',
+    renewal: '',
   }
 }
 
