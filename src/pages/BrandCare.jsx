@@ -26,6 +26,13 @@ const ROLES = [
   { key: 'design', label: 'Design', head: 'bg-rose-500', cell: 'bg-rose-50' },
 ]
 
+const CONTRACT_COLUMNS = [
+  { key: 'jira', label: 'Jira Project ID', placeholder: 'Jira project ID', head: 'bg-teal-600', cell: 'bg-teal-50', width: 'min-w-[150px]' },
+  { key: 'allocated', label: 'Allocated Hours', placeholder: 'Allocated hours', head: 'bg-cyan-700', cell: 'bg-cyan-50', width: 'min-w-[140px]' },
+  { key: 'rate', label: 'Billable Rate', placeholder: 'Billable rate', head: 'bg-green-700', cell: 'bg-green-50', width: 'min-w-[130px]' },
+  { key: 'renewal', label: 'Renewal Date', placeholder: 'M/D/YYYY or MTM', head: 'bg-yellow-800', cell: 'bg-yellow-50', width: 'min-w-[170px]' },
+]
+
 function Cell({ value, multiline, onSave, placeholder }) {
   const [on, setOn] = useState(false)
   const [draft, setDraft] = useState(value || '')
@@ -355,7 +362,7 @@ export default function BrandCare({ preview = false }) {
       ) : null}
       {!loading && !loadError ? (
       <div className="mt-4 max-h-[calc(100vh-220px)] overflow-auto rounded-2xl border border-slate-300 bg-white shadow-sm">
-        <table className="w-full min-w-[1200px] border-separate border-spacing-0 text-sm">
+        <table className="w-full min-w-[2200px] border-separate border-spacing-0 text-sm">
           <thead className="brand-care-sticky-head sticky top-0 z-30 text-white">
             <tr>
               <th className="brand-care-sticky-gutter sticky left-0 top-0 z-40 w-10 border border-slate-300 bg-slate-600 px-2 py-3" />
@@ -366,6 +373,9 @@ export default function BrandCare({ preview = false }) {
                 <th key={role.key} className={`sticky top-0 z-30 border border-slate-300 px-3 py-3 text-left font-medium ${role.head}`}>{role.label}</th>
               ))}
               <th className="sticky top-0 z-30 border border-slate-300 bg-fuchsia-600 px-3 py-3 text-left font-medium">Monday notes</th>
+              {CONTRACT_COLUMNS.map((column) => (
+                <th key={column.key} className={`sticky top-0 z-30 whitespace-nowrap border border-slate-300 px-3 py-3 text-left font-medium ${column.head}`}>{column.label}</th>
+              ))}
               <th className="sticky top-0 z-30 w-12 border border-slate-300 bg-slate-500 px-2 py-3" />
             </tr>
           </thead>
@@ -399,6 +409,15 @@ export default function BrandCare({ preview = false }) {
                           <td className="min-w-[220px] border border-slate-300 bg-fuchsia-50 px-2 py-2">
                             <Cell multiline value={row.monday} onSave={(value) => update(row.id, { monday: value })} placeholder="Monday notes" />
                           </td>
+                          {CONTRACT_COLUMNS.map((column) => (
+                            <td key={column.key} className={`${column.width} border border-slate-300 px-2 py-2 ${column.cell}`}>
+                              <Cell
+                                value={row[column.key]}
+                                onSave={(value) => update(row.id, { [column.key]: value })}
+                                placeholder={column.placeholder}
+                              />
+                            </td>
+                          ))}
                           <td className="border border-slate-300 bg-white px-2 py-2 text-center">
                             <button
                               type="button"

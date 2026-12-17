@@ -272,5 +272,42 @@ test.describe('brand care roster', () => {
     expect(hits).toEqual([])
     await page.getByPlaceholder('Search clients…').fill('Wearparts')
     await expect(page.getByTestId('brand-care-row')).toHaveCount(1)
+    await page.getByPlaceholder('Search clients…').fill('MTM')
+    await expect(page.getByTestId('brand-care-row')).toHaveCount(3)
+    await expect(page.getByText('Brandastic')).toBeVisible()
+    await expect(page.getByText('IPA 1031')).toBeVisible()
+    await expect(page.getByText('Mono B Clothing')).toBeVisible()
+  })
+
+  test('edits jira, allocated hours, billable rate, and a month-to-month renewal', async ({ page }) => {
+    await page.setViewportSize({ width: 2600, height: 900 })
+    await openRoster(page)
+    await expect(page.getByRole('columnheader', { name: 'Renewal Date' })).toBeVisible()
+    const headers = (await page.getByRole('columnheader').allTextContents()).map((text) => text.trim())
+    expect(headers.slice(-6)).toEqual([
+      'Monday notes',
+      'Jira Project ID',
+      'Allocated Hours',
+      'Billable Rate',
+      'Renewal Date',
+      '',
+    ])
+    const row = page.locator('[data-testid="brand-care-row"][data-client="CalOps"]')
+    const cells = row.getByRole('cell')
+    await expect(cells.nth(14).getByRole('button')).toHaveText('M/D/YYYY or MTM')
+    await editCell(cells.nth(11), '10446')
+    await editCell(cells.nth(12), '118')
+    await editCell(cells.nth(13), '$160')
+    await editCell(cells.nth(14), '4/1/2027')
+    await editCell(cells.nth(14), 'MTM')
+    await expect(row.getByRole('button', { name: 'MTM' })).toBeVisible()
+    const log = await page.evaluate(() => window.__BRAND_CARE_E2E_STATE__.log.filter((entry) => entry.op === 'update'))
+    expect(log.map((entry) => entry.patch)).toEqual([
+      { jira: '10446' },
+      { allocated: '118' },
+      { rate: '$160' },
+      { renewal: '4/1/2027' },
+      { renewal: 'MTM' },
+    ])
   })
 })

@@ -14,6 +14,9 @@ const UI_FIELDS = [
   ['design', 'design'],
   ['monday', 'monday'],
   ['jira', 'jira'],
+  ['allocated', 'allocated'],
+  ['rate', 'rate'],
+  ['renewal', 'renewal'],
 ]
 
 function hasViteEnv() {
@@ -74,6 +77,9 @@ export function rowFromDb(row) {
     design: text(row.design),
     monday: text(row.monday),
     jira: text(row.jira),
+    allocated: text(row.allocated),
+    rate: text(row.rate),
+    renewal: text(row.renewal),
   }
 }
 
@@ -105,6 +111,9 @@ export function seedRosterRows() {
     design: text(row.design),
     monday: text(row.monday),
     jira: text(row.jira),
+    allocated: text(row.allocated),
+    rate: text(row.rate),
+    renewal: text(row.renewal),
   }))
 }
 
@@ -122,6 +131,9 @@ export function blankRosterRow(sortOrder) {
     design: '',
     monday: '',
     jira: '',
+    allocated: '',
+    rate: '',
+    renewal: '',
   }
 }
 

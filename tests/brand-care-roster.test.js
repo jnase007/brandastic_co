@@ -33,6 +33,9 @@ function dbRow(overrides = {}) {
     design: 'Megan',
     monday: 'Kickoff',
     jira: '10445',
+    allocated: '120',
+    rate: '$150',
+    renewal: '6/10/2027',
     updated_by: null,
     created_at: '2026-01-01T00:00:00.000Z',
     updated_at: '2026-01-02T00:00:00.000Z',
@@ -103,13 +106,27 @@ describe('brand care roster mapping', () => {
       design: 'Megan',
       monday: 'Kickoff',
       jira: '10445',
+      allocated: '120',
+      rate: '$150',
+      renewal: '6/10/2027',
     })
   })
 
   it('maps an edited cell back to snake_case without dropping a negative sort order', () => {
-    assert.deepEqual(uiPatchToDb({ marketingManager: 'Maxwell', monday: 'New note' }), {
+    assert.deepEqual(uiPatchToDb({
+      marketingManager: 'Maxwell',
+      monday: 'New note',
+      jira: '10445',
+      allocated: '120',
+      rate: '$150',
+      renewal: 'MTM',
+    }), {
       marketing_manager: 'Maxwell',
       monday: 'New note',
+      jira: '10445',
+      allocated: '120',
+      rate: '$150',
+      renewal: 'MTM',
     })
     assert.deepEqual(uiPatchToDb(blankRosterRow(-1)), {
       sort_order: -1,
@@ -124,6 +141,9 @@ describe('brand care roster mapping', () => {
       design: '',
       monday: '',
       jira: '',
+      allocated: '',
+      rate: '',
+      renewal: '',
     })
   })
 
@@ -163,6 +183,12 @@ describe('brand care roster mapping', () => {
     assert.equal(rows[0].client, 'Adopt-A-Hwy')
     assert.equal(rows[0].sortOrder, 0)
     assert.equal(rows[0].id, 'seed-0')
+    assert.equal(rows[0].renewal, '4/1/2027')
+    assert.equal(rows[0].jira, '10388')
+    assert.equal(rows[0].allocated, '33')
+    assert.equal(rows[0].rate, '$175')
+    assert.equal(rows.find((row) => row.client === 'Brandastic').renewal, 'MTM')
+    assert.equal(rows.find((row) => row.client === 'Paragon Dental').jira, '13704')
     assert.equal(isSupabaseConfigured(), false)
     assert.equal(brandCareApiForPage().mode, 'seed')
     assert.equal(brandCareApiForPage().api, null)
@@ -219,6 +245,10 @@ describe('brand care supabase api', () => {
     assert.equal(op.payload.sort_order, -1)
     assert.equal(op.payload.updated_by, null)
     assert.equal(op.payload.client, '')
+    assert.equal(op.payload.jira, '')
+    assert.equal(op.payload.allocated, '')
+    assert.equal(op.payload.rate, '')
+    assert.equal(op.payload.renewal, '')
     assert.deepEqual(op.steps, [['select', '*'], ['single']])
     assert.equal(created.id, FRIAR_ID)
     assert.equal(created.sortOrder, -1)
