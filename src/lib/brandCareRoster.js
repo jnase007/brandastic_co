@@ -64,6 +64,84 @@ function text(value) {
 
 const RENEWAL_SOON_DAYS = 60
 
+/* Soft, dark-on-tint swatches. The hash below spreads names across this list
+   so a person keeps the same pill wherever they show up, including people
+   added after the roster was seeded. */
+export const ASSIGNEE_PILL_PALETTE = [
+  { tone: 'blue', className: 'border-blue-200 bg-blue-50 text-blue-900' },
+  { tone: 'emerald', className: 'border-emerald-200 bg-emerald-50 text-emerald-900' },
+  { tone: 'violet', className: 'border-violet-200 bg-violet-50 text-violet-900' },
+  { tone: 'amber', className: 'border-amber-200 bg-amber-50 text-amber-900' },
+  { tone: 'rose', className: 'border-rose-200 bg-rose-50 text-rose-900' },
+  { tone: 'cyan', className: 'border-cyan-200 bg-cyan-50 text-cyan-900' },
+  { tone: 'indigo', className: 'border-indigo-200 bg-indigo-50 text-indigo-900' },
+  { tone: 'teal', className: 'border-teal-200 bg-teal-50 text-teal-900' },
+  { tone: 'orange', className: 'border-orange-200 bg-orange-50 text-orange-900' },
+  { tone: 'fuchsia', className: 'border-fuchsia-200 bg-fuchsia-50 text-fuchsia-900' },
+  { tone: 'lime', className: 'border-lime-200 bg-lime-50 text-lime-900' },
+  { tone: 'sky', className: 'border-sky-200 bg-sky-50 text-sky-900' },
+]
+
+export const NEUTRAL_ASSIGNEE_PILL = {
+  tone: 'neutral',
+  className: 'border-slate-200 bg-slate-100 text-slate-700',
+}
+
+const NEUTRAL_ASSIGNEES = new Set([
+  'none',
+  'n/a',
+  'na',
+  'n.a.',
+  'n.a',
+  '-',
+  '—',
+  '–',
+  'tbd',
+  'unassigned',
+])
+
+function assigneeColorKey(value) {
+  return text(value)
+    .trim()
+    .replace(/[?？]+$/g, '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase()
+}
+
+export function isNeutralAssignee(value) {
+  const compact = text(value).trim().replace(/\s+/g, '').toLowerCase()
+  if (!compact) return true
+  return NEUTRAL_ASSIGNEES.has(compact)
+}
+
+function assigneePaletteIndex(key) {
+  let hash = 7
+  for (let i = 0; i < key.length; i += 1) {
+    hash = (Math.imul(hash, 13) + key.charCodeAt(i)) >>> 0
+  }
+  return hash % ASSIGNEE_PILL_PALETTE.length
+}
+
+export function assigneePill(value) {
+  if (isNeutralAssignee(value)) return NEUTRAL_ASSIGNEE_PILL
+  const key = assigneeColorKey(value)
+  if (!key || isNeutralAssignee(key)) return NEUTRAL_ASSIGNEE_PILL
+  return ASSIGNEE_PILL_PALETTE[assigneePaletteIndex(key)]
+}
+
+/** One pill per person. "Megan/Sara" becomes Megan and Sara so each keeps their color. "N/A" stays one neutral pill. */
+export function assigneePills(value) {
+  const raw = text(value).trim()
+  if (!raw) return []
+  if (isNeutralAssignee(raw)) {
+    return [{ label: raw, ...NEUTRAL_ASSIGNEE_PILL }]
+  }
+  const parts = raw.split(/\s*\/\s*/).map((part) => part.trim()).filter(Boolean)
+  const labels = parts.length ? parts : [raw]
+  return labels.map((label) => ({ label, ...assigneePill(label) }))
+}
+
 /** MTM and later dates stay neutral. Past dates and the next 60 days get a status tone. */
 export function renewalTone(value, now = new Date()) {
   const raw = text(value).trim()
