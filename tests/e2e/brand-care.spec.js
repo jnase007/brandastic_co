@@ -255,6 +255,45 @@ test.describe('brand care roster', () => {
     await expect(page.getByTestId('brand-care-row').first()).toHaveAttribute('data-client', 'CalOps')
   })
 
+  test('colors the same person once and keeps None neutral', async ({ page }) => {
+    await page.goto('/dev/brand-care?e2e=offline')
+    await expect(page.getByTestId('brand-care-count')).toHaveText('25 clients')
+
+    const tonesFor = (name) => page.locator(`[data-assignee="${name}"]`).evaluateAll((nodes) => (
+      nodes.map((node) => node.getAttribute('data-assignee-tone'))
+    ))
+
+    const aimee = await tonesFor('Aimee')
+    expect(aimee.length).toBeGreaterThan(1)
+    expect(new Set(aimee).size).toBe(1)
+    expect(aimee[0]).not.toBe('neutral')
+
+    const megan = await tonesFor('Megan')
+    const sara = await tonesFor('Sara')
+    expect(megan.length).toBeGreaterThan(1)
+    expect(new Set(megan).size).toBe(1)
+    expect(new Set(sara).size).toBe(1)
+    expect(megan[0]).not.toBe(sara[0])
+    expect(megan[0]).not.toBe(aimee[0])
+
+    const brandastic = page.locator('[data-testid="brand-care-row"][data-client="Brandastic"]')
+    await expect(brandastic.locator('[data-assignee="Megan"]')).toHaveAttribute('data-assignee-tone', megan[0])
+    await expect(brandastic.locator('[data-assignee="Sara"]')).toHaveAttribute('data-assignee-tone', sara[0])
+    await expect(brandastic.locator('[data-assignee="Megan"]')).toHaveClass(/bg-(blue|emerald|violet|amber|rose|cyan|indigo|teal|orange|fuchsia|lime|sky)-50/)
+
+    const blank = page.locator('[data-assignee="N/A"]')
+    await expect(blank).toHaveCount(1)
+    await expect(blank).toHaveAttribute('data-assignee-tone', 'neutral')
+    await expect(blank).toHaveClass(/bg-slate-100/)
+    await expect(page.locator('[data-assignee="N"]')).toHaveCount(0)
+    await expect(page.locator('[data-assignee="A"]')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: '+ Assign' }).first()).toBeAttached()
+
+    expect(await page.locator('[data-renewal-tone="past"]').count()).toBeGreaterThan(0)
+    expect(await page.locator('[data-renewal-tone="soon"]').count()).toBeGreaterThan(0)
+    expect(await page.locator('[data-renewal-tone="neutral"]').count()).toBeGreaterThan(0)
+  })
+
   test('falls back to the seed roster offline without crashing', async ({ page }) => {
     await page.addInitScript(() => {
       localStorage.setItem('brandastic-brand-care-roster', JSON.stringify([{ id: 'local', client: 'ZZZ Local Only' }]))

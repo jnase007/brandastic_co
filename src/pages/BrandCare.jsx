@@ -6,6 +6,7 @@ import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
 import {
   applyPatch,
+  assigneePills,
   blankRosterRow,
   brandCareApiForPage,
   errorMessage,
@@ -182,13 +183,25 @@ function PersonCell({ value, onSave }) {
   }
 
   const name = (value || '').trim()
+  const pills = assigneePills(name)
   return (
-    <button type="button" onClick={() => setOn(true)} className="w-full bg-transparent text-left" title="Click to edit">
-      {name ? (
-        <span className="inline-flex max-w-[150px] items-center rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">
-          {name}
+    <button
+      type="button"
+      onClick={() => setOn(true)}
+      className="flex w-full flex-wrap items-center gap-1 bg-transparent text-left"
+      title="Click to edit"
+      aria-label={name || undefined}
+    >
+      {pills.length ? pills.map((pill, index) => (
+        <span
+          key={`${pill.label}-${index}`}
+          data-assignee={pill.label}
+          data-assignee-tone={pill.tone}
+          className={`inline-flex max-w-[150px] items-center rounded-full border px-2.5 py-1 text-xs font-medium ${pill.className}`}
+        >
+          {pill.label}
         </span>
-      ) : (
+      )) : (
         <span className="inline-flex rounded-full border border-dashed border-slate-300 px-2.5 py-1 text-xs text-slate-400">+ Assign</span>
       )}
     </button>

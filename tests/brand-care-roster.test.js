@@ -2,12 +2,16 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import {
   applyPatch,
+  ASSIGNEE_PILL_PALETTE,
+  assigneePill,
+  assigneePills,
   blankRosterRow,
   brandCareApiForPage,
   createSupabaseRosterApi,
   insertRowAt,
   isSupabaseConfigured,
   moveRow,
+  NEUTRAL_ASSIGNEE_PILL,
   renewalTone,
   rollbackPatch,
   rowFromDb,
@@ -111,6 +115,58 @@ describe('brand care roster mapping', () => {
       rate: '$150',
       renewal: '6/10/2027',
     })
+  })
+
+  it('gives each person one soft pill color and leaves None neutral', () => {
+    const roster = ['Maxwell', 'Chloe', 'Megan', 'Samantha', 'CJ', 'Aimee', 'Stacy', 'Jonathan', 'Sara']
+    const tones = roster.map((name) => assigneePill(name).tone)
+    assert.equal(new Set(tones).size, roster.length)
+    for (const tone of tones) {
+      assert.ok(ASSIGNEE_PILL_PALETTE.some((swatch) => swatch.tone === tone))
+    }
+
+    const stacy = assigneePill('Stacy')
+    assert.equal(assigneePill(' stacy ').tone, stacy.tone)
+    assert.equal(assigneePill('STACY').className, stacy.className)
+    assert.match(stacy.className, /^border-[a-z]+-200 bg-[a-z]+-50 text-[a-z]+-900$/)
+
+    const added = assigneePill('Priya Nunez')
+    assert.equal(assigneePill('priya nunez').tone, added.tone)
+    assert.notEqual(added.tone, 'neutral')
+    assert.equal(assigneePill('Priya Nunez').className, added.className)
+
+    for (const blank of ['', 'None', ' none ', 'N/A', 'n/a', 'n / a', '—', 'TBD']) {
+      assert.equal(assigneePill(blank).tone, 'neutral')
+      assert.equal(assigneePill(blank).className, NEUTRAL_ASSIGNEE_PILL.className)
+    }
+
+    assert.deepEqual(assigneePills(''), [])
+    assert.deepEqual(assigneePills('N/A'), [{ label: 'N/A', ...NEUTRAL_ASSIGNEE_PILL }])
+    assert.deepEqual(assigneePills('Megan/Sara').map((pill) => pill.tone), [
+      assigneePill('Megan').tone,
+      assigneePill('Sara').tone,
+    ])
+    assert.deepEqual(assigneePills('Megan / Sara').map((pill) => pill.label), ['Megan', 'Sara'])
+    assert.equal(assigneePills('Maxwell?')[0].label, 'Maxwell?')
+    assert.equal(assigneePills('Maxwell?')[0].tone, assigneePill('Maxwell').tone)
+    assert.deepEqual(
+      assigneePills('Jonathan / Samantha').map((pill) => pill.tone),
+      assigneePills('Samantha / Jonathan').map((pill) => pill.tone).reverse(),
+    )
+
+    const seen = new Map()
+    for (const row of seedRosterRows()) {
+      for (const key of ['marketingManager', 'accountSpecialist', 'coordinator', 'paidMedia', 'seo', 'design']) {
+        for (const pill of assigneePills(row[key])) {
+          const previous = seen.get(pill.label.toLowerCase())
+          if (previous) assert.equal(pill.tone, previous)
+          else seen.set(pill.label.toLowerCase(), pill.tone)
+        }
+      }
+    }
+    assert.ok(seen.get('aimee'))
+    assert.ok(seen.get('chloe'))
+    assert.equal(seen.get('n/a'), 'neutral')
   })
 
   it('flags past-due renewals and dates inside 60 days, and leaves MTM alone', () => {
