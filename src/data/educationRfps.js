@@ -16,7 +16,8 @@
  * milestones are optional key dates (pre-proposal, questions, interviews).
  * contact is optional: { name, email, phone }.
  * docs is { title, url, type }[] for files in Drive, Docs, Canva, or a public portal.
- * Skip local-only files and null URLs. folder is an optional Drive folder URL.
+ * Skip local-only files and null URLs. The tracker does not render docs; it shows folder.
+ * folder is the single Drive folder URL for that RFP. Leave it off when there is no folder yet.
  * sharedRfpDocs lists folders used across proposals.
  */
 export const educationRfps = [
@@ -80,7 +81,7 @@ export const educationRfps = [
         type: 'response draft (creative appendix)',
       },
     ],
-    folder: 'https://drive.google.com/drive/folders/1a3HmUSiL1sx-GEdDEfCwF-EJryAvci0Z',
+    folder: 'https://drive.google.com/drive/folders/1IwEa6a7j8xAKIntO8uNpdDFuNr7eBRll',
   },
   {
     id: 'rio-hondo-2125',
@@ -243,6 +244,7 @@ export const educationRfps = [
       { id: 'questions', kind: 'questions', label: 'Questions due', date: '2026-11-09', timeLabel: 'Window closed', at: '2026-11-10T07:59:59.000Z' },
     ],
     docs: [],
+    folder: 'https://drive.google.com/drive/folders/1diE-_2jCMdcmX6JodZn6qy2guVcAxBGF',
   },
   {
     id: 'umd-bpm059967',
@@ -476,7 +478,7 @@ export const educationRfps = [
         type: 'forms',
       },
     ],
-    folder: 'https://drive.google.com/drive/folders/19uyQKgC7jTlJKlkghKRfv8izgb9jJ4UY',
+    folder: 'https://drive.google.com/drive/folders/1dJ1q4OILrr7weCGIMqWbYstHELMzB_mv',
   },
   {
     id: 'usc-gs-rfp-270086-01',
@@ -537,6 +539,7 @@ export const educationRfps = [
     registrations: [],
     milestones: [],
     docs: [],
+    folder: 'https://drive.google.com/drive/folders/1WBNIj9SoFIOYg4NWZ53exuhxRlOl9FxU',
   },
   {
     id: 'nc-state-poole-63-kgs1208619',

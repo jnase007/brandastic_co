@@ -141,13 +141,14 @@ describe('education RFP tracker', () => {
     assert.equal(byId['longwood-lu214-27-008'].docs.length, 6)
     assert.equal(byId['longwood-lu214-27-008'].docs[0].type, 'response draft')
     assert.equal(byId['longwood-lu214-27-008'].docs[0].url, 'https://docs.google.com/document/d/1aZn6Q0FnpzDZB_W7XGfWyJKG93jpSa8YhDoUsC-NOAs/edit')
-    assert.equal(byId['longwood-lu214-27-008'].folder, 'https://drive.google.com/drive/folders/1a3HmUSiL1sx-GEdDEfCwF-EJryAvci0Z')
+    assert.equal(byId['longwood-lu214-27-008'].folder, 'https://drive.google.com/drive/folders/1IwEa6a7j8xAKIntO8uNpdDFuNr7eBRll')
     assert.equal(byId['tamusa-rfp-27-4013'].docs.length, 2)
     assert.equal(byId['tamusa-rfp-27-4013'].docs[0].url, 'https://www.canva.com/design/DAHctCH-rRs/edit')
     assert.equal(byId['tamusa-rfp-27-4013'].folder, 'https://drive.google.com/drive/folders/1IY87SWZ1WxvxQt-QAm33AoDd-3JVUrKx')
     assert.equal(byId['katy-rfp-2606ab'].docs.length, 16)
     assert.equal(byId['katy-rfp-2606ab'].docs.filter((doc) => doc.type === 'forms').length, 11)
-    assert.equal(byId['katy-rfp-2606ab'].folder, 'https://drive.google.com/drive/folders/19uyQKgC7jTlJKlkghKRfv8izgb9jJ4UY')
+    assert.equal(byId['katy-rfp-2606ab'].folder, 'https://drive.google.com/drive/folders/1dJ1q4OILrr7weCGIMqWbYstHELMzB_mv')
+    assert.equal(byId['dsu-27001-marketing'].folder, 'https://drive.google.com/drive/folders/1diE-_2jCMdcmX6JodZn6qy2guVcAxBGF')
     assert.equal(
       byId['katy-rfp-2606ab'].docs.find((doc) => doc.title === 'Katy ISD response working folder').url,
       'https://drive.google.com/drive/folders/1dJ1q4OILrr7weCGIMqWbYstHELMzB_mv',
@@ -155,6 +156,7 @@ describe('education RFP tracker', () => {
     assert.equal(byId['rio-hondo-2125'].docs.length, 0)
     assert.equal(byId['rio-hondo-2125'].folder, undefined)
     assert.equal(byId['garrison-rfp-2026-111601'].docs.length, 0)
+    assert.equal(byId['garrison-rfp-2026-111601'].folder, 'https://drive.google.com/drive/folders/1WBNIj9SoFIOYg4NWZ53exuhxRlOl9FxU')
 
     const longwood = groupRfpDocs(byId['longwood-lu214-27-008'])
     assert.deepEqual(longwood.map((group) => group.label), ['RFP document', 'Response draft', 'Deck', 'Pricing', 'Forms', 'Folder'])
@@ -172,7 +174,8 @@ describe('education RFP tracker', () => {
     assert.equal(katy.find((group) => group.label === 'Forms').docs.length, 11)
     assert.equal(katy.find((group) => group.label === 'Forms').collapsed, true)
     assert.equal(katy.find((group) => group.label === 'Questions').docs.length, 1)
-    assert.equal(katy.find((group) => group.label === 'Folder').docs.length, 2)
+    assert.equal(katy.find((group) => group.label === 'Folder').docs.length, 1)
+    assert.equal(katy.find((group) => group.label === 'Folder').docs[0].title, 'Katy ISD response working folder')
 
     const dropped = groupRfpDocs({
       shortName: 'Sample',
