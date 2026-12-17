@@ -7,6 +7,10 @@
  * status, notes, registrations (string array).
  *
  * status is one of: New, Reviewing, In progress, Submitted, Won, Lost, Pass.
+ * value is { summary, detail, source }. summary is the card headline. detail is
+ * the labeled breakdown. source is the confidence tag: Official Q&A, Official RFP,
+ * RFP scope, Brandastic bid, Brandastic draft, Media only, Unconfirmed est.,
+ * Prior pool cap, or Not disclosed. Do not mix pass-through media with agency fees.
  * When the clock time is unknown, set dueTimeLocal and dueTimePt to the
  * confirmation note and set dueAt to 11:59:59 PM Pacific on dueDate.
  * milestones are optional key dates (pre-proposal, questions, interviews).
@@ -18,6 +22,11 @@
 export const educationRfps = [
   {
     id: 'longwood-lu214-27-008',
+    value: {
+      summary: 'Not stated ($36K–$108K/yr draft retainers)',
+      detail: 'RFP states no budget (multi-award, no guaranteed volume, 1 yr + up to 7 renewals). Brandastic Vol 2 draft optional retainers $36K / $72K / $108K/yr.',
+      source: 'Brandastic draft',
+    },
     title: 'Enrollment and University Marketing Services',
     agency: 'Longwood University',
     shortName: 'Longwood',
@@ -75,6 +84,11 @@ export const educationRfps = [
   },
   {
     id: 'rio-hondo-2125',
+    value: {
+      summary: '$450K total all-in (passed)',
+      detail: '$450K total all-in ($50K Mar–Jun 2027 + $200K/yr for FY27-28 & FY28-29); agency fee share not broken out.',
+      source: 'Official RFP',
+    },
     title: 'Digital Marketing and Advertising Services',
     agency: 'Rio Hondo Community College District',
     shortName: 'Rio Hondo',
@@ -103,6 +117,11 @@ export const educationRfps = [
   },
   {
     id: 'uthsc-pharmacy-bid1000359',
+    value: {
+      summary: '~$165K/yr all-in (~$495K / 3 yrs)',
+      detail: 'Anticipated ~$165K/yr (Jan 2027–Jan 2030, ~$495K total); agency fee share not broken out.',
+      source: 'RFP scope',
+    },
     title: 'CoP Enrollment Marketing Services (PharmD)',
     agency: 'University of Tennessee Health Science Center — College of Pharmacy',
     shortName: 'UT Pharmacy',
@@ -124,6 +143,11 @@ export const educationRfps = [
   },
   {
     id: 'tamusa-rfp-27-4013',
+    value: {
+      summary: '$530.4K fees / 3 yrs (Brandastic bid)',
+      detail: 'RFP states no budget. Brandastic proposed $530,400 agency fees over 3 yrs ($164K Yr 1, $183.2K Yrs 2–3; $183.2K/renewal yr; $662,400 expanded tier). Paid media is pass-through at 0% markup.',
+      source: 'Brandastic bid',
+    },
     title: 'Enrollment Management Marketing and Recruitment Services',
     agency: 'Texas A&M University–San Antonio',
     shortName: 'Texas A&M–San Antonio',
@@ -161,6 +185,11 @@ export const educationRfps = [
   },
   {
     id: 'suny-albany-2140160',
+    value: {
+      summary: 'Est. $500K–$2M / 5 yrs (unconfirmed)',
+      detail: 'Third-party listing cites ~$550K/yr or $500K–$2M over 5 yrs; agency fee share unknown.',
+      source: 'Unconfirmed est.',
+    },
     title: 'Enrollment Marketing Services',
     agency: 'SUNY — University at Albany (statewide)',
     shortName: 'SUNY Albany',
@@ -186,6 +215,11 @@ export const educationRfps = [
   },
   {
     id: 'dsu-27001-marketing',
+    value: {
+      summary: '~$650K/yr all-in (3–5 yrs)',
+      detail: '~$650K/yr starting FY28 (~$1.95M initial 3 yrs / ~$3.25M w/ renewals); includes paid media, agency services, production & research (agency fee share not broken out)',
+      source: 'Official Q&A',
+    },
     title: 'External Marketing Services',
     agency: 'Dakota State University',
     shortName: 'Dakota State',
@@ -212,6 +246,11 @@ export const educationRfps = [
   },
   {
     id: 'umd-bpm059967',
+    value: {
+      summary: 'Est. $750K–$3.5M (unconfirmed)',
+      detail: 'Third-party estimate $750K–$3.5M (3 yrs + two 1-yr renewals); agency fee share unknown.',
+      source: 'Unconfirmed est.',
+    },
     title: 'Marketing and Media Services (Office of Extended Studies)',
     agency: 'University of Maryland College Park',
     shortName: 'UMD',
@@ -236,6 +275,11 @@ export const educationRfps = [
   },
   {
     id: 'umich-ross-rfp-0012471',
+    value: {
+      summary: '~$2.14M/yr net media (fees TBD)',
+      detail: '~$2.144M/yr representative net media spend (1 yr starting Jul 2027). Media spend only; agency fees not stated.',
+      source: 'Media only',
+    },
     title: 'Paid Advertising and Marketing Services (Ross School of Business)',
     agency: 'University of Michigan',
     shortName: 'Michigan Ross',
@@ -261,6 +305,11 @@ export const educationRfps = [
   },
   {
     id: 'poudre-27-62f-001',
+    value: {
+      summary: 'Budget not disclosed',
+      detail: 'No budget stated in public RFP documents.',
+      source: 'Not disclosed',
+    },
     title: 'Advertising, Marketing, Media, and Creative Services',
     agency: 'Poudre School District R-1',
     shortName: 'Poudre',
@@ -288,6 +337,11 @@ export const educationRfps = [
   },
   {
     id: 'uic-ewm198',
+    value: {
+      summary: 'Budget not disclosed',
+      detail: 'No budget stated in public RFP documents.',
+      source: 'Not disclosed',
+    },
     title: 'Student Recruitment Marketing Strategy Assessment',
     agency: 'University of Illinois Chicago — College of Applied Health Sciences',
     shortName: 'UIC',
@@ -312,6 +366,11 @@ export const educationRfps = [
   },
   {
     id: 'katy-rfp-2606ab',
+    value: {
+      summary: 'Budget not disclosed',
+      detail: 'No budget stated in public RFP documents.',
+      source: 'Not disclosed',
+    },
     title: 'Consulting Services (includes advertising, marketing, and CRM)',
     agency: 'Katy Independent School District',
     shortName: 'Katy ISD',
@@ -421,6 +480,11 @@ export const educationRfps = [
   },
   {
     id: 'usc-gs-rfp-270086-01',
+    value: {
+      summary: 'Est. $500K–$1.5M (unconfirmed)',
+      detail: 'Third-party estimate $500K–$1.5M (Mar 2027–Jun 2028 + renewals); core scope is student-search fulfillment.',
+      source: 'Unconfirmed est.',
+    },
     title: 'Student Search Services for Undergraduate Admissions',
     agency: 'University of South Carolina',
     shortName: 'USC',
@@ -447,6 +511,11 @@ export const educationRfps = [
   },
   {
     id: 'garrison-rfp-2026-111601',
+    value: {
+      summary: '$40K–$61K Yr 1 (Brandastic draft)',
+      detail: 'District budget "not established" (1-yr renewable). Brandastic draft: $29.5K Foundation + $1,750/$3,500/$5,250/mo retainer ($40K / $50.5K / $61K Yr 1 w/ 6 retainer mos).',
+      source: 'Brandastic draft',
+    },
     title: 'Communications Services (marketing, PR, branding, storytelling, and creative design)',
     agency: 'Garrison Union Free School District',
     shortName: 'Garrison',
@@ -471,6 +540,11 @@ export const educationRfps = [
   },
   {
     id: 'nc-state-poole-63-kgs1208619',
+    value: {
+      summary: '~$500K/yr media spend (fees TBD)',
+      detail: 'Est. $500K/yr media; 1-yr term extendable to 5 yrs. Media budget only; agency fees not stated.',
+      source: 'Media only',
+    },
     title: 'Media & Marketing Services (Poole College of Management graduate enrollment marketing)',
     agency: 'North Carolina State University (Poole College of Management)',
     shortName: 'NC State',
@@ -492,6 +566,11 @@ export const educationRfps = [
   },
   {
     id: 'cpcc-88-270002-ph',
+    value: {
+      summary: '$1.5M–$2M/yr media spend (fees TBD)',
+      detail: 'Media spend ~$1.5M–$2M/yr (up to $3M), 2 yrs + three 1-yr renewals. Media budget only; agency fees not stated.',
+      source: 'Media only',
+    },
     title: 'Media Planning and Placement Services – Media Buying Services',
     agency: 'Central Piedmont Community College',
     shortName: 'Central Piedmont',
@@ -513,6 +592,11 @@ export const educationRfps = [
   },
   {
     id: 'arizona-rfx0000043',
+    value: {
+      summary: 'Est. $35M–$40M / 2 yrs (unconfirmed)',
+      detail: 'Third-party listing cites $35M–$40M over 2 yrs (conflicting $420K note); likely mostly media across university units.',
+      source: 'Unconfirmed est.',
+    },
     title: 'RFP – Media Agency of Record (MARCOM)',
     agency: 'University of Arizona',
     shortName: 'Arizona',
@@ -536,6 +620,11 @@ export const educationRfps = [
   },
   {
     id: 'dallas-isd-sw-250461',
+    value: {
+      summary: 'Not stated (prior pool $14M / 5 yrs)',
+      detail: 'No new budget stated; prior multi-vendor pool was capped at $14M over 5 yrs shared across vendors.',
+      source: 'Prior pool cap',
+    },
     title: 'Comprehensive Marketing Services & Products (districtwide, as-needed)',
     agency: 'Dallas Independent School District',
     shortName: 'Dallas ISD',
@@ -559,6 +648,11 @@ export const educationRfps = [
   },
   {
     id: 'eastpointe-enrollment-growth',
+    value: {
+      summary: 'Budget not disclosed',
+      detail: 'No budget stated in public RFP documents.',
+      source: 'Not disclosed',
+    },
     title: 'Professional Services – Student Enrollment Growth Initiative',
     agency: 'Eastpointe Community Schools',
     shortName: 'Eastpointe',
@@ -580,6 +674,11 @@ export const educationRfps = [
   },
   {
     id: 'wku-10478',
+    value: {
+      summary: 'Budget not disclosed',
+      detail: 'No budget stated in public RFP documents.',
+      source: 'Not disclosed',
+    },
     title: 'International Recruitment RFP',
     agency: 'Western Kentucky University',
     shortName: 'WKU',
@@ -603,6 +702,11 @@ export const educationRfps = [
   },
   {
     id: 'enmu-rfp-388',
+    value: {
+      summary: 'Budget not disclosed',
+      detail: 'No budget stated in public RFP documents.',
+      source: 'Not disclosed',
+    },
     title: 'SEM Digital Marketing Services',
     agency: 'Eastern New Mexico University',
     shortName: 'ENMU',
@@ -624,6 +728,11 @@ export const educationRfps = [
   },
   {
     id: 'uw-madison-2027-uwmsn-01537',
+    value: {
+      summary: 'Budget not disclosed',
+      detail: 'No budget stated in public RFP documents.',
+      source: 'Not disclosed',
+    },
     title: 'Public Relation Services for UW-Madison College of Computing & Artificial Intelligence',
     agency: 'University of Wisconsin–Madison',
     shortName: 'UW–Madison',
@@ -645,6 +754,11 @@ export const educationRfps = [
   },
   {
     id: 'eos-website-rfq',
+    value: {
+      summary: 'Budget not disclosed',
+      detail: 'No budget stated in public RFP documents.',
+      source: 'Not disclosed',
+    },
     title: 'RFQ: Website Services (public site replacement, hosting, content migration)',
     agency: 'Edwin O. Smith High School / Mansfield Public Schools',
     shortName: 'Edwin O. Smith',
