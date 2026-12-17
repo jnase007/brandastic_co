@@ -1,9 +1,40 @@
 import { test, expect } from '@playwright/test'
 import { educationRfps } from '../../src/data/educationRfps.js'
-import { daysLeftLabel, summarizeRfps, upcomingEvents } from '../../src/lib/rfps.js'
+import { daysLeftLabel, formatRfpDateLong, localIso, summarizeRfps, upcomingEvents } from '../../src/lib/rfps.js'
+
+const PROGRESS_URL = '**/rest/v1/education_rfp_progress**'
+const CORS = {
+  'access-control-allow-origin': '*',
+  'access-control-allow-headers': '*',
+  'access-control-allow-methods': 'GET,POST,PATCH,PUT,DELETE,OPTIONS',
+  'content-type': 'application/json',
+}
+
+function rowBody(body) {
+  if (Array.isArray(body)) return body[0] || {}
+  return body || {}
+}
+
+async function mockRfpProgress(page, handler) {
+  await page.route(PROGRESS_URL, async (route) => {
+    const request = route.request()
+    if (request.method() === 'OPTIONS') {
+      await route.fulfill({ status: 204, headers: CORS, body: '' })
+      return
+    }
+    await handler(route, request)
+  })
+}
 
 test.describe('education RFPs', () => {
   test('tracker shows every open solicitation and the sales login gate', async ({ page }) => {
+    await mockRfpProgress(page, async (route) => {
+      await route.fulfill({
+        status: 401,
+        headers: CORS,
+        body: JSON.stringify({ message: 'unauthorized' }),
+      })
+    })
     const summary = summarizeRfps(educationRfps, new Date())
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/dev/rfps')
@@ -50,6 +81,47 @@ test.describe('education RFPs', () => {
     await expect(tamusaValue).toContainText('$530.4K fees / 3 yrs (Brandastic bid)')
     await expect(tamusaValue).toContainText('Brandastic bid')
     await expect(tamusaValue).toContainText('Paid media is pass-through at 0% markup.')
+
+    const tamusaSignoff = tamusa.getByTestId('rfp-signoff')
+    await expect(tamusaSignoff.getByTestId('rfp-signoff-count')).toHaveText('0/6')
+    await expect(tamusaSignoff.getByRole('checkbox')).toHaveCount(6)
+    await expect(tamusaSignoff.getByText('1. Aimee')).toBeVisible()
+    await expect(tamusaSignoff.getByText('Download RFP & Files')).toBeVisible()
+    await expect(tamusaSignoff.getByText('2. Melissa')).toBeVisible()
+    await expect(tamusaSignoff.getByText('Set up RFP from past RFPs')).toBeVisible()
+    await expect(tamusaSignoff.getByText('3. Erin')).toBeVisible()
+    await expect(tamusaSignoff.getByText('Review & gather docs (COI, etc.)')).toBeVisible()
+    await expect(tamusaSignoff.getByText('4. Justin')).toBeVisible()
+    await expect(tamusaSignoff.getByText('Sign & prep final docs')).toBeVisible()
+    await expect(tamusaSignoff.getByText('5. Melissa')).toBeVisible()
+    await expect(tamusaSignoff.getByText('Final review & approve')).toBeVisible()
+    await expect(tamusaSignoff.getByText('6. Justin')).toBeVisible()
+    await expect(tamusaSignoff.getByText('Submits')).toBeVisible()
+    await expect(tamusa.getByTestId('rfp-status')).toHaveValue('In progress')
+    await expect(tamusa.getByTestId('rfp-date-submitted-label')).toHaveText('Not submitted')
+    await expect(tamusa.getByTestId('rfp-due-date')).toHaveText('December 22, 2026')
+    await expect(tamusa.getByTestId('rfp-due-month')).toHaveText('December')
+    await expect(tamusa.getByTestId('rfp-due-month')).toHaveAttribute('data-due-tone', 'rose')
+    await expect(tamusa.getByTestId('rfp-due-month')).toHaveClass(/bg-rose-100/)
+    await expect(tamusa.getByTestId('rfp-due')).toContainText('12:00 PM PT')
+
+    const dsuDue = page.locator('tr[data-rfp-id="dsu-27001-marketing"]').getByTestId('rfp-due')
+    await expect(dsuDue.getByTestId('rfp-due-date')).toHaveText('January 11, 2027')
+    await expect(dsuDue.getByTestId('rfp-due-month')).toHaveText('January')
+    await expect(dsuDue.getByTestId('rfp-due-month')).toHaveAttribute('data-due-tone', 'sky')
+    await expect(dsuDue.getByTestId('rfp-due-month')).toHaveClass(/bg-sky-100/)
+
+    const cpccDue = page.locator('tr[data-rfp-id="cpcc-88-270002-ph"]').getByTestId('rfp-due')
+    await expect(cpccDue.getByTestId('rfp-due-date')).toHaveText('February 19, 2027')
+    await expect(cpccDue.getByTestId('rfp-due-month')).toHaveText('February')
+    await expect(cpccDue.getByTestId('rfp-due-month')).toHaveAttribute('data-due-tone', 'teal')
+    await expect(cpccDue.getByTestId('rfp-due-month')).toHaveClass(/bg-teal-100/)
+    if (longwoodRecord.past) {
+      await expect(longwood.getByTestId('rfp-signoff-count')).toHaveText('0/6')
+      await expect(longwood.getByRole('checkbox')).toHaveCount(6)
+      await expect(longwood.getByTestId('rfp-due-date')).toHaveText('December 11, 2026')
+      await expect(longwood.getByTestId('rfp-due-month')).toHaveClass(/bg-rose-100/)
+    }
 
     await expect(page.locator('tr[data-rfp-id="dsu-27001-marketing"]').getByTestId('rfp-value')).toContainText('Official Q&A')
     await expect(page.locator('tr[data-rfp-id="dsu-27001-marketing"]').getByTestId('rfp-value')).toContainText('~$650K/yr all-in (3–5 yrs)')
@@ -129,7 +201,14 @@ test.describe('education RFPs', () => {
     await expect(page.getByTestId('rfp-card')).toHaveCount(summary.open.length)
     await expect(page.getByTestId('rfp-card').first()).toBeVisible()
     await expect(page.getByTestId('rfp-row').first()).toBeHidden()
-    await expect(page.locator('article[data-rfp-id="tamusa-rfp-27-4013"]').getByTestId('rfp-value')).toContainText('$530.4K fees / 3 yrs (Brandastic bid)')
+    const mobileTamusa = page.locator('article[data-rfp-id="tamusa-rfp-27-4013"]')
+    await expect(mobileTamusa.getByTestId('rfp-value')).toContainText('$530.4K fees / 3 yrs (Brandastic bid)')
+    await expect(mobileTamusa.getByTestId('rfp-signoff')).toBeVisible()
+    await expect(mobileTamusa.getByTestId('rfp-signoff-count')).toHaveText('0/6')
+    await expect(mobileTamusa.getByRole('checkbox')).toHaveCount(6)
+    await expect(mobileTamusa.getByTestId('rfp-due-date')).toHaveText('December 22, 2026')
+    await expect(mobileTamusa.getByTestId('rfp-due-month')).toHaveAttribute('data-due-tone', 'rose')
+    await expect(mobileTamusa.getByTestId('rfp-due-month')).toHaveClass(/bg-rose-100/)
     await expect(page.locator('article[data-rfp-id="katy-rfp-2606ab"]').getByTestId('rfp-value')).toContainText('Budget not disclosed')
     await expect(page.locator('article[data-rfp-id="longwood-lu214-27-008"]').getByRole('link', { name: 'Drive Folder' })).toBeVisible()
     await expect(page.locator('article[data-rfp-id="longwood-lu214-27-008"]').getByRole('link', { name: /Vol 1 Technical/ })).toHaveCount(0)
@@ -150,5 +229,92 @@ test.describe('education RFPs', () => {
 
     await page.goto('/rfps')
     await expect(page).toHaveURL(/\/login/)
+  })
+
+  test('sign-off, status, and submitted date save to Supabase and roll back on failure', async ({ page }) => {
+    const writes = []
+    let failWrites = false
+    await mockRfpProgress(page, async (route, request) => {
+      if (request.method() === 'GET') {
+        await route.fulfill({
+          status: 200,
+          headers: CORS,
+          body: JSON.stringify([
+            {
+              rfp_id: 'tamusa-rfp-27-4013',
+              status: 'reviewing',
+              date_submitted: null,
+              step1_aimee_download: true,
+              step2_melissa_setup: true,
+              step3_erin_review_coi: false,
+              step4_justin_sign_prep: false,
+              step5_melissa_approve: false,
+              step6_justin_submit: false,
+            },
+          ]),
+        })
+        return
+      }
+      if (failWrites) {
+        await route.fulfill({
+          status: 400,
+          headers: CORS,
+          body: JSON.stringify({ message: 'save failed' }),
+        })
+        return
+      }
+      writes.push({ url: request.url(), body: rowBody(request.postDataJSON()) })
+      await route.fulfill({
+        status: 201,
+        headers: CORS,
+        body: JSON.stringify([rowBody(request.postDataJSON())]),
+      })
+    })
+
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/dev/rfps')
+    await expect(page.getByRole('heading', { name: 'Education RFPs' })).toBeVisible()
+
+    const tamusa = page.locator('tr[data-rfp-id="tamusa-rfp-27-4013"]')
+    await expect(tamusa.getByTestId('rfp-signoff-count')).toHaveText('2/6')
+    await expect(tamusa.getByTestId('rfp-status')).toHaveValue('Reviewing')
+    await expect(tamusa.getByTestId('rfp-step-1')).toBeChecked()
+    await expect(tamusa.getByTestId('rfp-step-2')).toBeChecked()
+    await expect(page.getByTestId('rfp-kpi-progress')).toContainText('0')
+    await page.getByTestId('rfp-filter-status').selectOption('Reviewing')
+    await expect(page.getByTestId('rfp-row')).toHaveCount(1)
+    await page.getByTestId('rfp-filter-status').selectOption('all')
+
+    const suny = page.locator('tr[data-rfp-id="suny-albany-2140160"]')
+    await suny.getByTestId('rfp-step-6').click()
+    const today = localIso(new Date())
+    await expect(suny.getByTestId('rfp-step-6')).toBeChecked()
+    await expect(suny.getByTestId('rfp-signoff-count')).toHaveText('1/6')
+    await expect(suny.getByTestId('rfp-status')).toHaveValue('Submitted')
+    await expect(suny.getByTestId('rfp-date-submitted-label')).toHaveText(formatRfpDateLong(today))
+    await expect.poll(() => writes.length).toBeGreaterThan(0)
+    const stepWrite = writes.at(-1)
+    expect(stepWrite.url).toContain('on_conflict=rfp_id')
+    expect(stepWrite.body.rfp_id).toBe('suny-albany-2140160')
+    expect(stepWrite.body.status).toBe('submitted')
+    expect(stepWrite.body.date_submitted).toBe(today)
+    expect(stepWrite.body.step6_justin_submit).toBe(true)
+    expect(stepWrite.body.step1_aimee_download).toBe(false)
+    expect(stepWrite.body.updated_by).toBeNull()
+    expect(stepWrite.body.updated_at).toBeTruthy()
+
+    await suny.getByTestId('rfp-status').selectOption('Won')
+    await expect(suny.getByTestId('rfp-status')).toHaveValue('Won')
+    await expect.poll(() => writes.at(-1)?.body?.status).toBe('won')
+
+    await suny.getByTestId('rfp-date-submitted').fill('2026-12-01')
+    await expect(suny.getByTestId('rfp-date-submitted-label')).toHaveText('December 1, 2026')
+    await expect.poll(() => writes.at(-1)?.body?.date_submitted).toBe('2026-12-01')
+
+    failWrites = true
+    await suny.getByTestId('rfp-step-1').click()
+    await expect(suny.getByTestId('rfp-save-error')).toHaveText('Could not save. Try again.')
+    await expect(suny.getByTestId('rfp-step-1')).not.toBeChecked()
+    await expect(suny.getByTestId('rfp-status')).toHaveValue('Won')
   })
 })

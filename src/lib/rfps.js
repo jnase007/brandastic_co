@@ -138,6 +138,33 @@ export function formatRfpDate(isoDate) {
   return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(year, month - 1, day))
 }
 
+export function formatRfpDateLong(isoDate) {
+  if (!isoDate) return ''
+  const [year, month, day] = String(isoDate).split('-').map(Number)
+  if (!year || !month || !day) return ''
+  return new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' }).format(new Date(year, month - 1, day))
+}
+
+const DUE_MONTH_TONES = {
+  12: 'rose',
+  1: 'sky',
+  2: 'teal',
+  3: 'amber',
+}
+
+/** Month pill tone for a due date. December rose, January sky, February teal, March amber, April onward violet. */
+export function dueMonthMeta(isoDate) {
+  const month = Number(String(isoDate || '').slice(5, 7))
+  const name = month >= 1 && month <= 12
+    ? new Intl.DateTimeFormat('en-US', { month: 'long' }).format(new Date(2000, month - 1, 1))
+    : ''
+  return {
+    month,
+    name,
+    tone: DUE_MONTH_TONES[month] || 'violet',
+  }
+}
+
 export function formatWeekday(isoDate) {
   const [year, month, day] = isoDate.split('-').map(Number)
   return new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).format(new Date(year, month - 1, day))

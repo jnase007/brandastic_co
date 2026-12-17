@@ -7,7 +7,12 @@ if (!supabaseUrl || !supabaseAnonKey) {
   console.error('Missing Supabase environment variables. Please check your .env file.')
 }
 
-export const supabase = createClient(supabaseUrl || '', supabaseAnonKey || '', {
+// An empty URL throws inside createClient and blanks the app. A placeholder lets
+// pages render and treat later requests as unavailable.
+const clientUrl = supabaseUrl || 'https://placeholder.supabase.co'
+const clientKey = supabaseAnonKey || 'public-anon-key'
+
+export const supabase = createClient(clientUrl, clientKey, {
   auth: {
     autoRefreshToken: true,
     persistSession: true,
