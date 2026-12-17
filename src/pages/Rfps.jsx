@@ -1,14 +1,28 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDown, ClipboardList, DollarSign, ExternalLink, FileText, Folder, HelpCircle, PenLine, Phone, Presentation } from 'lucide-react'
 import { educationRfps, expectedRfps, sharedRfpDocs } from '../data/educationRfps'
+import { useAuth } from '../contexts/AuthContext'
+import { supabase } from '../lib/supabase'
 import { cn } from '../lib/utils'
+import {
+  SIGN_OFF_STEPS,
+  applyRfpProgress,
+  applyStepToggle,
+  defaultRfpProgress,
+  fetchEducationRfpProgress,
+  progressFromRow,
+  saveEducationRfpProgress,
+  signoffCount,
+} from '../lib/rfpProgress'
 import {
   RFP_STATUSES,
   daysLeftLabel,
+  dueMonthMeta,
   formatCountdown,
   formatExpectedWindow,
   formatMonth,
   formatRfpDate,
+  formatRfpDateLong,
   formatWeekday,
   groupDocEntries,
   groupEventsByDate,
@@ -93,11 +107,98 @@ function FitMeter({ fit }) {
   )
 }
 
-function StatusPill({ status }) {
+const DUE_MONTH_CHIP = {
+  rose: 'bg-rose-100 text-rose-800',
+  sky: 'bg-sky-100 text-sky-800',
+  teal: 'bg-teal-100 text-teal-800',
+  amber: 'bg-amber-100 text-amber-900',
+  violet: 'bg-violet-100 text-violet-800',
+}
+
+function StatusSelect({ rfp, onChange }) {
   return (
-    <span className={cn('inline-flex rounded-full px-2 py-0.5 text-xs font-semibold', STATUS_CHIP[status] || STATUS_CHIP.New)}>
-      {status}
-    </span>
+    <select
+      aria-label={`Status for ${rfp.shortName}`}
+      data-testid="rfp-status"
+      value={rfp.status}
+      onChange={(event) => onChange(rfp.id, event.target.value)}
+      className={cn(
+        'h-8 cursor-pointer rounded-full border border-transparent px-2.5 text-xs font-semibold outline-none focus-visible:ring-2 focus-visible:ring-[#1644ED]',
+        STATUS_CHIP[rfp.status] || STATUS_CHIP.New,
+      )}
+    >
+      {RFP_STATUSES.map((status) => (
+        <option key={status} value={status}>{status}</option>
+      ))}
+    </select>
+  )
+}
+
+function DateSubmittedField({ rfp, onChange }) {
+  return (
+    <label className="flex min-w-0 flex-col gap-1">
+      <span className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Date submitted</span>
+      <input
+        type="date"
+        aria-label={`Date submitted for ${rfp.shortName}`}
+        data-testid="rfp-date-submitted"
+        value={rfp.dateSubmitted || ''}
+        onChange={(event) => onChange(rfp.id, event.target.value)}
+        className="h-8 w-full min-w-0 max-w-full rounded-lg border border-slate-200 bg-white px-2 text-xs font-medium text-slate-800"
+      />
+      <span data-testid="rfp-date-submitted-label" className="text-xs font-medium text-slate-600">
+        {rfp.dateSubmitted ? formatRfpDateLong(rfp.dateSubmitted) : 'Not submitted'}
+      </span>
+    </label>
+  )
+}
+
+function SignOffChecklist({ rfp, onToggle, error }) {
+  const done = signoffCount(rfp.signoff)
+  const complete = done === SIGN_OFF_STEPS.length
+  return (
+    <div data-testid="rfp-signoff" className="min-w-0">
+      <div className="mb-1.5 flex items-center justify-between gap-2">
+        <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Team sign-off</p>
+        <span
+          data-testid="rfp-signoff-count"
+          className={cn(
+            'rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums',
+            complete ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600',
+          )}
+        >
+          {done}/{SIGN_OFF_STEPS.length}
+        </span>
+      </div>
+      <ul className="space-y-1">
+        {SIGN_OFF_STEPS.map((step) => {
+          const checked = Boolean(rfp.signoff?.[step.key])
+          return (
+            <li key={step.key}>
+              <label className="flex items-start gap-2 text-xs leading-4 text-slate-600">
+                <input
+                  type="checkbox"
+                  checked={checked}
+                  onChange={() => onToggle(rfp.id, step.key)}
+                  data-testid={`rfp-step-${step.number}`}
+                  aria-label={`${step.number}. ${step.owner} — ${step.task}`}
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-emerald-600"
+                />
+                <span className="min-w-0">
+                  <span className="font-semibold text-slate-800">
+                    {step.number}. {step.owner}
+                  </span>
+                  <span> — {step.task}</span>
+                </span>
+              </label>
+            </li>
+          )
+        })}
+      </ul>
+      {error ? (
+        <p role="alert" data-testid="rfp-save-error" className="mt-1.5 text-[11px] font-medium text-red-600">{error}</p>
+      ) : null}
+    </div>
   )
 }
 
@@ -134,12 +235,20 @@ function RegistrationChips({ items }) {
 }
 
 function DueBlock({ rfp }) {
+  const month = dueMonthMeta(rfp.dueDate)
   const upcoming = (rfp.milestones || []).filter((item) => item.date >= localIso())
   return (
-    <span className="flex flex-col gap-0.5">
-      <span className="font-medium text-slate-900">{formatRfpDate(rfp.dueDate)}</span>
-      <span className="text-slate-600">{rfp.dueTimeLocal}</span>
-      {rfp.dueTimePt !== rfp.dueTimeLocal ? <span className="font-semibold text-slate-800">{rfp.dueTimePt}</span> : null}
+    <span className="flex flex-col gap-1" data-testid="rfp-due">
+      <span
+        data-testid="rfp-due-month"
+        data-due-tone={month.tone}
+        className={cn('inline-flex w-fit rounded-full px-2 py-0.5 text-[11px] font-bold', DUE_MONTH_CHIP[month.tone] || DUE_MONTH_CHIP.violet)}
+      >
+        {month.name}
+      </span>
+      <span data-testid="rfp-due-date" className="font-semibold text-slate-900">{formatRfpDateLong(rfp.dueDate)}</span>
+      <span className="text-xs leading-4 text-slate-600">{rfp.dueTimeLocal}</span>
+      {rfp.dueTimePt !== rfp.dueTimeLocal ? <span className="text-xs font-semibold leading-4 text-slate-800">{rfp.dueTimePt}</span> : null}
       {upcoming.map((item) => (
         <span key={item.id} className="text-[11px] text-slate-500">{item.label} {formatRfpDate(item.date)}</span>
       ))}
@@ -347,10 +456,10 @@ function FilterSelect({ label, value, onChange, children, testId }) {
   )
 }
 
-function RfpCard({ rfp }) {
+function RfpCard({ rfp, onStatus, onDate, onStep, saveError }) {
   const style = tone(rfp.urgency)
   return (
-    <article data-testid="rfp-card" data-rfp-id={rfp.id} className={cn('rounded-2xl border bg-white p-4 shadow-sm', style.border)}>
+    <article data-testid="rfp-card" data-rfp-id={rfp.id} className={cn('min-w-0 rounded-2xl border bg-white p-4 shadow-sm', style.border)}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{rfp.state} · {rfp.solicitationNumber}</p>
@@ -368,8 +477,14 @@ function RfpCard({ rfp }) {
       <p className="mt-3 text-sm leading-5 text-slate-600">{rfp.scope}</p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <FitMeter fit={rfp.fit} />
-        <StatusPill status={rfp.status} />
+        <StatusSelect rfp={rfp} onChange={onStatus} />
         <PortalLink url={rfp.url} />
+      </div>
+      <div className="mt-3 max-w-full">
+        <DateSubmittedField rfp={rfp} onChange={onDate} />
+      </div>
+      <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+        <SignOffChecklist rfp={rfp} onToggle={onStep} error={saveError} />
       </div>
       <div className="mt-3 text-sm">
         <ContactLines contact={rfp.contact} />
@@ -397,7 +512,12 @@ const COLUMNS = [
   { key: 'status', label: 'Status' },
 ]
 
+function initialProgressMap() {
+  return Object.fromEntries(educationRfps.map((rfp) => [rfp.id, defaultRfpProgress(rfp)]))
+}
+
 export default function Rfps() {
+  const { user } = useAuth()
   const [now, setNow] = useState(() => new Date())
   const [fit, setFit] = useState('all')
   const [status, setStatus] = useState('all')
@@ -406,6 +526,12 @@ export default function Rfps() {
   const [sortKey, setSortKey] = useState('due')
   const [sortDir, setSortDir] = useState('asc')
   const [calendarStart, setCalendarStart] = useState('2026-12')
+  const [progressById, setProgressById] = useState(initialProgressMap)
+  const [saveErrors, setSaveErrors] = useState({})
+  const progressRef = useRef(progressById)
+  const savedRef = useRef(progressById)
+  const dirtyRef = useRef(new Set())
+  const queueRef = useRef({})
 
   useEffect(() => {
     const previous = document.title
@@ -432,7 +558,90 @@ export default function Rfps() {
     return () => clearInterval(timer)
   }, [])
 
-  const summary = useMemo(() => summarizeRfps(educationRfps, now), [now])
+  useEffect(() => {
+    let cancelled = false
+    async function loadProgress() {
+      try {
+        const rows = await fetchEducationRfpProgress(supabase)
+        if (cancelled) return
+        setProgressById(() => {
+          const next = { ...progressRef.current }
+          const saved = { ...savedRef.current }
+          for (const rfp of educationRfps) {
+            if (dirtyRef.current.has(rfp.id)) continue
+            const row = rows.find((item) => item.rfp_id === rfp.id)
+            if (!row) continue
+            const progress = progressFromRow(row, rfp.status)
+            next[rfp.id] = progress
+            saved[rfp.id] = progress
+          }
+          progressRef.current = next
+          savedRef.current = saved
+          return next
+        })
+      } catch (error) {
+        console.warn('Education RFP progress unavailable, using static defaults.', error?.message || error)
+      }
+    }
+    loadProgress()
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const commitProgress = (rfpId, next) => {
+    const merged = { ...progressRef.current, [rfpId]: next }
+    progressRef.current = merged
+    setProgressById(merged)
+  }
+
+  const persistProgress = (rfpId, next) => {
+    dirtyRef.current.add(rfpId)
+    commitProgress(rfpId, next)
+    setSaveErrors((current) => ({ ...current, [rfpId]: '' }))
+    const run = async () => {
+      try {
+        await saveEducationRfpProgress(supabase, rfpId, next, user?.id ?? null)
+        savedRef.current = { ...savedRef.current, [rfpId]: next }
+        if (progressRef.current[rfpId] === next) {
+          setSaveErrors((current) => ({ ...current, [rfpId]: '' }))
+        }
+      } catch (error) {
+        console.warn('Education RFP progress save failed.', error?.message || error)
+        if (progressRef.current[rfpId] === next) {
+          commitProgress(rfpId, savedRef.current[rfpId] || defaultRfpProgress(educationRfps.find((rfp) => rfp.id === rfpId)))
+        }
+        setSaveErrors((current) => ({ ...current, [rfpId]: 'Could not save. Try again.' }))
+      }
+    }
+    const previous = queueRef.current[rfpId] || Promise.resolve()
+    queueRef.current[rfpId] = previous.then(run, run)
+  }
+
+  const changeStatus = (rfpId, nextStatus) => {
+    const previous = progressRef.current[rfpId]
+    if (!previous || previous.status === nextStatus) return
+    persistProgress(rfpId, { ...previous, status: nextStatus })
+  }
+
+  const changeDate = (rfpId, dateSubmitted) => {
+    const previous = progressRef.current[rfpId]
+    const value = dateSubmitted || null
+    if (!previous || previous.dateSubmitted === value) return
+    persistProgress(rfpId, { ...previous, dateSubmitted: value })
+  }
+
+  const toggleStep = (rfpId, stepKey) => {
+    const previous = progressRef.current[rfpId]
+    if (!previous) return
+    persistProgress(rfpId, applyStepToggle(previous, stepKey, localIso()))
+  }
+
+  const tracked = useMemo(
+    () => educationRfps.map((rfp) => applyRfpProgress(rfp, progressById[rfp.id])),
+    [progressById],
+  )
+  const summary = useMemo(() => summarizeRfps(tracked, now), [tracked, now])
   const open = useMemo(
     () => sortRfps(summary.open.filter((rfp) => matchesRfpFilters(rfp, { fit, status, state, date })), sortKey, sortDir),
     [summary.open, fit, status, state, date, sortKey, sortDir],
@@ -675,10 +884,19 @@ export default function Rfps() {
           {open.length ? (
             <>
               <div className="space-y-3 md:hidden">
-                {open.map((rfp) => <RfpCard key={rfp.id} rfp={rfp} />)}
+                {open.map((rfp) => (
+                  <RfpCard
+                    key={rfp.id}
+                    rfp={rfp}
+                    onStatus={changeStatus}
+                    onDate={changeDate}
+                    onStep={toggleStep}
+                    saveError={saveErrors[rfp.id]}
+                  />
+                ))}
               </div>
               <div className="hidden min-w-0 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm md:block">
-                <table className="w-full min-w-[1780px] border-collapse text-left text-sm">
+                <table className="w-full min-w-[2200px] border-collapse text-left text-sm">
                   <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                     <tr>
                       {COLUMNS.map((column) => {
@@ -697,6 +915,8 @@ export default function Rfps() {
                           <th key="value" scope="col" className="min-w-[18rem] px-3 py-3 font-semibold">Est. Value</th>,
                         ]
                       })}
+                      <th scope="col" className="px-3 py-3 font-semibold">Date submitted</th>
+                      <th scope="col" className="px-3 py-3 font-semibold">Sign-off</th>
                       <th scope="col" className="px-3 py-3 font-semibold">Docs</th>
                       <th scope="col" className="px-3 py-3 font-semibold">Contact</th>
                       <th scope="col" className="px-3 py-3 font-semibold">Portal</th>
@@ -715,10 +935,14 @@ export default function Rfps() {
                         </td>
                         <td className="px-3 py-3 font-semibold text-slate-700">{rfp.state}</td>
                         <td className="px-3 py-3 font-mono text-xs text-slate-700">{rfp.solicitationNumber}</td>
-                        <td className="whitespace-nowrap px-3 py-3"><DueBlock rfp={rfp} /></td>
+                        <td className="px-3 py-3"><DueBlock rfp={rfp} /></td>
                         <td className="px-3 py-3"><DaysBadge rfp={rfp} /></td>
                         <td className="px-3 py-3"><FitMeter fit={rfp.fit} /></td>
-                        <td className="px-3 py-3"><StatusPill status={rfp.status} /></td>
+                        <td className="px-3 py-3"><StatusSelect rfp={rfp} onChange={changeStatus} /></td>
+                        <td className="min-w-[11rem] px-3 py-3"><DateSubmittedField rfp={rfp} onChange={changeDate} /></td>
+                        <td className="min-w-[16rem] max-w-[18rem] px-3 py-3">
+                          <SignOffChecklist rfp={rfp} onToggle={toggleStep} error={saveErrors[rfp.id]} />
+                        </td>
                         <td className="w-[20rem] min-w-[20rem] px-3 py-3"><RfpDocs rfp={rfp} /></td>
                         <td className="min-w-[16rem] px-3 py-3"><ContactLines contact={rfp.contact} /></td>
                         <td className="px-3 py-3"><PortalLink url={rfp.url} /></td>
@@ -780,7 +1004,18 @@ export default function Rfps() {
                 <div className="mt-3">
                   <ValueBlock value={rfp.value} />
                 </div>
-                <p className="mt-2 text-xs text-slate-500">{formatRfpDate(rfp.dueDate)} · {rfp.dueTimeLocal}{rfp.dueTimePt !== rfp.dueTimeLocal ? ` · ${rfp.dueTimePt}` : ''}</p>
+                <div className="mt-3">
+                  <DueBlock rfp={rfp} />
+                </div>
+                <div className="mt-3 flex flex-wrap items-start gap-3">
+                  <StatusSelect rfp={rfp} onChange={changeStatus} />
+                  <div className="min-w-[11rem] max-w-full flex-1">
+                    <DateSubmittedField rfp={rfp} onChange={changeDate} />
+                  </div>
+                </div>
+                <div className="mt-3 rounded-xl border border-slate-200 bg-white p-3">
+                  <SignOffChecklist rfp={rfp} onToggle={toggleStep} error={saveErrors[rfp.id]} />
+                </div>
                 <div className="mt-2"><PortalLink url={rfp.url} /></div>
                 <div className="mt-3"><RfpDocs rfp={rfp} /></div>
               </article>
