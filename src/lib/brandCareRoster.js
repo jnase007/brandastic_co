@@ -14,6 +14,9 @@ const UI_FIELDS = [
   ['design', 'design'],
   ['monday', 'monday'],
   ['jira', 'jira'],
+  ['allocated', 'allocated'],
+  ['rate', 'rate'],
+  ['renewal', 'renewal'],
 ]
 
 function hasViteEnv() {

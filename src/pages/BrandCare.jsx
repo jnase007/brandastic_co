@@ -30,10 +30,10 @@ const ROLES = [
 ]
 
 const BILLING = [
-  { key: 'jira', label: 'Jira Project ID', placeholder: 'Jira Project ID', width: 'min-w-[140px]' },
-  { key: 'allocated', label: 'Allocated Hours', placeholder: 'Allocated hours', width: 'min-w-[130px]' },
-  { key: 'rate', label: 'Billable Rate', placeholder: 'Billable rate', width: 'min-w-[120px]' },
-  { key: 'renewal', label: 'Renewal Date', placeholder: 'Renewal date', width: 'min-w-[150px]' },
+  { key: 'jira', label: 'Jira Project ID', placeholder: 'Jira Project ID', width: 'min-w-[150px]' },
+  { key: 'allocated', label: 'Allocated Hours', placeholder: 'Allocated hours', width: 'min-w-[140px]' },
+  { key: 'rate', label: 'Billable Rate', placeholder: 'Billable rate', width: 'min-w-[130px]' },
+  { key: 'renewal', label: 'Renewal Date', placeholder: 'M/D/YYYY or MTM', width: 'min-w-[170px]' },
 ]
 
 const HEAD = 'sticky top-0 z-30 whitespace-nowrap border border-slate-600 bg-slate-800 px-3 py-3 text-left font-medium text-white'
@@ -412,7 +412,7 @@ export default function BrandCare({ preview = false }) {
       ) : null}
       {!loading && !loadError ? (
       <div className="mt-4 max-h-[calc(100vh-220px)] overflow-auto rounded-2xl border border-slate-300 bg-white shadow-sm">
-        <table className="brand-care-table w-full min-w-[1200px] border-separate border-spacing-0 text-sm">
+        <table className="brand-care-table w-full min-w-[2200px] border-separate border-spacing-0 text-sm">
           <thead className="brand-care-sticky-head sticky top-0 z-30 text-white">
             <tr>
               <th className="brand-care-sticky-gutter sticky left-0 top-0 z-40 w-10 border border-slate-600 bg-slate-800 px-2 py-3" />
