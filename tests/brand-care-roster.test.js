@@ -8,6 +8,7 @@ import {
   insertRowAt,
   isSupabaseConfigured,
   moveRow,
+  renewalTone,
   rollbackPatch,
   rowFromDb,
   seedRosterRows,
@@ -112,6 +113,21 @@ describe('brand care roster mapping', () => {
     })
   })
 
+  it('flags past-due renewals and dates inside 60 days, and leaves MTM alone', () => {
+    const today = new Date(2026, 11, 17)
+    assert.equal(renewalTone('MTM', today), 'neutral')
+    assert.equal(renewalTone('mtm', today), 'neutral')
+    assert.equal(renewalTone('4/1/2027', today), 'neutral')
+    assert.equal(renewalTone('2/16/2027', today), 'neutral')
+    assert.equal(renewalTone('2/15/2027', today), 'soon')
+    assert.equal(renewalTone('2/1/2027', today), 'soon')
+    assert.equal(renewalTone('12/17/2026', today), 'soon')
+    assert.equal(renewalTone('12/3/2026', today), 'past')
+    assert.equal(renewalTone('11/4/2026', today), 'past')
+    assert.equal(renewalTone('', today), 'neutral')
+    assert.equal(renewalTone('next quarter', today), 'neutral')
+  })
+
   it('maps an edited cell back to snake_case without dropping a negative sort order', () => {
     assert.deepEqual(uiPatchToDb({
       marketingManager: 'Maxwell',
@@ -183,10 +199,11 @@ describe('brand care roster mapping', () => {
     assert.equal(rows[0].client, 'Adopt-A-Hwy')
     assert.equal(rows[0].sortOrder, 0)
     assert.equal(rows[0].id, 'seed-0')
-    assert.equal(rows[0].renewal, '4/1/2027')
     assert.equal(rows[0].jira, '10388')
     assert.equal(rows[0].allocated, '33')
     assert.equal(rows[0].rate, '$175')
+    assert.equal(rows[0].renewal, '4/1/2027')
+    assert.equal(rows[1].renewal, '12/3/2026')
     assert.equal(rows.find((row) => row.client === 'Brandastic').renewal, 'MTM')
     assert.equal(rows.find((row) => row.client === 'Paragon Dental').jira, '13704')
     assert.equal(isSupabaseConfigured(), false)

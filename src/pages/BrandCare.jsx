@@ -12,28 +12,75 @@ import {
   forgetStaleRosterStorage,
   insertRowAt,
   moveRow,
+  renewalTone,
   rollbackPatch,
   seedRosterRows,
   sortOrderForNewClient,
+  uiPatchToDb,
 } from '../lib/brandCareRoster'
+import './brand-care.css'
 
 const ROLES = [
-  { key: 'marketingManager', label: 'Marketing Manager', head: 'bg-emerald-600', cell: 'bg-emerald-50' },
-  { key: 'accountSpecialist', label: 'Account Specialist', head: 'bg-lime-600', cell: 'bg-lime-50' },
-  { key: 'coordinator', label: 'Marketing Coordinator', head: 'bg-amber-500', cell: 'bg-amber-50' },
-  { key: 'paidMedia', label: 'Paid Media', head: 'bg-indigo-600', cell: 'bg-indigo-50' },
-  { key: 'seo', label: 'SEO', head: 'bg-violet-600', cell: 'bg-violet-50' },
-  { key: 'design', label: 'Design', head: 'bg-rose-500', cell: 'bg-rose-50' },
+  { key: 'marketingManager', label: 'Marketing Manager' },
+  { key: 'accountSpecialist', label: 'Account Specialist' },
+  { key: 'coordinator', label: 'Marketing Coordinator' },
+  { key: 'paidMedia', label: 'Paid Media' },
+  { key: 'seo', label: 'SEO' },
+  { key: 'design', label: 'Design' },
 ]
 
-const CONTRACT_COLUMNS = [
-  { key: 'jira', label: 'Jira Project ID', placeholder: 'Jira project ID', head: 'bg-teal-600', cell: 'bg-teal-50', width: 'min-w-[150px]' },
-  { key: 'allocated', label: 'Allocated Hours', placeholder: 'Allocated hours', head: 'bg-cyan-700', cell: 'bg-cyan-50', width: 'min-w-[140px]' },
-  { key: 'rate', label: 'Billable Rate', placeholder: 'Billable rate', head: 'bg-green-700', cell: 'bg-green-50', width: 'min-w-[130px]' },
-  { key: 'renewal', label: 'Renewal Date', placeholder: 'M/D/YYYY or MTM', head: 'bg-yellow-800', cell: 'bg-yellow-50', width: 'min-w-[170px]' },
+const BILLING = [
+  { key: 'jira', label: 'Jira Project ID', placeholder: 'Jira Project ID', width: 'min-w-[150px]' },
+  { key: 'allocated', label: 'Allocated Hours', placeholder: 'Allocated hours', width: 'min-w-[140px]' },
+  { key: 'rate', label: 'Billable Rate', placeholder: 'Billable rate', width: 'min-w-[130px]' },
+  { key: 'renewal', label: 'Renewal Date', placeholder: 'M/D/YYYY or MTM', width: 'min-w-[170px]' },
 ]
 
-function Cell({ value, multiline, onSave, placeholder }) {
+const HEAD = 'sticky top-0 z-30 whitespace-nowrap border border-slate-600 bg-slate-800 px-3 py-3 text-left font-medium text-white'
+const GROUP = 'brand-care-group-start'
+
+/* Index 0, 2, 4… are white. Index 1, 3, 5… are slate-50. Hover is opaque blue-50 so sticky cells match the row. */
+const ROW_HOVER = 'group-hover:bg-blue-50 dark:group-hover:bg-slate-700'
+const ROW_SURFACE = [
+  `bg-white dark:bg-slate-800 ${ROW_HOVER}`,
+  `bg-slate-50 dark:bg-slate-900 ${ROW_HOVER}`,
+]
+
+function rowSurface(index) {
+  return index % 2 === 0 ? ROW_SURFACE[0] : ROW_SURFACE[1]
+}
+
+function renewalTitle(value) {
+  const tone = renewalTone(value)
+  if (tone === 'past') return 'Past due. Click to edit'
+  if (tone === 'soon') return 'Due within 60 days. Click to edit'
+  return 'Click to edit'
+}
+
+function RenewalValue({ value }) {
+  const tone = renewalTone(value)
+  if (tone === 'past') {
+    return (
+      <span data-renewal-tone="past" className="inline-flex items-center rounded-md border border-red-200 bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700">
+        {value}
+      </span>
+    )
+  }
+  if (tone === 'soon') {
+    return (
+      <span data-renewal-tone="soon" className="inline-flex items-center rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800">
+        {value}
+      </span>
+    )
+  }
+  return (
+    <span data-renewal-tone="neutral" className="font-medium text-slate-800">
+      {value}
+    </span>
+  )
+}
+
+function Cell({ value, multiline, onSave, placeholder, renderValue, title = 'Click to edit' }) {
   const [on, setOn] = useState(false)
   const [draft, setDraft] = useState(value || '')
 
@@ -47,7 +94,7 @@ function Cell({ value, multiline, onSave, placeholder }) {
   }
 
   if (on) {
-    const cls = 'w-full rounded-md border border-[#1644ED] px-2 py-1 text-sm'
+    const cls = 'w-full rounded-md border border-[#1644ED] bg-white px-2 py-1 text-sm text-slate-900'
     if (multiline) {
       return (
         <textarea
@@ -90,14 +137,16 @@ function Cell({ value, multiline, onSave, placeholder }) {
     <button
       type="button"
       onClick={() => setOn(true)}
-      className="w-full rounded-lg border border-transparent px-2 py-2 text-left hover:border-dashed hover:border-slate-300 hover:bg-white"
-      title="Click to edit"
+      className="w-full rounded-lg border border-transparent bg-transparent px-2 py-2 text-left hover:border-dashed hover:border-slate-300"
+      title={title}
     >
-      {value ? (
+      {value && renderValue ? renderValue(value) : null}
+      {value && !renderValue ? (
         <span className={multiline ? 'whitespace-pre-wrap text-slate-700' : 'font-medium'}>{value}</span>
-      ) : (
+      ) : null}
+      {!value ? (
         <span className="text-slate-400">{placeholder || 'Click to add'}</span>
-      )}
+      ) : null}
     </button>
   )
 }
@@ -127,16 +176,16 @@ function PersonCell({ value, onSave }) {
             setOn(false)
           }
         }}
-        className="h-9 w-full rounded-md border border-[#1644ED] px-2 text-sm"
+        className="h-9 w-full rounded-md border border-[#1644ED] bg-white px-2 text-sm text-slate-900"
       />
     )
   }
 
   const name = (value || '').trim()
   return (
-    <button type="button" onClick={() => setOn(true)} className="w-full text-left" title="Click to edit">
+    <button type="button" onClick={() => setOn(true)} className="w-full bg-transparent text-left" title="Click to edit">
       {name ? (
-        <span className="inline-flex max-w-[150px] items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-900">
+        <span className="inline-flex max-w-[150px] items-center rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">
           {name}
         </span>
       ) : (
@@ -253,6 +302,7 @@ export default function BrandCare({ preview = false }) {
   const update = (id, patch) => {
     const previous = rowsRef.current.find((row) => row.id === id)
     setRows((list) => applyPatch(list, id, patch))
+    if (Object.keys(uiPatchToDb(patch)).length === 0) return
     persist((api) => api.update(id, patch), {
       onError: () => setRows((list) => rollbackPatch(list, id, patch, previous)),
     })
@@ -362,77 +412,82 @@ export default function BrandCare({ preview = false }) {
       ) : null}
       {!loading && !loadError ? (
       <div className="mt-4 max-h-[calc(100vh-220px)] overflow-auto rounded-2xl border border-slate-300 bg-white shadow-sm">
-        <table className="w-full min-w-[2200px] border-separate border-spacing-0 text-sm">
+        <table className="brand-care-table w-full min-w-[2200px] border-separate border-spacing-0 text-sm">
           <thead className="brand-care-sticky-head sticky top-0 z-30 text-white">
             <tr>
-              <th className="brand-care-sticky-gutter sticky left-0 top-0 z-40 w-10 border border-slate-300 bg-slate-600 px-2 py-3" />
-              <th className="sticky left-10 top-0 z-40 border border-slate-300 bg-slate-700 px-4 py-3 text-left font-medium shadow-[4px_0_8px_rgba(15,23,42,0.08)]">Client</th>
-              <th className="sticky top-0 z-30 border border-slate-300 bg-sky-600 px-4 py-3 text-left font-medium">What we manage</th>
-              <th className="sticky top-0 z-30 border border-slate-300 bg-orange-500 px-4 py-3 text-left font-medium">Hours by service</th>
-              {ROLES.map((role) => (
-                <th key={role.key} className={`sticky top-0 z-30 border border-slate-300 px-3 py-3 text-left font-medium ${role.head}`}>{role.label}</th>
+              <th className="brand-care-sticky-gutter sticky left-0 top-0 z-40 w-10 border border-slate-600 bg-slate-800 px-2 py-3" />
+              <th className="brand-care-sticky-client sticky top-0 z-40 whitespace-nowrap border border-slate-600 bg-slate-800 px-4 py-3 text-left font-medium shadow-[4px_0_8px_rgba(15,23,42,0.08)]">Client</th>
+              <th className={HEAD}>What we manage</th>
+              <th className={HEAD}>Hours by service</th>
+              {ROLES.map((role, roleIndex) => (
+                <th key={role.key} className={`${HEAD} ${roleIndex === 0 ? GROUP : ''}`}>{role.label}</th>
               ))}
-              <th className="sticky top-0 z-30 border border-slate-300 bg-fuchsia-600 px-3 py-3 text-left font-medium">Monday notes</th>
-              {CONTRACT_COLUMNS.map((column) => (
-                <th key={column.key} className={`sticky top-0 z-30 whitespace-nowrap border border-slate-300 px-3 py-3 text-left font-medium ${column.head}`}>{column.label}</th>
+              <th className={`${HEAD} ${GROUP}`}>Monday notes</th>
+              {BILLING.map((column, columnIndex) => (
+                <th key={column.key} className={`${HEAD} ${columnIndex === 0 ? GROUP : ''}`}>{column.label}</th>
               ))}
-              <th className="sticky top-0 z-30 w-12 border border-slate-300 bg-slate-500 px-2 py-3" />
+              <th className="sticky top-0 z-30 w-12 border border-slate-600 bg-slate-800 px-2 py-3" />
             </tr>
           </thead>
           <DragDropContext onDragEnd={onDragEnd}>
             <Droppable droppableId="brand-care-rows" isDropDisabled={Boolean(q.trim())}>
               {(drop) => (
                 <tbody ref={drop.innerRef} {...drop.droppableProps}>
-                  {visible.map((row, index) => (
-                    <Draggable key={row.id} draggableId={String(row.id)} index={index} isDragDisabled={Boolean(q.trim())}>
-                      {(drag) => (
-                        <tr ref={drag.innerRef} {...drag.draggableProps} data-testid="brand-care-row" data-client={row.client}>
-                          <td className="brand-care-sticky-gutter sticky left-0 z-20 border border-slate-300 bg-white px-1 py-2 text-center">
-                            <button type="button" {...drag.dragHandleProps} className="inline-flex cursor-grab rounded p-1 text-slate-400 hover:text-slate-700" title="Drag to reorder" aria-label="Drag to reorder">
-                              <GripVertical className="h-4 w-4" />
-                            </button>
-                          </td>
-                          <td className="sticky left-10 z-20 min-w-[160px] border border-slate-300 bg-slate-50 px-2 py-2 font-semibold shadow-[4px_0_8px_rgba(15,23,42,0.08)]">
-                            <Cell value={row.client} onSave={(value) => update(row.id, { client: value })} placeholder="Client name" />
-                          </td>
-                          <td className="min-w-[220px] border border-slate-300 bg-sky-50 px-2 py-2">
-                            <Cell multiline value={row.services} onSave={(value) => update(row.id, { services: value })} placeholder="What we manage" />
-                          </td>
-                          <td className="min-w-[170px] border border-slate-300 bg-orange-50 px-2 py-2">
-                            <Cell multiline value={row.hours} onSave={(value) => update(row.id, { hours: value })} placeholder="Hours by service" />
-                          </td>
-                          {ROLES.map((role) => (
-                            <td key={role.key} className={`min-w-[130px] border border-slate-300 px-2 py-2 ${role.cell}`}>
-                              <PersonCell value={row[role.key]} onSave={(value) => update(row.id, { [role.key]: value })} />
+                  {visible.map((row, index) => {
+                    const surface = rowSurface(index)
+                    return (
+                      <Draggable key={row.id} draggableId={String(row.id)} index={index} isDragDisabled={Boolean(q.trim())}>
+                        {(drag) => (
+                          <tr ref={drag.innerRef} {...drag.draggableProps} className="group" data-testid="brand-care-row" data-client={row.client}>
+                            <td className={`brand-care-sticky-gutter sticky left-0 z-20 border border-slate-300 px-1 py-2 text-center ${surface}`}>
+                              <button type="button" {...drag.dragHandleProps} className="inline-flex cursor-grab rounded p-1 text-slate-400 hover:text-slate-700" title="Drag to reorder" aria-label="Drag to reorder">
+                                <GripVertical className="h-4 w-4" />
+                              </button>
                             </td>
-                          ))}
-                          <td className="min-w-[220px] border border-slate-300 bg-fuchsia-50 px-2 py-2">
-                            <Cell multiline value={row.monday} onSave={(value) => update(row.id, { monday: value })} placeholder="Monday notes" />
-                          </td>
-                          {CONTRACT_COLUMNS.map((column) => (
-                            <td key={column.key} className={`${column.width} border border-slate-300 px-2 py-2 ${column.cell}`}>
-                              <Cell
-                                value={row[column.key]}
-                                onSave={(value) => update(row.id, { [column.key]: value })}
-                                placeholder={column.placeholder}
-                              />
+                            <td className={`brand-care-sticky-client sticky z-20 min-w-[160px] border border-slate-300 px-2 py-2 font-semibold shadow-[4px_0_8px_rgba(15,23,42,0.08)] ${surface}`}>
+                              <Cell value={row.client} onSave={(value) => update(row.id, { client: value })} placeholder="Client name" />
                             </td>
-                          ))}
-                          <td className="border border-slate-300 bg-white px-2 py-2 text-center">
-                            <button
-                              type="button"
-                              onClick={() => setPendingRemove(row)}
-                              className="inline-flex rounded-md p-2 text-red-600 hover:bg-red-50"
-                              title="Remove client"
-                              aria-label="Remove client"
-                            >
-                              <Trash2 className="h-4 w-4" />
-                            </button>
-                          </td>
-                        </tr>
-                      )}
-                    </Draggable>
-                  ))}
+                            <td className={`min-w-[220px] border border-slate-300 px-2 py-2 ${surface}`}>
+                              <Cell multiline value={row.services} onSave={(value) => update(row.id, { services: value })} placeholder="What we manage" />
+                            </td>
+                            <td className={`min-w-[170px] border border-slate-300 px-2 py-2 ${surface}`}>
+                              <Cell multiline value={row.hours} onSave={(value) => update(row.id, { hours: value })} placeholder="Hours by service" />
+                            </td>
+                            {ROLES.map((role, roleIndex) => (
+                              <td key={role.key} className={`min-w-[130px] border border-slate-300 px-2 py-2 ${surface} ${roleIndex === 0 ? GROUP : ''}`}>
+                                <PersonCell value={row[role.key]} onSave={(value) => update(row.id, { [role.key]: value })} />
+                              </td>
+                            ))}
+                            <td className={`min-w-[220px] border border-slate-300 px-2 py-2 ${surface} ${GROUP}`}>
+                              <Cell multiline value={row.monday} onSave={(value) => update(row.id, { monday: value })} placeholder="Monday notes" />
+                            </td>
+                            {BILLING.map((column, columnIndex) => (
+                              <td key={column.key} className={`${column.width} border border-slate-300 px-2 py-2 ${surface} ${columnIndex === 0 ? GROUP : ''}`}>
+                                <Cell
+                                  value={row[column.key]}
+                                  onSave={(value) => update(row.id, { [column.key]: value })}
+                                  placeholder={column.placeholder}
+                                  renderValue={column.key === 'renewal' ? (value) => <RenewalValue value={value} /> : undefined}
+                                  title={column.key === 'renewal' ? renewalTitle(row.renewal) : 'Click to edit'}
+                                />
+                              </td>
+                            ))}
+                            <td className={`border border-slate-300 px-2 py-2 text-center ${surface}`}>
+                              <button
+                                type="button"
+                                onClick={() => setPendingRemove(row)}
+                                className="inline-flex rounded-md p-2 text-red-600 hover:bg-red-50"
+                                title="Remove client"
+                                aria-label="Remove client"
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </button>
+                            </td>
+                          </tr>
+                        )}
+                      </Draggable>
+                    )
+                  })}
                   {drop.placeholder}
                 </tbody>
               )}
