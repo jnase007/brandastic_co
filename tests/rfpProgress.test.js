@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { educationRfps } from '../src/data/educationRfps.js'
 import {
+  SIGN_OFF_STEPS,
   applyStepToggle,
   defaultRfpProgress,
   mergeRfpProgress,
@@ -81,6 +82,24 @@ describe('education RFP progress', () => {
     assert.equal(unchecked.step6_justin_submit, false)
     assert.equal(unchecked.status, 'Submitted')
     assert.equal(unchecked.dateSubmitted, '2026-12-17')
+  })
+
+  it('labels step 1 as Melissa and still reads and writes the original column', () => {
+    const step = SIGN_OFF_STEPS.find((item) => item.number === 1)
+    assert.equal(step.owner, 'Melissa')
+    assert.equal(step.task, 'Download RFP & Files')
+    assert.equal(step.key, 'step1_aimee_download')
+
+    const progress = progressFromRow({
+      status: 'in_progress',
+      step1_aimee_download: true,
+    }, 'New')
+    assert.equal(progress.step1_aimee_download, true)
+    assert.equal(signoffCount(progress), 1)
+
+    const row = progressToRow('tamusa-rfp-27-4013', progress, null, new Date('2026-12-17T15:04:00.000Z'))
+    assert.equal(row.step1_aimee_download, true)
+    assert.equal(row.step1_melissa_download, undefined)
   })
 
   it('builds an upsert row keyed by rfp id', () => {

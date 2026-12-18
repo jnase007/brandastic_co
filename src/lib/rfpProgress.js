@@ -1,7 +1,9 @@
 import { RFP_STATUSES } from './rfps.js'
 
 export const SIGN_OFF_STEPS = [
-  { key: 'step1_aimee_download', number: 1, owner: 'Aimee', task: 'Download RFP & Files' },
+  // Owner is Melissa. The column stays step1_aimee_download so existing
+  // education_rfp_progress rows keep their Step 1 checkmark.
+  { key: 'step1_aimee_download', number: 1, owner: 'Melissa', task: 'Download RFP & Files' },
   { key: 'step2_melissa_setup', number: 2, owner: 'Melissa', task: 'Set up RFP from past RFPs' },
   { key: 'step3_erin_review_coi', number: 3, owner: 'Erin', task: 'Review & gather docs (COI, etc.)' },
   { key: 'step4_justin_sign_prep', number: 4, owner: 'Justin', task: 'Sign & prep final docs' },
