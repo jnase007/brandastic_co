@@ -137,7 +137,6 @@ export default function Estimator({ preview = false }) {
   const [override, setOverride] = useState('')
   const [pmRole, setPmRole] = useState(ASSUMPTIONS.pmRole)
   const [copied, setCopied] = useState(false)
-  const [dataNote, setDataNote] = useState('Using approved default rates until live people, overhead, and client hours load.')
   const [liveDefaults, setLiveDefaults] = useState({ team: TEAM_RATES.map((p) => ({ ...p })), assumptions: { ...ASSUMPTIONS } })
 
   useEffect(() => {
@@ -169,11 +168,6 @@ export default function Estimator({ preview = false }) {
         hoursBase: nextAssumptions.hoursBase,
       }))
       setLiveDefaults({ team: nextTeam, assumptions: nextAssumptions })
-      const bits = []
-      bits.push(rateRows?.length || profit?.costRates?.length ? 'Live people rates' : 'Default people rates')
-      bits.push(Number.isFinite(overheadValue) || Number.isFinite(profitOverhead) ? 'live overhead' : 'default overhead')
-      bits.push(Number.isFinite(hoursBase) && hoursBase > 0 ? 'live active client hours' : 'default 738 client hours')
-      setDataNote(bits.join(' · ') + '. Overhead already includes employer payroll taxes.')
     })
     return () => {
       cancelled = true
@@ -251,7 +245,7 @@ export default function Estimator({ preview = false }) {
     <div className="min-h-full min-w-0 bg-[#f6f7fb]">
       <div
         className={cn(
-          'sticky z-30 border-b border-slate-200 bg-white/95 px-4 py-3 shadow-sm backdrop-blur',
+          'sticky z-30 border-b border-sky-200 bg-sky-50 px-4 py-3 shadow-sm backdrop-blur',
           preview ? 'top-0' : 'top-14'
         )}
         data-testid="estimator-summary"
@@ -284,12 +278,7 @@ export default function Estimator({ preview = false }) {
 
       <div className="mx-auto flex w-full min-w-0 max-w-5xl flex-col gap-4 px-4 py-6 lg:px-8">
         <header>
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-orange">Sales</p>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Brandastic Marketing Service & Pricing Estimator</h1>
-          <p className="mt-1 max-w-3xl text-sm text-slate-500">
-            Scope a marketing retainer, see its true cost and margin, and produce one bundled monthly proposal price. Marketing services only; landing pages are the one web item included.
-          </p>
-          <p className="mt-2 text-xs text-slate-500">{dataNote}</p>
         </header>
 
         <Card title="Start here">
