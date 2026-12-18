@@ -173,6 +173,20 @@
   margin-top: 2px;
 }
 
+.pr-card-hours.pr-card-money {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 8px;
+}
+
+.pr-card-hours.pr-card-money span:nth-child(2) {
+  text-align: center;
+}
+
+.pr-card-hours.pr-card-money em {
+  font-size: 14px;
+}
+
 .pr-cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

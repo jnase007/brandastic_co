@@ -124,6 +124,7 @@ export function ProfitabilityDashboard({
           hasBudget: budget != null && budget > 0,
           profit: profit.profit,
           margin: profit.margin,
+          overhead: profit.overhead,
           internal: client.slug === INTERNAL_SLUG || client.name.trim().toLowerCase() === "brandastic",
         };
       });
@@ -274,7 +275,7 @@ export function ProfitabilityDashboard({
         </div>
       </div>
       <div className="pr-cards" aria-label="Client retainer overview">
-        {cards.map(({ client, logged, budget, pct, health, pace, hasBudget, profit, margin, internal }) => {
+        {cards.map(({ client, logged, budget, pct, health, pace, hasBudget, profit, margin, overhead, internal }) => {
           const tone = pace || (hasBudget ? health : "warn");
           return (
             <Link
@@ -314,6 +315,10 @@ export function ProfitabilityDashboard({
                 <span>
                   <em>{profit == null ? "—" : formatMoney(profit)}</em>
                   Profit
+                </span>
+                <span>
+                  <em>{overhead == null ? "—" : formatMoney(overhead)}</em>
+                  Overhead
                 </span>
                 <span>
                   <em>{margin == null ? "—" : `${formatPct(margin)}%`}</em>
