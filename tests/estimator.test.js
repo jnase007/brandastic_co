@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import {
+  ALL_SERVICES,
   ASSUMPTIONS,
   PHOTOSHOOTS,
+  SERVICES,
   TEAM_RATES,
   blankItem,
   buildLines,
@@ -11,6 +13,7 @@ import {
   collectGuardrails,
   liveAssumptions,
   mergeLiveTeam,
+  migrateEstimatorLines,
   money,
   pct,
 } from '../src/lib/estimator.js'
@@ -31,11 +34,72 @@ function growthCalc(overrides = {}) {
 describe('pricing estimator', () => {
   it('loads the Growth Multi-Channel preset at the approved default numbers', () => {
     const calc = growthCalc()
-    assert.equal(calc.monthlyHours, 49.2)
-    assert.equal(money(calc.price), '$8,610')
-    assert.equal(pct(calc.margin), '45.4%')
+    assert.equal(calc.monthlyHours, 51.6)
+    assert.equal(money(calc.price), '$9,030')
+    assert.equal(pct(calc.margin), '46.2%')
     assert.equal(calc.oneTimePrice, 0)
     assert.equal(calc.multi, true)
+  })
+
+  it('splits organic social by role and keeps email / newsletter as one row', () => {
+    const strategy = SERVICES.find((s) => s.id === 'organicStrategy')
+    const design = SERVICES.find((s) => s.id === 'organicDesign')
+    const email = SERVICES.find((s) => s.id === 'emailcamp')
+    assert.equal(ALL_SERVICES.some((s) => s.id === 'organic'), false)
+    assert.equal(SERVICES.filter((s) => s.category === 'Organic Social & Creative').length, 2)
+    assert.deepEqual(
+      { name: strategy.name, low: strategy.low, typical: strategy.typical, high: strategy.high, role: strategy.role },
+      { name: 'Organic Social Strategy, Copy & Scheduling', low: 4, typical: 6, high: 10, role: 'chloe' }
+    )
+    assert.deepEqual(
+      { name: design.name, low: design.low, typical: design.typical, high: design.high, role: design.role },
+      { name: 'Organic Social Design', low: 5, typical: 8, high: 14, role: 'maxwell' }
+    )
+    assert.match(design.hint, /email\/newsletter design/)
+    assert.deepEqual(
+      { name: email.name, low: email.low, typical: email.typical, high: email.high, role: email.role },
+      { name: 'Email / Newsletter', low: 3, typical: 5, high: 8, role: 'chloe' }
+    )
+    const lines = buildLines('growth')
+    assert.equal(lines.organic, undefined)
+    assert.equal(lines.organicStrategy.on, true)
+    assert.equal(lines.organicStrategy.hours, '6')
+    assert.equal(lines.organicStrategy.role, 'chloe')
+    assert.equal(lines.organicDesign.on, true)
+    assert.equal(lines.organicDesign.hours, '8')
+    assert.equal(lines.organicDesign.role, 'maxwell')
+    assert.equal(lines.emailcamp.on, false)
+    assert.equal(lines.emailcamp.hours, '5')
+    assert.equal(lines.emailcamp.role, 'chloe')
+    const blank = buildLines('blank')
+    assert.equal(blank.organicStrategy.hours, '6')
+    assert.equal(blank.organicDesign.hours, '8')
+    assert.equal(blank.emailcamp.hours, '5')
+  })
+
+  it('maps a legacy organic line onto the split strategy and design rows', () => {
+    const migrated = migrateEstimatorLines({
+      gads: { on: true, hours: '10', role: 'samantha' },
+      organic: { on: true, hours: '12', role: 'maxwell' },
+    })
+    assert.equal(migrated.organic, undefined)
+    assert.deepEqual(migrated.organicStrategy, { on: true, hours: '6', role: 'chloe' })
+    assert.deepEqual(migrated.organicDesign, { on: true, hours: '8', role: 'maxwell' })
+    const calc = calculateEstimate({
+      lines: {
+        gads: { on: true, hours: '10', role: 'samantha' },
+        organic: { on: true, hours: '12', role: 'maxwell' },
+      },
+      items: [blankItem(1)],
+      team: TEAM_RATES,
+      assumptions: ASSUMPTIONS,
+      term: 'annual',
+      override: '',
+      pmRole: ASSUMPTIONS.pmRole,
+    })
+    assert.equal(calc.active.some((s) => s.id === 'organicStrategy'), true)
+    assert.equal(calc.active.some((s) => s.id === 'organicDesign'), true)
+    assert.equal(calc.delivery, 24)
   })
 
   it('keeps photoshoots off by default and assigned to Maxwell', () => {
@@ -50,14 +114,14 @@ describe('pricing estimator', () => {
 
   it('allocates overhead as monthly overhead times hours over the client-hours base', () => {
     const calc = growthCalc()
-    assert.equal(calc.overhead, 40000 * (49.2 / 738))
+    assert.equal(calc.overhead, 40000 * (51.6 / 738))
     assert.equal(JSON.stringify(ASSUMPTIONS).includes('tax'), false)
   })
 
   it('applies the multi-channel floor and month-to-month rate ratio', () => {
     const lines = buildLines('blank')
     lines.gads = { on: true, hours: '10', role: 'samantha' }
-    lines.organic = { on: true, hours: '6', role: 'maxwell' }
+    lines.organicDesign = { on: true, hours: '6', role: 'maxwell' }
     const calc = calculateEstimate({
       lines,
       items: [blankItem(1)],
@@ -79,7 +143,9 @@ describe('pricing estimator', () => {
     const text = buildProposalText({ client: 'Acme', calc, items })
     assert.match(text, /Marketing Proposal for Acme/)
     assert.match(text, /Discovery workshop/)
-    assert.equal(text.includes('45.4%'), false)
+    assert.equal(text.includes('46.2%'), false)
+    assert.match(text, /Organic social strategy, copy, and scheduling/)
+    assert.match(text, /Organic social design/)
     assert.equal(text.includes('$175'), false)
     assert.equal(collectGuardrails(buildLines('growth')).length, 0)
   })
