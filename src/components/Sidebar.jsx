@@ -49,6 +49,7 @@ import {
   LineChart,
   Radar,
   FileText,
+  Calculator,
 } from 'lucide-react'
 import { cn } from '../lib/utils'
 import { prefetchRoute } from '../lib/routePrefetch'
@@ -93,6 +94,7 @@ const simpleNavItems = [
   { path: '/analytics', icon: LineChart, label: 'Analytics', group: 'Sales' },
   { path: '/competitor-ads', icon: Radar, label: 'Competitor ads', group: 'Sales' },
   { path: '/rfps', icon: FileText, label: 'RFPs', group: 'Sales' },
+  { path: '/estimator', icon: Calculator, label: 'Pricing Estimator', group: 'Sales' },
   { path: '/profitability', icon: BarChart3, label: 'Marketing Retainers', group: 'Delivery' },
   { path: '/profitability/websites', icon: Globe, label: 'Websites', group: 'Delivery' },
   { path: '/hosting', icon: Server, label: 'Hosting', group: 'Delivery' },
