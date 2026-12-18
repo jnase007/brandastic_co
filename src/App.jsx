@@ -88,6 +88,7 @@ const Ideas = lazy(() => import('./pages/Ideas'))
 // Note: AuthCallback removed - using implicit flow with detectSessionInUrl
 const EmailTemplates = lazy(() => import('./pages/EmailTemplates'))
 const InternalDocs = lazy(() => import('./pages/InternalDocs'))
+const Estimator = lazy(() => import('./pages/Estimator'))
 
 // Components
 import Sidebar from './components/Sidebar'
@@ -904,6 +905,16 @@ function App() {
     )
   }
 
+  if (import.meta.env.DEV && location.pathname === '/dev/estimator') {
+    return (
+      <div className="min-h-screen bg-[#f6f7fb]">
+        <Suspense fallback={<PageLoader />}>
+          <Estimator preview />
+        </Suspense>
+      </div>
+    )
+  }
+
   if (import.meta.env.DEV && location.pathname === '/dev/billing-subscriptions') {
     return (
       <div className="min-h-screen bg-white">
@@ -1111,6 +1122,14 @@ function App() {
                 element={
                   <TeamRoute>
                     <Rfps />
+                  </TeamRoute>
+                }
+              />
+              <Route
+                path="/estimator"
+                element={
+                  <TeamRoute>
+                    <Estimator />
                   </TeamRoute>
                 }
               />

@@ -35,6 +35,7 @@ import {
   ListChecks,
   Server,
   FileText,
+  Calculator,
 } from 'lucide-react'
 import { cn } from '../lib/utils'
 import { toggleTheme } from '../lib/theme'
@@ -50,6 +51,7 @@ const COMMANDS = [
   { id: 'hosting', label: 'Go to Hosting', icon: Server, action: 'navigate', path: '/hosting', category: 'Navigation' },
   { id: 'pipeline', label: 'Go to Sales Pipeline', icon: Target, action: 'navigate', path: '/pipeline', category: 'Navigation' },
   { id: 'rfps', label: 'Go to RFPs', icon: FileText, action: 'navigate', path: '/rfps', category: 'Navigation' },
+  { id: 'estimator', label: 'Go to Pricing Estimator', icon: Calculator, action: 'navigate', path: '/estimator', category: 'Navigation' },
   { id: 'docs', label: 'Go to Internal Docs', icon: HelpCircle, shortcut: 'G N', action: 'navigate', path: '/docs', category: 'Navigation' },
   { id: 'reports', label: 'Go to Reports', icon: BarChart3, shortcut: 'G R', action: 'navigate', path: '/reports', category: 'Navigation' },
   { id: 'payroll', label: 'Go to Payroll Report', icon: Wallet, action: 'navigate', path: '/reports?tab=payroll', category: 'Navigation' },

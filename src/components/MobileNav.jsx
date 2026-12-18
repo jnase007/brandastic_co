@@ -19,6 +19,7 @@ import {
   LineChart,
   Radar,
   FileText,
+  Calculator,
 } from 'lucide-react'
 import { cn } from '../lib/utils'
 import { useAuth } from '../contexts/AuthContext'
@@ -86,6 +87,7 @@ const MOBILE_MENU = [
       { path: '/analytics', icon: LineChart, label: 'Analytics' },
       { path: '/competitor-ads', icon: Radar, label: 'Competitor ads' },
       { path: '/rfps', icon: FileText, label: 'RFPs' },
+      { path: '/estimator', icon: Calculator, label: 'Pricing Estimator' },
     ],
   },
   {

@@ -28,6 +28,7 @@ const loaders = {
   '/analytics': () => import('../pages/Analytics'),
   '/competitor-ads': () => import('../pages/CompetitorAds'),
   '/rfps': () => import('../pages/Rfps'),
+  '/estimator': () => import('../pages/Estimator'),
   '/deals/reporting': () => import('../pages/DealReporting'),
   '/deals/proposals': () => import('../pages/Proposals'),
   '/deals/events': () => import('../pages/ChamberEvents'),
