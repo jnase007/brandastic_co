@@ -20,12 +20,13 @@ export const TEAM_RATES = [
 export const SERVICES = [
   { id: 'gads', category: 'Paid Media', channel: 'paid', name: 'Google Ads management', low: 10, typical: 12, high: 20, min: 10, role: 'samantha', bullet: 'Google Ads campaign management, optimization, and budget stewardship', hint: 'Plan at least 10 hrs a month' },
   { id: 'psocial', category: 'Paid Media', channel: 'paid', name: 'Paid Social (Meta & LinkedIn)', low: 10, typical: 10, high: 16, min: 10, role: 'jonathan', bullet: 'Paid social campaigns on Meta and LinkedIn with ongoing creative testing', hint: 'Plan at least 10 hrs a month' },
-  { id: 'organic', category: 'Organic Social & Creative', channel: 'social', name: 'Organic Social & Creative', low: 6, typical: 15, high: 25, role: 'maxwell', bullet: 'Organic social content that grows your audience, including posts, reels, carousels, graphics, photo editing, and a monthly content deck', hint: 'Covers posts, reels, carousels, graphics, photo editing, and monthly content deck' },
+  { id: 'organicStrategy', category: 'Organic Social & Creative', channel: 'social', name: 'Organic Social Strategy, Copy & Scheduling', low: 4, typical: 6, high: 10, role: 'chloe', bullet: 'Organic social strategy, copy, and scheduling, including the content planner', hint: 'Covers Content Planner, social copy/creative, and scheduling' },
+  { id: 'organicDesign', category: 'Organic Social & Creative', channel: 'social', name: 'Organic Social Design', low: 5, typical: 8, high: 14, role: 'maxwell', bullet: 'Organic social design, including the social design deck, posts, reels, carousels, graphics, and photo editing', hint: 'Covers social design deck, posts, reels, carousels, graphics, and photo editing. Excludes email/newsletter design' },
   { id: 'techseo', category: 'SEO, Local & AI Search', channel: 'seo', name: 'Technical & on-page SEO', low: 4, typical: 6, high: 10, role: 'maxwell', bullet: 'Technical and on-page SEO improvements' },
   { id: 'blogseo', category: 'SEO, Local & AI Search', channel: 'seo', name: 'Content / blog SEO', low: 6, typical: 8, high: 11, role: 'chloe', bullet: 'Search-optimized content and blog articles' },
   { id: 'gbp', category: 'SEO, Local & AI Search', channel: 'seo', name: 'Google Business Profile', low: 1, typical: 1, high: 3, role: 'maxwell', bullet: 'Google Business Profile updates and local visibility' },
   { id: 'aiseo', category: 'SEO, Local & AI Search', channel: 'seo', name: 'AI Search / GEO visibility', low: 2, typical: 3, high: 6, role: 'samantha', bullet: 'AI search visibility so your brand is recommended in AI answers' },
-  { id: 'emailcamp', category: 'Email / SMS & Lifecycle', channel: 'email', name: 'Ongoing email campaigns', low: 4, typical: 6, high: 12, role: 'chloe', bullet: 'Monthly email campaigns and newsletters' },
+  { id: 'emailcamp', category: 'Email / SMS & Lifecycle', channel: 'email', name: 'Email / Newsletter', low: 3, typical: 5, high: 8, role: 'chloe', bullet: 'Monthly email and newsletter copy, design, build, and send', hint: 'Covers monthly email/newsletter copy, email design, build, and send for 1–2 emails/mo. Weekly email programs run ~18 hrs/mo' },
   { id: 'flows', category: 'Email / SMS & Lifecycle', channel: 'email', name: 'Automated flows & SMS', low: 1, typical: 2, high: 4, role: 'chloe', bullet: 'Automated email and SMS follow-up flows' },
   { id: 'crm', category: 'Email / SMS & Lifecycle', channel: 'email', name: 'CRM & list management', low: 1, typical: 2, high: 4, role: 'chloe', bullet: 'CRM, list, and segmentation management' },
   { id: 'reporting', category: 'Account Management & Reporting', channel: 'account', name: 'Monthly reporting', low: 2, typical: 2, high: 4, role: 'aimee', bullet: 'Monthly performance reporting with insights and next steps' },
@@ -45,6 +46,10 @@ export const PHOTOSHOOTS = {
 
 export const ALL_SERVICES = [...SERVICES, LANDING_MONTHLY, PHOTOSHOOTS]
 
+export const LEGACY_ORGANIC_ID = 'organic'
+export const ORGANIC_STRATEGY_ID = 'organicStrategy'
+export const ORGANIC_DESIGN_ID = 'organicDesign'
+
 export const ASSUMPTIONS = {
   monthlyOverhead: 40000,
   hoursBase: 738,
@@ -59,10 +64,10 @@ export const ASSUMPTIONS = {
 }
 
 export const PRESETS = [
-  { id: 'growth', label: 'Growth Multi-Channel', lines: { gads: 10, psocial: 10, organic: 12, gbp: 1, reporting: 2, calls: 6 } },
+  { id: 'growth', label: 'Growth Multi-Channel', lines: { gads: 10, psocial: 10, organicStrategy: 6, organicDesign: 8, gbp: 1, reporting: 2, calls: 6 } },
   {
     id: 'enclave', label: 'Full-Service (Enclave V2)',
-    lines: { gads: 10, psocial: 10, organic: 23, gbp: 1, aiseo: 2, reporting: 2, calls: 8 },
+    lines: { gads: 10, psocial: 10, organicStrategy: 10, organicDesign: 13, gbp: 1, aiseo: 2, reporting: 2, calls: 8 },
   },
   { id: 'blank', label: 'Blank / Custom', lines: {} },
 ]
@@ -78,6 +83,27 @@ export const money = (n) => (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLoc
 export const money2 = (n) => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 export const hrs = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 1 })
 export const pct = (n) => n.toFixed(1) + '%'
+
+function splitLegacyOrganicHours(rawHours) {
+  const total = num(rawHours)
+  if (!(total > 0) || total === 12) return { strategy: 6, design: 8 }
+  const strategy = Math.round(((total * 6) / 14) * 10) / 10
+  const design = Math.round((total - strategy) * 10) / 10
+  return { strategy, design }
+}
+
+export function migrateEstimatorLines(lines) {
+  if (!lines || typeof lines !== 'object' || !lines[LEGACY_ORGANIC_ID]) return lines
+  const next = { ...lines }
+  const legacy = next[LEGACY_ORGANIC_ID]
+  delete next[LEGACY_ORGANIC_ID]
+  if (next[ORGANIC_STRATEGY_ID] || next[ORGANIC_DESIGN_ID]) return next
+  const split = splitLegacyOrganicHours(legacy?.hours)
+  const on = Boolean(legacy?.on)
+  next[ORGANIC_STRATEGY_ID] = { on, hours: String(split.strategy), role: 'chloe' }
+  next[ORGANIC_DESIGN_ID] = { on, hours: String(split.design), role: 'maxwell' }
+  return next
+}
 
 export function buildLines(preset) {
   const p = PRESETS.find((x) => x.id === preset) ?? PRESETS[2]
@@ -170,6 +196,7 @@ export function calculateEstimate({ lines, items, team, assumptions: a, term, ov
   const annualRate = a.billingRate
   const mtmRate = a.mtmRate
   const termRate = term === 'annual' ? annualRate : mtmRate
+  lines = migrateEstimatorLines(lines)
 
   const active = ALL_SERVICES.filter((s) => lines[s.id]?.on)
   let delivery = 0
@@ -239,6 +266,7 @@ export function calculateEstimate({ lines, items, team, assumptions: a, term, ov
 
 export function collectGuardrails(lines) {
   const guardrails = []
+  lines = migrateEstimatorLines(lines)
   for (const s of ALL_SERVICES) {
     const st = lines[s.id]
     if (!st?.on) continue
