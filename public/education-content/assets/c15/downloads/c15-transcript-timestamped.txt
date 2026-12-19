@@ -1,0 +1,1246 @@
+[00:00 - 00:02] Financial modeling is one of the most important parts
+[00:02 - 00:03] about running an agency.
+[00:03 - 00:05] Being able to accurately predict
+[00:05 - 00:07] what will happen in the future
+[00:07 - 00:11] is going to make you an exponentially better agency owner
+[00:11 - 00:13] and chief executive officer, frankly,
+[00:13 - 00:15] where you clearly understand
+[00:15 - 00:17] where your organization's going
+[00:17 - 00:19] and can start to proactively make or hint at
+[00:19 - 00:24] or develop solutions with your team to drive adoption
+[00:24 - 00:26] and always be prepared for what's gonna happen.
+[00:26 - 00:29] Do you maybe have to let people go, unfortunately,
+[00:29 - 00:31] if you don't hit certain revenue targets.
+[00:31 - 00:35] Or conversely, if you hit these certain revenue targets,
+[00:35 - 00:37] are you gonna be wildly understaffed?
+[00:37 - 00:40] In this video, we're gonna dive into exactly how
+[00:40 - 00:43] you can understand the performance of your business
+[00:43 - 00:45] based off of two types of financial models.
+[00:45 - 00:47] A baseline model that looks at the past,
+[00:47 - 00:50] and a growth model that looks at the future
+[00:50 - 00:52] and helps you set goals for your team
+[00:52 - 00:54] and hold them accountable.
+[00:54 - 00:56] You're gonna hear from me and my experience
+[00:56 - 01:00] in finance and accounting and developing our practice.
+[01:00 - 01:03] And then you're gonna also hear from our head of finance
+[01:03 - 01:04] and how they leverage this,
+[01:04 - 01:06] the meetings they have with our directors
+[01:06 - 01:08] and business unit leaders.
+[01:08 - 01:10] And you're gonna get a ton of value from this session.
+[01:10 - 01:11] And even most importantly,
+[01:11 - 01:15] you're gonna get the exact asset and bottom-up model
+[01:15 - 01:18] we use to run our agency.
+[01:18 - 01:20] So let's dive in.
+[01:20 - 01:22] Today we're talking financial modeling.
+[01:22 - 01:27] So I love finance, but I am not a finance professional,
+[01:27 - 01:29] I guess, that's the simplest way to say it.
+[01:30 - 01:33] I ran all our books for the first couple of years.
+[01:33 - 01:34] I don't remember how many years,
+[01:34 - 01:36] but for a while I did like,
+[01:36 - 01:38] we had an outsourced accounting firm
+[01:39 - 01:42] who got us on a cruel basis from day one, which was great.
+[01:42 - 01:45] If you're an agency, you should be filing your taxes
+[01:45 - 01:48] on a cruel basis, in my opinion.
+[01:48 - 01:50] Usually you have less liability that way,
+[01:50 - 01:51] less taxes to pay.
+[01:51 - 01:55] But ran us on a crew basis from day one,
+[01:55 - 01:59] did the bookkeeping myself, so reconciled everything.
+[01:59 - 02:01] And I used the tool in QuickBooks.
+[02:01 - 02:03] All the time it was integrated with zero,
+[02:03 - 02:06] was the accounting software I started on,
+[02:06 - 02:07] but called Fathom.
+[02:07 - 02:09] Fathom, I highly recommend to anyone
+[02:09 - 02:11] who is trying to learn more about finance.
+[02:11 - 02:14] It was wildly impactful for me
+[02:14 - 02:17] in teaching me how to better understand my data,
+[02:17 - 02:20] how I was performing, and then model out scenarios.
+[02:20 - 02:24] like, hey, if I want to increase my gross margin to 58%,
+[02:24 - 02:26] how much would I have to raise my price by, right?
+[02:26 - 02:29] So things like that were really impactful for me
+[02:29 - 02:33] and taught me a lot about strategic finance, you know,
+[02:33 - 02:36] what levers to pull, when I invest in this, what happens,
+[02:36 - 02:38] when I invest in that, what happens.
+[02:38 - 02:40] I mean, it just matured me as an executive,
+[02:40 - 02:42] so really enjoyed that.
+[02:42 - 02:45] And then, so I kind of took over our finance,
+[02:45 - 02:48] we got a bookkeeper, but then I was kind of like CFO,
+[02:48 - 02:51] I guess for a while until we got to about 17 million.
+[02:52 - 02:55] At six million, we had a finance person.
+[02:55 - 02:58] She was with us for a while,
+[02:58 - 03:01] I think till six million during COVID and she left.
+[03:01 - 03:03] And then I was kind of our finance person
+[03:03 - 03:05] from six million to almost 17 million.
+[03:05 - 03:07] And then we brought on our current person
+[03:08 - 03:11] who's done very well with the department, built it out.
+[03:11 - 03:15] We now have multiple, we have an accountant on staff,
+[03:15 - 03:18] We have someone who does treasury,
+[03:18 - 03:21] kind of more of the bookkeeping, A-R-A-P,
+[03:21 - 03:23] and then we have a director of finance,
+[03:23 - 03:26] and then we still have a VP of finance.
+[03:26 - 03:28] So it's a pretty good team,
+[03:29 - 03:32] and it really does help us with modeling out
+[03:32 - 03:34] the decisions we make as an organization,
+[03:34 - 03:36] informing executives about the performance
+[03:36 - 03:37] of their business units,
+[03:37 - 03:41] and then just overall managing our forecast and our cash
+[03:41 - 03:43] so we know really what will happen in the future.
+[03:43 - 03:45] And so today what we're gonna dive into
+[03:45 - 03:47] is this financial model.
+[03:47 - 03:50] And in this financial model, it's a bottom-up build.
+[03:50 - 03:52] And so something, you know,
+[03:52 - 03:54] I'm not gonna know all the particulars of this model.
+[03:54 - 03:55] I did not personally build this model.
+[03:55 - 03:58] That's definitely why we have finance professionals.
+[03:58 - 04:00] I was always more macro-level finance.
+[04:00 - 04:03] I would say this is micro-level finance,
+[04:03 - 04:05] which is really critical though to your success.
+[04:05 - 04:08] But when I do this, I had always done it
+[04:08 - 04:11] by basing our revenue targets off of our bookings.
+[04:11 - 04:14] and I would essentially get to our bookings
+[04:14 - 04:17] based off of the LTV-CAC modeling and our channels
+[04:17 - 04:19] and just what had historically happened.
+[04:19 - 04:20] So I was doing a bottom-up build,
+[04:20 - 04:23] it just wasn't nearly as sexy and cool as this.
+[04:23 - 04:25] So you can kind of see the visualization here
+[04:25 - 04:26] of how it works.
+[04:26 - 04:28] So you're gonna start with new business sales
+[04:28 - 04:29] and portfolio sales.
+[04:31 - 04:35] How much money we make and how much money we keep
+[04:35 - 04:38] then determines based on our capacity, our head count,
+[04:38 - 04:40] and then obviously that turns into revenue
+[04:40 - 04:42] on an accrual basis, so we're doing gap.
+[04:43 - 04:44] And then we have expenses,
+[04:44 - 04:46] then that goes to income statement pro forma,
+[04:46 - 04:48] OPEX by departments,
+[04:48 - 04:51] you have a summary slides and ops departments.
+[04:51 - 04:54] So the model actually starts from your bookings,
+[04:54 - 04:55] which is really important.
+[04:55 - 04:57] So when you're planning out your quarter
+[04:57 - 04:59] or in our case, our trimester,
+[04:59 - 05:02] we can really build from the bottom up.
+[05:02 - 05:05] So I'm gonna kind of show you a commentary real quick.
+[05:05 - 05:09] So slides, tap, so when you see tab right here,
+[05:09 - 05:12] It's just referencing the tab here.
+[05:12 - 05:15] So aggregated tab that pulls in data
+[05:15 - 05:18] for any financial reporting that's weekly or monthly.
+[05:18 - 05:20] It's easy to copy and paste things.
+[05:20 - 05:23] So he does this for slides purposes, he's a smart guy.
+[05:23 - 05:25] So in other words, this is the data he reports
+[05:25 - 05:28] on monthly or trimesterly or annually.
+[05:28 - 05:29] It's already pre-populated in his slides.
+[05:29 - 05:30] Very smart guy.
+[05:31 - 05:35] Summary, bucketed eyes view, simplified P&L view,
+[05:35 - 05:37] exec friendly, important expense areas.
+[05:37 - 05:39] Let's people kind of figure it out.
+[05:39 - 05:43] Percent of revenue, something I actually did
+[05:43 - 05:45] and I brought into our finance lead,
+[05:47 - 05:49] it was just the way I kind of saw the company.
+[05:49 - 05:54] So what you'll see here is we bucket all our expenses
+[05:54 - 05:57] into ops, sales, marketing, finance, people, ops,
+[05:57 - 05:59] and then general overhead.
+[05:59 - 06:01] You saw this in our exec dashboard.
+[06:01 - 06:04] But the key here is just to understand,
+[06:04 - 06:07] are you invested properly in these areas?
+[06:07 - 06:09] It's a bunch of dummy data in here.
+[06:09 - 06:10] so you'll have to put your own in.
+[06:10 - 06:13] But are you invested properly where you need to be?
+[06:13 - 06:16] And what I've always found is if I'm under invested
+[06:16 - 06:20] in people, time, or money, I'm usually underperforming.
+[06:20 - 06:22] And so I have to either admit that I'm okay
+[06:22 - 06:25] with underperforming because I don't have enough time,
+[06:25 - 06:28] people, or money, or I have to fix it.
+[06:28 - 06:30] But being really pragmatic and transparent
+[06:30 - 06:33] about your business helps as a CEO
+[06:33 - 06:35] and also sets expectations for your executives
+[06:35 - 06:37] around what we're gonna be good at
+[06:37 - 06:38] or what we're gonna be bad at.
+[06:38 - 06:40] Down here, it's just actuals from QuickBooks,
+[06:40 - 06:43] or in our case, NetSuite, whatever you're using.
+[06:43 - 06:48] Headcount, so this allows you to see what would happen
+[06:48 - 06:50] if you maybe made changes to some business units,
+[06:50 - 06:53] what would happen if you expanded business units,
+[06:53 - 06:55] and really understand just how is headcount
+[06:55 - 06:56] influencing your business.
+[06:56 - 06:58] Expenses, new business sales, right?
+[06:58 - 07:02] So we have all our different sales funnel stages as well.
+[07:02 - 07:07] What I like about that is, let's say my head of growth
+[07:07 - 07:12] says Garrett, in this trimester, I guarantee you
+[07:12 - 07:18] we're going to improve MQL to SQL rate by 25%.
+[07:18 - 07:20] That's all we're focused on.
+[07:20 - 07:22] Well, Sean and I will go back into this model,
+[07:22 - 07:24] our head of finance, and then we will actually
+[07:24 - 07:27] be able to model out lifecycle stage improvements.
+[07:27 - 07:28] So let me show you that.
+[07:28 - 07:31] So you can actually see here different lifecycle stage
+[07:31 - 07:32] improvements.
+[07:32 - 07:34] And then the way we run our sales force,
+[07:34 - 07:36] and this is really important, is we're using products
+[07:36 - 07:39] that each time we get an opportunity,
+[07:39 - 07:42] we actually enrich that opportunity in Salesforce
+[07:42 - 07:45] with the product, aka the service lines sold,
+[07:45 - 07:48] so that our bottom-up build can actually not only look
+[07:48 - 07:52] at total proposals given last month,
+[07:52 - 07:57] but instead look at total proposals given for SEO,
+[07:57 - 08:01] versus creative, versus video, versus paid media,
+[08:01 - 08:04] and so we can actually see life cycle conversion rates
+[08:04 - 08:06] across all of our service lines,
+[08:06 - 08:09] and then accurately forecast bottom up
+[08:09 - 08:11] department level revenue,
+[08:11 - 08:12] and then build out different scenarios
+[08:12 - 08:14] of where we wanna invest our capital
+[08:14 - 08:17] to improve the performance of certain business units.
+[08:17 - 08:21] So as from purchasing my course,
+[08:21 - 08:24] you're actually getting full access to this model,
+[08:24 - 08:26] which I think will drastically improve
+[08:26 - 08:28] the financial maturity of your organization.
+[08:28 - 08:30] I know it's definitely helped me.
+[08:30 - 08:33] Portfolio sales, now we break out client new business
+[08:33 - 08:37] from a client growth or upsells, cross-sells, referrals,
+[08:37 - 08:39] deals, so revenue that comes directly
+[08:39 - 08:41] from our existing customer base
+[08:41 - 08:43] or revenue that comes from new customers.
+[08:43 - 08:44] We separate those two.
+[08:44 - 08:47] I think it's important to have different comp plans,
+[08:47 - 08:51] to have different forecasting and different perspectives.
+[08:52 - 08:57] Retention, so it's really important because in a forecast,
+[08:57 - 09:00] you want the forecast to reflect the actual reality
+[09:00 - 09:02] of your business in a pragmatic way.
+[09:02 - 09:04] So if we go up again, the way our business works is
+[09:04 - 09:06] you get money in with sales,
+[09:06 - 09:09] and you either keep it or you lose it.
+[09:11 - 09:13] If you keep it that simple,
+[09:13 - 09:15] then the rest of the business is fairly easy
+[09:15 - 09:17] to understand from there.
+[09:17 - 09:18] And so really you gotta get the money in,
+[09:18 - 09:19] you gotta keep it,
+[09:19 - 09:21] and then based on how much you're keeping,
+[09:21 - 09:22] you gotta send on how many people you have.
+[09:22 - 09:24] And it gets a lot easier from there.
+[09:24 - 09:26] And then you got department levels, OpEx,
+[09:26 - 09:27] all these things.
+[09:27 - 09:29] So what we're gonna do next is we're gonna have
+[09:29 - 09:31] the head of finance who actually built the model,
+[09:31 - 09:36] walk you through it and you're going to get a lot more detailed nuance and then as a CEO
+[09:36 - 09:42] you can share that nuance with your finance person which will make the adoption of this
+[09:42 - 09:47] model much easier for you. Now I wanted to talk to you a little bit now at a more macro level
+[09:48 - 09:54] around how I use a forecast, why forecasting is important to me, some tricks and tips I've
+[09:54 - 10:00] learned about how we do it, things like that. So forecasting should work on a cadence. I run
+[10:00 - 10:04] directive on trimesters, I think four months allows us to build deeper
+[10:04 - 10:08] solutions that have a bigger impact for our business than three months. I'm not a
+[10:08 - 10:11] publicly traded company, I don't need to run on quarters, so I run on trimesters.
+[10:11 - 10:15] The beautiful part about running a private company is you can do whatever
+[10:15 - 10:22] you want when it comes to cadence of reporting and structure. You can't, you
+[10:22 - 10:26] still have to follow gap accounting, but you can do things that allow your
+[10:26 - 10:29] executives to have different cadences of how they build things for your
+[10:29 - 10:35] organization. Now, when I am thinking about my forecast, most importantly, I want
+[10:35 - 10:44] my forecast in before I meet with my execs. So, what I mean by that is we have
+[10:44 - 10:49] a planning cadence that I operate as CEO for how we think about what we're gonna
+[10:49 - 10:53] do in the following trimester or for the following year, okay? Now, before I have
+[10:53 - 10:59] that meeting, I work with finance to set the goals. What are the KPIs, the
+[10:59 - 11:03] financial KPIs we're gonna hit in this following trimester and I make sure I
+[11:03 - 11:08] give those to my team weeks if not months in advance of the trimester so
+[11:08 - 11:12] they can build their plans okay in a perfect world when I'm building this
+[11:12 - 11:19] forecast with finance you need to forecast this is my little secret I guess
+[11:19 - 11:25] of finance is I have what I call a growth model and then I have a baseline
+[11:25 - 11:29] model. So what I want you to do when you take this forecast here is you're gonna
+[11:29 - 11:33] have one that's the traditional finance person. So the way a traditional finance
+[11:33 - 11:39] person does a forecast drastically limits growth and changes the way your
+[11:39 - 11:45] company thinks about it because most forecasts are highly dependent upon
+[11:45 - 11:50] accuracy and the most accurate forecasts are based on what has already occurred.
+[11:50 - 11:54] So you've only been growing at 2% for the last three years. Let me forecast
+[11:54 - 11:59] out that you're going to grow again at 2% this year. Now the problem with that
+[11:59 - 12:05] isn't that finance is wrong, it's that they're unambitious. It's that if you try
+[12:05 - 12:12] to set goals to a accurate forecast, you're allowing your team to perform how
+[12:12 - 12:16] they have historically performed. So instead what I like to do as CEO is have
+[12:16 - 12:21] two forecasts. One's my baseline forecast. That's my historical forecast. That's my
+[12:21 - 12:28] 95% level of accuracy forecast where I feel exceptionally confident, this is what is most
+[12:28 - 12:30] likely to occur.
+[12:30 - 12:37] Then what I do and what I share with my executives, that baseline forecast is just for the partners
+[12:37 - 12:40] and finance.
+[12:40 - 12:46] What I share with the executive team and the leadership group is the growth forecast.
+[12:46 - 12:54] That growth forecast is derived by working directly with my business unit leaders, reacting
+[12:54 - 13:00] to their OKRs, to their plans, and what they want to accomplish, and that is what I hold
+[13:00 - 13:01] them accountable.
+[13:01 - 13:05] That is what their KPIs are, that is what their OKRs are.
+[13:05 - 13:12] Then what I do is I put as much money, support, time, people, budget, time, people, money
+[13:12 - 13:14] into their solution.
+[13:14 - 13:20] And then I measure its effectiveness against the growth forecast because their solution
+[13:20 - 13:24] should effectively have already articulated the exact KPIs they're trying to influence
+[13:24 - 13:26] as business unit leaders.
+[13:26 - 13:33] And then we go back to the forecast to evaluate if those hypotheses were number one accomplished
+[13:33 - 13:39] and number two, did those hypotheses, those visions, those agendas, those solutions have
+[13:39 - 13:40] the impact we had stated?
+[13:40 - 13:46] By doing this every trimester, we're able to much more effectively understand how we're
+[13:46 - 13:47] performing.
+[13:47 - 13:51] So we'll set goals for the year, and then we'll reevaluate trimesterly, and then we'll
+[13:51 - 13:56] have our two forecasts, our growth forecast, which is what we set our goals off of based
+[13:56 - 14:00] off of the commitments our leaders have made to the organization.
+[14:00 - 14:05] And then we have our baseline forecast, which is really derived from and based upon what
+[14:05 - 14:09] has historically occurred from these leaders.
+[14:09 - 14:16] When you put that all together, it's really cool as you walk away with a highly accurate
+[14:16 - 14:19] forecast for your internal purposes.
+[14:19 - 14:26] And then you have a highly influential forecast that holds the team accountable to their potential
+[14:26 - 14:28] and their own commitments and pulls them up.
+[14:28 - 14:33] And between the two, you're able to have a high level of baseline accuracy as a leader
+[14:33 - 14:39] with also strong motivators also as a leader that you can distribute to your team and actually
+[14:39 - 14:41] to grow your business through your ambition.
+[14:41 - 14:44] So that's essentially how we use forecasting here.
+[14:44 - 14:46] It's evaluated trimesterly.
+[14:46 - 14:49] We update the forecast at month and close.
+[14:49 - 14:51] We do a five day close here, so five business days.
+[14:51 - 14:53] All the books should be closed.
+[14:53 - 14:58] To me, that is a expectation of a high performing FP&A team
+[14:58 - 15:00] is that you got a five day close.
+[15:00 - 15:03] And then in the executive team following that close,
+[15:03 - 15:06] that meeting, that's where your head of finance
+[15:06 - 15:08] should be sharing a full breakdown
+[15:08 - 15:10] previous month's performance.
+[15:10 - 15:15] Then on the trimester, we do our offsite, and then finance breaks down our performance
+[15:15 - 15:17] for the trimester.
+[15:17 - 15:18] That's what that slides tab is, right?
+[15:18 - 15:21] So you can just reference that as the finance person in this model.
+[15:21 - 15:24] You have your tabs right there, your data.
+[15:24 - 15:27] And then on the year, we'll do our annual kickoff and our annual breakdown.
+[15:27 - 15:33] So that gives you kind of that cadence, and it really helps with informing the business.
+[15:33 - 15:37] And we do try to share all that data with anyone who's managing people, anyone who's
+[15:37 - 15:41] as a director and above, anyone who's a people leader,
+[15:41 - 15:42] we try to share financials with,
+[15:42 - 15:45] so that they understand how the business is performing
+[15:45 - 15:48] and they can align their actions and their strategies
+[15:48 - 15:50] to the actual performance of the business.
+[15:50 - 15:51] So hopefully that helps,
+[15:51 - 15:53] and you'll have a better understanding
+[15:53 - 15:55] of how you can do forecasting.
+[15:55 - 15:58] Hey everyone, Sean Dooley, VP of Finance
+[15:58 - 16:00] here at Directed Consulting.
+[16:00 - 16:01] Wanted to go over the next model we have,
+[16:01 - 16:05] which is our growth financial model.
+[16:05 - 16:05] There's a lot in here,
+[16:05 - 16:09] So I'll try to be as concise as I can
+[16:10 - 16:12] and we'll kind of go from beginning to end, right?
+[16:12 - 16:15] So to kind of preface everything,
+[16:15 - 16:16] we've got this index tab,
+[16:16 - 16:20] that's almost like a table of contents or like a prologue.
+[16:20 - 16:23] We've got all of our tabs set up,
+[16:23 - 16:25] very, very short brief summary there.
+[16:26 - 16:29] This kind of formatting was what I've seen
+[16:29 - 16:31] with my past roles when I worked with PE firms
+[16:31 - 16:34] and everyone's got financial models,
+[16:34 - 16:40] firms obviously work with, you know, dozens or hundreds of companies. And it's really helpful
+[16:40 - 16:45] for whenever you pick up a model and you need to kind of see what are the important variables or
+[16:45 - 16:50] sales you need to look at, right? So the one that I'm used to, or at least from when I worked with
+[16:50 - 16:55] PE firms again, is this kind of blue and black, right? Where most models, all the text, all the
+[16:55 - 17:00] formulas, all the numbers will be in black, and then the blue text are your inputs. What I've
+[17:00 - 17:08] added for us for ease of use and ease of interpretation is really gold text is, you know, actuals
+[17:08 - 17:14] as they come in blue texture your input. So that's kind of what changes all your formulas.
+[17:14 - 17:19] Green text Lincoln from other sheets and then red text are kind of like manual overrides,
+[17:19 - 17:24] which if you need to readjust a run rate or just kind of kill a formula, you use the red
+[17:24 - 17:28] text and then black text or just kind of formula. So more or less, you can almost ignore those
+[17:28 - 17:32] since when you do the, you build a model and you feel comfortable with it, uh, you'll
+[17:32 - 17:33] mainly focus on the blue text.
+[17:33 - 17:33] Right.
+[17:34 - 17:37] And then here we've got a kind of nice flow chart of how the
+[17:37 - 17:39] model is built and where you start.
+[17:39 - 17:44] So most two important tabs are going to be your new bills, new business portfolio
+[17:44 - 17:46] taps, and I'll kind of dive into that later.
+[17:46 - 17:50] Um, we build our model bottoms up starting with, with sales.
+[17:50 - 17:53] So, you know, what are the, the bookings goals and what do we
+[17:54 - 17:55] need to do to get there?
+[17:55 - 17:55] Right.
+[17:55 - 17:58] Again, I'll dive into that in a moment.
+[17:58 - 18:00] And then we kind of hop into retention.
+[18:00 - 18:06] So two most important things of financial modeling when you do it bottoms up is how
+[18:06 - 18:10] much new business are you generating from bookings?
+[18:10 - 18:15] How much of your existing revenue are you retaining?
+[18:15 - 18:19] And then we kind of go into there where we convert this into gap revenue.
+[18:19 - 18:25] How much revenue are we churning out to get the new go forward revenue on a gap basis?
+[18:25 - 18:30] is where do we go from an hourly perspective to be able to support that amount of revenue.
+[18:30 - 18:36] So if you've got a million dollars of revenue, $100 hourly rate, you need about a thousand
+[18:36 - 18:37] hours to support that.
+[18:37 - 18:43] Then we go into headcount, converting everything into gap revenue, and we've got our expenses.
+[18:43 - 18:47] So these will be the next three important tabs that kind of go into your IS for pharma,
+[18:47 - 18:52] which is basically just your income statement and pulling in actuals from QBO, whatever
+[18:52 - 18:53] ERP you have.
+[18:53 - 18:59] And then he kind of blows it up into a more granular basis between your OpEx and Ops departments.
+[18:59 - 19:03] Summarize it into a summary slide that's easy to view, easy to interpret, and then the final
+[19:03 - 19:07] outputs the slides tab for any financial report you might have, right?
+[19:07 - 19:10] So one of the things I want to mention in here is that, you know, all numbers in here
+[19:10 - 19:11] are dummy data.
+[19:11 - 19:17] So you'll see a lot of equals ran between, you know, zero to 1,000 or 2,500 to 5,000,
+[19:17 - 19:22] whatever the formula is throughout, and there'll be some random hard-coded variables, right?
+[19:22 - 19:26] So I went through this trying to make sure, you know, as many formulas as I could to make
+[19:26 - 19:31] sure it's still synced throughout, but I'm sure there'll be some customization little
+[19:31 - 19:36] tweaks that you'll need to do to be able to get it to fit your business needs perfectly.
+[19:36 - 19:40] This last section down here is kind of some additional commentary.
+[19:40 - 19:45] I try to keep it as simple and tight as possible for what each of the tabs do and how they
+[19:45 - 19:47] all work, right?
+[19:47 - 19:51] So as we kind of get started, you know, I'll start with the Slides tab.
+[19:51 - 19:57] So what this is basically pulls in data from throughout the model from different areas,
+[19:57 - 20:03] different sections, and then I have it built out to what I usually have in my board decks
+[20:03 - 20:05] or my monthly finance decks, right?
+[20:05 - 20:11] So that way, if I change anything, run different scenarios, want to make different edits, it's
+[20:11 - 20:17] an easy copy paste for where I can kind of pull in the different graphs I have for what
+[20:17 - 20:18] I'm kind of reporting out.
+[20:18 - 20:20] So this one, you'll probably want
+[20:20 - 20:25] to make it custom to what your financial reporting looks like.
+[20:25 - 20:27] Or you can use what we have here.
+[20:27 - 20:28] Again, we're on a trimesterly basis,
+[20:28 - 20:30] which is why you'll see that.
+[20:30 - 20:33] Then we've got some monthly views over here as well.
+[20:33 - 20:35] Again, since the variables and the numbers
+[20:35 - 20:38] are all kind of random, some of these graphs
+[20:38 - 20:40] might not make sense, or they might not scale properly
+[20:40 - 20:42] on the x or y-axis, et cetera.
+[20:42 - 20:44] But you'll obviously have to kind of make
+[20:44 - 20:48] sure you tailor-make everything to fit your actuals
+[20:48 - 20:50] in which you're actually forecasting.
+[20:50 - 20:54] The summary tab, it's a very, very simple, concise outline
+[20:54 - 20:56] based off of pulling in information
+[20:56 - 20:57] from the eyes performance tab,
+[20:57 - 20:59] based off of these kinds of summits
+[20:59 - 21:01] for departments or mapping.
+[21:01 - 21:05] And you'll see, you know, this is one of our older models,
+[21:05 - 21:07] I believe from November or December.
+[21:07 - 21:10] So that's where you'll see in our original model,
+[21:10 - 21:11] we had actuals through November,
+[21:11 - 21:14] as this was what we used for our T1 planning
+[21:14 - 21:16] for our executive onsite in January.
+[21:16 - 21:23] And so this was, you know, again, the focus and you'll see kind of the formatting where this is all green since it's linked to the eyes performance tab.
+[21:23 - 21:33] I do want to mention one of the important things and you want to make sure you really do that's not here is you want to make sure that you should probably add in a cash section.
+[21:33 - 21:41] So hopefully you're running your business based off of gap accounting, rather than a cash accounting.
+[21:41 - 21:44] That gives you better trends.
+[21:44 - 21:47] It's more consistent with how the business is performing.
+[21:47 - 21:49] What you want to do here and probably add
+[21:49 - 21:51] is the cash section.
+[21:51 - 21:53] You know, we have that internally,
+[21:53 - 21:54] but I didn't include it here
+[21:54 - 21:57] just because cash is so unique to every business
+[21:57 - 21:59] and it's hard to kind of forecast properly.
+[21:59 - 22:01] I could probably spend a good 30 minutes to an hour
+[22:01 - 22:04] at least just talking about how to model out cash.
+[22:04 - 22:06] Important thing is that when you model out cash,
+[22:06 - 22:08] you want to kind of build it based off of EBITDA
+[22:08 - 22:11] And then you account for your non-P&L items.
+[22:11 - 22:14] Like, you know, if you would have any leases,
+[22:14 - 22:16] cash distributions, or debt payments,
+[22:16 - 22:18] those would be your standard items.
+[22:18 - 22:19] And then the hardest part that would take up
+[22:19 - 22:21] most of the discussion is gonna be
+[22:21 - 22:23] talking about working capital, right?
+[22:23 - 22:26] So easy example is if you've got like a large, you know,
+[22:26 - 22:31] $120,000 annual license, on a gap basis,
+[22:31 - 22:33] you'll have $10,000 a month hitting
+[22:33 - 22:34] your software expenses up here.
+[22:34 - 22:37] But on a cash basis, let's say it's just one large
+[22:37 - 22:40] annual payment, you'll have minus $120,000,
+[22:40 - 22:43] let's say in February, every year.
+[22:43 - 22:44] When you do the cash forecasting,
+[22:44 - 22:45] what you have to do is you have to do
+[22:45 - 22:49] a minus $110,000 in February,
+[22:49 - 22:52] because you have the $10,000 cash coming out here in the P&L
+[22:52 - 22:55] plus the remaining $110,000 that needs to come out
+[22:55 - 22:57] for cash purposes.
+[22:57 - 22:59] And then you gotta add back all the other 11 months
+[22:59 - 23:02] where you've got the $10,000 of cash sitting in the P&L.
+[23:02 - 23:05] That's not really cash coming out the door.
+[23:05 - 23:06] So you gotta have to add that back in
+[23:06 - 23:08] for your cash forecasting.
+[23:08 - 23:10] Again, working capital and getting that done properly
+[23:10 - 23:13] for forecasting purposes is pretty difficult.
+[23:13 - 23:17] The larger you get because you get so many situations
+[23:17 - 23:18] where you're just paying lump sums,
+[23:18 - 23:20] whether it's a quarterly commission check,
+[23:22 - 23:23] if you do a random distribution
+[23:23 - 23:26] or software expenses, things like that.
+[23:26 - 23:28] So that's probably the only thing missing.
+[23:28 - 23:32] It's a very unique situation and you can add that
+[23:32 - 23:34] or reach out to us and we can help you out
+[23:34 - 23:35] of how to forecast that.
+[23:36 - 23:40] Um, the next one we've got is the percent of revenue tab.
+[23:40 - 23:43] And so this one, you know, converts everything that's on the summary tab
+[23:43 - 23:45] from a dollar basis to a percent basis.
+[23:46 - 23:47] So you can view trends over time.
+[23:47 - 23:51] This should be most helpful for your head of finance, um, as they're
+[23:51 - 23:53] kind of reviewing your analyst work.
+[23:53 - 23:57] So you can make sure trends are going in the proper direction over say like,
+[23:57 - 24:00] you know, five years, like what we have here, it's all part of the storytelling.
+[24:01 - 24:04] Making sure this assumptions and model line up with the end goal.
+[24:04 - 24:05] Right.
+[24:05 - 24:08] So for example, if you've got, you know, gross margin,
+[24:08 - 24:11] starting at 97%, and then you go down to 72,
+[24:11 - 24:13] if there's some situation here where this goes, you know,
+[24:13 - 24:18] 90, 88, and this goes back up to 90, and then down to 76,
+[24:18 - 24:21] you've got this weird down, up, down situation,
+[24:21 - 24:23] and you want to dive into COGS to see
+[24:23 - 24:25] what's causing that again.
+[24:25 - 24:27] It's all dummy data, so, you know,
+[24:27 - 24:29] we don't actually have 98% gross margin,
+[24:29 - 24:30] which we did, that'd be amazing.
+[24:31 - 24:34] But this is just, again, illustrated purposes,
+[24:34 - 24:36] And this is what we use this tab for.
+[24:36 - 24:38] Again, to really spot out trends
+[24:38 - 24:41] and if there's some fundamental issue or assumption
+[24:41 - 24:43] that's in the model that we need to kind of research
+[24:43 - 24:44] and dive into.
+[24:45 - 24:48] Next one is IS Performance tab.
+[24:48 - 24:53] This one kind of brings in what we have for actuals.
+[24:53 - 24:56] So we'll pull in actuals from QBO,
+[24:56 - 24:57] drop it in with the gold.
+[24:57 - 24:59] And then the rest of this is kind of LinkedIn
+[24:59 - 25:02] pulling in data from the rest of the tab.
+[25:02 - 25:04] kind of like what you see here for this, right?
+[25:04 - 25:06] It's pulling information from a headcount,
+[25:06 - 25:08] from revenue, from expenses.
+[25:08 - 25:11] So this one should kind of match your detailed P&L.
+[25:11 - 25:14] You'll see this is our old QBO chart accounts.
+[25:14 - 25:17] Right now we recently moved over to NetSuite.
+[25:17 - 25:19] So our updated chart accounts
+[25:19 - 25:20] looks a little bit different than this,
+[25:20 - 25:22] but again, pretty simple.
+[25:22 - 25:24] You got all the department mappings
+[25:24 - 25:28] that kind of feed into some summits on different tabs.
+[25:28 - 25:30] Next, we've got the headcount tab.
+[25:30 - 25:33] So a headcount tab, you know, what you're gonna do
+[25:33 - 25:35] is you're really going to make sure you drop in
+[25:35 - 25:38] kind of actuals for prior months,
+[25:38 - 25:40] and then you'll pull in incremental headcount
+[25:40 - 25:41] from the capacity tab.
+[25:41 - 25:44] So this pulls in the current run rate
+[25:44 - 25:46] from the department tabs that are towards the end,
+[25:46 - 25:49] and it kind of adds in what the monthly cost
+[25:49 - 25:51] from an incremental headcount, right?
+[25:51 - 25:53] So easy example, right?
+[25:53 - 25:57] So like paid media, you've got 20 heads existing.
+[25:57 - 25:59] Then what it's gonna do is basically get a forecast
+[25:59 - 26:02] in what the capacity tab is planning.
+[26:02 - 26:06] And then based off of what your average salary is
+[26:06 - 26:08] for that position, it'll add those in
+[26:08 - 26:12] and build it off of your existing run rate, right?
+[26:12 - 26:14] So if paid media existing run rate is $1,000,
+[26:14 - 26:17] again, random variables, random numbers,
+[26:17 - 26:19] your incremental paid salary
+[26:19 - 26:21] is basically gonna add this in, right?
+[26:21 - 26:24] So this added in $30,000 of paid media
+[26:24 - 26:26] plus $25,000 of paid media specialists.
+[26:26 - 26:28] There's no merit increase in that month.
+[26:28 - 26:34] So your new go forward run rate is $56,000.
+[26:34 - 26:36] After that, you're going to have all
+[26:36 - 26:40] of the associated variable costs tied to base salaries.
+[26:40 - 26:44] So you'll see we've got payroll taxes, benefits, employer
+[26:44 - 26:46] match, and then you've got other areas
+[26:46 - 26:47] like bonuses, commissions.
+[26:47 - 26:50] So everything that's tied to headcount
+[26:50 - 26:52] should be sitting on this tab.
+[26:52 - 26:55] Next, we've got expenses, which is a little bit more in depth.
+[26:55 - 26:58] these are all your other categories
+[26:58 - 27:01] for all non-headcount expenses built here,
+[27:01 - 27:03] very similar format to the headcount tab
+[27:03 - 27:07] where you kind of pull in actuals from either IIS Performa
+[27:07 - 27:09] or your department tabs at the end.
+[27:09 - 27:11] And then based off of what are assumptions you have
+[27:11 - 27:15] as whether it's a percent of revenue, percent of headcount,
+[27:15 - 27:18] it'll build off of that on a go forward basis.
+[27:18 - 27:21] And then again, push that back out to the IIS Performa tab
+[27:21 - 27:24] or the department specific tabs.
+[27:24 - 27:27] You can see we've got these grouped by our major categories,
+[27:27 - 27:29] which match what's on the summary tab.
+[27:29 - 27:31] So you've got all the contractor categories.
+[27:31 - 27:34] You've got software, marketing expenses,
+[27:34 - 27:37] T and E by department, by category,
+[27:37 - 27:40] whether it's hotel, transportation and meals.
+[27:40 - 27:43] We've got our office related, other expenses,
+[27:43 - 27:45] then some kind of superfluous stuff
+[27:45 - 27:48] like bank service charges, credit card processing,
+[27:48 - 27:50] partner revenue if you have that, business insurance.
+[27:50 - 27:53] And you'll see again, these are all very, very small words,
+[27:53 - 27:57] a percent of a percent of revenue, right?
+[27:57 - 27:59] Now we're going to the meat of the model.
+[27:59 - 28:00] These are probably the most important tabs.
+[28:00 - 28:02] We've got new biz sales
+[28:03 - 28:07] that really focuses on the sales funnel.
+[28:07 - 28:09] We'll start with strategy calls,
+[28:09 - 28:11] strategy calls held or SQLs.
+[28:11 - 28:14] And then we'll convert it down to our deals closed
+[28:14 - 28:16] through the sales funnel, through the various stages
+[28:16 - 28:18] with conversion rates.
+[28:18 - 28:20] And you should be able to base this off of your actuals,
+[28:20 - 28:22] whether it's Salesforce, whatever system you're using.
+[28:22 - 28:25] And you can also reverse convert it
+[28:25 - 28:27] into prospects or form fields, right?
+[28:27 - 28:30] So you should be able to hand this section off to marketing
+[28:30 - 28:32] where you're saying, hey, marketing,
+[28:32 - 28:37] I wanna get 198 product SQLs out there,
+[28:37 - 28:41] which means I think that's 850 form fields, right?
+[28:41 - 28:43] Important thing to note here is that this is
+[28:43 - 28:45] on a product count basis
+[28:45 - 28:47] as opposed to a client count basis, right?
+[28:47 - 28:49] So if you have multi-service accounts,
+[28:49 - 28:52] you can have one account where a strategy call
+[28:52 - 28:54] has these three, right?
+[28:54 - 28:56] Because we're building up the model bottoms up,
+[28:56 - 28:59] you need to make sure that it's on a product basis
+[28:59 - 29:01] as opposed to a client basis.
+[29:01 - 29:03] And then as you get to deals closed,
+[29:03 - 29:05] we've got our AOV here,
+[29:05 - 29:10] and then you can include what you have for historicals,
+[29:10 - 29:12] what you think your assumptions are for a go-forward basis,
+[29:12 - 29:15] whether you think your average order value is 120,000,
+[29:15 - 29:18] you think you'd increase it over the next 15 months,
+[29:18 - 29:19] and then six months after that,
+[29:19 - 29:21] You increase it 5%.
+[29:21 - 29:22] Whatever you're kind of seeing,
+[29:22 - 29:23] working with sales, working with marketing,
+[29:23 - 29:27] working with CEO on what you're seeing in the pipeline today
+[29:27 - 29:30] and then adjusting it based off of that, right?
+[29:30 - 29:32] And then from there, again,
+[29:32 - 29:35] that's what you're forecasting for new biz bookings.
+[29:35 - 29:38] The next piece, portfolio sales or client partnerships
+[29:38 - 29:42] or client services should probably be customized
+[29:42 - 29:45] to fit your needs a little bit more specifically.
+[29:45 - 29:48] Portfolio, the way you generate book and shares,
+[29:48 - 29:49] probably unique to your situation.
+[29:49 - 29:51] I mean, the most common one and simplest one
+[29:51 - 29:52] is just going to be referrals as far as, you know,
+[29:52 - 29:54] how many referrals are you closing?
+[29:54 - 29:56] What's the referral AOV?
+[29:56 - 30:00] And then from down here, you can kind of convert it
+[30:00 - 30:03] or allocate it out to the different departments, right?
+[30:03 - 30:05] So this one probably needs a bit of customization,
+[30:05 - 30:07] but at least the structure is there.
+[30:07 - 30:09] Next, when we get into retention,
+[30:09 - 30:11] this is probably the second most important piece
+[30:11 - 30:14] outside of booking is because you can either grow revenue
+[30:14 - 30:17] by adding in new customers
+[30:17 - 30:21] or at least maintaining your existing customer base.
+[30:21 - 30:23] So what this tab does is it kind of takes a look
+[30:23 - 30:28] at what's your existing revenue base
+[30:28 - 30:30] and how much revenue are you churning out
+[30:30 - 30:33] and then converting in the bookings from new biz sales
+[30:33 - 30:36] and portfolio sales onto a gap basis, right?
+[30:36 - 30:41] So you win an annual contract at $120,000 on a gap basis.
+[30:41 - 30:43] If you're like us, that would be $10,000 a month.
+[30:43 - 30:46] So you're only gonna add in $10,000 of revenue
+[30:46 - 30:47] in the new month, right?
+[30:47 - 30:49] And that's basically what this tab is doing
+[30:49 - 30:53] is churning out the prior month revenue
+[30:53 - 30:56] of the existing customer base for a go forward run rate
+[30:56 - 31:00] and then adding in the gap revenue from the new bookings,
+[31:00 - 31:02] from new biz sales and portfolio sales.
+[31:03 - 31:06] Here as we go into revenue, what this does is basically
+[31:06 - 31:09] it's gonna convert all the revenue for your different products
+[31:09 - 31:11] into an hourly number.
+[31:11 - 31:20] So that way, you know, if you've got, you know, $1 million of revenue, how many hours of labor does it take to support that revenue, right?
+[31:20 - 31:32] That then gets pushed into the capacity tab, which basically has triggers built in for the, you know, the constant FTE headcounts that we require to support that revenue.
+[31:32 - 31:35] So you got, for us, strategist, specialist,
+[31:35 - 31:38] associate director, and then we've got a section down here
+[31:38 - 31:40] for contractors, where you're able to allocate,
+[31:40 - 31:42] okay, you know, for paid media,
+[31:42 - 31:47] 99% of it's serviced by FTEs, 1% serviced by contractors.
+[31:47 - 31:49] Maybe I think down below in video,
+[31:49 - 31:51] you could make the assumption it's 50-50,
+[31:51 - 31:53] so more of your labor is kind of getting delivered
+[31:53 - 31:55] by that contractor headcount.
+[31:56 - 31:59] If you have any higher rec type roles,
+[31:59 - 32:01] like say you're hiring a new director of paid media,
+[32:01 - 32:03] that'll basically just have to be
+[32:03 - 32:05] like an incremental head count here
+[32:05 - 32:09] where you'll go into the paid media section
+[32:09 - 32:14] and maybe January 2024, you'll add in one incremental head
+[32:14 - 32:16] because you're forecasting a director of paid media.
+[32:16 - 32:19] Those roles are maybe occur once a year.
+[32:19 - 32:21] So that's why there's not really any triggers
+[32:21 - 32:24] needed to be made to hire that.
+[32:25 - 32:27] And so that's kind of what we're doing there.
+[32:27 - 32:29] The other thing for capacity is,
+[32:29 - 32:31] it's important what you wanna do.
+[32:31 - 32:33] So like we have a just in time, a hiring model,
+[32:33 - 32:37] where we'll, our talent acquisition team
+[32:37 - 32:39] does such a great job that they're able to pipeline
+[32:39 - 32:42] for headcount and then bring them in
+[32:42 - 32:44] right as we acquire new clients.
+[32:44 - 32:47] And we know how long it takes to get through L and D
+[32:47 - 32:48] that once they graduate from L and D
+[32:48 - 32:50] and they're ready to give them a new client.
+[32:50 - 32:52] We've basically understood the sales process
+[32:52 - 32:55] from when we generate a lead to when we close the deal
+[32:55 - 32:58] to when we open up a rec and we pipeline and recruit
+[32:58 - 33:00] and get them through L and D.
+[33:00 - 33:05] So that way, when the client needs a strategist
+[33:05 - 33:08] and when the strategist is ready to be on a client,
+[33:08 - 33:10] those two things line up perfectly.
+[33:10 - 33:12] So you'll have to kind of play with the triggers
+[33:12 - 33:15] to get it to fit with what your business is able to do.
+[33:16 - 33:17] The last two tabs are pretty similar.
+[33:17 - 33:20] We just break them out between kind of COGS and off X.
+[33:20 - 33:23] And basically what we have here is we'll pull in actuals
+[33:23 - 33:26] from QDO and then it's kind of interconnected
+[33:26 - 33:29] to the prior tabs and gets it all synced up.
+[33:29 - 33:31] So that way it's kind of pushing data
+[33:31 - 33:34] between the IS Performa, headcount expenses,
+[33:34 - 33:36] department tasks, and the data's feeding back and forth
+[33:36 - 33:38] where it's pulling in actuals,
+[33:38 - 33:40] and then pushing out the forecast
+[33:40 - 33:43] between the different tabs to all get consolidated
+[33:43 - 33:46] on the IS Performa tab.
+[33:46 - 33:49] So, you know, in closing,
+[33:49 - 33:50] everything should be interconnected
+[33:50 - 33:52] and be tied to revenue or headcount variables.
+[33:52 - 33:56] If you add one more sale or add one more FTE,
+[33:56 - 33:57] it should all be interconnected.
+[33:57 - 33:59] that way the whole model changes
+[33:59 - 34:01] and all your future run rates are adjusted
+[34:01 - 34:03] by just changing one variable.
+[34:03 - 34:05] We do have two models where one is the growth.
+[34:05 - 34:07] That's the one you kind of share with leadership
+[34:07 - 34:08] and the target set for them.
+[34:08 - 34:10] This one should be a little bit more aggressive,
+[34:10 - 34:13] but within reasons, so that's it's attainable.
+[34:13 - 34:16] And then the second model should be a baseline one
+[34:16 - 34:18] that you keep internally with the CEO
+[34:18 - 34:20] and highly accurate and highly conservative.
+[34:20 - 34:23] But you also want to make sure you're not so conservative
+[34:23 - 34:26] basing off the lowest common denominator
+[34:26 - 34:28] that you sand bag the numbers
+[34:28 - 34:30] and then you blow past it once actually they're done.
+[34:30 - 34:32] So that's it for the model.
+[34:32 - 34:33] Thank you very much.
+[34:33 - 34:34] Welcome everyone.
+[34:34 - 34:37] I am joined by our VP of finance.
+[34:37 - 34:39] Can I call you global finance, Sean?
+[34:39 - 34:40] So it sounds cooler.
+[34:40 - 34:41] Call me whatever you want.
+[34:41 - 34:43] We'll do whatever.
+[34:43 - 34:46] So Sean leads finance here.
+[34:46 - 34:47] Can you tell us real quick Sean,
+[34:47 - 34:50] a little bit about yourself
+[34:50 - 34:52] and the team you manage here at directors?
+[34:52 - 34:55] Yeah, Sean Julie VP of finance,
+[34:55 - 35:00] working in corporate finance for about 12, 13 years, worked for several different industries.
+[35:02 - 35:05] The other highlight outside of working here at Directed Consulting was they spent five years at
+[35:05 - 35:11] a startup and built out the finance department from the ground up as the third employee. So
+[35:11 - 35:17] a lot of my experience there really helped set my stage for my career growth and then got to take
+[35:17 - 35:19] take it to the next level of directive.
+[35:19 - 35:24] So I manage finance, accounting, treasury, legal, risk,
+[35:24 - 35:26] and corporate development, right?
+[35:26 - 35:28] So very small, tight-lean team.
+[35:28 - 35:30] I've got three direct employees.
+[35:30 - 35:33] I've got an accounting manager who manages accounting
+[35:33 - 35:35] and clothes and all the day-to-day there.
+[35:35 - 35:39] I've got a treasurer who manages all the banking relationships,
+[35:39 - 35:41] all of AR, AP, all cash.
+[35:41 - 35:43] And then I've got a director of finance
+[35:43 - 35:46] who manages all the financial modeling, reporting,
+[35:46 - 35:52] analysis, and then we'll help each other out for risk, legal, corporate development, anything like
+[35:52 - 35:57] that, and help each other with all of the other department stuff. So everyone's pretty dynamic,
+[35:57 - 36:01] wear multiple hats, and everyone's been pretty great at what they do so far. So it's been a great
+[36:01 - 36:06] team. Everyone's been doing amazing work. Yeah, we have an amazing team here. And I admittedly
+[36:06 - 36:11] make us run lean on admin. I keep saying this in all these videos. But I want us to run lean on
+[36:11 - 36:15] admin and people watching this might be like, you've got five recruiters, you've got a four or
+[36:15 - 36:18] five person at finance team. I would argue we do pretty much
+[36:18 - 36:20] run as lean as possible. What would you say Sean?
+[36:21 - 36:24] Yeah, I mean, we're slowly going to be start approaching the
+[36:24 - 36:26] things which I think will be a later discussion when you talk
+[36:26 - 36:29] about hiring triggers for like finance department. It really
+[36:29 - 36:33] just it's all kind of depends on you know, transactions, legal
+[36:33 - 36:35] entities, subsidiaries and stuff like that. But we're kind of
+[36:35 - 36:38] approaching that for ourselves. But I mean, we're, you know,
+[36:38 - 36:41] 24 million ish in revenue. So it's we've made it pretty far
+[36:41 - 36:42] with the lean team so far.
+[36:42 - 36:50] Yeah, we have and I think it goes into it. So, you know, we're talking financial modeling right now it on this kind of session and
+[36:51 - 36:56] one of the things I think it's like this the heart of our financial modeling is
+[36:57 - 36:59] percent of revenue as
+[37:00 - 37:06] Departments and figuring out where we allocate our capital because I think sometimes people jump into their financial modeling
+[37:07 - 37:12] Without ever having a macro understanding of how they want to think about allocating their capital
+[37:12 - 37:19] And so, for example, like we want finance to be around 2% of revenue, give or take.
+[37:19 - 37:24] Now, we might want recruiting to be this, we might want HR to be that, we might want sales to be this.
+[37:24 - 37:31] Then we'll essentially get to our EBITDA target through our allocation of cost of goods sold as a percent of revenue.
+[37:31 - 37:35] So, when we're thinking about that, how useful have you found that to be?
+[37:35 - 37:39] Because I don't think other organizations necessarily do that as their starting point.
+[37:39 - 37:40] So, what's your take on that?
+[37:40 - 37:45] Yeah, I mean, I think it kind of depends on the industry and where you are starting out,
+[37:45 - 37:51] right? So like, with with directive, I mean, regardless of the size, eventually, you need
+[37:51 - 37:55] those individuals, you know, whether it's the controller, the head of finance, or just an
+[37:55 - 37:59] analyst, if you know, the CEO is more involved in finance, then you can just have an analyst,
+[37:59 - 38:04] right? But if, you know, if you're focused on sales, you got to bring in a head of finance. So
+[38:04 - 38:08] once you get those people in, you kind of get locked into that fixed cost. So like, obviously,
+[38:08 - 38:13] will start way above that 2%. And as you start scaling up, you approach the 2%, and then it
+[38:13 - 38:18] triggers the next higher. So it really kind of depends where the CEO strengths are, where do they
+[38:18 - 38:23] want to take hands off to focus on other things, and where you do that initial investment for that
+[38:23 - 38:28] fixed labor to be able to start building out that foundation. But I know the 2% is the target,
+[38:28 - 38:32] and as we slowly get there, it'll eventually trigger the next higher.
+[38:32 - 38:38] Right. So, you know, when it comes to financial modeling, what do you think something that,
+[38:38 - 38:41] because you're now doing a lot of M&A with me, right? And we're going to look at a lot of different
+[38:41 - 38:46] agencies. What's something that you've seen agencies just universally get wrong about financial
+[38:46 - 38:52] modeling? I think the biggest one is just the chart of accounts, right? So just how you build
+[38:52 - 38:59] your financials. I know, Amber, we'll talk about that later. So how you report out and book your
+[38:59 - 39:02] your financials is gonna be the biggest thing
+[39:02 - 39:03] because that's where all your analysis comes from, right?
+[39:03 - 39:06] So if your data's bad, your reporting's bad,
+[39:06 - 39:07] you're not gonna be able to glean
+[39:07 - 39:10] or figure out what's going on and what the issues are.
+[39:10 - 39:11] So I think it starts with the chart of accounts
+[39:11 - 39:13] and you know that's one of the first things I did
+[39:13 - 39:16] when I joined Directed was just redo the chart of accounts.
+[39:16 - 39:18] And so when you have that good foundation
+[39:18 - 39:20] and you're able to start doing
+[39:20 - 39:22] productive value-added analysis,
+[39:22 - 39:24] that's then where you're able to start
+[39:24 - 39:25] building your financial reports.
+[39:25 - 39:27] You know what's going on, you can report up
+[39:27 - 39:30] So that way you're more informed.
+[39:30 - 39:31] Cause I know when you were running directed
+[39:31 - 39:33] up to 17 million, you had Fathom,
+[39:33 - 39:35] which was you had to do a lot of really cool stuff,
+[39:35 - 39:38] but then you have all these people you share information
+[39:38 - 39:40] with and we got to get reports out to them.
+[39:40 - 39:43] And we want it to be as clean and concise as possible,
+[39:43 - 39:44] right?
+[39:44 - 39:45] Cause not everyone, you know,
+[39:45 - 39:46] the others are Fathom experts.
+[39:46 - 39:49] So they won't know what's going on with the financials.
+[39:49 - 39:51] And we want to make it just very clean and standardized
+[39:51 - 39:52] and easy to do.
+[39:52 - 39:54] And then the other piece with that chart of accounts is
+[39:54 - 39:56] it makes clothes much easier.
+[39:56 - 39:59] So it reduces the admin overhead for your accounting team,
+[39:59 - 40:01] your bookkeepers, whoever,
+[40:01 - 40:04] to be able to do a much more efficient and clean clothes,
+[40:04 - 40:05] and then makes the analysts work better
+[40:05 - 40:07] where they don't have to figure out,
+[40:07 - 40:08] you know, you've got 10 payroll accounts
+[40:08 - 40:09] for different departments,
+[40:09 - 40:11] and the other day it doesn't matter.
+[40:11 - 40:12] You just want to know what payroll is
+[40:12 - 40:14] when you report up to the CEO.
+[40:14 - 40:15] So it's just things like that.
+[40:15 - 40:17] I think starting with a clean chart of accounts,
+[40:17 - 40:20] with clean financial statements,
+[40:20 - 40:21] to be able to do the analysis,
+[40:21 - 40:22] probably the most important thing.
+[40:22 - 40:23] I love that.
+[40:23 - 40:24] Now in my video,
+[40:24 - 40:26] one of the biggest things I talk about
+[40:26 - 40:32] having two financial models, not that you and I ever argue about this. Sean and I talk
+[40:32 - 40:37] about this all the time, right? Because finance is black and white, but strategic finance
+[40:37 - 40:46] is gray. And there's this weird blend of accuracy and ambition when it comes to financial modeling,
+[40:46 - 40:52] right? Like, because you can't have inaccurate financial models, but we're also not a publicly
+[40:52 - 40:55] traded company where missing our quarterly targets affects our
+[40:55 - 41:00] earnings. And so you have this nuance where there's like, public
+[41:00 - 41:03] companies have to do forecasting where everything's sandbags, you
+[41:03 - 41:06] beat your estimate your expectations, to a certain
+[41:06 - 41:10] extent, and then private companies need to grow large
+[41:10 - 41:12] enough that hopefully one day they could become public, but not
+[41:12 - 41:16] set such wildly large goals that they're always failing and ruin
+[41:16 - 41:20] their culture. So what we do a directive is we have a baseline
+[41:20 - 41:23] forecast for the partners and for finance, where it's like,
+[41:23 - 41:27] essentially, based off of the past, here's what we think what
+[41:27 - 41:30] will happen. And then we have our growth model, which
+[41:30 - 41:35] essentially takes that baseline model and says, okay, but what
+[41:35 - 41:39] if we invested a bunch of money here? Or what if we could really
+[41:39 - 41:42] improve this KPI by building this new team? They're not
+[41:42 - 41:45] unbased assumptions. They're like, if we did this, they're
+[41:45 - 41:49] conditional logic assumptions, if this, then that, and then
+[41:49 - 41:54] And Sean and I kind of put a weighting on it to see how likely we think it will occur.
+[41:54 - 41:57] So Sean, what's your take, because I know this is kind of something that's unique to
+[41:57 - 42:04] me and how I do it, but like what's your take as a finance person for how agencies, because
+[42:04 - 42:06] I was terrified of forecasting, man.
+[42:06 - 42:10] I was so terrified of having a model like that because I didn't want everyone to think
+[42:10 - 42:18] it was okay to do what we had historically done because I was dissatisfied with our historical
+[42:18 - 42:23] performance and as CEO and the owner, I want more. So how do
+[42:23 - 42:27] we balance like historical accuracy with goal setting? And
+[42:27 - 42:28] like, what's your take on all that?
+[42:28 - 42:31] Yeah, I mean, I think the way to have it, right with the
+[42:31 - 42:34] baseline and growth model, it's very important, right? Because I
+[42:34 - 42:37] think, again, it all comes to who your audience is. So with the
+[42:37 - 42:40] growth, that's who we hold our our senior leaders leadership
+[42:40 - 42:44] team, the different directors of all the departments, accountable
+[42:44 - 42:47] to what, where we want them to be, right. So like, to your
+[42:47 - 42:50] point, these aren't hyper aggressive. They are a bit of a
+[42:50 - 42:52] stretch, but they are achievable. Like, you know,
+[42:52 - 42:57] micro stretch, right? Like, like, right? Because I this is
+[42:57 - 42:59] important because I used to do way too big a stretch goals and
+[42:59 - 43:02] nobody could ever hit them. And I kind of matured out of that
+[43:02 - 43:06] because I was like, yeah, maybe you could theoretically hit this
+[43:06 - 43:08] goal and I can make a business case for why this goal is
+[43:08 - 43:12] accomplishable. But if you go two quarters or two trimesters
+[43:12 - 43:16] or three quarters or three trimesters straight, and nobody's
+[43:16 - 43:19] hitting your forecast, you're obviously stretching them too
+[43:19 - 43:23] far, right? So like, how do you think about what that stretch
+[43:23 - 43:25] goal should be? You know what I mean?
+[43:26 - 43:28] Yeah, I mean, I think it's important to see like, what they
+[43:28 - 43:31] can achieve isn't realistic, you know, what have you done in the
+[43:31 - 43:34] past? And then if you did not hit the goal, or if you fell
+[43:34 - 43:38] short, like what caused it? Was it like it just a big, massive
+[43:38 - 43:41] foundational fundamental issue that you can overcome? Or was it
+[43:41 - 43:44] like a one off and it can be explained through storytelling?
+[43:44 - 43:47] whether it's like a bad hire or bad, you know,
+[43:47 - 43:50] economic situation, bad target market.
+[43:50 - 43:53] Are you able to re-pivot from where you were going
+[43:53 - 43:55] to where you want to be?
+[43:55 - 43:57] And if you can, then yeah, the goal is probably good.
+[43:57 - 43:59] But if there's fundamental or foundational issues
+[43:59 - 44:01] with what the original number was,
+[44:01 - 44:03] then you probably have to reset
+[44:03 - 44:04] and maybe the goal was too high.
+[44:04 - 44:07] So with the growth model, you know,
+[44:07 - 44:10] we have that for our leadership team.
+[44:10 - 44:11] That's what we report out.
+[44:11 - 44:12] That's when we do our exec onsite.
+[44:12 - 44:14] Those are the numbers we share with the team
+[44:14 - 44:17] and it gets passed down through the organization.
+[44:17 - 44:18] The other one, the baseline,
+[44:18 - 44:20] that's where it really comes into play
+[44:20 - 44:22] where we work with external vendors, right?
+[44:22 - 44:24] So when we're doing our M&A and our modeling
+[44:24 - 44:28] and we create a combined performance and see what,
+[44:28 - 44:29] right, directive will look like
+[44:29 - 44:31] with whatever target will look like,
+[44:31 - 44:34] or when we're working with banks.
+[44:34 - 44:35] If you wanna go get some debt,
+[44:35 - 44:36] you obviously wanna go to the debt providers,
+[44:36 - 44:37] the lenders to be like,
+[44:37 - 44:39] hey, this is where we are.
+[44:39 - 44:41] You don't wanna give them the very aggressive growth model
+[44:41 - 44:43] because that changes all the assumptions
+[44:43 - 44:44] And when you have to reset those,
+[44:44 - 44:46] that's always a tough conversation
+[44:46 - 44:49] because you lose trust with your external parties.
+[44:49 - 44:50] So you want to have that very,
+[44:50 - 44:51] it's not even a conservative one,
+[44:51 - 44:53] it's just based off of historicals,
+[44:53 - 44:53] this is where we should land.
+[44:53 - 44:54] Accurate, most accurately.
+[44:54 - 44:55] And then to your point.
+[44:55 - 44:56] Correct.
+[44:56 - 44:57] Yeah, and then to your point,
+[44:57 - 45:00] cash is an entirely different beast, right?
+[45:00 - 45:01] And very, very important.
+[45:01 - 45:03] And obviously with agencies that, you know,
+[45:03 - 45:04] would be looking at this,
+[45:04 - 45:06] whether you're very cashflow positive
+[45:06 - 45:09] or you're breaking even month to month,
+[45:09 - 45:10] it's a big deal, right?
+[45:10 - 45:11] I mean, the number one thing I learned
+[45:11 - 45:13] work in a store that you don't miss payroll.
+[45:13 - 45:15] So when you do a baseline forecast,
+[45:15 - 45:17] you want to make sure you never miss payroll.
+[45:17 - 45:20] You always have cash to fund the business for the must haves.
+[45:20 - 45:22] And again, making sure your employees pay,
+[45:22 - 45:25] that's just the number one rule for a cash manager.
+[45:25 - 45:26] I love that.
+[45:26 - 45:28] Now, one of the things I found too,
+[45:28 - 45:29] and when people do modeling,
+[45:29 - 45:30] is they don't do bottom-up bills.
+[45:30 - 45:32] Now we gave everyone our template,
+[45:32 - 45:34] which I know probably pained your heart a little bit,
+[45:34 - 45:39] but I want to give and really help these founders.
+[45:39 - 45:43] but we do a bottom-up build so that we use our forecast
+[45:43 - 45:44] to set the goals for marketing.
+[45:44 - 45:46] That's what the growth forecast is for.
+[45:46 - 45:48] We use the growth forecast to set the goals for sales.
+[45:48 - 45:51] We use the growth forecast to set the goals for ops,
+[45:51 - 45:52] but not just ops as a whole,
+[45:52 - 45:56] but for each individual department.
+[45:56 - 46:00] And I think when you're thinking about setting goals,
+[46:00 - 46:04] international, domestic, it's all about the maturity.
+[46:04 - 46:05] This is the way I look at it.
+[46:05 - 46:07] I just wanna share this with the team.
+[46:07 - 46:10] It's about the maturity of who you're setting the goals for,
+[46:10 - 46:11] the infrastructure they have,
+[46:11 - 46:13] how long they've been around.
+[46:13 - 46:15] Is this a new leader who just got here
+[46:15 - 46:17] or is this a leader who's been here for two years
+[46:17 - 46:19] and they've plateaued?
+[46:19 - 46:23] I wanna take a more human intellectual psychological
+[46:23 - 46:26] approach to how I'm evaluating my business.
+[46:26 - 46:28] What do I stop, start, continue?
+[46:28 - 46:32] Like will we keep having this service offering?
+[46:32 - 46:34] And then I might set a goal for that trimester to say
+[46:34 - 46:38] in my head, this is do or die time, baby.
+[46:38 - 46:40] Like, you all gotta prove to me that you can grow,
+[46:40 - 46:42] that the market wants your offering,
+[46:42 - 46:44] that you can be profitable,
+[46:44 - 46:46] or else I might have to just shut it down,
+[46:46 - 46:47] because we have this thought that like,
+[46:47 - 46:51] oh, well this business unit's adding 12K,
+[46:51 - 46:54] 20K incremental revenue, we'd lose that.
+[46:54 - 46:58] But it's costing you 300, 400, 500K of executive hours
+[46:58 - 47:02] in focus to fix something that's incrementally
+[47:02 - 47:04] doing marginally nothing for your business.
+[47:04 - 47:07] So Sean, how do you think about like the maturity
+[47:07 - 47:10] of a business unit, how you're setting those goals
+[47:10 - 47:12] based off of the newness of a leader,
+[47:12 - 47:16] the time that they've had, their historical performance,
+[47:16 - 47:17] like what else goes into your model
+[47:17 - 47:20] when it comes to that like that gray area,
+[47:20 - 47:21] especially on the growth model?
+[47:21 - 47:24] Cause the baseline model is just basic financial math,
+[47:24 - 47:26] right, anyone in my opinion can do that.
+[47:26 - 47:29] The growth model is a bit of art, right?
+[47:29 - 47:30] It's a little less science
+[47:30 - 47:31] and sometimes it's a little bit more art.
+[47:31 - 47:34] So what are you thinking about when it comes to the art?
+[47:34 - 47:37] Yeah, I mean, I think, so to your point,
+[47:37 - 47:40] if you're unveiling a new department with a new leader,
+[47:41 - 47:43] the most important thing to just kind of understand
+[47:43 - 47:45] the life cycle of your customers and your employees
+[47:45 - 47:49] and like, when did their strategic impact
+[47:49 - 47:51] or their strategic hire,
+[47:51 - 47:53] when can you start kind of realizing
+[47:53 - 47:56] or quantifying the benefit of that, right?
+[47:56 - 47:59] Because if you bring in a new leader,
+[47:59 - 48:03] the, maybe you get that grace period of like, for three months, you can say, Oh, that was
+[48:03 - 48:08] John Smith. Like, we lost those clients because of John Smith, he quit, or these clients turned
+[48:08 - 48:12] out because of John Smith, whoever, right? So you kind of get that, whatever that three
+[48:12 - 48:16] month grace period is, and then after that, then it's all on you, right? So like, now
+[48:16 - 48:21] all the problems, all the decisions, everything kind of kind of comes to you. So with, with
+[48:21 - 48:26] the growth model, I mean, you know, as to your point, like we build it up, bottoms up.
+[48:26 - 48:29] So it's really focused to bookings and retention.
+[48:29 - 48:30] Those are the two main drivers.
+[48:30 - 48:34] If you build your model right, everything should be interconnected where if you make
+[48:34 - 48:39] one new sale, the rest of the model auto-populates and all the variables change and you have
+[48:39 - 48:40] a brand new model, right?
+[48:40 - 48:44] Brand new scenario because it's just one new win or one new hire.
+[48:44 - 48:49] So in that kind of gray area, it's really important in that financial model to implant
+[48:49 - 48:56] KPIs for units of measurement in certain periods so that way you can kind of track, okay, before
+[48:56 - 48:59] so-and-so got hired, how was the business unit performing, right?
+[48:59 - 49:04] Are they up from revenue year-over-year or are they up from average revenue for
+[49:04 - 49:07] client year-over-year and kind of looking at it, you know, for us,
+[49:07 - 49:11] trimesterly, maybe some other organizations look at it quarterly and looking at
+[49:11 - 49:15] those KPIs that should be built into your model to be able to fact check and see
+[49:15 - 49:20] how you're performing and then be able to do that storytelling where so-and-so
+[49:20 - 49:24] got hired, we're showing this improvement that is expected, which also goes into
+[49:24 - 49:27] the expectations of that individual for goal setting
+[49:27 - 49:29] for what they need to do.
+[49:29 - 49:31] So I think that's the most important piece is
+[49:31 - 49:34] making sure you get your data right
+[49:34 - 49:36] for where the organization is
+[49:36 - 49:38] and you're confident with all your variables
+[49:38 - 49:41] and then having those KPIs that you can measure
+[49:41 - 49:44] the department leader for where you want them to be.
+[49:44 - 49:46] And you know what the issues were
+[49:46 - 49:47] or expectations were with the past hire
+[49:47 - 49:49] that might not have done a good job
+[49:49 - 49:51] or if it's a brand new department,
+[49:51 - 49:52] that one's gonna be the hardest
+[49:52 - 49:53] because you don't know what you don't know,
+[49:53 - 49:55] you don't know where the faults are,
+[49:55 - 49:57] but you kind of have to give them that opportunity
+[49:57 - 49:59] to fail and be successful,
+[49:59 - 50:00] because it's gonna be their first time
+[50:00 - 50:02] running that new department,
+[50:02 - 50:03] where they'll probably fail.
+[50:03 - 50:04] I mean, they'll get you taking a lot of chances,
+[50:04 - 50:07] a lot of people that have been successful or not,
+[50:07 - 50:08] but it's just got to keep trying to keep pushing
+[50:08 - 50:13] and then have those quantifiable measurements
+[50:13 - 50:15] to hold them accountable and keep them on track
+[50:15 - 50:16] for the next few periods.
+[50:16 - 50:19] Yeah, what I heard you say there is really important.
+[50:19 - 50:21] I want to kind of echo it too back.
+[50:21 - 50:26] So when I think about evaluating new leaders, I like to give them two periods.
+[50:26 - 50:30] If their values are strong, their commitment is strong, I think it's important to give
+[50:30 - 50:31] people two periods.
+[50:31 - 50:35] There's been, that doesn't mean you don't give someone maybe a performance review just
+[50:35 - 50:39] for legal protection and other things like that during those two periods.
+[50:39 - 50:44] But I would be weary of like hiring and firing new executives who are critical to your forecast,
+[50:44 - 50:45] right?
+[50:45 - 50:46] Because I'm modeling, right?
+[50:46 - 50:49] So people who are actually influencing that bottom-up build, whether it's retention or
+[50:49 - 50:54] bookings to a certain extent, right? I don't like to move on
+[50:54 - 50:58] people anymore. I used to move too quickly. The bigger you get
+[50:58 - 51:01] the slower you should move because there's just not as much
+[51:01 - 51:05] upside from moving quickly, in my opinion. Doesn't mean you're
+[51:05 - 51:08] slow, but I would give people two periods. So for me, I try to
+[51:08 - 51:12] give people now almost eight months to figure it out and
+[51:12 - 51:15] build my infrastructure. So I'm not always so leader dependent.
+[51:15 - 51:19] I want my org charts and my infrastructure to be successful
+[51:19 - 51:21] and you can swap leaders in and out at the eight month mark,
+[51:21 - 51:24] or if you're on quarters at the six month mark,
+[51:24 - 51:27] but I would give people six to eight months
+[51:27 - 51:28] to show if they can improve a forecast.
+[51:28 - 51:30] And to what Sean said,
+[51:30 - 51:33] focus less on period over period and more year over year.
+[51:33 - 51:36] I think it's a fair way to look at it
+[51:36 - 51:38] because there is seasonality in business
+[51:38 - 51:43] and it's hard to always be better period over period
+[51:43 - 51:44] compared to year over year.
+[51:44 - 51:47] And so I think those are just a couple of takeaways there.
+[51:47 - 51:51] Now, Sean, many people don't track
+[51:51 - 51:52] their department level P&Ls.
+[51:52 - 51:53] They just don't.
+[51:53 - 51:56] They have no actual understanding
+[51:57 - 52:01] of like it's paid media successful or is SEO successful?
+[52:01 - 52:02] Like what's retention in paid media?
+[52:02 - 52:03] What's retention in paid?
+[52:03 - 52:05] What's AOV in paid?
+[52:05 - 52:06] What's AOV in SEO?
+[52:06 - 52:07] Like they just don't get down there.
+[52:07 - 52:09] Would you say it's critical?
+[52:09 - 52:11] And at what amount of top line revenue
+[52:11 - 52:15] do you need to be tracking like department level P&Ls?
+[52:15 - 52:22] Oh, I mean, I think top line revenues are relevant, it's really more of what are your
+[52:22 - 52:23] distinct service lines, right?
+[52:23 - 52:28] So like, even if we were one tenth the size, but we had paid media and SEO, we would still
+[52:28 - 52:32] want to understand the Department of P&L for those businesses, because obviously we need
+[52:32 - 52:37] to understand which one is, you know, pulling cash away.
+[52:37 - 52:42] And again, if you're a young agency, maybe it's that time to pivot where, hey, I'm not
+[52:42 - 52:44] I'm not great at SEO, but I'm really good at paid media.
+[52:44 - 52:45] And then you just cut your losses
+[52:45 - 52:47] and you just laser focus on that one.
+[52:47 - 52:48] Then you can always bring it back, right?
+[52:48 - 52:51] It's really just, it's a really tough decision.
+[52:52 - 52:53] I mean, in my opinion,
+[52:53 - 52:55] it's very important to understand
+[52:55 - 52:57] department P&Ls as a whole.
+[52:57 - 52:58] And then, you know, when you kind of start going
+[52:58 - 53:00] to back office, whether it's internal operations
+[53:00 - 53:03] or admin like me, making sure you allocate
+[53:03 - 53:05] your back office spend appropriately
+[53:05 - 53:07] between multiple service lines, right?
+[53:07 - 53:10] Because at the end of the day, you can almost think of it as-
+[53:10 - 53:12] How do we do that in our P&L?
+[53:12 - 53:12] What are the two ways we do it?
+[53:12 - 53:15] So we do it in our P&L, percent of revenue, right?
+[53:15 - 53:18] So like all of our back office, our internal operations,
+[53:18 - 53:21] those departments get allocated to our six,
+[53:21 - 53:23] or I guess if you do five,
+[53:23 - 53:25] you combine creative for design and video,
+[53:25 - 53:27] our five service lines, right?
+[53:27 - 53:31] So all the back office, so you could hypothetically say like,
+[53:31 - 53:35] hey, if I wanted to spin off and sell, you know, SEO,
+[53:35 - 53:37] this is what the P&L would look like.
+[53:37 - 53:38] Here's the valuation number,
+[53:38 - 53:40] if you wanted to kind of do that hypothetical sale.
+[53:40 - 53:42] But for the most part, you kind of know
+[53:42 - 53:45] which ones are performing or not performing.
+[53:45 - 53:49] And then this all comes back to your favorite idea
+[53:49 - 53:50] of just capital allocation, right?
+[53:50 - 53:53] Like, where do I need to invest my capital
+[53:53 - 53:54] to either grow and improve something
+[53:54 - 53:58] or have I invested so much that it's just not worth it
+[53:58 - 54:01] and I can put more into it or something else, right?
+[54:01 - 54:03] So it's just, again, it's all just capital allocation
+[54:03 - 54:04] of where you want to invest
+[54:04 - 54:06] and spend your time and resources.
+[54:06 - 54:08] And so the department of P&L will be able to tell you
+[54:08 - 54:10] what's working and what's not,
+[54:10 - 54:11] and where you need to focus your time.
+[54:11 - 54:13] Yeah, a lot of people do their department P&Ls
+[54:13 - 54:14] based on headcount.
+[54:14 - 54:16] I think that's very unwise.
+[54:16 - 54:17] You should do it based on revenue.
+[54:17 - 54:20] Sean and I have looked at both over the years,
+[54:20 - 54:21] and I think we both agree,
+[54:21 - 54:23] percent of revenue is a much healthier way
+[54:23 - 54:28] of allocating OPEX to a department P&L than headcount,
+[54:28 - 54:29] correct?
+[54:29 - 54:31] Yep, yep.
+[54:31 - 54:33] Now, people are watching this,
+[54:33 - 54:35] and they're like, this is great.
+[54:35 - 54:37] Garrett, Sean,
+[54:37 - 54:38] I want to get better at finance.
+[54:38 - 54:39] I love your model.
+[54:39 - 54:41] I want to use your model.
+[54:41 - 54:43] What should the CEO expect out of it?
+[54:43 - 54:46] Like you and I have looked at a lot of agencies lately.
+[54:46 - 54:51] Most of them, for being honest, are universally crap at financing account.
+[54:51 - 54:52] They're just crap.
+[54:52 - 54:55] We look like we're very good.
+[54:55 - 55:02] I think we can be much better, but contextually, people are, this is not, I would say a universal
+[55:02 - 55:06] weakness of agencies is financial infrastructure.
+[55:06 - 55:08] So if people are watching this course and they want to get better and they want to take
+[55:08 - 55:14] this serious, how often should their head of finance be updating their financial model?
+[55:14 - 55:18] How often should their, what types of reports should they be getting from their head of
+[55:18 - 55:20] finance?
+[55:20 - 55:22] Who should they be sharing these reports with?
+[55:22 - 55:26] Like can you give me just a little context of how the financial model goes from being
+[55:26 - 55:34] a Google sheet to becoming a powerful driver of decision making and awareness for the organization?
+[55:34 - 55:35] Should everyone have access to the model?
+[55:35 - 55:39] some people, like, how does the model integrate itself into a culture?
+[55:40 - 55:44] Yeah, I know one of the other topics we'll have later is about financial reporting. And I can
+[55:44 - 55:49] go into all the the timing on that there. Just specifically the model.
+[55:49 - 55:53] Right, specifically with the model. I mean, we update it every month, right after a month
+[55:53 - 56:00] and close, right. And we might not present the next month to you, specifically, just because
+[56:00 - 56:04] like the number might not change from what you knew 30 days ago. But if there's any material
+[56:04 - 56:33] changes will change to you. What would have to like, what would be a trigger for someone I guess is important for CEOs. So like, yeah, if it changes by what percent, would you say it's important to change? I mean, probably 10 between 10 to 20% depending on the context would indicate I need to kind of let you know, something's material is happening, right? So like, if you know, I mean, and again, it's all part of the context.
+[56:33 - 56:35] It's all part of the context of what's happening
+[56:35 - 56:36] in behind the scenes.
+[56:36 - 56:37] It's something I know you know of
+[56:37 - 56:40] and you already knew is gonna impact the financials.
+[56:40 - 56:40] I don't need to tell you,
+[56:40 - 56:42] but if it's something that like popped out of nowhere,
+[56:42 - 56:45] which like you're very in the know,
+[56:45 - 56:47] so there's not like a lot of times
+[56:47 - 56:49] where there's something that happened, right?
+[56:49 - 56:51] And I think that is the biggest difference.
+[56:51 - 56:54] And you know, you and I saw that with an acquisition
+[56:54 - 56:56] we just had recently this week, right?
+[56:56 - 56:58] Where the CEO was just not in the know
+[56:58 - 57:00] of the financial situation and had it that higher
+[57:00 - 57:02] that just advised him poorly.
+[57:02 - 57:08] happens all the time. Right. And so with CEOs in small agencies, I think the most important thing
+[57:08 - 57:12] is just financial education. And I know you go over this a lot with some of your other courses
+[57:12 - 57:16] and some of the sessions, but I think that's really just the most important thing because most
+[57:16 - 57:23] of the people who get into the agency world, I believe are just very good operations people,
+[57:23 - 57:28] they know how to sell, they know how to work with clients. And then they just hope that the
+[57:28 - 57:30] the financials and everything else works on the back end
+[57:30 - 57:33] properly, right? Like you just, and it's sort of thing where
+[57:33 - 57:35] ignorance is bliss, it looks good, but you might not
+[57:35 - 57:36] understand it.
+[57:37 - 57:41] I can say I'm going to take my money out, I got money to pay my
+[57:41 - 57:44] people and everything's dandy, right?
+[57:44 - 57:47] Yeah. And so I think working with, you know, the head of
+[57:47 - 57:51] finance with the CEO, it's just being able to help them
+[57:51 - 57:55] understand what's going on with the business. To your point, if
+[57:55 - 58:00] this, then that, a lot of scenario planning, and just proper financial education for them
+[58:00 - 58:03] to understand what's going to happen the next 12 months, right? So like, if you're in that
+[58:03 - 58:09] break even point, what's your cash runway, right? Or if you generate income, where do you start
+[58:09 - 58:14] having a surplus of cash to be able to invest into an acquisition, or maybe like a really
+[58:14 - 58:18] important strategic hire, where you're able to like take your hands off of finance or take your
+[58:18 - 58:23] hands off of sales, depending on what the CEO strengths are where you can stop looking at one
+[58:23 - 58:27] department and put more of your energy there, you got to have the resources to be able to do that,
+[58:27 - 58:32] really seeing your strategic hire, right? So does that kind of answer the question?
+[58:32 - 58:38] Yeah, no, I think it does. I think it's helpful. I want to tie this all back to value because I
+[58:38 - 58:46] think agency CEOs, just a lot of them have a mental or emotional block around math, finance numbers,
+[58:46 - 58:51] and it just kicks them off their game. So they just kind of ignore it. And what I want to tie
+[58:51 - 58:57] back and just wrap this financial modeling interview up around is when you and I are doing
+[58:57 - 59:02] corporate development, right? We've now done due diligence on over four firms, deep due diligence
+[59:05 - 59:08] together. I think one went all the way in the deepest due diligence and we've got three other
+[59:08 - 59:15] ones to LOI and did our own internal due diligence on. When we're looking at these firms, Sean,
+[59:15 - 59:24] Is it safe to say that if they have a strong financial model and they're strong financially, that you and I are willing to pay more to acquire them?
+[59:24 - 59:28] Uh-oh. Well, maybe.
+[59:28 - 59:37] But how do you standpoint, would you say that it increases their perceived value to the acquirer if they have strong financials and modeling and things like that?
+[59:37 - 59:43] It does. I mean, it gives so much more confidence in what they're selling, right? Or like what they're reporting out.
+[59:43 - 59:46] reporting out, because if they're able to, because like I
+[59:46 - 59:48] looked at what we've what we've done, like, yeah, we've taken
+[59:48 - 59:53] three to LOI. And then we've done due diligence on like 25 ish
+[59:53 - 59:58] companies like in our corporate development folder. And maybe
+[59:58 - 60:02] three of them have like a real financial model, like 12 years
+[60:02 - 60:05] out, not even talking about like, five years, like a real
+[60:05 - 60:09] strategic model, like they, they maybe have a 12 month forecast.
+[60:09 - 60:10] Right.
+[60:10 - 60:15] And because otherwise, when we go into M&A, all of the assumptions are ours.
+[60:15 - 60:21] And for you, if you're the seller, it's more important for you to give me a number with
+[60:21 - 60:25] what you know than for me in finance to make something up based off of things that I don't
+[60:25 - 60:26] know.
+[60:26 - 60:27] Right.
+[60:27 - 60:31] So it does, it would raise the value because you have more confidence in your data, your
+[60:31 - 60:37] assumptions are better than mine, and you should be selling your company for a higher
+[60:37 - 60:40] valuation than what I'm only to buy it for. Right? Because that's where it's gonna happen.
+[60:40 - 60:44] You have the seller's price, the buyer's price, the union middle. If the seller doesn't have a
+[60:44 - 60:47] price, because we've talked to a lot of people, we're like, wait, what's the number? Like, I don't
+[60:47 - 60:52] know. They don't have a number. And they don't have a forecast to anticipate what the future
+[60:52 - 60:56] value of their business is. And so you and I are then basing it entirely off of historicals.
+[60:57 - 61:01] And I think we're missing a part of the valuation equation when people don't have a strong financial
+[61:01 - 61:06] model. So I just want to ask that question so people could hear. It isn't just for your own
+[61:06 - 61:12] day to day sake. It's also for how you lead the company, how you decide to make big capital
+[61:12 - 61:17] allocation decisions, what cash, like a lot of people don't forecast their cash in their
+[61:17 - 61:21] model for when their taxes are due. Perfect example, right? Like one of the big things
+[61:21 - 61:25] you and I are doing right now, Sean, is we know we have a big tax bill coming up in October.
+[61:25 - 61:31] So we're planning out our cash now to prepare for it. If we didn't have that model, we could
+[61:31 - 61:38] be caught off guard by very basic things that we should be able to anticipate, frankly, as CEOs.
+[61:39 - 61:42] But a lot of people, if they don't have a financial understanding, are constantly caught
+[61:42 - 61:50] off guard in the worst way possible, which is with their cash. Thanks, Sean. This has been
+[61:50 - 61:54] awesome talking financial modeling. Sean Dooley, our VP of Finance. Thanks, Sean.
+[61:54 - 61:58] Appreciate it. Thanks, Gary.
