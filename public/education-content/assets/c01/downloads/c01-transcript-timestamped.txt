@@ -1,0 +1,1490 @@
+[00:00 - 00:03] All right, I am excited to chat with you today
+[00:03 - 00:04] about sales process.
+[00:04 - 00:06] It's a very overlooked thing
+[00:06 - 00:10] because many of us don't have enough pipeline
+[00:10 - 00:11] to really need one.
+[00:11 - 00:14] In other words, we maybe do five to 15 calls a week
+[00:14 - 00:16] and a lot of times we still do ourselves
+[00:16 - 00:18] where we got one or two AEs,
+[00:18 - 00:19] they'll have a conversation,
+[00:19 - 00:21] they'll talk price and they'll send a quote.
+[00:21 - 00:23] I'm coaching a lot of agency founders right now
+[00:23 - 00:25] that that's their actual sales process.
+[00:25 - 00:27] Now the problem with a sales process like that
+[00:27 - 00:28] and what we're gonna discuss today
+[00:28 - 00:31] is you have no real control over your average order value
+[00:31 - 00:33] and thus the lifetime value of a customer
+[00:33 - 00:35] and thus how much you can spend to acquire one.
+[00:35 - 00:37] In other words, it's hard to grow your business
+[00:37 - 00:40] if you can't expand the purchase size
+[00:40 - 00:42] of someone's appetite when they come to you.
+[00:42 - 00:43] So if someone just comes to me and they say like,
+[00:43 - 00:45] we have 20K a month for paid media
+[00:45 - 00:47] and we just want to spend and they want me to manage.
+[00:47 - 00:50] Well, that's a very small account that is very hard to grow
+[00:50 - 00:51] and probably isn't very profitable.
+[00:51 - 00:54] We have a sales process that'll identify the truth
+[00:54 - 00:56] of what they're trying to accomplish.
+[00:56 - 00:57] So it's not what they need,
+[00:57 - 01:00] Because a lot of times they treat us like vendors, right?
+[01:00 - 01:02] Like, I want you to do X for me, like we're widgets.
+[01:02 - 01:06] I just do my advertising because I'm trying to get more SQLs
+[01:06 - 01:07] or I'm trying to get more customers.
+[01:07 - 01:08] So I want you to do my ads.
+[01:08 - 01:10] But there's a lot of codependencies
+[01:10 - 01:13] on getting more customers and actually accomplishing
+[01:13 - 01:15] the objective that the prospect is talking to you about.
+[01:15 - 01:19] So you need a sales process to figure out what it takes
+[01:19 - 01:22] for the prospect to accomplish their actual objectives
+[01:22 - 01:24] and then sell them that solution
+[01:24 - 01:26] instead of selling them a service
+[01:26 - 01:28] to satisfy their immediate needs.
+[01:28 - 01:30] So in this video, we're gonna walk through
+[01:30 - 01:33] exactly what our sales process looks like,
+[01:33 - 01:36] how we developed it, who we're modeling it after,
+[01:36 - 01:38] some of the resources and content you can consume
+[01:38 - 01:40] to learn more about it.
+[01:40 - 01:41] So buckle up and enjoy,
+[01:41 - 01:43] and hopefully you can learn a little bit more
+[01:43 - 01:45] about how to improve your sales process,
+[01:45 - 01:47] grow your AOV, increase your close rate,
+[01:47 - 01:50] and be prepared to start doing 15 calls a day
+[01:50 - 01:51] instead of a week.
+[01:51 - 01:52] So let's dive in.
+[01:52 - 01:53] All right.
+[01:53 - 01:57] I am very excited to show you an asset
+[01:57 - 02:01] that I never thought I needed, but boy did I need.
+[02:01 - 02:05] And the way we got here, it was 2019.
+[02:06 - 02:10] Or 20, yeah, 20, no, 2020 actually, 2020.
+[02:10 - 02:12] And COVID had hit.
+[02:14 - 02:16] It was a tough time obviously in this country
+[02:16 - 02:18] for a lot of people, but also, you know,
+[02:18 - 02:22] if you're in sales, it was not exactly a busy time.
+[02:22 - 02:24] And so we had a small team.
+[02:24 - 02:25] We didn't have a ton of sales people.
+[02:25 - 02:28] I think we just had two AEs at the time.
+[02:28 - 02:33] And because of that, we didn't really have a ton of sales process.
+[02:33 - 02:36] And you might be in a similar spot right now, or maybe it's still founder sales.
+[02:36 - 02:42] At this point, 2020, I was seven years in, we still had two AEs, and I was doing a lot
+[02:42 - 02:44] of founder sales at this point still.
+[02:44 - 02:50] Now what changed was we started to get a lot of pipeline.
+[02:50 - 02:54] So historically, we had done pretty well on pipeline using review sites.
+[02:54 - 02:59] The review sites were pretty good, but when we went up market and we raised our rates,
+[02:59 - 03:07] a lot of the old ways we got our leads like Clutch or 10 Best SEO or I think Influencer
+[03:07 - 03:08] Hub is another one.
+[03:08 - 03:12] There's whatever review sites we're ranking for like top paid media agency, best paid
+[03:12 - 03:17] media agency, paid media agency reviews, those types of queries, we would show up, we'd get
+[03:17 - 03:18] our leads.
+[03:18 - 03:22] The problem was when we raised our rates, we'd be competing against like a straight
+[03:22 - 03:29] north who was like one grand a month and we were $7,500 minimums at the time.
+[03:29 - 03:32] Because of that, it was really hard to monetize those channels.
+[03:32 - 03:37] So we stopped investing in much in review sites in 2020 and then COVID hit.
+[03:37 - 03:42] So I only had two reps and these guys, I mean, we're doing maybe one call a day during COVID,
+[03:42 - 03:43] sometimes one call a week.
+[03:43 - 03:44] It was really hard.
+[03:44 - 03:47] And then we got a little lucky.
+[03:47 - 03:55] So Sandoso contract was up and we forgot that the credits in Sandoso, so our digital marketing
+[03:55 - 04:01] manager, she came to me kind of freaking out because she had only like, she had one day
+[04:01 - 04:03] left or I think a week or two days.
+[04:03 - 04:08] It was not a lot of time, like very like one day to like a couple days.
+[04:08 - 04:12] And she had 15 grand of like user-losing credits.
+[04:12 - 04:18] So we actually ended up using those credits to give away $100 to take a meeting with us
+[04:18 - 04:20] on LinkedIn.
+[04:20 - 04:23] So if you're getting a ton of gift card offers, you're welcome.
+[04:23 - 04:24] That was, I think, us.
+[04:24 - 04:27] And we've been doing it since 2020.
+[04:27 - 04:30] And it still works today and it changed our pipeline.
+[04:30 - 04:37] Pretty much immediately we were booking 10 to 20 calls a day, up from like one.
+[04:37 - 04:41] Well, we didn't have any process for that.
+[04:41 - 04:45] You might be going through something similar right now where you want to step out of sales,
+[04:45 - 04:50] pipelines getting large enough to justify a sales organization or at least a team.
+[04:50 - 04:51] You got to keep them organized.
+[04:51 - 04:53] You got to make sure your close rates are there.
+[04:53 - 04:57] You got to make sure your life cycle stage is like what percent of people are getting
+[04:57 - 05:01] from form fill to intro call, from intro call to what?
+[05:01 - 05:03] What's your sales process?
+[05:03 - 05:05] That's what we're going to talk about today.
+[05:05 - 05:08] What we did is I was looking for all these different consultants.
+[05:08 - 05:09] Do I do Sandler?
+[05:09 - 05:12] Do I do the Challenger sale?
+[05:12 - 05:15] Do I do a win without pitching for the book?
+[05:15 - 05:20] I was trying to figure out how do I create some systems because I can close deals, but
+[05:20 - 05:23] I kind of just wing it and maybe you're similar.
+[05:23 - 05:30] Where I was kind of just the CEO, we had intro filter call, we would do a proposal, and then
+[05:30 - 05:32] we would walk through a contract.
+[05:32 - 05:37] But we needed more than that and we needed more of a process if I wanted to step out.
+[05:37 - 05:38] So we're going to talk about what we did.
+[05:38 - 05:39] You got to see the different stages.
+[05:39 - 05:42] Hopefully you've been able to check those out since we've been here.
+[05:42 - 05:47] But first one is stage zero is the intro call.
+[05:47 - 05:55] So when we first started, we would do the intro calls all of ourselves as AEs or like
+[05:55 - 05:57] myself, I would do my own intros.
+[05:57 - 06:02] And then what we found was we had too much volume.
+[06:02 - 06:05] I mean, we had like, at this point we had three SDRs,
+[06:05 - 06:10] and each was doing around six plus, six to 10,
+[06:10 - 06:12] intro calls a day.
+[06:12 - 06:13] That is a lot of volume.
+[06:13 - 06:14] If you have that much volume
+[06:14 - 06:15] on the front end of your pipeline,
+[06:15 - 06:17] it's really difficult on the post,
+[06:17 - 06:20] like down funnel end, to do it correctly, frankly.
+[06:20 - 06:23] So we needed a way to deal with the volume.
+[06:23 - 06:25] So we hired SDRs, and we had,
+[06:25 - 06:28] before they were just doing outbound for us.
+[06:28 - 06:30] Now what we did is we started using the SDRs
+[06:30 - 06:31] to take the inbound calls,
+[06:31 - 06:32] that if they didn't have calls,
+[06:32 - 06:34] they'd still send outbound emails
+[06:34 - 06:36] and make phone calls, LinkedIn connections,
+[06:36 - 06:37] things like that.
+[06:37 - 06:39] So the first thing we're trying to do
+[06:39 - 06:42] is have an SDR take the intro call.
+[06:42 - 06:46] Now, that worked-ish.
+[06:46 - 06:47] We didn't have a routing system.
+[06:47 - 06:52] So unfortunately, it didn't matter how good of a lead
+[06:52 - 06:54] or an intro call it was,
+[06:54 - 06:59] we'd still sometimes send it to like a 22, 23 year old SDR.
+[06:59 - 07:08] And unfortunately, I found the CMO of VMware doesn't want to talk to a 23-year-old SDR.
+[07:08 - 07:11] And in other words, we were kind of burning up a lot of our funnel.
+[07:11 - 07:16] We weren't able to match the type of account to the type of salesperson.
+[07:16 - 07:18] So we started to use Chili Piper for routing.
+[07:18 - 07:21] Essentially, what we would do, we would tier all the accounts.
+[07:21 - 07:25] So we're using our customer generation approach, which you're going to hear more about or if
+[07:25 - 07:31] if you haven't already, and filter in what tier you are.
+[07:31 - 07:35] So if you were a big account, we would send you to, let's say, our top AE, and if you
+[07:35 - 07:39] were a really small account, we might send you to an SDR.
+[07:39 - 07:42] So one of the first things you want to do with this is just make sure you can match
+[07:42 - 07:51] kind of like sales seniority or talent to prospect size or seniority so that you get
+[07:51 - 07:52] the right people talking to each other.
+[07:52 - 07:53] So that's pretty important.
+[07:53 - 07:57] That was kind of step one, and on this intro call, we're really just trying to do Bant.
+[07:57 - 08:01] We're trying to understand budget, authority, need, and timing.
+[08:01 - 08:12] When we did this, one of the mistakes we made is we let each SDR or AE do the call kind
+[08:12 - 08:14] of just bidirectionally.
+[08:14 - 08:19] Each one would kind of follow our process and do Bant, but kind of frankly do it their
+[08:19 - 08:20] own way.
+[08:20 - 08:28] ended up happening is we had a really low floor in the sense that if we had a SDR who
+[08:28 - 08:35] maybe wasn't as coached on our end frankly or maybe just as talented at inbound and maybe
+[08:35 - 08:40] they're just hired for outbound and we transitioned them, they wouldn't necessarily know how to
+[08:40 - 08:46] progress or handle a call at the level we needed for the size of the opportunity or
+[08:46 - 08:48] the talent of the person they were speaking with.
+[08:48 - 08:51] This person might be a director of demand gen managing a million dollar budget every
+[08:51 - 08:57] month and we have an SDR trying to ask them questions and it just isn't matching right
+[08:57 - 09:01] for a professional services firm like an agency is.
+[09:01 - 09:03] What we ended up doing is building a deck for them.
+[09:03 - 09:09] The deck would do a better job explaining directive and we found that they could do
+[09:09 - 09:15] a good job saying, hey, let me share my screen and walk you through what directive does,
+[09:15 - 09:17] who we are, why we exist.
+[09:17 - 09:22] By having a deck like that, which we'll share with you, that kind of intro capabilities
+[09:22 - 09:27] deck did a really good job of qualifying people, showing what we were about, and then making
+[09:27 - 09:33] sure there was never a worse engagement than the deck, if that makes sense.
+[09:33 - 09:38] So it was a good way to raise our floor without lowering our ceiling on the conversation.
+[09:38 - 09:40] So that was the intro call.
+[09:40 - 09:41] I think it works great.
+[09:41 - 09:43] I do think you should have this.
+[09:43 - 09:45] It's a good way to do it.
+[09:45 - 09:51] As we've grown now, so it's been three years, frankly, of doing this process, we no longer
+[09:51 - 09:53] use SDRs to do the intro call.
+[09:53 - 09:54] We started like that.
+[09:54 - 09:58] Now, we do have similar volume, but we just have more AEs.
+[09:58 - 10:03] We found that the leads are frankly too valuable because they're all coming from named accounts
+[10:03 - 10:06] with us in our customer generation methodology.
+[10:06 - 10:10] If we're talking to a named account, I want to treat everyone like it's the most important
+[10:10 - 10:12] account in the world.
+[10:12 - 10:17] We just frankly stopped using SDRs to do intro calls because the AEs were just better at
+[10:17 - 10:18] having those conversations.
+[10:18 - 10:21] But we couldn't have an AE just like eight a day.
+[10:21 - 10:22] So we just had to hire more AE.
+[10:22 - 10:27] Now we try to limit AEs to about three intro calls a day.
+[10:27 - 10:31] And that keeps them a healthy pipeline because then they progress those down funnel and they
+[10:31 - 10:32] have to manage that.
+[10:32 - 10:39] So now we just have AEs do about four calls a day, kind of max, three to four.
+[10:39 - 10:44] And if they do more than four, what happens is their down funnel life cycle stages just
+[10:44 - 10:47] kind of don't do as well, frankly.
+[10:47 - 10:50] They just stop performing at the level that we need them to because they have too many
+[10:50 - 10:51] opportunities.
+[10:51 - 10:54] Would you think like, how can you have too many opportunities to make money?
+[10:54 - 10:55] We live on commission.
+[10:55 - 10:56] They do.
+[10:56 - 10:57] I don't know why.
+[10:57 - 10:58] It's just a fact.
+[10:58 - 11:03] AEs can have too much opportunity to make money, which sounds silly.
+[11:03 - 11:07] And I'm obviously giggling while I say it because I think as like owners or founders,
+[11:07 - 11:08] that's what we dream about.
+[11:08 - 11:13] AEs like to have more time to win their opportunities,
+[11:13 - 11:14] just straight up.
+[11:14 - 11:18] They want more, but not too much more,
+[11:18 - 11:20] just as a takeaway.
+[11:20 - 11:22] So four intro calls a day,
+[11:22 - 11:24] I have found to be their kind of max capacity
+[11:24 - 11:27] before they get frustrated, burnt out, anxiety.
+[11:27 - 11:29] They just don't perform as well.
+[11:29 - 11:31] Note, we don't use SDRs anymore
+[11:31 - 11:33] because we could not train them,
+[11:33 - 11:35] and I'm not the world's greatest trainer.
+[11:35 - 11:39] So that's also some of my skillset,
+[11:39 - 11:42] but I did find AE's who are older,
+[11:42 - 11:43] more experienced in the industry,
+[11:43 - 11:45] more mature, maybe came from operations,
+[11:45 - 11:46] they can speak better towards it.
+[11:46 - 11:48] So that's the intro call.
+[11:48 - 11:51] From that intro call, we go to what we call a strat call.
+[11:51 - 11:52] The reason we do this is we want to filter
+[11:52 - 11:54] and we separate our leads into two types,
+[11:54 - 11:56] blue chip, non-blue chip.
+[11:56 - 11:58] A lot of times people have,
+[11:58 - 12:01] like we did when we started tier zero, tier one,
+[12:01 - 12:03] tier two, tier three, tier four,
+[12:03 - 12:05] And we still have that for routing purposes,
+[12:05 - 12:08] but for like go to market strategy involvement
+[12:08 - 12:11] in the sales process, you only want two.
+[12:11 - 12:13] The more you have, the harder it is to like
+[12:13 - 12:15] get your team to adopt it and follow it.
+[12:15 - 12:19] So we have two playbooks, blue chip, non blue chip.
+[12:19 - 12:21] So I'm gonna talk about both today.
+[12:21 - 12:25] Blue chip for us is, actually I can pull up the definition
+[12:25 - 12:27] and we'll have that on the screen for you.
+[12:27 - 12:30] But essentially you are a household name,
+[12:30 - 12:33] so just everyone knows who it is.
+[12:33 - 12:37] You are publicly traded, also pretty easy to figure out.
+[12:37 - 12:40] You spend more than like on us, a retainer,
+[12:40 - 12:41] like you would spend enough to qualify
+[12:41 - 12:44] for a 25K plus a month retainer.
+[12:44 - 12:46] And that pretty much makes you blue chip for us.
+[12:46 - 12:49] So you're a big boy, you're a big account.
+[12:49 - 12:51] We're gonna call you blue chip.
+[12:51 - 12:53] For that, we have a different process.
+[12:53 - 12:55] And the reason we have the intro call
+[12:55 - 12:58] is we're gonna bring a lot of people onto that strat
+[12:58 - 13:00] and we wanna make sure they're qualified
+[13:00 - 13:02] before we waste our internal hours.
+[13:02 - 13:06] So I still do the strat call for every blue chip account,
+[13:06 - 13:09] and then we have a sales process for non-blue chip
+[13:09 - 13:10] that I'm not involved in.
+[13:10 - 13:12] And so that allows me to step away from the business
+[13:12 - 13:14] without living in a fairy tale land.
+[13:14 - 13:17] Okay, so I'm just gonna pause you right here,
+[13:17 - 13:19] look you in the eye and tell you the fairy tale land
+[13:19 - 13:20] that you can't ever believe.
+[13:20 - 13:22] There's a fairy tale amongst agency owners
+[13:22 - 13:24] that you can eventually not do sales.
+[13:24 - 13:25] Now I would love for you to not do sales.
+[13:25 - 13:27] It's been far easier for us to beat you.
+[13:27 - 13:31] But since we are all competing and I wanna help,
+[13:31 - 13:33] you should do sales for Blue Chip.
+[13:33 - 13:36] There's just no, you're gonna go against somebody
+[13:36 - 13:38] like myself who is doing it.
+[13:38 - 13:41] And at the highest level, the biggest agencies in our game,
+[13:41 - 13:43] owner, the founder, whoever,
+[13:43 - 13:46] they do still show up to the Blue Chip calls, okay?
+[13:46 - 13:49] So if you don't show up, someone else is.
+[13:49 - 13:52] That's fine, if you don't wanna do it, more money for me.
+[13:52 - 13:55] Non-Blue Chip, that's where your process needs to shine
+[13:55 - 13:58] because that's where your team is gonna be more isolated.
+[13:58 - 14:00] You're not gonna have as much visibility,
+[14:00 - 14:02] but they need to follow the process.
+[14:02 - 14:05] So on the strat call, what we're really trying to do
+[14:05 - 14:07] is this is your time to build confidence.
+[14:07 - 14:09] When you think about a sales process,
+[14:09 - 14:11] it's all about trust, okay?
+[14:11 - 14:13] So I'm gonna ask you a simple question.
+[14:13 - 14:15] When was the last time you bought something in your life
+[14:15 - 14:18] because the salesperson was just so convincing?
+[14:21 - 14:23] I can't think of that time for me personally.
+[14:23 - 14:25] I bought something usually
+[14:25 - 14:28] because there was a level of subject matter expertise
+[14:28 - 14:34] passion that the salesperson was able to articulate the value of something so well to me that
+[14:34 - 14:35] I trusted them.
+[14:35 - 14:40] I believe that this was the answer to my problem or what I was looking for.
+[14:40 - 14:46] So what we're doing on our strategy call is we are walking you through our viewpoint.
+[14:46 - 14:48] So you can see on here we have ACE.
+[14:48 - 14:52] That's just showing that you appreciate them and that you value their time.
+[14:52 - 14:56] And as a note, this whole sales process comes from winning by design.
+[14:56 - 15:03] So this is just our version of applying Winning by Design to the agency model instead of the
+[15:03 - 15:07] SaaS software as a service model.
+[15:07 - 15:09] So for us, then we're going to walk through an agenda.
+[15:09 - 15:13] We want to make sure you understand this is what's going to be going on on the call, that
+[15:13 - 15:16] we're going to get you out of here on time, and this is what we're going to discuss.
+[15:16 - 15:19] And in theory, you should have already sent that agenda to them in preparation for the
+[15:19 - 15:21] call.
+[15:21 - 15:24] And then we're going to diagnose their business.
+[15:24 - 15:29] And then we're going to try to figure out what essentially they need.
+[15:29 - 15:30] And the key here is get them to talk.
+[15:30 - 15:35] So on the strategy call, we're going to ask you, so what are your goals for this engagement
+[15:35 - 15:36] with directive?
+[15:36 - 15:37] What are you really looking to get out of it?
+[15:37 - 15:42] And not just corporately, not just for your business objectives, but also personal.
+[15:42 - 15:44] What does a great agency partner do to you?
+[15:44 - 15:48] And what do you need to accomplish this year to get promoted and hit your own personal
+[15:48 - 15:49] goals?
+[15:49 - 15:50] So I want to hear two things, right?
+[15:50 - 15:54] When I'm doing this strat call, because I'm trying to prepare what I pitch you, how I
+[15:54 - 15:56] approach this, who I involve.
+[15:56 - 16:00] I'm trying to get to understand you as a human, what your own goals are.
+[16:00 - 16:04] I want to watch how you react to me, see which type of persona you fit with.
+[16:04 - 16:10] Do you like my level of energy or do you want someone who's maybe a little bit more subtle?
+[16:10 - 16:14] Because I'm a very direct person and I'm reading your body language to see how you're
+[16:14 - 16:19] reacting so I know which consultants to put on your account, which of my operational leaders
+[16:19 - 16:24] to involve or not involve, not only based on services you're interested in, but also
+[16:24 - 16:28] just what persona type I think is going to resonate best with you so that we can work
+[16:28 - 16:29] together.
+[16:29 - 16:31] It's all part of the sales process.
+[16:31 - 16:35] Next thing we're going to do is we're going to start to prescribe some solutions.
+[16:35 - 16:38] We figured out what your pain is, what your goals are, why you're talking to us.
+[16:38 - 16:42] Now we're going to try to figure out how do you react and I call this the iceberg.
+[16:42 - 16:47] When you're doing sales with someone, they're always showing you a tenth of the truth.
+[16:47 - 16:52] So what your goal is on this strategy call is to unveil what's beneath the surface.
+[16:52 - 16:56] And you're trying to pull up as much information as you can out of them so that you don't lose
+[16:56 - 16:58] a deal and not know why.
+[16:58 - 17:02] One of the biggest things you learn as you're learning sales is you lose a lot and you get
+[17:02 - 17:06] a lot of fake answers for why you lost or a lot of surprise losses where you thought
+[17:06 - 17:10] you were going to win and then something fell through and you lost and you don't even know
+[17:10 - 17:11] why.
+[17:11 - 17:15] That's because you didn't do a good enough job exposing what's below the surface.
+[17:15 - 17:18] You didn't do a good enough job breaking down the iceberg.
+[17:18 - 17:23] And then what we want to figure out is what's the decision making process at your organization?
+[17:23 - 17:25] And this is that iceberg piece.
+[17:25 - 17:28] Because a lot of times we'll think we're talking to the right person, but then we find out
+[17:28 - 17:32] that they're actually maybe two, three layers away from a decision maker.
+[17:32 - 17:34] I'm not saying a signer, right?
+[17:34 - 17:37] Like let's say procurement or the CFO or the CEO or CMO.
+[17:37 - 17:38] That's not what I'm referring to.
+[17:38 - 17:43] It's like there are sometimes layers in between that we don't do a good enough job as sales
+[17:43 - 17:45] people asking questions about or figuring out.
+[17:45 - 17:46] So we want to make sure we do that.
+[17:46 - 17:51] And then we want to figure out what are the biggest gaps you see related to the specific
+[17:51 - 17:53] services you've already told us you're interested in.
+[17:53 - 18:00] So, I want to hear what you think your problems are and what some of your solutions have been
+[18:00 - 18:05] so that when I pitch you, I don't recommend you do something that the last agency did
+[18:05 - 18:09] and failed and when you're looking at my pitch, you're just going like, oh, yeah, sure, like,
+[18:09 - 18:10] okay.
+[18:10 - 18:14] But in your heart of hearts, you're like, I've already done that, it's not going to work.
+[18:14 - 18:17] And essentially, I'm taking a withdrawal from the trust bank.
+[18:17 - 18:20] So there's this concept in my mind when I'm selling of micro deposits.
+[18:20 - 18:22] And I'm doing micro commitments.
+[18:22 - 18:26] I'm doing micro everything in the moment to build trust with you.
+[18:26 - 18:29] So if I say, hey, right after this call, I'm going to send you three case studies.
+[18:29 - 18:30] I don't wait 10 hours.
+[18:30 - 18:33] I don't send them the next day.
+[18:33 - 18:35] I try to send you three case studies right after this call.
+[18:35 - 18:39] I would call that a deposit in the trust bank.
+[18:39 - 18:41] Now I'm increasing your trust in our relationship.
+[18:41 - 18:45] So every time, and I also made a micro promise that I followed through on.
+[18:45 - 18:49] So I'm creating essentially trust and I'm doing that with you because everyone's been
+[18:49 - 18:50] burned by an agency.
+[18:50 - 18:53] So I need to show you how much I care and that I'm not going to burn you and that I'm
+[18:53 - 18:54] going to honor you.
+[18:54 - 19:00] And by doing that, I'm essentially doing a better job influencing your purchasing decision.
+[19:00 - 19:03] So hopefully you choose my organization to do your marketing.
+[19:03 - 19:07] And then from there, we are going to move to the proposal.
+[19:07 - 19:10] So at this point, I like to disappear.
+[19:10 - 19:12] So I really just do one stage.
+[19:12 - 19:14] I just do the strat call.
+[19:14 - 19:18] By doing the strat call, I can essentially develop the direction of our strategy.
+[19:18 - 19:20] I can uncover their iceberg.
+[19:20 - 19:25] I can map who needs to be on the proposal so I can essentially quarterback the sales
+[19:25 - 19:28] process and what's going to happen.
+[19:28 - 19:35] And I can be really impactful as the CEO in a one 45 minute to an hour long conversation.
+[19:35 - 19:38] In that moment, I can influence millions of dollars of revenue in just one hour.
+[19:38 - 19:43] They've already been qualified, they're learning about my organization for the first real time,
+[19:43 - 19:47] and this is my chance to show them that we're the real deal.
+[19:47 - 19:48] And I take that serious.
+[19:48 - 19:52] Now from there goes the proposal and I got to step away.
+[19:52 - 19:54] Your customers are not dumb.
+[19:54 - 19:56] And ideally, you're not their first agent.
+[19:56 - 19:59] I would say now or pretty rarely someone's first agency.
+[19:59 - 20:05] But on the proposal, you need your operational team and your sales team to show up because
+[20:05 - 20:08] they need to know that you're not all talk, right?
+[20:08 - 20:11] what they're gonna say if you go pitch the proposal and you start doing
+[20:11 - 20:15] everything they're like wow Garrett you're great but we're not gonna be
+[20:15 - 20:18] working with you can we meet some people on your team and now you might have the
+[20:18 - 20:22] old bait and switch where they love you the founder and the CEO but you know
+[20:22 - 20:26] you're the founder and the CEO for a reason and your team might not have all
+[20:26 - 20:30] your same strengths hence they're not the founder or CEO and now you're
+[20:30 - 20:36] actually withdrawing from the trust bank because they did like this but your team
+[20:36 - 20:42] isn't really doing this and now there's a gap. So I purposely don't show up on
+[20:42 - 20:45] the proposal because I don't want it to be the Garrett show. You don't want it to
+[20:45 - 20:49] be the CEO founder show because now something goes wrong on the account,
+[20:49 - 20:53] you're the first phone call. Something they don't like, you get the phone call.
+[20:53 - 20:57] In other words, your whole org chart becomes useless because your ego got in
+[20:57 - 21:01] the way of your sales process. Like why have a sales org if you're gonna do
+[21:01 - 21:04] everything? Right, you got to pick your moments. So you don't want it to be, you
+[21:04 - 21:06] know, the Garrett show, you want your team to be, that's why you hired them, that's
+[21:06 - 21:10] why you got your operational group, and you aren't in the day-to-day anymore if you're
+[21:10 - 21:12] following this course.
+[21:12 - 21:16] You're leading your organization, you're not managing it, and those are two fundamentally
+[21:16 - 21:17] different things.
+[21:17 - 21:18] Okay?
+[21:18 - 21:22] So now your team's going to do the proposal, and in this proposal they're going to have
+[21:22 - 21:24] no more than three slides about you.
+[21:24 - 21:28] Then we want to hit down into what we found for their business.
+[21:28 - 21:33] I have a belief and a viewpoint at directive that's kind of different than a lot of y'alls,
+[21:33 - 21:35] And that is no one's gonna do more free work than us.
+[21:35 - 21:39] In other words, we're gonna earn every single solitary engagement and I don't care about
+[21:39 - 21:40] spec work.
+[21:40 - 21:42] Now, a lot of people are like, oh, that's unprofitable.
+[21:42 - 21:44] So, sure, I guess.
+[21:44 - 21:48] I don't know anything more unprofitable than not winning the account.
+[21:48 - 21:50] Kinda need to have the revenue.
+[21:50 - 21:54] So for me, I wanna do everything in my power to win every engagement and win in a competitive
+[21:54 - 21:56] environment.
+[21:56 - 22:02] So we do essentially very thorough audits and proposals and pitches to make sure that
+[22:02 - 22:04] that we are able to clearly demonstrate
+[22:04 - 22:07] the value of our organization.
+[22:07 - 22:09] Now beyond three intro slides to start,
+[22:09 - 22:11] now we get into the specifics, right?
+[22:11 - 22:12] So from our strat call,
+[22:12 - 22:13] we listen to what you believe
+[22:13 - 22:15] your greatest opportunities are.
+[22:15 - 22:17] We also prepared in that strat call
+[22:17 - 22:19] and have our own viewpoints.
+[22:19 - 22:21] And then we got access to all your accounts.
+[22:21 - 22:22] So after the strat call,
+[22:22 - 22:24] we asked for access to your Google Ads account,
+[22:24 - 22:26] your Google Analytics, your LinkedIn,
+[22:26 - 22:28] anything that we'd be managing,
+[22:28 - 22:30] your HubSpot, your Salesforce, your RevOps,
+[22:30 - 22:32] whatever that is,
+[22:32 - 22:34] your brand guide, we want access to it.
+[22:34 - 22:37] And then from there, we put all that into our pitch
+[22:37 - 22:39] with real insights, real screenshots,
+[22:39 - 22:43] where you are doing free, actual work for you
+[22:43 - 22:46] at the strategic macro level to show you,
+[22:46 - 22:49] here's what we would do if we had your account.
+[22:49 - 22:52] And not with vagities and generic things,
+[22:52 - 22:54] but specifics, okay?
+[22:54 - 22:57] Now, we do all that within 30 slides.
+[22:57 - 23:00] So that means we have 27 slides of content.
+[23:00 - 23:04] And then by the 30th slide, we have to get to pricing.
+[23:04 - 23:07] Now, a lot of people don't want to discuss
+[23:07 - 23:08] pricing on the pitch.
+[23:08 - 23:10] But remember, it's an iceberg.
+[23:10 - 23:14] You don't want the first time you're pitching someone price
+[23:14 - 23:18] to occur on an SOW where you already have deliverables.
+[23:18 - 23:21] Because now you're negotiating deliverables and price
+[23:21 - 23:22] at the same time.
+[23:22 - 23:24] This is going to kill you.
+[23:24 - 23:25] Because now what do you do?
+[23:25 - 23:29] You have to devalue your own offering in the negotiation.
+[23:29 - 23:32] because they're gonna maybe want a lower price
+[23:32 - 23:35] and then you're gonna have to take away deliverables
+[23:35 - 23:38] even though you've perfectly designed all those deliverables
+[23:38 - 23:39] to get them results.
+[23:39 - 23:42] You're not just like randomly doing things for fun.
+[23:42 - 23:45] Now you get stuck and it's not a healthy place to be.
+[23:45 - 23:46] So instead of doing that,
+[23:46 - 23:49] what you do is you talk price on the proposal
+[23:49 - 23:51] and you get them to give you their budget.
+[23:51 - 23:53] By getting them to give you their budget,
+[23:53 - 23:54] now you're in a healthy place
+[23:54 - 23:58] where you are now quoting them what they said they could pay
+[23:58 - 24:01] and now you're matching essentially the two together
+[24:01 - 24:03] and you can rearrange your scope, your deliverable
+[24:03 - 24:06] to the price point as long as it's within your minimums.
+[24:06 - 24:08] So by keeping it within that frame,
+[24:08 - 24:11] you can essentially keep your pace
+[24:11 - 24:13] within each slide of your deck.
+[24:13 - 24:16] What I've seen a lot of newer sales people do,
+[24:16 - 24:18] and my guys are guilty of this still
+[24:18 - 24:20] when they're getting onboard and learning,
+[24:20 - 24:22] is they don't know how to keep their pace.
+[24:22 - 24:25] They usually start too slow talking about us
+[24:25 - 24:26] and then they run out of time,
+[24:26 - 24:31] start rushing through their slides at the end when they really need to be going faster
+[24:31 - 24:35] in the beginning and slower at the end, but they don't necessarily have that yet.
+[24:35 - 24:37] So it's just a little tip that I'd recommend.
+[24:37 - 24:38] Okay?
+[24:38 - 24:41] Then we talk price and then throughout we have case studies.
+[24:41 - 24:46] So if we tell you like you should move to this type of campaign structure and we'll
+[24:46 - 24:51] walk you all through it, the very next slide I'm going to go show you someone from your
+[24:51 - 24:55] industry that we've done the same thing for and the results it got.
+[24:55 - 25:00] And so I want to prove everything to you, not just through my opinions, but also through
+[25:00 - 25:02] my results and experience.
+[25:02 - 25:04] Okay, that's really important.
+[25:04 - 25:09] And then there's this weird stage three that we've had, but we've gotten rid of, and it's
+[25:09 - 25:13] kind of been a back and forth thing, frankly, with the organization, and that's the ROI
+[25:13 - 25:14] and decision criteria.
+[25:14 - 25:17] I think you can get this on the strat if you're pretty clever.
+[25:17 - 25:21] Okay, and what I mean by that is like, I can figure out how you buy at your company, what
+[25:21 - 25:26] decision making processes and how you're going to evaluate success.
+[25:26 - 25:30] And we're even redoing our strat call right now to talk about Northstar Metrics and trying
+[25:30 - 25:35] to make it more of a working session so we can get the CMO or the VP involved at the
+[25:35 - 25:40] higher level where we can talk about what your goals are, what your revenue model is,
+[25:40 - 25:43] what your current strategic objectives for the marketing department are.
+[25:43 - 25:48] And then we're building a tool that will actually dynamically prescribe you strategy so that
+[25:48 - 25:53] Essentially, we can scale our sales org without needing as many strategists who can speak
+[25:53 - 25:58] towards strategy, which is a very difficult thing for a professional salesperson who hasn't
+[25:58 - 26:02] been a professional marketer and B to B your tech.
+[26:02 - 26:07] Now, if you need this stage, what you want to do in this stage is you need to have some
+[26:07 - 26:09] financial modeling tools.
+[26:09 - 26:12] You can see our LTV CAC model, you can see some of the other tools we have, and they'll
+[26:12 - 26:13] be in this course.
+[26:13 - 26:18] But what we're doing is we're using those to show you, here's what the LTV CAC is 12
+[26:18 - 26:19] months from now.
+[26:19 - 26:20] Here's how much revenue you can expect.
+[26:20 - 26:22] Here's what your ARR will get to.
+[26:22 - 26:27] And this is a way where some buyers, and this happens, they'll say, hey, you know, Gary,
+[26:27 - 26:29] this is great, you know.
+[26:29 - 26:32] And this is my least favorite thing in the world, but they'll say something like this.
+[26:32 - 26:35] You know, as long as there's ROI, I mean, the budget's infinity.
+[26:35 - 26:36] Okay.
+[26:36 - 26:37] Hard to stop.
+[26:37 - 26:39] Pause here for a second.
+[26:39 - 26:45] In 10 years of doing this and loving sales, that's never happened.
+[26:45 - 26:49] I've never shown someone the ROI and then budget magically appeared, nor have I gone
+[26:49 - 26:53] on someone a ton of results and they magically spent a ton more.
+[26:53 - 26:58] Budgets are actually fairly frozen regardless of performance, just straight up.
+[26:58 - 27:03] I have never in 10 years created budget for something.
+[27:03 - 27:05] It doesn't work.
+[27:05 - 27:10] I've had some micro versions of that, it's ended up like two weeks later, the CFO freaking
+[27:10 - 27:15] out that it wasn't approved or them having anxiety that they spent too much and then
+[27:15 - 27:16] wanting to...
+[27:16 - 27:18] It's just not a good fit.
+[27:18 - 27:21] There's no such thing as get results, budget will grow.
+[27:21 - 27:22] Doesn't exist.
+[27:22 - 27:25] You got to fight for your budget in the beginning and make sure that there's alignment and that
+[27:25 - 27:27] they can actually afford to hire you.
+[27:27 - 27:30] To do that, some people want to see the ROI.
+[27:30 - 27:35] We'll have an ROI meeting with them or we'll walk them through some financial models and
+[27:35 - 27:38] show them what the ROI of this engagement is based on some assumptions.
+[27:38 - 27:43] And that's a pretty powerful exercise for those types of buyers who might need to make
+[27:43 - 27:47] a business case to their procurement or to their finance team or to their boss for why
+[27:47 - 27:49] they want to bring on an agency.
+[27:49 - 27:52] So that's kind of stage three ROI and decision criteria.
+[27:52 - 27:53] I'm going to go over here like this.
+[27:53 - 27:54] This is my good side.
+[27:54 - 27:55] What do you just say?
+[27:55 - 27:56] All right.
+[27:56 - 27:57] So SOW.
+[27:57 - 28:02] Now on the SOW, people have a tendency to lose deals right here.
+[28:02 - 28:04] They just send them.
+[28:04 - 28:08] I would argue that if you're watching this right now, you currently send your contracts.
+[28:08 - 28:15] I made a rule 10 years ago that we never send contracts because sending contracts is a crappy
+[28:15 - 28:18] experience for your buyer.
+[28:18 - 28:19] Like think about it.
+[28:19 - 28:21] They're at their email.
+[28:21 - 28:26] They get your email for your contract, for your statement of work, your MSA, your SLA,
+[28:26 - 28:28] whatever you want to call it, right?
+[28:28 - 28:29] They get in their inbox.
+[28:29 - 28:30] What do they do?
+[28:30 - 28:33] Do you think they go, hmm, this will be fun.
+[28:33 - 28:38] they put their glasses on, they print it out, they grab a glass of wine, their pen, and
+[28:38 - 28:42] they just go through every line and they fully articulate and understand it.
+[28:42 - 28:43] No, that's not what they do.
+[28:43 - 28:47] They just hit your docuson or your panda doc or your proposal file, whatever you're using
+[28:47 - 28:49] or your just PDF.
+[28:49 - 28:52] They scroll to the bottom, they look at the price and they go yes or no.
+[28:52 - 28:53] That's what they do.
+[28:53 - 28:54] They don't really understand the deliverables.
+[28:54 - 28:57] They back themselves back into the deliverables.
+[28:57 - 29:02] They send you an email with 12 questions and now you didn't hear their tone, you didn't
+[29:02 - 29:06] read their body language when they saw different parts of the offering or the price and you
+[29:06 - 29:08] don't know how to play the game with them.
+[29:08 - 29:15] In other words, you got a lot of the iceberg underneath water and you don't know what
+[29:15 - 29:18] all of their questions is the most or least important.
+[29:18 - 29:20] Then you end up scheduling a call anyway.
+[29:20 - 29:24] But now you're not on offense, you're on defense because you sent the contract.
+[29:24 - 29:30] So what we do instead is we have a MSA, SOW, SLA review meeting.
+[29:30 - 29:32] And on that meeting, we walk through the terms.
+[29:32 - 29:34] We make it fun and enjoyable.
+[29:34 - 29:35] We try to keep it high level.
+[29:35 - 29:37] Do not read off the bullet points.
+[29:37 - 29:38] Do not do that.
+[29:38 - 29:41] Keep it high level, but walk them through it.
+[29:41 - 29:47] By doing that, you're getting another opportunity to see why the deal may or may not close,
+[29:47 - 29:51] what you might have missed on, what you didn't hear, what you weren't prepared for, what's
+[29:51 - 29:53] changed since you last talked.
+[29:53 - 29:58] I mean, you'd be amazed at how fast organizations change during your sales process.
+[29:58 - 30:04] This is another moment of discovery for you to hopefully keep your close rate above that
+[30:04 - 30:08] kind of 30% target, which I think you should always be aiming for.
+[30:08 - 30:10] And then lastly, you might need to negotiate and trade.
+[30:10 - 30:13] When it comes to negotiating, I have two different viewpoints.
+[30:13 - 30:19] And that is either don't negotiate or have very flexible terms that can win if you're
+[30:19 - 30:20] negotiating.
+[30:20 - 30:25] So what I mean by that, if you're in a competitive environment and you've got a 12 month contract
+[30:25 - 30:27] with no out clause and you don't budge on price.
+[30:27 - 30:30] That means you're not negotiating.
+[30:30 - 30:34] That does give you a certain amount of strength compared to your competitors in the sense
+[30:34 - 30:39] that they need the work and they're desperate while you're the market leader and you don't
+[30:39 - 30:42] and they're lucky to be able to work with you.
+[30:42 - 30:43] That's one angle.
+[30:43 - 30:47] The other angle is they say, well, we need a 30 day out or 60 day rolling out.
+[30:47 - 30:50] I need 15% price lower and I want this month to month.
+[30:50 - 30:54] Now if you hesitate here and go, okay, let me talk about my VP, let me go to my boss,
+[30:54 - 30:58] So you say, or you're the owner and you're like, business is down right now.
+[30:58 - 31:00] I could use some new customers.
+[31:00 - 31:03] Okay, let's, I just got to win this.
+[31:03 - 31:05] They told me they won't sign without these terms.
+[31:05 - 31:07] So you start getting flexible.
+[31:07 - 31:11] Now the problem is, is once you start getting flexible with this buyer, it's a race to the
+[31:11 - 31:12] bottom.
+[31:12 - 31:19] And if you don't fully commit to being the most flexible, now you're losing also.
+[31:19 - 31:21] So just don't be in the middle.
+[31:21 - 31:25] don't negotiate at all or negotiate the most.
+[31:25 - 31:31] But in my professional experience, I have not found that the clients that I negotiate
+[31:31 - 31:33] the hardest with, I retain the best.
+[31:33 - 31:36] I have found that the clients that I keep the longest, that get the most results, that
+[31:36 - 31:42] pay the most, I tell them the terms, they say makes sense and we work together.
+[31:42 - 31:46] Take that with a grain of salt, but that is the sales process at directive.
+[31:46 - 31:48] You have a lot of these details and light items.
+[31:48 - 31:50] This is coming from Winning by Design.
+[31:50 - 31:53] So I would highly recommend you buy their books.
+[31:53 - 31:54] I've pretty much read all their books.
+[31:54 - 31:56] They're all phenomenal and they're not theoretical.
+[31:56 - 31:58] They're very practical.
+[31:58 - 32:02] They walk you through line item by line item, how to do the process, why they believe it,
+[32:02 - 32:03] what their methodology is.
+[32:03 - 32:07] Even at four probably sales calls a day, you're going to want this process.
+[32:07 - 32:10] So once you get to four sales calls a day, I'd probably say it's a triggering time for
+[32:10 - 32:11] this.
+[32:11 - 32:13] If you're at eight, I mean, you need this desperate.
+[32:13 - 32:16] All right, that walkthrough was super, super helpful from Garrett.
+[32:16 - 32:21] I wanted to come in to give a little bit of my point of view as the director of sales
+[32:21 - 32:24] and kind of what that looked like being more in the day to day.
+[32:24 - 32:26] Let's start off on the intro call side.
+[32:26 - 32:29] You know, one of the things that we noticed kind of early on, as Garrett mentioned, as
+[32:29 - 32:33] we were doing this with SDRs, is that this really was a stage for directive.
+[32:33 - 32:36] It was a stage for us to qualify.
+[32:36 - 32:41] We found was that our lifecycle stage from intro call to strategy call was definitely
+[32:41 - 32:45] not as high as it should have been based on us targeting accounts that we wanted to target.
+[32:45 - 32:50] As we learned a little bit more, we felt like we needed to provide more value to the prospect
+[32:50 - 32:51] earlier.
+[32:51 - 32:55] And so we changed our process, as Garrett mentioned, instead of using SDRs, we switched
+[32:55 - 32:57] those to AEs.
+[32:57 - 33:03] And then to add even additional support, we added a subject matter expert on those calls.
+[33:03 - 33:07] Our goal is we do still want to make sure we're qualifying the prospect and that we're
+[33:07 - 33:09] not wasting time as we go into these next stages.
+[33:09 - 33:14] But we also want to make sure the prospect leaves with something really valuable to get
+[33:14 - 33:21] them to that next step. And even as we've gone more and more upmarket, in some situations,
+[33:21 - 33:26] we can combine the intro and strategy call so that we get our qualification process down
+[33:26 - 33:33] while also diving deep into the strategy process to get that value of the proposal even sooner.
+[33:33 - 33:37] So instead of having to do two calls and then the proposal, they get one call and then a
+[33:37 - 33:43] ton of value on a proposal three days later. Keeping that momentum high has been massive
+[33:43 - 33:44] for us in the sales process.
+[33:44 - 33:49] But when we do the strategy call and we have that intro call that then moves to the strategy
+[33:49 - 33:54] call, we typically do this for blue chip or just more strategic accounts, right?
+[33:54 - 33:58] One where a 30-minute call isn't going to give us all the information necessary to truly
+[33:58 - 34:00] build the right proposal for them.
+[34:00 - 34:05] And when we do that strategy call, depending on the size, we even try to get more people
+[34:05 - 34:07] involved there, right?
+[34:07 - 34:11] I think, as Garrett mentioned kind of earlier, that's a good sign that you are putting your
+[34:11 - 34:16] best foot forward to win their business. When the other agency just has an account executive on it,
+[34:16 - 34:23] but you have your directors, your CEO, a subject matter expert on there, it does provide a lot
+[34:23 - 34:30] more value. That's kind of the strategy call part of it. When we have that call, it's really about
+[34:30 - 34:34] proving your value and walking through that, understanding their pain points so that you can
+[34:34 - 34:41] build a proposal that speaks directly to that. When we move on to that proposal stage,
+[34:41 - 34:46] Again, this is something that Garrett didn't touch on, but we found it massively helpful
+[34:46 - 34:52] in our process is try to cut that time down from the strategy call to the proposal. You should never
+[34:52 - 34:58] be scheduling a proposal more than five days out from your strategy call. If you can be the first
+[34:58 - 35:04] agency to provide a proposal and the first one to then talk SOW and pricing, you are giving yourself
+[35:04 - 35:09] a leg up rather than being the last. We try to schedule our proposal no more than five days,
+[35:09 - 35:14] if possible, two to three days after that strategy call. It keeps the momentum going.
+[35:14 - 35:19] And that's the part of the sales process that you can really control. You can't control how
+[35:19 - 35:25] long it takes for finance to review the terms and sign the contract. You can control the length from
+[35:25 - 35:31] strategy call or intro call to strategy call to proposal. So I think that's a massive part that
+[35:31 - 35:35] we need to talk about. Another thing on the proposal. So you're going to have multiple
+[35:35 - 35:42] people involved, what I always recommend is it's the AEs role to really
+[35:42 - 35:47] quarterback the situation. Garrett mentioned pace is a massive thing. If you
+[35:47 - 35:52] realize you're on slide 10, 30 minutes into the call, as an AE, you need to make
+[35:52 - 35:57] sure you're aware of that and you are communicating that, hey, let's maybe skip
+[35:57 - 36:01] forward to this so we can at least leave 15 minutes for pricing, right? So you
+[36:01 - 36:05] really need to make sure that your sales professional, whoever that, whoever's
+[36:05 - 36:09] on that, whether it's a director, whether it's an account executive, that they are
+[36:09 - 36:14] really in charge of quarterbacking the pace on the proposal. Because if you get
+[36:14 - 36:18] to the end of the call and you haven't discussed pricing, it puts you in a really
+[36:18 - 36:22] tough spot moving forward. Alright moving on to the ROI decision criteria. As
+[36:22 - 36:28] Garrett mentioned, we've done this, we haven't done this. I would say really the
+[36:28 - 36:31] most important thing here is to make sure that you are a hundred percent
+[36:31 - 36:36] confident in the data and can speak to it. That was one of the biggest pitfalls
+[36:36 - 36:41] that we had when we did this was just not every accounting executive was super
+[36:41 - 36:45] confident in their ability to financially model out what ROI would
+[36:45 - 36:50] look like. And so when that happens you have all of this kind of momentum from
+[36:50 - 36:55] the proposal and then you have this uncertain forecast that kind of seems
+[36:55 - 36:59] like you're guessing and that takes you a little bit of a step back. The other
+[36:59 - 37:05] thing as I mentioned is pace and momentum is massive in closing deals. We
+[37:05 - 37:09] use tools like Gong where we can actually analyze this, but our close rate
+[37:09 - 37:14] when a sale cycle is less than 60 days is significantly higher than when it
+[37:14 - 37:19] expands past that. So this additional step, unless it was providing so much
+[37:19 - 37:24] value for the end user, it ended up just being a little bit of a barrier in our
+[37:24 - 37:30] process as an extra step before we got to the SOW review that slowed us down and hurt
+[37:30 - 37:33] that momentum which extended our overall sales cycle.
+[37:33 - 37:38] I would say if you can confidently and you have a confident financial model that you
+[37:38 - 37:44] feel like gives accurate projections, this is a good step, but it's really good when
+[37:44 - 37:51] you're talking to a C level professional, a CRO, a CFO, a CMO.
+[37:51 - 37:56] Frankly what I found is that even like a director of demand gen or director of
+[37:56 - 38:00] marketing, this goes a little too high level for them and so it ends up
+[38:00 - 38:04] creating more questions than than answering. Keep that in mind on the ROI
+[38:04 - 38:10] and decision criteria. Moving on to the SOW review. As Garrett mentioned, this was
+[38:10 - 38:15] something that we established really early on in our process which was never
+[38:15 - 38:19] sending the SOW review. Prospects are gonna ask, right? They're gonna say, can
+[38:19 - 38:22] you just send it to me so I can walk through it and compare with the other
+[38:22 - 38:27] agencies, we say we'll love to send that to you after we can walk through it
+[38:27 - 38:30] together so we can answer any of the questions. One of the pitfalls here that
+[38:30 - 38:35] you'll run into is people relying too heavily on the deliverables. Skerritt
+[38:35 - 38:39] mentioned do not read this line by line and the reality is if you're doing paid
+[38:39 - 38:44] media or SEO there are thousands of things your teams are doing on a daily
+[38:44 - 38:50] basis that you can't fit into a single SOW. And so an important thing here is
+[38:50 - 38:55] you have to take the major themes of the SOW and tie those back to specific
+[38:55 - 38:59] moments in the proposal, right? That's going to create that connectivity
+[38:59 - 39:05] between what you presented the audit and the strategy as well as what the actual
+[39:05 - 39:10] line items are and what the team is going to be doing. Here in the SOW I try
+[39:10 - 39:18] to focus on three core things, the deliverables, and that should take up about 25% of the call.
+[39:18 - 39:23] Pricing, which should then, I would say, take up about 40% of the call.
+[39:23 - 39:26] And then terms, and don't go through all the terms.
+[39:26 - 39:30] Go through the most important things, which is termination, essentially.
+[39:30 - 39:31] That's what people want to know.
+[39:31 - 39:36] The other important part, which I have seen some AEs do, do not send over a word doc.
+[39:36 - 39:39] Do not ask them to talk with legal.
+[39:39 - 39:40] Just send it over.
+[39:40 - 39:45] You don't want to encourage them to go back and talk to their team to poke holes in it.
+[39:45 - 39:48] This is our terms, this is our price, I'll send it over to you.
+[39:48 - 39:51] When you sign, let me know when we can get started.
+[39:51 - 39:52] That kind of initiative, I think, is you.
+[39:52 - 39:57] And then I'll go over here as well, so I'm not blocking the whole screen, but on the
+[39:57 - 39:58] trade.
+[39:58 - 40:01] That is going to be sometimes necessary, sometimes not.
+[40:01 - 40:06] For the trade scenario, those are the calls that as a sales director, I want to be on
+[40:06 - 40:09] every single one of those.
+[40:09 - 40:14] you want to have title to title if they're bringing in their CFO or their CRO, bring
+[40:14 - 40:18] in the COO from operations, right? You want to make sure that you have equal titles in
+[40:18 - 40:25] that room so that you can talk on both a negotiation standpoint and a operational standpoint of
+[40:25 - 40:29] how things are actually working and operating there and what they're getting within that
+[40:29 - 40:35] SOW. I do agree with what Garrett said earlier. You can either not negotiate at all or negotiate
+[40:35 - 40:41] the most because what I found is when I meet in the middle, it makes our sales or our deliverable
+[40:41 - 40:46] quite frankly look weak because we're not willing to stick to our guns and we lose anyways,
+[40:46 - 40:51] right? And this is a massive thing, you know, as a sales director, when you have account
+[40:51 - 40:56] executives who are in a dry spell, they want to negotiate more and more because they're like,
+[40:56 - 41:01] I just need to get something across the finish line. What we found is in those situations,
+[41:01 - 41:04] it's actually best to stay in that non-negotiation state.
+[41:04 - 41:09] You stay confident because they can sense that you're desperate for the deal
+[41:09 - 41:12] if you do negotiate. And if you don't negotiate the most, as Garrett said,
+[41:12 - 41:17] you're going to lose anyways. So it's my recommendation. Stick to your guns.
+[41:17 - 41:21] Stick to being that premium deliverable that is going to give them results.
+[41:21 - 41:25] And that's what we've seen actually have the biggest impact in closing those deals,
+[41:25 - 41:28] even when they say, we won't sign without an out clause.
+[41:28 - 41:30] I've seen a lot of people sign without an out clause.
+[41:30 - 41:34] That's kind of the process in the day to day, some of the changes we made
+[41:34 - 41:38] based on the information that we learned and ways that we're able to optimize.
+[41:38 - 41:42] I think the most important thing at Directive is none of these are set in stone.
+[41:42 - 41:48] We are always learning, we are always optimizing, and we are always trying to improve this process
+[41:48 - 41:52] based on the data we have. Hopefully that was helpful to walk through, and hopefully you can
+[41:52 - 41:55] actually utilize this in your day to day to improve your sales process.
+[41:55 - 42:02] Well Drew that's pretty fun. That was fun. It's like how long we've been doing
+[42:02 - 42:07] this together for now? Well I mean that process two years but without that
+[42:07 - 42:14] process six? Six years? What was it like before the process? Like it was kind of more
+[42:14 - 42:19] fun I feel like like straight up like I kind of I liked it with well that's not
+[42:19 - 42:22] even true though because the new process is so much better like what's your take?
+[42:22 - 42:25] Yeah, I mean, I think the new process is definitely more streamlined, right?
+[42:25 - 42:32] I mean, you remember this, the old process was I sat in your office for five months and
+[42:32 - 42:34] just you listen to me do calls.
+[42:34 - 42:40] I listened to you do calls and it was really like truly hands-on learning.
+[42:40 - 42:43] But that is the best thing, by the way, if you're watching this right now and you you're
+[42:43 - 42:49] like, how do I get from where I'm at to like a sales org?
+[42:49 - 42:52] And I like, what's the first step?
+[42:53 - 42:56] For us, it was three to five months.
+[42:56 - 42:57] Was it a full five months?
+[42:57 - 42:58] I mean, you're better at dates than I am.
+[42:58 - 43:00] Yeah, it was a long time.
+[43:00 - 43:03] Like, I would say at least five months.
+[43:03 - 43:04] It could have even been more.
+[43:04 - 43:06] Okay, so like for people, this is a great,
+[43:06 - 43:08] this is what I wanted to actually pull apart,
+[43:08 - 43:09] so I'm so glad you brought it up.
+[43:09 - 43:10] I was gonna bring up the office.
+[43:10 - 43:12] So like, I wanted to get out of founder's sales,
+[43:12 - 43:14] but I'm not a sales trainer,
+[43:14 - 43:17] and I had tried to talk to the sales consultants.
+[43:17 - 43:18] Remember when we brought that one person on,
+[43:18 - 43:20] and I had you talk to him.
+[43:21 - 43:26] I don't know if you should just bring in the Sandler guy
+[43:26 - 43:27] and just go with them.
+[43:27 - 43:29] I don't feel like, maybe if you're bad at sales,
+[43:29 - 43:31] okay, so if you're watching this and you're bad at sales,
+[43:31 - 43:34] like you don't ever do sales, you've never done sales,
+[43:34 - 43:35] you don't wanna do sales,
+[43:35 - 43:37] then I think you should hire a sales consultant.
+[43:37 - 43:38] I would recommend winning by design.
+[43:38 - 43:41] If you're good at sales and you like it,
+[43:41 - 43:43] what I did with Drew, I was like,
+[43:43 - 43:44] Drew, you're gonna be my guy
+[43:44 - 43:46] and we're gonna do this together.
+[43:46 - 43:50] So I literally took my office, no bigger than this,
+[43:51 - 43:56] put his desk legitimately like touching mine.
+[43:58 - 44:00] And he watched me do every sales call for five months.
+[44:00 - 44:02] And I was doing three to five a day.
+[44:02 - 44:04] And then we would talk before the call, be like,
+[44:04 - 44:06] yo, Drew, here's what I'm trying to do on this one.
+[44:06 - 44:09] Here's why you remember the last call.
+[44:09 - 44:11] Literally the whole sales process,
+[44:11 - 44:14] every call you were in the room for.
+[44:14 - 44:16] And I was like, this is what I wanna do.
+[44:16 - 44:18] And I still do this today, this is another note
+[44:18 - 44:19] that we didn't talk on.
+[44:19 - 44:22] Before every sales call, I round up everyone around me
+[44:22 - 44:23] and I say, okay, you're gonna speak on these slides,
+[44:23 - 44:25] I'm speaking on these slides,
+[44:25 - 44:26] this is what my role's gonna be,
+[44:26 - 44:28] here's what I need your role to be.
+[44:28 - 44:30] And I'm like, we coordinate kind of like a huddle,
+[44:30 - 44:32] and it's like, all right, break, boom.
+[44:32 - 44:34] Then we go do the call, so he'd be in the office,
+[44:34 - 44:36] we'd huddle up, here's what I wanna do, Drew,
+[44:36 - 44:38] here's out, he's off camera at this point.
+[44:38 - 44:41] So I'm just on camera, he's literally two feet away from me.
+[44:42 - 44:44] And then afterwards we debrief,
+[44:44 - 44:45] and I'd be like, hey, what'd you think?
+[44:45 - 44:47] and you're like, actually, I like that one,
+[44:47 - 44:48] it went really well.
+[44:48 - 44:49] I remember one time you were like,
+[44:49 - 44:52] Garrett, I could never do, remember that?
+[44:52 - 44:53] When you looked at me and you were like,
+[44:53 - 44:55] I don't know how I can do that.
+[44:55 - 44:58] And I think you and I had a healthy conversation
+[44:58 - 44:59] about it afterwards, you were like,
+[44:59 - 45:01] and I was like, yeah, you will never be able to do it
+[45:01 - 45:03] like I do it.
+[45:03 - 45:06] And I will never be able to do it like you do it.
+[45:06 - 45:08] And I think that was a difference maker for you
+[45:08 - 45:10] and the mentality standpoint,
+[45:10 - 45:12] because I think at that point in your sales career,
+[45:12 - 45:14] you were trying to be me.
+[45:14 - 45:18] And I sell, frankly, like only I can sell
+[45:18 - 45:20] because I think that's the best way for me to sell
+[45:20 - 45:24] is authentically 100% me.
+[45:24 - 45:27] And I see other people try to sell like me,
+[45:27 - 45:28] but because they're not the owner,
+[45:28 - 45:29] they don't have the same skill sets
+[45:29 - 45:32] or they don't have the same traits,
+[45:32 - 45:34] it doesn't work as well.
+[45:34 - 45:36] So for you, what was it like going from training
+[45:36 - 45:39] in my office, sitting next to me,
+[45:39 - 45:42] to then figuring out your own sales style?
+[45:42 - 45:43] Like what was that journey for you?
+[45:43 - 45:48] Yeah, definitely. I mean, I think what was important is that, you know, even outside
+[45:48 - 45:53] of the sales cycle, what really helped me when I was sitting in that office was being
+[45:53 - 45:57] able to build the material correctly, right? And by the material, I mean proposal, because
+[45:57 - 46:03] what Garrett would have me do is, you know, as we got more and more into that five month
+[46:03 - 46:07] period, you know, I would be more involved in building the things that Garrett was even
+[46:07 - 46:13] presenting. And it's a little additional pressure, right?
+[46:13 - 46:18] you have to build something that you're not presenting because you know if it's not good
+[46:18 - 46:22] enough, you're going to hear about it. Right. Well, if you're working with me, you're definitely
+[46:22 - 46:26] going to hear about it. Yeah. I'm going to, because I want to hold you accountable to
+[46:26 - 46:31] your potential. It's not because I'm like, like, it's not good enough for me. It's that
+[46:31 - 46:34] it shouldn't be good enough for you. Right. Right. And that's more of my style has always
+[46:34 - 46:37] been is like, I'm not working with people that I don't think are the best in the industry.
+[46:37 - 46:39] Drew is that dude.
+[46:39 - 46:43] But Drew doesn't always maybe keep himself
+[46:43 - 46:45] that as that dude 100% of the time.
+[46:45 - 46:47] I would say he does 99% of the time.
+[46:47 - 46:49] Then the 1% I'm like, yo, Drew,
+[46:49 - 46:51] like that ain't your standard.
+[46:51 - 46:53] It's not that, yo, Drew, that's not my standard.
+[46:53 - 46:54] I don't think that's the way to do it.
+[46:54 - 46:57] And I think I've learned that the hard way.
+[46:57 - 46:59] The right way to do it is like, yo, Drew,
+[46:59 - 47:00] you're better than that.
+[47:00 - 47:01] Right.
+[47:01 - 47:04] What's, and I think you now do that,
+[47:04 - 47:09] frankly, with others, because you've seen
+[47:09 - 47:11] like you know what good is for you.
+[47:11 - 47:13] Like, right.
+[47:13 - 47:16] And if I'm gonna be on a proposal call,
+[47:16 - 47:18] I'm gonna make sure that proposal is up to my standard
+[47:18 - 47:21] cause I don't wanna have my name attached to something
+[47:21 - 47:22] that isn't up to par.
+[47:22 - 47:24] Well, you don't wanna lose, right?
+[47:24 - 47:26] We all got a certain amount of pride and ego
+[47:26 - 47:27] and I think that's huge in sales.
+[47:27 - 47:28] Yeah.
+[47:28 - 47:29] Is like keeping your soul.
+[47:29 - 47:31] Because for me, when I go about sales,
+[47:31 - 47:40] My mentality is like, I am going to earn your business by proving that we are the best answer
+[47:40 - 47:41] to your problem.
+[47:41 - 47:43] And I'm going to listen to your problem.
+[47:43 - 47:48] I'm not just going to go straight to me, but I'm also not going to just give you the solution.
+[47:48 - 47:51] I'm going to give you my viewpoint and then the solution.
+[47:51 - 47:56] I think it's an important thing we didn't really talk about today is like, you still
+[47:56 - 48:04] have to differentiate your agency around how you approach the solution, not just what you
+[48:04 - 48:08] recommend the solution to be. You can't just go straight tactic like,
+[48:08 - 48:11] first we're going to do keyword research, then we're going to do this, then we're going to do that.
+[48:11 - 48:12] You have to have a viewpoint.
+[48:12 - 48:17] What is your viewpoint on SEO? What is your viewpoint on pay media? How do you approach
+[48:17 - 48:24] audiences, call to actions, value propositions, incentives, brand advertising versus performance?
+[48:24 - 48:26] Like what is your take on it?
+[48:26 - 48:28] And I think you have to really have,
+[48:28 - 48:31] like what I always say is people will only pay more
+[48:31 - 48:33] for different, they don't pay more for better.
+[48:33 - 48:37] Convincing someone you're better is exceptionally hard.
+[48:37 - 48:39] Convincing someone you're different
+[48:40 - 48:42] takes a lot of effort up front.
+[48:42 - 48:45] But in the moment, as long as you follow
+[48:45 - 48:47] kind of your playbook, it's actually quite a bit easier
+[48:47 - 48:48] in my opinion.
+[48:48 - 48:49] Yeah, I agree.
+[48:49 - 48:51] And I think that's the biggest thing to figure out, right?
+[48:51 - 48:53] You gotta figure out what those differentiators are.
+[48:53 - 48:55] And even those different differentiators, right,
+[48:55 - 48:58] can be in the way that you pitch and your sales style.
+[48:58 - 49:00] That's so true.
+[49:00 - 49:03] And I think that was a huge part that you do have to find
+[49:03 - 49:06] just through a little bit of practice,
+[49:06 - 49:07] but you should also know, right?
+[49:07 - 49:10] Like you should know what your strengths are, right?
+[49:10 - 49:13] Your strengths are building relationships, you know,
+[49:13 - 49:16] getting people to open up and actually talk honestly,
+[49:16 - 49:17] which as you mentioned,
+[49:17 - 49:19] is not easy in the sales process, right?
+[49:19 - 49:21] You don't get the full truth.
+[49:21 - 49:25] So you don't have to be that intense founder-led salesperson
+[49:25 - 49:26] in order to win.
+[49:26 - 49:27] I was trying to say, Drew.
+[49:27 - 49:28] Right?
+[49:28 - 49:28] Right?
+[49:28 - 49:30] You can't have a different approach that
+[49:30 - 49:32] can still be successful.
+[49:32 - 49:36] Because I think what's worse than what's
+[49:36 - 49:38] the worst is being a bad version of somebody else.
+[49:38 - 49:39] Exactly.
+[49:39 - 49:44] Inauthenticity is worse than trying to be someone that it's
+[49:44 - 49:46] just trying to be someone you're not just doesn't work.
+[49:46 - 49:48] No, that's what I've always struggled with because I
+[49:48 - 49:50] do sell pretty uniquely.
+[49:50 - 49:50] Right.
+[49:50 - 49:56] And so it's like, I used to try to like teach people to be me and that does not like, it
+[49:56 - 49:59] was just like people who were like bad actors.
+[49:59 - 49:59] Okay.
+[50:00 - 50:03] Instead of that, I was like, what drew let's, let's, let's focus more on like your
+[50:03 - 50:04] strengths and all folks on mine.
+[50:05 - 50:09] But if I tried to sell like you come across, you know, awkward and uncomfortable.
+[50:09 - 50:10] A bad allergy.
+[50:10 - 50:10] Right.
+[50:10 - 50:16] If I was just like low key Garrett and I was just like, Susan, like tell me more
+[50:16 - 50:17] about your family, I don't sound terrible.
+[50:17 - 50:19] That is not my style.
+[50:19 - 50:21] I'm not like a small talk guy.
+[50:21 - 50:24] I'm like gonna come at you a thousand miles per hour
+[50:24 - 50:26] with insane intensity.
+[50:26 - 50:27] I'm gonna look you in the eye and you're gonna look me
+[50:27 - 50:31] in the eye and you're gonna know that I am for real
+[50:31 - 50:34] about what I am saying and what I believe.
+[50:34 - 50:36] But that is not everybody else.
+[50:36 - 50:39] And if you try to do it that way, it doesn't work.
+[50:39 - 50:40] So that's a huge part.
+[50:40 - 50:42] Now, I think another part that's interesting
+[50:42 - 50:45] about all this, Drew, that if I like go back
+[50:45 - 50:48] and think through a lot of stuff,
+[50:48 - 50:51] I'm still coaching our guys on, it's like the follow up.
+[50:51 - 50:53] And we didn't talk about that a lot today
+[50:53 - 50:55] in our sales process.
+[50:55 - 50:57] And we're gonna have other sections
+[50:57 - 50:59] and modules on sales together.
+[51:00 - 51:02] But first for a second, follow up.
+[51:02 - 51:04] I think, what's your take?
+[51:04 - 51:06] How important is follow up?
+[51:06 - 51:08] How much time should you be spending on follow up?
+[51:08 - 51:10] Because in between each of these stages,
+[51:10 - 51:13] that we talked about today, like intro call strat,
+[51:13 - 51:15] there's emails and follow up and communication.
+[51:15 - 51:18] I've seen a lot of reps who don't wanna hop
+[51:18 - 51:21] on their phone calls, they don't wanna text prospects,
+[51:21 - 51:22] they don't wanna send emails,
+[51:22 - 51:26] they kinda just want to only do that sales process
+[51:26 - 51:27] we talked about today.
+[51:27 - 51:31] But what's going on in between the stages
+[51:31 - 51:32] that we didn't mention, Drew?
+[51:32 - 51:33] Yeah, yeah, I mean, there's gotta be
+[51:33 - 51:35] a ton of communication there, right?
+[51:35 - 51:40] And what I would say is kinda like why we implemented
+[51:40 - 51:43] a deck in the intro call is that you have to have
+[51:43 - 51:46] a low floor when it comes to follow ups.
+[51:46 - 51:48] You don't have to follow up with everyone the same,
+[51:48 - 51:50] or a high floor, I mean.
+[51:50 - 51:52] You need to have a high floor for follow ups, right?
+[51:52 - 51:53] Don't give away all your secrets.
+[51:53 - 51:56] Don't ever follow up, guys.
+[51:56 - 51:57] You'll never follow up, low floor.
+[51:57 - 51:58] Yeah, no.
+[51:58 - 52:00] You want to have a high floor, right?
+[52:00 - 52:02] You want to do a significant amount of follow ups.
+[52:02 - 52:05] And I think what Garrett said was important too, where
+[52:05 - 52:07] don't follow up the next day, right?
+[52:07 - 52:11] Don't follow up even if you can, depending on your schedule,
+[52:11 - 52:13] four hours later, right?
+[52:13 - 52:16] Back when we were doing sales, if someone filled out our form,
+[52:16 - 52:18] 10 minutes was the rule.
+[52:18 - 52:20] You had to call them 10 minutes.
+[52:20 - 52:21] Well, I love the good old days.
+[52:21 - 52:23] Yeah, that was a good old day.
+[52:23 - 52:23] Right.
+[52:24 - 52:26] Now we have to be nicer and more flexible.
+[52:26 - 52:27] There's lots of people.
+[52:27 - 52:28] But we're still trying to like,
+[52:28 - 52:30] you got to get back to them quick, right?
+[52:30 - 52:31] Right. You do. You do.
+[52:31 - 52:35] And I think, you know, there's almost a little stigma
+[52:35 - 52:38] of like business communication in the sales process.
+[52:38 - 52:41] But at the end of the day, like you're talking to a person.
+[52:41 - 52:41] Yeah. Right.
+[52:41 - 52:44] And if you can build that relationship with the person
+[52:44 - 52:48] And the goal is that you're trying to win and they're trying to win.
+[52:48 - 52:52] Right. Like that is sales in its essence. Right.
+[52:52 - 52:54] They need a solution. It's not a zero.
+[52:54 - 52:57] Some that's a great point. I think some people approach sales like I have to win.
+[52:57 - 52:58] You have to lose. Right.
+[52:58 - 53:01] It shouldn't be that way. Both parties should win. And that's why we talk about some talk
+[53:01 - 53:03] about negotiation. Right.
+[53:03 - 53:07] While they need to win by getting results. Right. The only reason they need
+[53:07 - 53:11] flexibility on price and terms is if you suck. Right.
+[53:12 - 53:13] Right. I mean, right.
+[53:14 - 53:19] Right. Or if they want to get a win to their boss, in which then if you have a good enough
+[53:19 - 53:24] relationship with them, say, cool, let me quote this a thousand higher. So you can then
+[53:24 - 53:26] say you got to win. Right. Like,
+[53:26 - 53:30] Oh yeah. We didn't talk about that on the negotiation and you learned that the hard
+[53:30 - 53:35] way I meant to bring it up. Don't negotiate with for the final boss.
+[53:35 - 53:36] Yeah.
+[53:36 - 53:38] Oh, you learned that one too. I did too.
+[53:38 - 53:40] It's going to fight you so hard.
+[53:40 - 53:44] So what we mean by that is you'll be on with the director of demand gen, let's say, in
+[53:44 - 53:48] our case, and we're going back and forth and negotiating.
+[53:48 - 53:53] And we all have negotiated everything there is to give away.
+[53:53 - 53:55] We've now given away.
+[53:55 - 53:56] They're like, perfect.
+[53:56 - 53:57] Everything looks good to me.
+[53:57 - 54:00] Let me introduce you to finance or procurement or my boss.
+[54:00 - 54:03] And then they need to still get a win.
+[54:03 - 54:04] It all starts over.
+[54:04 - 54:07] And there's nothing left to give away
+[54:07 - 54:10] because you already negotiated with like,
+[54:10 - 54:13] like, you know, in Elden Ring, there's two bosses?
+[54:13 - 54:15] I'm going to say yes for the sake of the story.
+[54:15 - 54:16] Okay. Let me say who is.
+[54:16 - 54:18] You know, like there's two bosses.
+[54:18 - 54:19] You can't give everything away.
+[54:19 - 54:20] Yeah. Yeah.
+[54:20 - 54:20] With the first boss.
+[54:20 - 54:23] You're limping into the second boss with no HP, right?
+[54:23 - 54:25] Like that's what you're doing.
+[54:25 - 54:26] You're dead.
+[54:26 - 54:26] That's what you're doing.
+[54:26 - 54:28] And you got to go to procurement.
+[54:28 - 54:31] And remember, procurement's only job in life
+[54:31 - 54:33] is to just drag you over the coals.
+[54:33 - 54:34] Yep, just save money.
+[54:34 - 54:36] That's their KPI.
+[54:36 - 54:39] But if you already gave everything away,
+[54:40 - 54:41] and now you've got problems.
+[54:41 - 54:42] Yeah.
+[54:42 - 54:45] And then, and what also causes issues is
+[54:45 - 54:48] you have to deal with procurement for such a long time.
+[54:48 - 54:50] And then your main point of contact
+[54:50 - 54:52] who might be the director of demand gen is like,
+[54:52 - 54:53] yo, what's going on?
+[54:53 - 54:54] I want to get this started.
+[54:54 - 54:57] And you're now you're like fighting your point of contact
+[54:57 - 54:58] and fighting procurement.
+[54:58 - 55:01] And it just creates a really unhealthy situation
+[55:01 - 55:02] going into that.
+[55:02 - 55:08] Yeah, it does. So going back to follow up, it happened to me yesterday and I wasn't happy.
+[55:08 - 55:14] So I called one of our AEs and essentially we did a strat call on Tuesday.
+[55:15 - 55:20] Yep. We said we were going to send you a scrub strategy phase
+[55:20 - 55:25] asset so you could review and see what it's like to go through this with us.
+[55:25 - 55:28] They obviously needed to go back to operations, get a scrubbed one.
+[55:28 - 55:32] Yeah. Okay. In their defense. And this was the coaching moment.
+[55:32 - 55:38] What they didn't do was articulate what they were doing back to the prospect.
+[55:38 - 55:51] There's this very, very, very dangerous mentality in sales communication that I can only communicate to you when I have the final thing you asked for.
+[55:51 - 55:53] That is not smart.
+[55:53 - 55:59] And I was very unhappy because what happened was is the prospect followed up with us and said,
+[55:59 - 56:01] Hey, where's that asset?
+[56:01 - 56:05] And if you know me, I'm like, bro, you didn't get on the asset yet.
+[56:05 - 56:06] Right.
+[56:06 - 56:07] Where's the asset?
+[56:07 - 56:13] Cause like, I'm like now that we remember I talked about the trust deposit.
+[56:13 - 56:20] They did a withdrawal from the directive trust bank account because we now we're going,
+[56:20 - 56:23] Oh, Oh, um, and by the way, this is with VMware.
+[56:23 - 56:24] Okay.
+[56:24 - 56:25] So this isn't like some small account.
+[56:25 - 56:28] So I was not happy because this is a massive engagement.
+[56:28 - 56:32] And I was like, dude, like I know you were waiting on that asset.
+[56:33 - 56:38] The only person that doesn't know you were waiting on the asset is the only
+[56:38 - 56:40] person that matters.
+[56:40 - 56:42] And that's the prospect that just followed up with you.
+[56:42 - 56:43] Right.
+[56:43 - 56:49] So a big thing in sales is you are always like someone's going to want a case study.
+[56:50 - 56:51] Hey Drew, this was awesome.
+[56:51 - 56:54] Can you send me three case studies from your industry or Hey Drew, I really love
+[56:54 - 56:57] directive, I want to go with you, but I need two reference calls.
+[56:57 - 56:57] Yep.
+[56:58 - 57:02] Now, if you do not communicate with them from you accepting, saying, yes, I'm
+[57:02 - 57:05] going to get you those case studies till you actually go back to operations and
+[57:05 - 57:09] find those case studies, which is always very difficult to do and get them.
+[57:10 - 57:15] And then your next communication with that prospect is you bringing back the
+[57:15 - 57:20] case studies or the people who can do the references, you are behind the eight
+[57:20 - 57:24] ball and you are very likely to get that prospect to follow up with you and go,
+[57:24 - 57:26] Hey Drew, where are those case studies?
+[57:26 - 57:28] Hey Drew, where are those reference calls?
+[57:28 - 57:30] That right there is very bad.
+[57:30 - 57:32] The good news is that they're engaged
+[57:32 - 57:33] and they still want to work with you.
+[57:33 - 57:36] The bad news is they're now thinking
+[57:36 - 57:38] that they're going to have to manage you
+[57:38 - 57:40] and like what the heck is going on.
+[57:40 - 57:41] What's your take on that?
+[57:41 - 57:42] No, I totally agree.
+[57:42 - 57:44] And I think what you have to remember
+[57:44 - 57:46] is that the sales process is the first step
+[57:46 - 57:49] in what working with your company is like.
+[57:49 - 57:51] So if they're following up with you in the sales process,
+[57:51 - 57:53] they're thinking, well, I'm going to have to be
+[57:53 - 57:56] following up with them in the ongoing engagement.
+[57:56 - 57:58] No one ever follows up better after you pay them.
+[57:58 - 57:59] Right.
+[57:59 - 58:01] Like that's kind of how,
+[58:01 - 58:03] like now that you got the money in the contract,
+[58:03 - 58:06] are you somehow gonna be worse?
+[58:06 - 58:08] Cause I don't think you're gonna be better.
+[58:08 - 58:09] Right, right.
+[58:09 - 58:10] So I totally agree.
+[58:10 - 58:14] You know, you have to over communicate in that sense, right?
+[58:14 - 58:16] Hey, just reach out to the references,
+[58:16 - 58:17] we're coordinating times.
+[58:17 - 58:19] I wanna make sure your schedule aligns,
+[58:19 - 58:21] what time works best for you for a call, right?
+[58:21 - 58:24] That's a great middle ground in that situation
+[58:24 - 58:26] as you're gathering the information.
+[58:26 - 58:27] Cause there are certain things
+[58:27 - 58:29] that aren't going to be instantaneous, right?
+[58:29 - 58:31] But you gotta let them know,
+[58:31 - 58:33] hey, just wanted to give you updates, Susan.
+[58:33 - 58:35] I'm working on those three reference calls.
+[58:35 - 58:38] I'm hoping to have them to you by the end of the week.
+[58:38 - 58:40] If something changes,
+[58:40 - 58:43] I'm going to make sure I reach out before end of day Friday.
+[58:43 - 58:44] That is professional.
+[58:44 - 58:47] That is what the best of the best do.
+[58:47 - 58:50] Anything less than that should be unacceptable.
+[58:50 - 58:53] Right. In the meantime, here's a piece of content we released that's relevant to what
+[58:53 - 58:58] we talked about, right? There's still those micro moments before you get to that end goal
+[58:58 - 59:01] that they're asking for that do make a huge difference.
+[59:01 - 59:06] Now sales processes don't do very well if they're not followed.
+[59:06 - 59:09] Correct. So let's talk a little bit about accountability, which we didn't talk about
+[59:09 - 59:16] before. And I think it's, you know, something I think is a strength or a passion of mine.
+[59:16 - 59:21] It's like, if we say we're gonna do something, we're gonna do it.
+[59:21 - 59:22] We're gonna do it.
+[59:22 - 59:23] We're gonna do it.
+[59:23 - 59:24] We're also like, what the heck are we doing around here?
+[59:24 - 59:25] You know what I mean?
+[59:25 - 59:26] Right.
+[59:26 - 59:33] Now, I still failed at getting people to follow my sales process at first until I introduced
+[59:33 - 59:34] a little friend of mine named Gong.
+[59:34 - 59:35] Yup.
+[59:35 - 59:36] Also a great customer.
+[59:36 - 59:37] Yup.
+[59:37 - 59:40] But awesome tool.
+[59:40 - 59:42] And I use it for a couple things.
+[59:42 - 59:47] I use it for coaching ease, which we're not going to talk about today, but I also use
+[59:47 - 59:48] it for the deals tab.
+[59:48 - 59:49] Yep.
+[59:49 - 59:53] There's a deals tab and Gong that allows me to see if you are actually following up with
+[59:53 - 60:00] your prospects and if, and then we obviously, so we didn't say this either sales force pipeline
+[60:00 - 60:05] can ban matches the sales processes we talked about today.
+[60:05 - 60:06] Yep.
+[60:06 - 60:10] Now what you want to know is like, is your team moving them through those properly?
+[60:10 - 60:14] Are they filling out the fields and the ops and then gone?
+[60:14 - 60:16] So you can talk, can you talk about maybe how you set up
+[60:16 - 60:18] codependencies where like you can't close,
+[60:18 - 60:20] lost something without selecting a reason.
+[60:20 - 60:23] You can't move something to the next sales proposal stage
+[60:23 - 60:26] without filling out fields and then how we use gone.
+[60:26 - 60:27] True.
+[60:27 - 60:28] Yeah, 100%.
+[60:28 - 60:30] So yeah, those codependencies are crucial, right?
+[60:30 - 60:33] So before you move an intro call to a strategy call,
+[60:33 - 60:36] you need to make sure that you have the quality of the deal
+[60:36 - 60:39] updated and any notes associated with it, right?
+[60:39 - 60:42] and that's massive as you're looking at it.
+[60:42 - 60:43] And there are various things as well, right?
+[60:43 - 60:44] When you move to certain status,
+[60:44 - 60:47] you have to set a pipeline forecast, right?
+[60:47 - 60:49] Whether it's in best case, whether it's commit,
+[60:49 - 60:53] whether it's omitted or pipeline or whatever that might be.
+[60:54 - 60:56] And then, you know, once you get to the end,
+[60:56 - 60:57] you have to make sure that close dates
+[60:57 - 60:59] are at least X amount of time ahead
+[60:59 - 61:00] or certain things like that, right?
+[61:00 - 61:01] So those are gonna be really helpful
+[61:01 - 61:04] to just make sure your data is clean.
+[61:04 - 61:06] Where Gong is really, really helpful
+[61:06 - 61:08] is you don't only get to see
+[61:08 - 61:10] if they're actually following up, right?
+[61:10 - 61:12] Cause you get those nice little dots that like,
+[61:12 - 61:13] hey, you're communicating.
+[61:13 - 61:15] Well, I get to actually click in
+[61:15 - 61:16] and see what that communication looks like.
+[61:16 - 61:18] Wow, they are communicating.
+[61:18 - 61:19] Not just if they're communicating.
+[61:19 - 61:20] Right.
+[61:20 - 61:22] So when an AE comes to me and says,
+[61:22 - 61:23] hey, I'm really confident that this deal
+[61:23 - 61:25] is going to close next week,
+[61:25 - 61:26] I get to go in and I get to see,
+[61:26 - 61:28] well, what's the communication been like, right?
+[61:28 - 61:30] How confident am I?
+[61:30 - 61:31] The deal is going to close.
+[61:31 - 61:32] I know you're confident.
+[61:32 - 61:33] Right.
+[61:33 - 61:34] I love you and I believe you.
+[61:34 - 61:35] Right.
+[61:35 - 61:36] But trust but verify.
+[61:36 - 61:37] Yes.
+[61:37 - 61:39] You gotta go to finance, right?
+[61:39 - 61:41] And you gotta make a commit and say,
+[61:41 - 61:43] right, your AE's are telling you,
+[61:43 - 61:44] you know, they got 10 deals in the pipe,
+[61:44 - 61:45] six are gonna close.
+[61:45 - 61:46] Right.
+[61:46 - 61:49] Now, you don't wanna under promise,
+[61:49 - 61:50] and you don't wanna over promise.
+[61:50 - 61:52] So now you gotta validate those,
+[61:52 - 61:55] because if you say all six are gonna close,
+[61:55 - 61:57] recruiting's gotta go hire people.
+[61:57 - 61:57] Yep.
+[61:57 - 62:01] Right, so we gotta do that thing where it's like,
+[62:01 - 62:04] you gotta know, and I think Gong is great
+[62:04 - 62:06] for not only accountability, forecasting,
+[62:06 - 62:12] just training and coaching, helping our reps get better at their jobs. It's a massive part.
+[62:12 - 62:15] Yeah, huge part. Huge part. It's a great way to go back and listen to,
+[62:15 - 62:21] you know, it really honestly is when you can't sit in the room of your CEO for five months,
+[62:21 - 62:23] you can still listen to every single call they're on.
+[62:23 - 62:25] Right. And you listen to every call I do.
+[62:25 - 62:28] Right. Right. And you can see, okay, this is like, okay, this is how Garrett's doing it.
+[62:28 - 62:32] And I can, so like if I was a rep, I would go look at like the dudes or the women,
+[62:32 - 62:34] the people who have the best close rates. Yep.
+[62:34 - 62:37] And I would be like, okay, she's doing this really well.
+[62:37 - 62:38] I'm not doing this.
+[62:38 - 62:44] Like I remember Melissa, one of our AEs, I was like, bro, she's following up like crazy.
+[62:44 - 62:45] Do you follow up like this?
+[62:45 - 62:46] And you're like, no.
+[62:46 - 62:47] Right.
+[62:47 - 62:50] And then I'll talk to her by like, hey, I see your pitches, but you're not pitching like
+[62:50 - 62:51] this.
+[62:51 - 62:55] And like, you could see every AE has their strengths based on their background and based
+[62:55 - 62:57] on like what they're good at.
+[62:57 - 63:00] And then I would always be trying to pull from others and like, if I'm an AE, I can
+[63:00 - 63:02] go and gong and see the other AEs.
+[63:02 - 63:04] and I can see their follow-up emails,
+[63:04 - 63:05] be like, oh, that one's better than mine.
+[63:05 - 63:07] Copy it.
+[63:07 - 63:09] I think it was just like a good level of transparency
+[63:09 - 63:10] that Gong adds.
+[63:10 - 63:13] Yeah, yeah, good way to iterate and improve
+[63:13 - 63:14] and all that for sure.
+[63:14 - 63:17] Now we last thing, SMEs.
+[63:17 - 63:19] We kind of talked about it,
+[63:19 - 63:21] but I'd say it deserves more discussion.
+[63:21 - 63:22] Yeah.
+[63:22 - 63:24] You know, you know marketing.
+[63:24 - 63:26] You came up doing it,
+[63:26 - 63:30] but you haven't frankly done it as much recently
+[63:30 - 63:33] as like some other people.
+[63:33 - 63:35] And then we brought on Jason and Brady
+[63:35 - 63:38] to be like subject matter experts.
+[63:38 - 63:41] I feel like that was one of our most significant changes
+[63:41 - 63:44] and it increased our close rate, frankly,
+[63:44 - 63:49] by we were stuck at around 15% with like AEs only,
+[63:49 - 63:51] less ops involvement, less founder involvement,
+[63:51 - 63:54] just like professional AEs selling high ticket prices.
+[63:54 - 63:56] We were kind of stuck at around 15%.
+[63:56 - 63:57] Yep.
+[63:57 - 64:00] We added SMEs in, we went over 30%.
+[64:00 - 64:02] Over 30% and our AOV has been growing
+[64:02 - 64:03] ever since that as well.
+[64:03 - 64:04] Which shows.
+[64:04 - 64:06] It goes out every trimester, right?
+[64:06 - 64:08] And you and I, our hypothesis was like,
+[64:08 - 64:11] people don't ever buy things because of salespeople.
+[64:11 - 64:13] They buy things because of like passion and knowledge.
+[64:13 - 64:14] Right.
+[64:14 - 64:16] And when we brought the SMEs in,
+[64:16 - 64:19] so Brady was ex-director of paid media
+[64:19 - 64:20] and ex-director of strategy.
+[64:20 - 64:21] Yep.
+[64:21 - 64:23] Jason was ex-director of strategy.
+[64:23 - 64:26] These dudes know what they're talking about
+[64:26 - 64:29] when it comes to marketing, especially for tech companies.
+[64:29 - 64:32] when they talk and now the AE coordinates,
+[64:32 - 64:34] organizes, introduces, follow-ups,
+[64:34 - 64:37] and manages the pipeline,
+[64:37 - 64:41] but isn't the one pitching the actual strategy or service?
+[64:41 - 64:42] Game changer.
+[64:42 - 64:44] Yeah, 100%. Game changer.
+[64:44 - 64:46] Just like if you're doing this right now,
+[64:46 - 64:49] if you have one AE and you can't be the one pitching
+[64:49 - 64:52] all the time or have an ops, I love them,
+[64:52 - 64:55] but not all of, if they were salespeople,
+[64:55 - 64:57] they'd probably be in sales, okay?
+[64:57 - 64:59] Not everybody in ops, it happens.
+[64:59 - 65:03] like 50-50. Some directors you put them on a call and they were made for the
+[65:03 - 65:07] moment. Other directors you put them on the call, they're scared, they're nervous,
+[65:07 - 65:11] they don't like doing sales and it comes across. To avoid all that and the
+[65:11 - 65:16] fact that if the like like in your agency the director should be doing the
+[65:16 - 65:21] renewal over the new business. In other words like they're always gonna be
+[65:21 - 65:25] operating more than they're going to be acquiring new logos. It's just straight
+[65:25 - 65:27] up they've got a lot of people underneath them they got a lot of
+[65:27 - 65:33] customers, they have very difficult jobs that require a large part of their day in operation
+[65:33 - 65:38] mode and for them to contact switch into like vision pitching strategy mode is very hard
+[65:38 - 65:42] for them a lot of the times. So if you really want to get your high close rates while you
+[65:42 - 65:47] have volume, what we do is we have SME and then underneath the SME we actually put the
+[65:47 - 65:55] AE. So the SME is now actually the more authoritative higher ranking person and then that puts like
+[65:55 - 66:00] the expertise at the forefront above the salesmanship.
+[66:00 - 66:02] And that I think builds more trust and it's proven,
+[66:02 - 66:05] for us it literally took us from 15 to 30% close rate
+[66:05 - 66:05] in like a month.
+[66:05 - 66:06] Yeah.
+[66:06 - 66:07] It was really quick.
+[66:07 - 66:08] It worked very quickly.
+[66:08 - 66:09] Yeah.
+[66:09 - 66:10] And it provides a little,
+[66:10 - 66:13] cause what we did historically is we had one SME
+[66:13 - 66:15] that kind of worked along all the AEs, right?
+[66:15 - 66:17] As things scale, you know,
+[66:17 - 66:20] one person can't be on 15 proposals a week.
+[66:20 - 66:21] It just doesn't work.
+[66:21 - 66:24] And so we created a pod system,
+[66:24 - 66:28] which gets a little competition going as well,
+[66:28 - 66:29] which is never bad in the sales side.
+[66:29 - 66:30] Right?
+[66:30 - 66:31] Those SMEs are so competitive.
+[66:31 - 66:33] Yeah. Oh yeah.
+[66:33 - 66:36] And I think the other part that's cool about it
+[66:36 - 66:39] is we just made a requirement that no,
+[66:39 - 66:41] this is a very simple rule you can apply.
+[66:41 - 66:43] No AE can do a call alone.
+[66:43 - 66:44] I think that's what changed it.
+[66:44 - 66:48] It was just like, you can't have an AE on a call alone.
+[66:48 - 66:50] And now we have the SMEs even on the intro.
+[66:50 - 66:51] Cause what we actually got really good at
+[66:51 - 66:55] is we'd bring the eight, like the SME on the strap,
+[66:55 - 66:57] but we weren't getting enough people.
+[66:57 - 67:00] In other words, we weren't able to pitch the value
+[67:00 - 67:02] of directive well enough on the intro.
+[67:02 - 67:04] So there were people,
+[67:04 - 67:06] intros are great if you can assume
+[67:06 - 67:08] that everyone who's qualified moves forward.
+[67:08 - 67:09] Right.
+[67:10 - 67:12] But what if you're not moving everyone
+[67:12 - 67:14] who's qualified to the next stage?
+[67:14 - 67:15] Yeah.
+[67:15 - 67:16] Now you got gaps.
+[67:16 - 67:17] A lot of pipeline leakage there, right?
+[67:17 - 67:19] A lot of pipeline leakage.
+[67:19 - 67:21] And so, you know, we're gonna talk about
+[67:21 - 67:23] life cycle stages, org charts, and pipeline more,
+[67:23 - 67:25] but I thought this would give you a good taste
+[67:25 - 67:29] of like some co-dependencies of the sales process.
+[67:29 - 67:30] It's like this sales process,
+[67:30 - 67:33] you still want two people on every call.
+[67:33 - 67:37] And ideally you want someone full time in the sales org.
+[67:37 - 67:40] It's like SaaS as sales engineers.
+[67:40 - 67:41] We have sales consultants.
+[67:41 - 67:42] So we call them subject matter experts,
+[67:42 - 67:44] but they're sales consultants.
+[67:44 - 67:45] So that's kind of their role,
+[67:45 - 67:47] is to speak towards the offering
+[67:47 - 67:49] at a technical or strategic level.
+[67:49 - 67:52] Right, you want them to be speaking on this
+[67:52 - 67:55] at the same level or above the level of the prospect, right?
+[67:55 - 67:56] Oh yeah.
+[67:56 - 67:57] Because that's how you differentiate yourself.
+[67:57 - 68:01] This person knows something different than I do.
+[68:01 - 68:02] I need to lean on their expertise.
+[68:02 - 68:04] Yeah, it should be more of a learning experience
+[68:04 - 68:05] for your prospect. Correct.
+[68:05 - 68:09] And like an enlightening, engaging, sexy, creative,
+[68:09 - 68:12] like people, remember, if you're an agency,
+[68:12 - 68:14] you gotta add some pizzazz.
+[68:14 - 68:16] It should be exciting.
+[68:16 - 68:18] It should be intriguing for the prospect
+[68:18 - 68:20] to get to work with this agency
+[68:20 - 68:21] and it should be fun for them.
+[68:21 - 68:23] It should be a good part of their life.
+[68:23 - 68:26] It's like, I don't know, if I was an in-house marketer,
+[68:26 - 68:28] for me, like getting to hire my dream agency
+[68:28 - 68:30] is kind of a big deal.
+[68:30 - 68:34] Like make it a big deal, be someone's dream agency.
+[68:34 - 68:35] Like that I think matters.
+[68:35 - 68:37] Yeah, 100%, 100%.
+[68:37 - 68:39] So that's the sales process.
+[68:39 - 68:40] Is there anything I missed, Drew?
+[68:40 - 68:41] I don't think so.
+[68:41 - 68:44] I mean, I think that was pretty robust.
+[68:44 - 68:47] There's definitely some rules you've got to establish.
+[68:47 - 68:51] But when the rules are the rules, hold on to them,
+[68:51 - 68:52] but nothing's permanent, right?
+[68:52 - 68:53] I think that's important.
+[68:53 - 68:55] We have another rule we didn't talk about.
+[68:55 - 68:56] Form fill to intro call,
+[68:56 - 68:59] which is kind of stage negative zero.
+[68:59 - 69:01] Always make sure someone can book an intro call
+[69:01 - 69:03] within two days of the form fill.
+[69:03 - 69:05] It's a good service level agreement
+[69:05 - 69:06] between marketing and sales.
+[69:06 - 69:08] So it's all scheduling for you.
+[69:08 - 69:09] Use a scheduling tool.
+[69:09 - 69:11] Yes, Chili Piper or Cali.
+[69:11 - 69:13] They're both customers.
+[69:13 - 69:15] Yes, yes. Yeah. But use one of those.
+[69:15 - 69:18] No one wants to hear back from an AE, right?
+[69:18 - 69:21] Yeah, like, yeah, like it,
+[69:21 - 69:25] you don't want your team following up to set the meeting.
+[69:25 - 69:26] You want them following up with a meeting
+[69:26 - 69:27] that's already been set.
+[69:27 - 69:28] Correct.
+[69:28 - 69:31] So, and then, so you want the prospect to fill out your form
+[69:31 - 69:32] or convert online.
+[69:32 - 69:36] And in that same sequence, like if they fill out your form,
+[69:36 - 69:37] a scheduling link should appear.
+[69:37 - 69:39] If they fill out your convo ad,
+[69:39 - 69:41] a scheduling link should appear.
+[69:41 - 69:43] you want them to make a psychological commitment
+[69:43 - 69:45] and they should be able to make that commitment
+[69:45 - 69:48] to an intro call within 48 hours
+[69:48 - 69:52] of when they requested to meet with you.
+[69:52 - 69:54] It's not a great sign if I fill your form
+[69:54 - 69:56] and you're not available for two weeks.
+[69:56 - 69:59] That does not scream ready for my money.
+[69:59 - 70:01] So just a note there.
+[70:01 - 70:02] Yeah, 100%.
+[70:02 - 70:03] More availability, the better.
+[70:03 - 70:05] And create a tight feedback loop.
+[70:05 - 70:07] So have someone legitimately own that.
+[70:07 - 70:08] Right?
+[70:08 - 70:11] Because if you don't have someone checking it every day,
+[70:11 - 70:13] it's easy to slip.
+[70:13 - 70:15] Yeah, it's very easy to not realize
+[70:15 - 70:19] that you're not actually able to monetize your marketing
+[70:19 - 70:20] when things go well.
+[70:20 - 70:23] You'll like, if you start picking up pipeline
+[70:23 - 70:25] and you're following our customer generation methodology
+[70:25 - 70:26] that we're gonna talk about,
+[70:26 - 70:29] obviously in this course or we already have talked about,
+[70:29 - 70:32] I don't know when this episode's placed yet, sorry guys.
+[70:32 - 70:36] But that's what you want to make sure of
+[70:36 - 70:37] is that people can book.
+[70:37 - 70:39] because it's hard to monetize.
+[70:39 - 70:40] But that's the sales process.
+[70:40 - 70:43] I think we kind of uncovered a lot of like the secrets
+[70:43 - 70:44] of the trade that we've discovered.
+[70:44 - 70:47] So hopefully that'll save you some time, energy, money
+[70:47 - 70:52] and stay tuned for the next episode, module, lesson
+[70:54 - 70:55] but there's more to come.
+[70:55 - 70:57] Thank you so much for watching this video.
+[70:57 - 70:59] Hopefully you got a ton of value out of it.
+[70:59 - 71:01] Feel free to engage with this video, share it with others.
+[71:01 - 71:03] And if you enjoyed it, I'd love for you to recommend
+[71:03 - 71:05] the course to anyone in your network
+[71:05 - 71:07] or any other agency friends you have.
+[71:07 - 71:08] if this lesson or any of the other lessons
+[71:08 - 71:09] has been impactful for you.
+[71:09 - 71:11] Feel free to tell others, share it on social media,
+[71:11 - 71:13] and be a part of our community.
+[71:13 - 71:14] So, thank you.

@@ -1,0 +1,751 @@
+[00:00 - 00:03] Quotas and comp planning can be some of the most confusing
+[00:03 - 00:05] parts of setting up a sales org.
+[00:05 - 00:06] How do you pay your people?
+[00:06 - 00:07] When do you pay them?
+[00:07 - 00:10] Do you use accelerators, decelerators?
+[00:10 - 00:11] What's the math behind it all?
+[00:11 - 00:12] How do you track it?
+[00:12 - 00:15] We're about to dive into all those things right now,
+[00:15 - 00:17] so buckle up and let's get started.
+[00:17 - 00:19] Let's talk paying sales people.
+[00:19 - 00:21] So the question a lot of you have,
+[00:21 - 00:22] I get asked it all the time, right?
+[00:22 - 00:24] How do I pay my sales people?
+[00:24 - 00:25] What do I gotta do?
+[00:25 - 00:26] How do I pay them?
+[00:26 - 00:28] So let me give you a little bit about my journey
+[00:28 - 00:30] and it's on how I've done over the years.
+[00:30 - 00:34] I used to pay sales commissions every month
+[00:34 - 00:35] at the end of the month,
+[00:35 - 00:40] and I would mostly pay as 1%
+[00:41 - 00:43] of the total bookings they closed.
+[00:43 - 00:44] Very simple.
+[00:44 - 00:46] There's been 2% sometimes,
+[00:46 - 00:48] and it just depends on their base salary
+[00:48 - 00:51] and me just trying to get to a marketplace
+[00:51 - 00:52] on target earnings.
+[00:52 - 00:55] In other words, this is what reps are making.
+[00:55 - 00:56] How do I get my people there?
+[00:56 - 01:00] You'll kind of see in the ratios and for different jobs.
+[01:00 - 01:01] I always try to have a high enough,
+[01:01 - 01:04] I'm not like a person who wants people worried
+[01:04 - 01:07] about how they're gonna put food on their table
+[01:07 - 01:09] and that's what's gonna make them work harder.
+[01:09 - 01:10] That's never really been my style.
+[01:10 - 01:14] So you still need to give them like a livable based salary.
+[01:14 - 01:16] But then, you know, any ambition they have,
+[01:16 - 01:18] you wanna have very competitive, very ambitious people.
+[01:18 - 01:21] And that's where the OTE, that's where the comp,
+[01:21 - 01:24] that's where the commission, that bonus comes in, right?
+[01:24 - 01:27] So livable based salary, nothing lavish,
+[01:27 - 01:29] you can't get, you can have everything you need
+[01:29 - 01:30] but nothing you want.
+[01:30 - 01:33] That's how I try to set a base salary for a salesperson.
+[01:33 - 01:35] And then everything they want in life,
+[01:35 - 01:36] they're gonna have to go work for
+[01:36 - 01:38] and earn through their commissions, right?
+[01:38 - 01:41] So at macro level, that's kinda how I think about it.
+[01:41 - 01:44] And I've paid them 1% of their contracts closed.
+[01:44 - 01:46] I don't wanna give you a hard and fast rule
+[01:46 - 01:48] because it depends on AOV,
+[01:48 - 01:52] but winning a deal should mean something substantial
+[01:52 - 01:53] after taxes.
+[01:53 - 01:55] Remember, you still got to pay taxes on all this stuff.
+[01:55 - 01:57] So that's their mentality.
+[01:57 - 01:59] The salesperson's mentality isn't like, I get $1,000.
+[01:59 - 02:02] It's like, I get $600,000, or whatever that is.
+[02:02 - 02:04] So think through that.
+[02:04 - 02:06] Understand that.
+[02:06 - 02:07] And then set your number.
+[02:07 - 02:10] Now, some things I learned.
+[02:10 - 02:15] Now I only pay commissions on contracted bookings.
+[02:15 - 02:22] So if you sell, let's say, a 12-month contract for $100,000,
+[02:22 - 02:26] I'm not gonna give you 1% of 100,000.
+[02:26 - 02:29] I'm gonna give you 1% of what you've contracted.
+[02:29 - 02:33] So in the terms, if you essentially gave them
+[02:33 - 02:35] a rolling 30 day out clause,
+[02:35 - 02:38] I'll pay you at the end of the trimester
+[02:38 - 02:40] for how many months we had them.
+[02:40 - 02:41] And I no longer pay monthly,
+[02:41 - 02:44] I pay only off of the end of the trimester
+[02:44 - 02:46] if you run in quarters, the end of the quarter.
+[02:46 - 02:47] So I pay at the end of the period,
+[02:47 - 02:49] commissions to the salespeople,
+[02:49 - 02:54] and I only pay them commissions for contracted revenue.
+[02:54 - 02:57] And so if the client opted out,
+[02:58 - 03:00] you don't get the full, in this case, 4,000
+[03:00 - 03:01] across the trimester.
+[03:01 - 03:02] If they opted out a month too,
+[03:02 - 03:04] you'd only get 2,000 as a salesperson.
+[03:04 - 03:09] So this makes salespeople negotiate better terms, frankly,
+[03:09 - 03:10] and fight for your company,
+[03:10 - 03:12] kind of like you would fight as a founder sales.
+[03:12 - 03:15] It's been a really good, I think,
+[03:15 - 03:17] tactic for us at directive is.
+[03:17 - 03:18] And then the other thing is like,
+[03:18 - 03:25] A lot of times, if you pay out, if essentially your commission timeline is faster than your
+[03:25 - 03:30] accounts receivable, you end up running on a cash deficit on commissions.
+[03:30 - 03:33] Especially if you pay the whole, I pay the whole contract out.
+[03:33 - 03:36] So in other words, at the end of the trimester, you get paid out.
+[03:36 - 03:43] If you sold a non, no opt out, no cancellation clause, $100,000 contract, and you had 1%,
+[03:43 - 03:47] I would give you essentially that money, all of it, at the end of the trimester.
+[03:47 - 03:49] I used to give it to you at the end of the month.
+[03:49 - 03:54] So I would essentially pay, I would prepay the revenue I didn't have in the commission
+[03:54 - 03:56] and actually be losing money on my cash.
+[03:56 - 03:58] So that's one of the reasons you want to wait until the end of the quarter or the end of
+[03:58 - 04:03] the trimester and you only want to pay for what essentially has been contracted.
+[04:03 - 04:08] So a couple tips there just on like planning and payment and we'll talk more about that
+[04:08 - 04:11] in some of the ways we write out the comp plan.
+[04:11 - 04:15] But here I was just going to show you how we think about commissions.
+[04:15 - 04:19] So you just go name, title, base salary, commission target,
+[04:19 - 04:23] total OTE, and then trimesterly commissions.
+[04:23 - 04:25] Now, you'll see their bookings goal
+[04:25 - 04:28] that you'll set for them, their target, what they actually
+[04:28 - 04:31] accomplished, and then what that achievement was.
+[04:31 - 04:33] Then over here on the far right, you'll
+[04:33 - 04:36] have accelerators and decelerators.
+[04:36 - 04:39] So you don't get essentially all of your commission
+[04:39 - 04:41] if you missed your goal, and you get more than your commission
+[04:41 - 04:43] if you exceed your goal.
+[04:43 - 04:45] So there's winners and losers.
+[04:45 - 04:46] And when running salespeople is entirely different
+[04:46 - 04:48] than running an operational team.
+[04:48 - 04:53] Operational team, very supportive, very gentle,
+[04:53 - 04:55] very slow, very inquisitive.
+[04:55 - 04:59] Sales, hard, push, compete, ambition.
+[04:59 - 05:03] To me it's a very different type of management
+[05:03 - 05:05] that you bring to your sales org
+[05:05 - 05:07] than you do maybe to your marketing org.
+[05:07 - 05:10] And so just being wise about how you motivate these people,
+[05:10 - 05:12] what kind of people you want in this group,
+[05:12 - 05:14] how they operate is very important to me.
+[05:14 - 05:17] And so you'll see, like, this individual,
+[05:17 - 05:19] they did 80% of their commission,
+[05:19 - 05:22] so they got 12,800.
+[05:22 - 05:25] They did 100% of their target,
+[05:25 - 05:26] so they got 80% of target,
+[05:26 - 05:28] they didn't get their full commission.
+[05:28 - 05:31] They hit their target, they got their full commission.
+[05:31 - 05:35] They exceeded their target and they got bonus commission.
+[05:35 - 05:38] So this is a very simple way to motivate people,
+[05:38 - 05:42] especially if you pay good base salary,
+[05:42 - 05:43] like I try to pay.
+[05:43 - 05:47] Then what you do is you kind of really, really incentivize,
+[05:47 - 05:48] based off of achievement,
+[05:48 - 05:51] how they perform on the commission side.
+[05:51 - 05:54] So this is a pretty simple dock.
+[05:54 - 05:56] That's for the SME, you're gonna modify it.
+[05:58 - 06:00] For the AE, slightly different commission,
+[06:00 - 06:05] and it depends on if, essentially,
+[06:05 - 06:08] how many AEs are underneath the SME.
+[06:08 - 06:11] So we will adjust their commission rate for the SME
+[06:11 - 06:13] if they've got three AEs underneath them,
+[06:13 - 06:16] 1 AE, 2 AE, so that can kind of scale.
+[06:16 - 06:18] They'll make more money the more they manage,
+[06:18 - 06:21] but they shouldn't make that money linearly.
+[06:21 - 06:24] It should have like a curve to the scale.
+[06:24 - 06:25] So same thing here, right?
+[06:25 - 06:28] So this is just for AEs, same concept,
+[06:28 - 06:31] a little lower base, higher commission,
+[06:31 - 06:34] target for same, and then you end up here
+[06:34 - 06:38] at this total ATE, payouts, accelerators, decelerators,
+[06:38 - 06:40] and you kind of see that once again,
+[06:40 - 06:41] then that mapped out here.
+[06:41 - 06:44] So pretty simple.
+[06:44 - 06:50] So this will give you a sheet, a model, and you'll instantly be able to have, frankly,
+[06:50 - 06:53] a better commissions environment meant for your team, where it's clear on what your booking's
+[06:53 - 06:57] goal is, it's clear how you performed, and it's also clear how much you'll make.
+[06:57 - 07:01] And then you can give access to this to your salespeople so they can kind of track their
+[07:01 - 07:03] money and see how they're doing.
+[07:03 - 07:08] It makes hard conversations easier, it makes easy conversations exceptionally easy.
+[07:08 - 07:12] So it's good to have this level of transparency, in my opinion.
+[07:12 - 07:15] From here, let's just dive into how we do comp plans.
+[07:15 - 07:18] So here, I don't want to totally read it out for you.
+[07:18 - 07:22] But essentially, what we're saying is this is the component.
+[07:22 - 07:26] So this is when you're paid semi-monthly.
+[07:26 - 07:27] Commissions are paid out trimesterly.
+[07:30 - 07:32] And then we're saying it's in USD,
+[07:32 - 07:34] because we have some reps in different countries,
+[07:34 - 07:35] for example.
+[07:35 - 07:38] Space Pay title, we've highlighted this for you
+[07:38 - 07:42] so you can change it easily and just know what's changing.
+[07:42 - 07:46] Amount from guaranteed contracted fees,
+[07:46 - 07:50] initial contracts, you'll see what we talked about earlier.
+[07:50 - 07:52] Compensation is neither guaranteed nor capped,
+[07:52 - 07:55] so you gotta protect yourself legally.
+[07:55 - 07:58] Give them their goal, one third spread evenly.
+[07:58 - 07:59] We have some tables here for you,
+[07:59 - 08:01] so it's very formal and well organized
+[08:01 - 08:03] and honors those people.
+[08:03 - 08:05] Then you can see your variables,
+[08:05 - 08:07] how it affects them with variable performance based
+[08:07 - 08:10] off of achievement rates, accelerators and decelerators.
+[08:10 - 08:12] You've got your rates.
+[08:12 - 08:15] You mentioned about the taxes, so they know.
+[08:15 - 08:16] They need to pay their own taxes.
+[08:16 - 08:17] You do not pay their taxes.
+[08:20 - 08:23] And then essentially, trip payout schedules.
+[08:23 - 08:26] So very, very simple for the AEs,
+[08:26 - 08:28] but these docs are critical, and you never
+[08:28 - 08:30] want to get in money arguments.
+[08:30 - 08:35] You said, I thought, that is the worst part of this game
+[08:35 - 08:37] is arguing about money.
+[08:37 - 08:41] To me, if you're making me money,
+[08:41 - 08:42] my favorite check to write in the company
+[08:42 - 08:45] is commission checks, you know what I'm saying?
+[08:45 - 08:47] So it should be set up in such a way
+[08:47 - 08:48] that you're excited to pay these people,
+[08:48 - 08:50] they're excited to receive it, there's clarity,
+[08:50 - 08:52] and there's no squabbling about money
+[08:52 - 08:53] because you follow these templates,
+[08:53 - 08:55] you're using these assets, and you're disciplined
+[08:55 - 08:58] with how you articulate people's money back to them.
+[08:58 - 09:03] Over here, you'll see a little bit of what we talked about before with scaling the SME.
+[09:03 - 09:07] So if you have a pod, you don't want to pay on the same rate all the time.
+[09:07 - 09:10] You'll end up having really, really high conditions that are just overly inflated.
+[09:10 - 09:15] So you'll see here this 1% is only effective as long as the sales pod has one account executive
+[09:15 - 09:16] only.
+[09:16 - 09:20] Upon the hire of a second account executive or any additional thereafter, the effective
+[09:20 - 09:24] commission rate will be decreased to 0.75 and hold at that percent as long as there
+[09:24 - 09:28] are at least two account executives within the SME sales pod.
+[09:28 - 09:31] So it just shows you don't get 1%.
+[09:31 - 09:34] I just keep adding people and you're just making a ton of money.
+[09:34 - 09:38] It has like a bit of like a, I don't call it like multi-level marketing or a pyramid,
+[09:38 - 09:41] but essentially the more people underneath you in a pod, you don't make the same effective
+[09:41 - 09:45] rate and make a slightly lower rate, but you're still going to make more overall.
+[09:45 - 09:50] So this I think is the kind of important part frankly of this one.
+[09:50 - 09:57] Other than that, they're fairly the same and then you have 0.75 versus 0.9.
+[09:57 - 10:01] And then same thing, don't pay their taxes, pay out schedule, all that.
+[10:01 - 10:06] So between these two assets, I think you're going to be well equipped to set a booking's
+[10:06 - 10:12] goal for your salespeople, hold them accountable to it, have them have visibility into it,
+[10:12 - 10:16] no software, just Google Sheets, and then have clarity around when you get paid, how
+[10:16 - 10:20] much you get paid, what percent you get paid, what triggers or what changes that.
+[10:20 - 10:25] And you'll have all that information and all those resources now directly at your fingertips.
+[10:25 - 10:30] And frankly, I wish I had this seven, eight years ago when we were smaller and had our
+[10:30 - 10:31] first couple reps.
+[10:31 - 10:33] And I frankly didn't have a ton of clarity.
+[10:33 - 10:36] I frankly wasn't this organized.
+[10:36 - 10:38] It was a poor process.
+[10:38 - 10:40] This is a much better process.
+[10:40 - 10:43] And I think we'll allow you to have transparency and authenticity and connection with your
+[10:43 - 10:47] people and also motivate them with accelerators and decelerators.
+[10:47 - 10:48] So thanks.
+[10:48 - 10:51] And that right there is Comp Docs and compensation.
+[10:51 - 10:52] So thank you.
+[10:52 - 10:55] Hey guys, Sean Dooley here, BPFIS, the Director of Consulting.
+[10:55 - 10:59] We got another video for you about sales commissions.
+[10:59 - 11:04] So I want to kind of preface this video with the fact that, you know, with all things,
+[11:04 - 11:08] especially with commissions, you really can do this a hundred ways, right?
+[11:08 - 11:11] It depends on quite a few different factors.
+[11:11 - 11:13] Number one, you know, maturity of the business.
+[11:13 - 11:16] Are you high volume, low total contract value?
+[11:16 - 11:18] Are you the opposite side?
+[11:18 - 11:20] Low volume, high total contract value?
+[11:20 - 11:24] You know, what are the, what's the target profile of the AEs you have?
+[11:24 - 11:28] the sales process? You know, do you work with teams and pods? You can kind of share
+[11:28 - 11:33] commissions? Is it just very individualized? Are the bulk of your sales team, are they
+[11:33 - 11:38] inside sales, outside sales? Do you have both? You probably want to tailor commissions,
+[11:38 - 11:45] focus on one set for inside sales, one set for outside sales. How you want to weigh the
+[11:45 - 11:48] compensation structure, right? Do you want to go 50-50 base commissions? Do you want to
+[11:48 - 11:54] weigh more heavily towards base? So 70-30, or go the opposite where it's, you know, 25-75.
+[11:54 - 12:00] One, a lot of people really don't think about, you know, what is the size of the back office
+[12:00 - 12:03] team doing the calculation and the timing of the payouts, right?
+[12:03 - 12:05] You know, are you a large enterprise organization?
+[12:05 - 12:06] It's probably not in this case.
+[12:06 - 12:12] So you don't really have a dedicated compensation analyst where this is literally all they do
+[12:12 - 12:13] as their day job.
+[12:13 - 12:19] Or is this, you know, a set thing once a week, every three months that your staff account
+[12:19 - 12:20] takes care of, right?
+[12:20 - 12:24] Right. And again, do you take, do the, do this monthly, quarterly, trimesterly, right.
+[12:24 - 12:28] Um, and then lastly, you know, how detailed and itemized do you want the
+[12:28 - 12:31] commission agreement to be or the commission plan?
+[12:31 - 12:36] Do you want it to be, um, very itemized, you know, gone through legal or do you
+[12:36 - 12:37] want it to be a little bit more broader stroke?
+[12:38 - 12:42] Um, and then that way it's more like a handshake, good faith agreement.
+[12:42 - 12:47] Um, either way, whichever one you go sales, it's not a knock on them.
+[12:47 - 12:48] They're always going to try to do this.
+[12:48 - 12:50] They'll always try to find loopholes,
+[12:50 - 12:50] for better or for worse.
+[12:50 - 12:53] It's just, you know, what do they need to do
+[12:53 - 12:57] to be incentivized the most with the commission plan, right?
+[12:57 - 13:01] So if you have things that are heavily favored
+[13:01 - 13:02] for what they should be selling,
+[13:02 - 13:04] nine out of 10 times your sales team
+[13:04 - 13:06] is gonna be pushing that product, right?
+[13:07 - 13:08] So try to just understand, you know,
+[13:08 - 13:10] if you're a sales guy and you have this agreement,
+[13:10 - 13:12] what are you gonna be focusing on?
+[13:12 - 13:14] And then if you do have legal team
+[13:14 - 13:16] or you have legal services,
+[13:16 - 13:18] can you pay them to review your contract
+[13:18 - 13:21] So that way it's good to stand on.
+[13:21 - 13:22] And then the last piece is,
+[13:22 - 13:25] do you want to incorporate accelerators, decelerators
+[13:25 - 13:26] to kind of help protect the business
+[13:26 - 13:29] in the event of a low performing sales organization
+[13:29 - 13:31] and then to really incentivize them
+[13:31 - 13:33] to kind of go in above and beyond
+[13:33 - 13:35] with what the targets are, right?
+[13:35 - 13:38] So I'll kind of dive into what we have here at directive.
+[13:38 - 13:39] It's a bit of a snapshot.
+[13:39 - 13:41] Obviously the values have changed,
+[13:41 - 13:43] the commission structure is a little bit different,
+[13:43 - 13:45] but directionally at the core of it,
+[13:45 - 13:46] it's pretty in line with what we use, right?
+[13:46 - 13:51] So for a template in the Google Doc, I've got two tabs.
+[13:51 - 13:54] I've got AE template and SME template.
+[13:54 - 13:59] So for us, we work in a pod-like system
+[13:59 - 14:00] where we have multiple pods
+[14:00 - 14:03] and you had AEs within that pod.
+[14:03 - 14:04] So your account executive
+[14:04 - 14:08] is your typical textbook standard account executive
+[14:08 - 14:12] where they just have their target commission amount
+[14:12 - 14:13] or goal each trimester.
+[14:13 - 14:16] And then we kind of track how many deals do they close.
+[14:16 - 14:18] And then one of the other things I forgot to mention is,
+[14:18 - 14:20] ideally you wanna make sure that you set up
+[14:20 - 14:22] your commission structure to not pay out your salespeople
+[14:22 - 14:24] until you have been paid.
+[14:24 - 14:27] Unless you have a very high level of confidence
+[14:27 - 14:31] in your collections and your clients for them to pay
+[14:31 - 14:33] when they say they're going to,
+[14:33 - 14:35] every company I've worked at in the past,
+[14:35 - 14:37] sales doesn't get paid till the company gets paid.
+[14:37 - 14:40] Now, if you have high confidence in your collections team
+[14:40 - 14:42] and your clients, you can just do it
+[14:42 - 14:44] as soon as they close the deal, right?
+[14:44 - 14:44] It's up to you.
+[14:44 - 14:47] and commission programs are very custom.
+[14:47 - 14:48] They're not one size fits all,
+[14:48 - 14:50] so figure out what's best for your company,
+[14:50 - 14:53] best for your business needs.
+[14:53 - 14:56] So as we dive into the AE template, it's very simple, right?
+[14:56 - 15:01] We work in trimesterly windows.
+[15:01 - 15:04] So, you know, in this example,
+[15:04 - 15:06] we've got our accelerator decelerator.
+[15:06 - 15:08] This one, again, it's not the same numbers we use,
+[15:08 - 15:10] but it's directly posted with how it's set up, right?
+[15:10 - 15:13] So super basic, the annual goal of an AE
+[15:13 - 15:16] in this fictional scenario is $3 million per year
+[15:16 - 15:18] or $1 million per trimester.
+[15:18 - 15:21] The goal rate, very simple, 1%.
+[15:21 - 15:23] And then we've got the accelerators, de-sellers are here,
+[15:23 - 15:25] where if they're within, you know,
+[15:25 - 15:28] 91 to 95% of that million dollar part of that window,
+[15:28 - 15:31] they'll get paid out at 95%.
+[15:31 - 15:33] On the flip side, if they go up,
+[15:33 - 15:35] they'll get paid out 1.05, right?
+[15:35 - 15:39] So you can adjust these accelerators, de-sellers here,
+[15:39 - 15:41] or you can adjust what the goal rate is,
+[15:41 - 15:44] whether if you want to do 1.25, 2%, half a percent,
+[15:44 - 15:46] make this 5 million, make this 6 million,
+[15:46 - 15:48] whatever, either one works.
+[15:49 - 15:52] This table here will update to kind of reflect what's here.
+[15:52 - 15:54] And then here's kind of the template
+[15:54 - 15:55] as far as like how you would fill it out
+[15:55 - 15:58] or you'd have your AE, if you want to give them a copy
+[15:58 - 16:01] so they can kind of track their own commissions.
+[16:01 - 16:02] It's pretty simple.
+[16:02 - 16:03] Here's what their target bookings are,
+[16:03 - 16:05] again, million dollars a month.
+[16:05 - 16:06] You can populate with actuals.
+[16:06 - 16:09] And here you'll see, in the first trimester,
+[16:09 - 16:13] they sold a million with the goal of a million. That means they had a hundred percent trimester
+[16:13 - 16:19] achievement. So they got 1%. So they got the 10,000. In T2, they sold 1.2 million on a
+[16:19 - 16:24] $1 million goal. So self-explanatory, that's 120% achievement. This VLOOKUP will kind of
+[16:24 - 16:32] pull, okay, what's 120%? That's a 1.15 payout. So 1.15 would give them 13,800. And then here,
+[16:32 - 16:37] they underachieve, so they get 800,000 on the million dollar target. They hit 80%
+[16:37 - 16:42] achievement. So it's a 0.8% payout. So you can see this allows you to kind of protect
+[16:42 - 16:46] the self, protect the company from ads and flows. The alternative, if you did not do
+[16:46 - 16:53] accelerators, decelerators is regardless of what they do, they would get 1%. Right. So
+[16:53 - 16:56] in this situation, it would actually turn out to be the same thing because they had
+[16:56 - 17:01] the high, the 1.2 here, the accelerator, and then here they had the 800,000, which is the
+[17:01 - 17:07] decelerator, right? Now, if you had a period where they say did $800,000 every trimester,
+[17:07 - 17:12] that 1% payout would be negative for the company.
+[17:12 - 17:14] And then with this though,
+[17:14 - 17:16] this would protect the company
+[17:16 - 17:18] in those type of de-seller type situations.
+[17:18 - 17:21] The SME template is built the exact same way.
+[17:21 - 17:23] This one really more so depends
+[17:23 - 17:25] on how you wanna set it up, right?
+[17:25 - 17:27] Because so if you have two AEs
+[17:27 - 17:29] and their goal is $3 million each,
+[17:29 - 17:32] you might want your annual goal for your SME,
+[17:32 - 17:34] who's the pod leader like we have,
+[17:34 - 17:35] to be the sum of the pieces
+[17:35 - 17:36] that they're managing for that pod, right?
+[17:36 - 17:39] So it would be 6 million if they had two AEs.
+[17:39 - 17:41] You can have it a fixed amount where it's 1%,
+[17:41 - 17:43] regardless of how many AEs they have,
+[17:43 - 17:47] or as you get more AEs, you can step this down, right?
+[17:47 - 17:49] The alternative is you can also use this format,
+[17:49 - 17:53] which is probably what a lot of small agencies would do,
+[17:53 - 17:56] where you have like a senior VP of sales
+[17:56 - 17:58] and then multiple AEs under there, right?
+[17:58 - 18:00] In that situation, you probably wanna cut this down
+[18:00 - 18:02] in half to maybe 0.5 or something like that,
+[18:02 - 18:05] since there's so many pieces underneath
+[18:05 - 18:07] and they're kind of each working their own deal.
+[18:07 - 18:09] Again, a lot of customization you can work with.
+[18:10 - 18:13] And then next we've kind of got our two templates
+[18:13 - 18:14] for the Word doc.
+[18:14 - 18:15] You can kind of go through this,
+[18:15 - 18:18] it's pretty self-explanatory of how it's set up.
+[18:18 - 18:20] It's kind of ad lib style, right?
+[18:20 - 18:22] With the highlights, so you know, you drop in the name,
+[18:22 - 18:25] what's the compensation structure or the job title
+[18:25 - 18:26] that they're working with,
+[18:26 - 18:28] whether it's SME, AE, VP of Sales,
+[18:29 - 18:31] you know, what's their base salary.
+[18:31 - 18:33] Here's kind of that example I was talking about
+[18:33 - 18:34] with the SMEs for the pods
+[18:34 - 18:37] where if it's just one AE underneath them,
+[18:37 - 18:39] it's the 1.0%.
+[18:39 - 18:42] If you add another AE, it goes to 0.75
+[18:42 - 18:45] or whatever you think is best fit for your company.
+[18:45 - 18:47] And then again, here's the goal.
+[18:47 - 18:49] And again, assumes there's only one AE.
+[18:49 - 18:52] If you go up to two, maybe this goes to 12 million, right?
+[18:52 - 18:56] Most important thing is that the pieces of the pod leader
+[18:56 - 18:57] or the VP of sales,
+[18:58 - 19:00] they need to thumb up from the pieces below.
+[19:00 - 19:03] So if you've got five AEs with $5 million each,
+[19:03 - 19:04] Five times five, that's 25.
+[19:04 - 19:08] So your either VP of sales needs to be 25 million
+[19:08 - 19:10] as their goal, or if you've got multiple pods,
+[19:10 - 19:13] one pod is 15 million, one pod's 10 million.
+[19:13 - 19:16] It's all kind of built so you can make sure that this ties.
+[19:16 - 19:19] So in this situation, it's 1%.
+[19:19 - 19:21] It matches the 1% here and this matches this table.
+[19:21 - 19:23] And then there's some examples,
+[19:23 - 19:26] or here's also the, if you got multiple AEs,
+[19:26 - 19:27] it drops down to 0.75.
+[19:28 - 19:30] And then here's the example,
+[19:30 - 19:32] payout's assuming one AE under management.
+[19:32 - 19:35] So here's the different scenarios kind of getting paid about, right?
+[19:35 - 19:38] And then we've also got the account executive plan, which is, you know,
+[19:39 - 19:43] exact same set up. Obviously you can Madlib style, the dollar amount,
+[19:43 - 19:48] the percent and the base salary. So pretty straightforward. Um, again,
+[19:49 - 19:50] with the way commissions are set up, there's, you know,
+[19:50 - 19:53] a hundred ways to do it. Just remember to kind of focus on those things.
+[19:53 - 19:55] You know, what is the maturity of your business?
+[19:55 - 19:58] What's the target profile of the AE or the sales process that you're working
+[19:58 - 19:59] with?
+[19:59 - 20:01] How do you want to kind of set up the weighted
+[20:01 - 20:02] construction between base and commissions?
+[20:02 - 20:06] Do you want to keep it 50 50 or weight more towards base
+[20:06 - 20:07] or more towards variable?
+[20:09 - 20:10] And then, you know, who's doing the calculations
+[20:10 - 20:11] on the backend, right?
+[20:11 - 20:13] Is it a staff accountant that then gets reviewed
+[20:13 - 20:16] up to your CFO or to you directly as the CEO?
+[20:16 - 20:19] If you're larger, maybe you can have a dedicated analyst
+[20:19 - 20:22] and then, you know, how detailed do you want this,
+[20:22 - 20:24] you know, sales compensation agreement to be?
+[20:24 - 20:26] If you have any questions, please feel free to reach out.
+[20:26 - 20:27] Thank you.
+[20:27 - 20:28] Welcome, Sean.
+[20:28 - 20:30] Thanks for joining me.
+[20:31 - 20:34] It's already exciting for all of our agency CEOs
+[20:34 - 20:36] to the finest, right?
+[20:36 - 20:39] Yep, commissions, everyone loves talking commissions.
+[20:39 - 20:40] And quotas, right?
+[20:40 - 20:42] I mean, fun, fun.
+[20:42 - 20:44] So, a little history for everybody.
+[20:44 - 20:48] I've historically done quotas and commissions super simply.
+[20:48 - 20:50] It was just like you get 1%
+[20:50 - 20:53] of whatever you contractually close.
+[20:53 - 20:56] And so, I think that word is really important.
+[20:56 - 20:57] that we still hold on to.
+[20:57 - 21:02] And so we want our AEs, right, to have strong terms.
+[21:02 - 21:04] And the only way I've found to get AEs
+[21:04 - 21:09] to negotiate strong terms is to base their money upon it.
+[21:09 - 21:12] And what I mean by that is you only get paid at directive
+[21:12 - 21:13] for what you've contracted.
+[21:13 - 21:17] So if you've got a client with a 30-day out rolling,
+[21:17 - 21:19] we can't pay you the whole contract.
+[21:19 - 21:22] We can only pay you for what they kept
+[21:22 - 21:24] in that trimesterly period, right?
+[21:24 - 21:27] Because of that, AEs, they like to get paid
+[21:27 - 21:28] for everything they win,
+[21:28 - 21:31] so they don't do a lot of out clauses like that, right?
+[21:31 - 21:33] And what we wanted to do is sell a 12 month contract,
+[21:33 - 21:35] no out clause, and then at that next pay period,
+[21:35 - 21:37] they get paid for the whole 12 months,
+[21:37 - 21:38] because there are no out clause,
+[21:38 - 21:40] they get a lot of commission,
+[21:40 - 21:41] and we get a 12 month client.
+[21:41 - 21:46] So, to win-win, now you're introducing some new stuff.
+[21:46 - 21:50] So, you know, you're introducing accelerators, decelerators,
+[21:50 - 21:52] integrating the quotas back to the forecast.
+[21:52 - 21:54] So can you tell, you know, this audience a little bit,
+[21:54 - 21:57] Sean about accelerators and decelerators
+[21:57 - 21:59] and then that it's kind of impact
+[21:59 - 22:00] instead of just doing like what I used to do,
+[22:00 - 22:03] which was just like, you get 1% of whatever you close
+[22:03 - 22:05] or 2% or 3% or whatever that number is.
+[22:05 - 22:07] Right, yeah, no great question.
+[22:07 - 22:09] And I think this is one of the things I brought up
+[22:09 - 22:10] in when I'm doing my personal videos,
+[22:10 - 22:12] just the maturity of the business, right?
+[22:12 - 22:15] So like, I think when you're a young early company,
+[22:15 - 22:18] you have a really small back office team,
+[22:18 - 22:20] very simple, just keep it simple, stupid, right?
+[22:20 - 22:22] 1% regardless of what they do.
+[22:22 - 22:28] In my experience, whenever you kind of get a little bit more mature and you want to protect
+[22:28 - 22:34] the company from a low performing period and then incentivize the AE in a high performing
+[22:34 - 22:37] period, that's where the accelerator is decelerate.
+[22:37 - 22:44] So the decelerator for me is when say you've got a trimester league goal of a million dollars
+[22:44 - 22:46] and say they perform and do $200,000.
+[22:46 - 22:53] They, in my opinion, should not be rewarded because $200,000 is not the same as a million.
+[22:53 - 22:58] So if they are not performing, obviously you probably put them on a PIV, their job is at
+[22:58 - 23:02] risk, but you still protect the company because that $200,000 is not worth the million.
+[23:02 - 23:05] So they should maybe not get 1%.
+[23:05 - 23:07] Maybe they get 0.8%.
+[23:07 - 23:11] And on the flip side, they go way above and beyond and you got an absolute rock star that's,
+[23:11 - 23:13] you know, doing $1.5 million.
+[23:13 - 23:18] You really want to reward them when they go above and beyond and blow through their target.
+[23:18 - 23:21] And obviously, you know, I tell you this all the time, if people get their numbers, I'll
+[23:21 - 23:23] pay commissions all day, every day, right?
+[23:23 - 23:28] I'm more upset when you get non-performers that are still getting that same dollar, whether
+[23:28 - 23:31] they not performed or they accelerated and exceeded their expectations.
+[23:31 - 23:32] And so that's where we're going.
+[23:32 - 23:37] So by holding accelerators or decelerators to their goal, we aren't losing money when
+[23:37 - 23:38] they're not performing.
+[23:38 - 23:39] Right, exactly.
+[23:39 - 23:40] Yeah.
+[23:40 - 23:43] And so it really just protects the business because in those situations, right, there's
+[23:43 - 23:47] no cash coming in, your margins are down. So you can't pay out
+[23:47 - 23:50] the same dollar for commissions that you would if they're hitting
+[23:50 - 23:51] their goal. So for me,
+[23:51 - 23:55] it's really good for you, Billy, but you were supposed to get
+[23:55 - 23:59] five. We didn't get the five so we don't have the money from
+[23:59 - 24:00] those other four accounts.
+[24:00 - 24:03] Exactly. Yeah. So for me, the decelerators are really more so
+[24:03 - 24:08] just to protect the company in those low performing months.
+[24:08 - 24:10] And the accelerators are to reward the perform high
+[24:10 - 24:16] performing players so that they keep wanting to go the extra mile because it's worth it to them, right?
+[24:16 - 24:22] Yep. Now, that's important. Now, one of the big questions I get a lot of my coaching too, Sean,
+[24:22 - 24:27] is like, it's easy to be like, yeah, 1% AEs. But what sort of fully one of the things,
+[24:27 - 24:32] especially you and I doing M&A now too, we see a lot of really weird, fully weighted
+[24:33 - 24:39] commission structures. In other words, between the head of sales, maybe the marketing team,
+[24:39 - 24:47] maybe the AEs, maybe the SDRs. As an agency, what's a good target for fully weighted comp of like
+[24:47 - 24:51] how much commission goes out to everyone involved when closing a new deal?
+[24:51 - 24:57] Yeah, that's a, it's a tough question. I'm putting you on the spot. And I think it really just depends
+[24:57 - 25:04] what it is. I think the big question is, how are you distributing base salary to commissions? Like
+[25:04 - 25:06] Like we pay our people really well.
+[25:06 - 25:12] So there are, I think like say 66 base 33 commissions, right?
+[25:12 - 25:19] Other organizations where there are 66,000, but 66% of their OPE is coming from a salary
+[25:19 - 25:23] while 30, no, almost like two thirds, one third, right?
+[25:23 - 25:28] And then, you know, if you're a young organization where cashflow is, is very important and you
+[25:28 - 25:32] give more of that variable pay, maybe you do on the flip side, right?
+[25:32 - 25:34] two thirds is commission based, one thirds base based.
+[25:34 - 25:37] So depending on that situation,
+[25:37 - 25:39] to your point when you have those multiple levels
+[25:39 - 25:42] within sales, it's really important to kind of add up,
+[25:42 - 25:44] what's the total commission you're paying out for every deal?
+[25:44 - 25:47] Whether it's the AE, the SDR and the VP of sales
+[25:47 - 25:50] or the CRR on top, are you losing 5%?
+[25:50 - 25:53] Because then that's just a direct hit to margin.
+[25:53 - 25:55] So when you add up all your commissions, it's like,
+[25:55 - 25:58] how much are you able to give away
+[25:58 - 25:59] and still hit your overall goal
+[25:59 - 26:01] from a margin perspective, right?
+[26:01 - 26:03] like it. What do you think it should be? Yeah, I mean, I think
+[26:05 - 26:07] again, kind of depends, right? Like it could be
+[26:08 - 26:10] finance guy, but give me a range
+[26:10 - 26:14] to 6%. Right. It just depends on the weight. Right. Because I
+[26:14 - 26:16] think we're again, we pay our people really well with the
+[26:16 - 26:18] base. And we have a really, really strong inbound sales
+[26:18 - 26:22] program, or inbound marketing program to generate all the
+[26:22 - 26:25] leads. So our sales people aren't necessarily true hunters,
+[26:25 - 26:27] since everything's kind of coming. If you're on the big
+[26:27 - 26:28] side,
+[26:28 - 26:32] different extent of from right. Exactly. So if you're on the flip side, then you're probably
+[26:32 - 26:38] want to go more towards that upper percent. So if you got a lot of inbound, you could stay more
+[26:38 - 26:44] on that two to three to 4%. But if you're doing have your sales guys are actually getting it for
+[26:44 - 26:50] you and closing it, maybe you're more on that four to 6% size. Exactly right all in and then
+[26:50 - 26:56] all it all comes down to you know, how profitable are you today and how much margin do you have to
+[26:56 - 26:59] give away to sales. Because I know one of the other things we
+[26:59 - 27:01] talked about is like, departments has a percent of
+[27:01 - 27:03] revenue in one of those different topics. So when you
+[27:03 - 27:05] look at that, that's a big component, right? Like if sales
+[27:05 - 27:09] makes up, you know, 12%, then obviously you're losing 4% of
+[27:09 - 27:12] that to two commissions or whatever that number is, when you
+[27:12 - 27:15] add up all your commission programs.
+[27:15 - 27:18] Yeah, you got to you got to look at it in that regard. So I'm
+[27:18 - 27:23] fully, fully aligned with you. Now, is there when it comes to
+[27:23 - 27:26] a payment, right? What we used to do is we used to pay it out
+[27:26 - 27:31] monthly when we close the books. That was really hurting our
+[27:31 - 27:35] cash on hand. So we moved it to trimesterly. Do you think anyone
+[27:35 - 27:39] should pay commissions any time quicker than quarterly?
+[27:41 - 27:44] Me as head of finance? No, because obviously want to hold
+[27:44 - 27:47] on to cash. If it files a sales guy, obviously want to get paid
+[27:47 - 27:53] out every month. I think the big question here is how complex
+[27:53 - 27:56] is your commission program and how large is your back office team, right?
+[27:56 - 28:00] So if you're a larger organization and lots of large enterprise organizations
+[28:00 - 28:04] usually have what's called like a compensation analyst, that's kind of dedicated.
+[28:04 - 28:07] That's all they do. They just do commissions. They do payroll. They do sales.
+[28:07 - 28:09] They work with them directly.
+[28:09 - 28:12] Obviously, a lot of people we're working with and the people that would be doing
+[28:12 - 28:16] this are more on the smaller side. So they might have like one staff account, maybe two.
+[28:16 - 28:21] So you want to kind of have to reduce as much of the administrative burden of doing a monthly
+[28:21 - 28:25] calculation and do it probably at least every quarterly, ideally every trimester, if you're
+[28:25 - 28:31] on that kind of goal setting schedule, just because it does take a long time. And this
+[28:31 - 28:34] is something you don't want to mess up because it's people's payroll. It's their, it's what they
+[28:34 - 28:38] take home. So you want to make sure it gets done right. And you want to give them time to review.
+[28:39 - 28:43] And then that way, sales isn't focused on, you know, reviewing the commissions and they're not
+[28:43 - 28:47] actually out. And as opposed to you want them out actually closing deals and finding deals.
+[28:47 - 28:52] So my preference is really to do it quarterly or trimesterly.
+[28:52 - 28:56] So that way you have time to review and kind of assess and check your work and then you
+[28:56 - 28:57] pay it out.
+[28:57 - 28:58] Right.
+[28:58 - 29:01] And then to your point, obviously hold on to cash longer.
+[29:01 - 29:05] And then just know that if you do go quarterly or trimesterly and say you wore monthly, that
+[29:05 - 29:08] first period is always going to be the hardest because you kind of have to, you have that
+[29:08 - 29:10] lag that first time.
+[29:10 - 29:14] But once you kind of get into that normal cadence, it smooths out from how the distributions
+[29:14 - 29:15] work.
+[29:15 - 29:19] Yeah, I don't feel we don't ever quit when we moved to that for monthly to quarterly.
+[29:19 - 29:20] It wasn't some huge thing for us.
+[29:20 - 29:22] We just honored people.
+[29:22 - 29:25] There's a big thing with commission and quotas is you got to honor people, right?
+[29:25 - 29:28] Quota has got to be attainable, but should be slightly stretched.
+[29:28 - 29:30] And commissions, you got to always pay them.
+[29:32 - 29:35] You know, sometimes clients churn.
+[29:35 - 29:39] How do you know, so that let's talk a little bit about contracted commissions
+[29:39 - 29:45] and kind of how you all decide if someone actually get what percent of their total commission
+[29:45 - 29:48] they get to receive based off their attention to the customer?
+[29:48 - 29:55] Yeah, so the way we operate is an aid does not get paid until we've been paid, which
+[29:55 - 29:56] is usually pretty standard.
+[29:56 - 30:00] And then they'll get paid up to their opt out period, right?
+[30:00 - 30:04] So if you get a 12 month contract, three month opt out commission period, they'll get paid
+[30:04 - 30:05] up to that three month.
+[30:05 - 30:10] And if the client passes the opt out in the next commission cycle, depending on how the
+[30:10 - 30:13] windows line up, then they'll get paid for that remaining nine month balance.
+[30:13 - 30:15] In the event the client does opt out,
+[30:15 - 30:16] obviously they won't get paid out
+[30:16 - 30:19] for that remaining nine month commissions
+[30:19 - 30:20] that they were due.
+[30:20 - 30:23] Now, whether if it's sales or operations,
+[30:23 - 30:25] it's not really the point more so is
+[30:25 - 30:27] we do not want to do opt outs.
+[30:27 - 30:29] This is a negotiation tactic for the salesperson
+[30:29 - 30:34] to have if they need to, but it's their call, right?
+[30:34 - 30:37] The whole goal is we commit our clients
+[30:37 - 30:40] to 12 month contracts with no opt outs.
+[30:40 - 30:42] But we do give them that negotiation chip
+[30:42 - 30:43] if they need to use it.
+[30:43 - 30:46] But again, it does play into their commissions as well.
+[30:46 - 30:48] Yeah, and we obviously are hoping
+[30:49 - 30:52] through incentivizing the AEs that they'll push hard
+[30:52 - 30:54] to close deals with great terms
+[30:54 - 30:55] by holding their commission
+[30:55 - 30:58] according to the terms they personally negotiate, right?
+[30:58 - 30:59] Yep.
+[30:59 - 31:02] Now, quotas.
+[31:02 - 31:03] So we're talking commissions.
+[31:03 - 31:05] Quotas, how do you like to think about quotas?
+[31:05 - 31:07] You know, what's the macro level viewpoint you have
+[31:07 - 31:10] on why quotas are important, how we set them,
+[31:10 - 31:12] the visibility we provide into them
+[31:12 - 31:14] and leaderboards and things like that.
+[31:14 - 31:15] Like what's your take on quotas?
+[31:15 - 31:18] Yeah, I know this is something we talked about
+[31:18 - 31:19] in the financial modeling course,
+[31:19 - 31:22] but for us the two most important metrics
+[31:22 - 31:25] are bookings and retention, right?
+[31:25 - 31:28] So quotas play into bookings and then everything,
+[31:28 - 31:31] all your decisions are made off of those bookings
+[31:31 - 31:32] or quota targets.
+[31:32 - 31:36] So every strategy, investment decision
+[31:36 - 31:39] you're gonna be making for the next three to 12 months
+[31:39 - 31:41] is based off of the quotas you give the sales team.
+[31:41 - 31:44] You want the quotas to be realistic but with a stretch
+[31:44 - 31:47] because you wanna be able to kind of flex them,
+[31:47 - 31:48] see who your high performers are
+[31:48 - 31:51] and make sure that they're compensated correctly.
+[31:51 - 31:53] And if you need to reset with a non-performer,
+[31:53 - 31:56] you're able to adjust with one of those individuals.
+[31:57 - 32:00] Quotas also with that accelerator decelerator program
+[32:00 - 32:03] are really important because if you make the goal too high,
+[32:03 - 32:06] you are putting your AEs in a poor position
+[32:06 - 32:08] because they'll never hit the quota
+[32:08 - 32:09] and they'll be stuck in a decelerator
+[32:09 - 32:12] and you'll severely demotivate them.
+[32:13 - 32:15] And they won't perform, right?
+[32:15 - 32:16] So you wanna kinda have to balance
+[32:16 - 32:19] between what have they done historically
+[32:19 - 32:21] and what do you know they can do for sure.
+[32:21 - 32:23] And then if you bump that up, you know, whatever, 10, 20%,
+[32:23 - 32:27] because you need them to kinda obviously take their skills
+[32:28 - 32:30] to the next level, so that way you can make a lot
+[32:30 - 32:33] of more important strategic decisions for the company
+[32:33 - 32:35] to be able to grow your agency, right?
+[32:35 - 32:36] At the end of the day, everyone wants to grow.
+[32:36 - 32:39] So if you keep your quotas fixed every year,
+[32:39 - 32:41] that just people probably just get complacent,
+[32:41 - 32:43] they're not pushing themselves.
+[32:43 - 32:44] So it's really important as-
+[32:44 - 32:46] It should be a micro stretch, right?
+[32:46 - 32:48] We don't want them stretching more than 20%
+[32:48 - 32:51] over historicals or else we start to like
+[32:51 - 32:53] erode confidence a lot of times, right?
+[32:53 - 32:54] Yeah.
+[32:54 - 32:56] So it's kind of like finding that balance,
+[32:56 - 32:57] what's attainable, what's possible,
+[32:57 - 33:01] making sure everyone's bought in as this is the goal,
+[33:01 - 33:03] and then set those accelerators, decelerators
+[33:03 - 33:06] off of that goal and let your team, right,
+[33:06 - 33:09] honor them, empower them, give them the leads
+[33:09 - 33:11] and the support they need to hit it,
+[33:11 - 33:14] but you gotta hold people accountable there.
+[33:14 - 33:15] Yeah.
+[33:17 - 33:19] Any final takeaways around tech you might use
+[33:19 - 33:23] to manage commissions, tools you have for tracking it all,
+[33:23 - 33:25] any tips there for people?
+[33:25 - 33:28] I mean, there's a lot out there.
+[33:29 - 33:33] They're all, with all financial modeling tools,
+[33:33 - 33:35] like they all have their pros and cons.
+[33:35 - 33:37] I've never found a great one.
+[33:37 - 33:40] And that's also why like, we always try to keep it simple.
+[33:40 - 33:41] I mean, every finance guy loves Excel,
+[33:41 - 33:44] so I always try to keep it simple.
+[33:44 - 33:45] Right?
+[33:45 - 33:46] But obviously it's not sustainable,
+[33:46 - 33:50] but I think with the size of the agencies
+[33:50 - 33:51] that are probably watching this,
+[33:51 - 33:56] I mean, spreadsheets generally working should work fine
+[33:56 - 33:57] until you reach a certain threshold.
+[33:57 - 34:00] Then you might need a more formal tool.
+[34:00 - 34:03] But the most important thing is you review it,
+[34:03 - 34:07] your bookkeeper reviews it and you give the AE a chance to review it.
+[34:07 - 34:10] Right. So that way they have a proper window to audit and be like, Hey,
+[34:10 - 34:14] you forgot about this deal. What about this? And so that way, everyone's,
+[34:14 - 34:16] everyone's all in alignment, right? I mean,
+[34:16 - 34:18] starting out and you probably just work with Excel spreadsheets.
+[34:18 - 34:21] And then when you figure out what you need, you can probably shop around for
+[34:21 - 34:23] tools. But again, they're a dime a dozen. They're all out there. They all,
+[34:25 - 34:26] they all fit maybe.
+[34:26 - 34:28] And you can do the visibility and the leaderboard in Salesforce,
+[34:28 - 34:32] everybody. So you don't just necessarily have to buy the commission tool for
+[34:32 - 34:35] anything other than running commissions. And frankly, like,
+[34:35 - 34:38] we're pretty good sized sales organ, we still don't need one,
+[34:38 - 34:42] we can still run on Google Sheets and Excel. So just a note to
+[34:42 - 34:44] everyone, I think, you know, technology is good. It's always
+[34:44 - 34:47] important. But Excel is pretty dang powerful.
+[34:48 - 34:50] Yeah, as long as you got a source of truth, and Salesforce
+[34:50 - 34:53] is a great source of truth, right? So as long as you're
+[34:53 - 34:55] able to back into the data and the AEs bought in, they get a
+[34:55 - 34:57] chance to review their commissions, then you should be
+[34:57 - 35:00] fine. Yeah. I love it. Any final thoughts or insights here,
+[35:00 - 35:03] Sean? No, I mean, I think, commissions, there's, there's a
+[35:03 - 35:05] hundred ways to do it. This is just the way we do it, the way
+[35:05 - 35:08] we've worked with recommendation. Obviously, most
+[35:08 - 35:12] important thing is cash flow and margin, right? So you got it,
+[35:12 - 35:16] you can't sell too much. I think we, yeah, you just can't, you
+[35:16 - 35:18] can't get away too much of the pie, right? If you're growing,
+[35:18 - 35:20] and you want to really develop the business.
+[35:20 - 35:23] I love it. Well, thanks for the amazing insights today, Sean.
+[35:23 - 35:24] And it's great having you here.
+[35:24 - 35:25] Thanks, Garrett.
