@@ -1,0 +1,792 @@
+[00:00 - 00:05] Have you ever wondered what your finance and accounting team should look like at the different
+[00:05 - 00:07] stages of growth, right?
+[00:07 - 00:09] Do I need a finance person at 3 million?
+[00:09 - 00:13] How many accountants, treasurers, controllers do I need at 10 million?
+[00:13 - 00:15] What does the finance team look at at 20 million?
+[00:15 - 00:20] We're going to dive into all of that in this video so you understand my journey going through
+[00:20 - 00:25] building an agency and then what I've learned in retrospect so you can avoid some of those
+[00:25 - 00:26] pitfalls.
+[00:26 - 00:27] Let's dive in.
+[00:27 - 00:29] to build out your finance team.
+[00:29 - 00:31] Boy oh boy, well let me tell you about my journey
+[00:31 - 00:33] on finance and we're gonna talk today
+[00:33 - 00:36] about what your finance team can look like
+[00:36 - 00:39] at different stages of your agency journey
+[00:39 - 00:42] and kind of what to expect in those different moments.
+[00:42 - 00:46] So for me, I did my degree in economics,
+[00:46 - 00:48] not finance, not accounting.
+[00:48 - 00:52] I would not say I grew up like managing
+[00:52 - 00:54] like a checking a book or anything like that.
+[00:54 - 00:55] I was this normal person,
+[00:55 - 00:58] I never really did a ton in Excel or accounting.
+[00:58 - 01:00] I did do economics, so we did a lot of modeling.
+[01:00 - 01:02] So I will say that I did a lot of modeling
+[01:02 - 01:06] and I understood statistical software and things like that,
+[01:06 - 01:09] but never really did any accounting or finance.
+[01:09 - 01:11] I took one accounting class, I think in college,
+[01:11 - 01:14] one finance class when I did my master's,
+[01:14 - 01:17] but I am a fan of like trying to learn new things
+[01:17 - 01:20] and making sure I'm good at everything in my business
+[01:20 - 01:21] so that I never get caught off guard.
+[01:21 - 01:24] And especially when we run an agency,
+[01:24 - 01:25] The biggest thing you gotta do
+[01:25 - 01:27] is make sure you don't run out of money, right?
+[01:27 - 01:30] So finance is a big part of this field,
+[01:30 - 01:32] whether you're passionate about it or not,
+[01:32 - 01:33] you can't run out of money.
+[01:33 - 01:37] And ideally you're good enough at finance and accounting
+[01:37 - 01:38] that you're not worried about money
+[01:38 - 01:40] so you can stay focused on your customers
+[01:40 - 01:42] and getting results and operating as an agency.
+[01:42 - 01:44] But for all of my coaching clients,
+[01:44 - 01:47] I find that they have kind of taken a
+[01:47 - 01:50] ignorance is bliss approach to their finance,
+[01:50 - 01:53] or they obsess over all their numbers
+[01:53 - 01:56] even though it does nothing for them making more money
+[01:56 - 01:58] so they could count more numbers.
+[01:58 - 02:01] So I get both extremes, and I very rarely find someone
+[02:01 - 02:04] who has a healthy relationship with finance
+[02:04 - 02:07] and has properly staffed out that part of their business
+[02:07 - 02:08] and they're happy with it.
+[02:08 - 02:10] So what we're gonna talk about today
+[02:10 - 02:12] is what I hope to get you to,
+[02:12 - 02:14] which is like a happy place
+[02:14 - 02:16] with your relationship with finance.
+[02:16 - 02:17] So let's talk about, frankly,
+[02:17 - 02:21] what your finance and accounting team can look like
+[02:21 - 02:23] as you go through the different stages of growth
+[02:23 - 02:24] in your agency.
+[02:24 - 02:26] For me, because I wanted to know it,
+[02:26 - 02:29] I started out doing all the reconciliation
+[02:29 - 02:31] and the bookkeeping myself.
+[02:31 - 02:33] I ran on Xero as a software.
+[02:33 - 02:34] They're pretty much the same as QuickBooks,
+[02:34 - 02:35] if I'm being honest.
+[02:35 - 02:38] I'm on QuickBooks now, and now I'm on NetSuite,
+[02:38 - 02:39] so we'll talk about that journey.
+[02:39 - 02:42] But Xero QuickBooks, either one you want,
+[02:42 - 02:43] I don't really think it matters that much.
+[02:43 - 02:45] There's probably a better network of accountants
+[02:45 - 02:47] in the US that are on QuickBooks,
+[02:47 - 02:50] so I'd say if you had to choose, choose QuickBooks, frankly.
+[02:50 - 02:53] So I got on QuickBooks, I built out my chart of accounts,
+[02:53 - 02:55] and I would do all the reconciliations.
+[02:55 - 02:57] I knew all the transactions.
+[02:57 - 03:00] I did the AP and the AR for a while.
+[03:00 - 03:03] I just really learned how the function of finance worked
+[03:03 - 03:05] for the agency, because I personally operated it.
+[03:05 - 03:09] Once we got probably around a million bucks,
+[03:09 - 03:11] well, that was probably after a couple years or so,
+[03:11 - 03:12] we crossed a million.
+[03:12 - 03:13] You know, we started at on Fiverr,
+[03:13 - 03:15] and you know, 200 bucks a month on our contract.
+[03:15 - 03:17] So it took us a while to like learn how to do better work,
+[03:17 - 03:19] raise our prices and grow the shop.
+[03:19 - 03:21] I was 22 or something at the time.
+[03:21 - 03:23] So it wasn't like, I was some like business genius.
+[03:23 - 03:25] I was just trying really hard and trying to learn.
+[03:25 - 03:28] And so started there,
+[03:28 - 03:30] kind of did most all the accounting myself,
+[03:30 - 03:31] felt good about it.
+[03:31 - 03:33] Then I hired an outsourced accounting firm
+[03:33 - 03:36] called Basis 365.
+[03:36 - 03:38] They still do it, good guys.
+[03:38 - 03:41] And then they really helped me understand more of accounting,
+[03:41 - 03:43] moved me on to accrual, not cash.
+[03:43 - 03:44] So if you're watching this,
+[03:44 - 03:47] I think you gotta get yourself on accrual, not cash,
+[03:47 - 03:49] eventually, and then eventually from accrual
+[03:49 - 03:51] to gap-based accounting, okay?
+[03:51 - 03:53] That'll prepare you for M&A,
+[03:53 - 03:55] and if you ever wanna sell your agency,
+[03:55 - 03:57] you're gonna wanna be on gap-based accounting.
+[03:57 - 03:59] So did outsource accounting from like a million
+[03:59 - 04:01] to I'd say like probably three million,
+[04:01 - 04:04] and then I handed over the bookkeeping
+[04:04 - 04:07] to the office admin lady.
+[04:07 - 04:09] She was, I think, 23-year-old,
+[04:09 - 04:11] ex-Victoria Secret store manager,
+[04:11 - 04:13] never done accounting before in her life.
+[04:13 - 04:17] I just taught her how to reconcile the numbers,
+[04:17 - 04:20] do AR, do AP, and we went from there.
+[04:20 - 04:22] So the reason I point that out is,
+[04:22 - 04:24] I don't think you need some overly technical,
+[04:24 - 04:27] over-experienced help when you're a smaller organization.
+[04:27 - 04:30] You need someone to manage it, and most importantly,
+[04:30 - 04:32] someone who's good at making sure your customers pay you.
+[04:32 - 04:34] You get that right, most of it gets pretty easy.
+[04:34 - 04:36] Now, I had a little tool, a little secret
+[04:36 - 04:39] in my back pocket the whole time, called Fathom.
+[04:39 - 04:41] Fathom is a very affordable software.
+[04:41 - 04:44] I think it was only 20, 30, 40, 50 bucks a month,
+[04:44 - 04:46] nothing crazy, that had a direct API connection
+[04:46 - 04:48] to Xero and QuickBooks.
+[04:48 - 04:53] And from that, I was able to essentially model out
+[04:53 - 04:55] what it would take to fix my KPIs.
+[04:55 - 04:59] So it gave me some very basic fundamental things
+[04:59 - 05:02] for modeling that I found really impactful.
+[05:02 - 05:06] If I wanted to get my net profit from 4% to 10%,
+[05:06 - 05:08] it would tell me how much to raise my prices by.
+[05:08 - 05:09] That is awesome.
+[05:09 - 05:14] it would say gross margins, 52%, you want it to be 55.
+[05:14 - 05:16] Here's how much you have to decrease
+[05:16 - 05:17] your cost of goods sold by.
+[05:17 - 05:19] And I could then come up with strategies
+[05:19 - 05:21] from this modeling environment.
+[05:21 - 05:22] Show me where my cash went,
+[05:22 - 05:25] if my growth was efficient or taking too much money.
+[05:25 - 05:26] Very, very powerful tool.
+[05:26 - 05:28] If you're watching this right now, hit pause,
+[05:28 - 05:30] buy Fathom, set it up.
+[05:30 - 05:32] It will change your financial acumen
+[05:32 - 05:34] and awareness of your organization.
+[05:34 - 05:37] I recommend it to all of my coaching clients
+[05:37 - 05:40] and anyone, frankly, I talk to in a small business
+[05:40 - 05:41] that you gotta use Fathom.
+[05:41 - 05:43] Then, once you get past like five million,
+[05:43 - 05:45] I think you wanna bring someone in on finance, okay?
+[05:45 - 05:48] Right around five million, get that finance person in,
+[05:48 - 05:52] and really, really start to give them more controls.
+[05:52 - 05:54] Now, one of the things I've done with the organization
+[05:54 - 05:59] is I am the only one who can still remove money
+[05:59 - 06:01] from the bank account, whole company.
+[06:01 - 06:03] The reason I do that is because I don't want people
+[06:03 - 06:06] to remove money from the bank account.
+[06:06 - 06:09] So, finance can do transfers across accounts,
+[06:09 - 06:11] they can do all sorts of stuff,
+[06:11 - 06:13] but I don't want them removing money from the accounts
+[06:13 - 06:16] without me releasing the capital in the bank system.
+[06:16 - 06:20] Now, at five million, we get that finance person in.
+[06:20 - 06:22] We want someone with agency experience, okay?
+[06:22 - 06:24] I think this is really important.
+[06:24 - 06:26] Finance people don't always understand
+[06:26 - 06:27] how our businesses work,
+[06:27 - 06:29] they don't understand recurring revenue.
+[06:29 - 06:30] So, if you're a recurring business,
+[06:30 - 06:33] you want a finance person that comes from an agency
+[06:33 - 06:35] that does recurring business,
+[06:35 - 06:37] and I guess they could come from a SaaS company.
+[06:37 - 06:40] I have a current finance guy comes from a SaaS company,
+[06:40 - 06:41] but their business operates the same thing,
+[06:41 - 06:43] monthly recurring revenue, same way mine does.
+[06:43 - 06:46] If you're an agency that does a ton of projects,
+[06:46 - 06:48] make sure you have an accountant who understands,
+[06:48 - 06:51] or a finance person who knows how to do
+[06:51 - 06:53] project-based businesses.
+[06:53 - 06:55] By having that type of expertise,
+[06:55 - 06:57] you're gonna have a lot better financial modeling,
+[06:57 - 06:59] and then they're gonna be a lot more accurate
+[06:59 - 07:00] in what their projecting's gonna occur,
+[07:00 - 07:03] six to 12 months to 18, 24 months,
+[07:03 - 07:05] from this moment in time, right?
+[07:05 - 07:08] You want a finance team that can get you on a forecast,
+[07:08 - 07:09] that can start establishing budgets
+[07:09 - 07:11] for your different business units
+[07:11 - 07:13] and start regulating the cash of the business,
+[07:13 - 07:16] because to my first point, you can't run out of cash.
+[07:16 - 07:18] Number one rule, don't run out of cash.
+[07:18 - 07:19] Now, as you get bigger,
+[07:19 - 07:21] there's gonna be a lot of things to do, right?
+[07:21 - 07:24] So once we got to about 10 million, give or take,
+[07:24 - 07:28] 10 to 15, this is when we said,
+[07:28 - 07:30] look, maybe that admin woman who is running the books,
+[07:30 - 07:32] we should probably get a professional,
+[07:32 - 07:34] And then the finance person, you know,
+[07:34 - 07:36] they could probably use some help too.
+[07:36 - 07:39] So at about this point, 10 to 15 million,
+[07:39 - 07:43] we had a finance person and an accounting person in-house.
+[07:43 - 07:44] Our accounting woman is amazing.
+[07:44 - 07:46] She also has her CPA.
+[07:46 - 07:48] So I wanted someone who had more expertise
+[07:48 - 07:49] and experience in the space.
+[07:49 - 07:52] That's the difference between like a bookkeeper
+[07:52 - 07:53] and a true accountant.
+[07:53 - 07:55] And having both that in-house,
+[07:55 - 07:57] I thought was really, really helpful
+[07:58 - 08:00] and not frankly, overly expensive.
+[08:00 - 08:03] So I think something you can invest in.
+[08:03 - 08:07] And then once we kind of got 15 to 20 million,
+[08:07 - 08:09] that's when you're gonna start to see more
+[08:09 - 08:13] of kind of this org chart where we've got the CEO,
+[08:13 - 08:14] we don't call them a CFO, we call them a VP of finance
+[08:14 - 08:17] right now, and then underneath the VP of finance,
+[08:17 - 08:20] we put the accounting as well as the controller
+[08:20 - 08:25] slash treasury kind of thing on that one team.
+[08:25 - 08:29] And then we have essentially a director of finance as well.
+[08:29 - 08:31] So we have someone essentially who can build the models
+[08:31 - 08:33] and then the VP of finance can still check them.
+[08:33 - 08:36] So like with numbers, if you're the CEO and the owner,
+[08:36 - 08:39] if you only have a director of finance,
+[08:39 - 08:42] you have to be the spot check on their financial model.
+[08:42 - 08:43] And this is critical.
+[08:43 - 08:46] Whoever builds the model needs someone still
+[08:46 - 08:47] to cross verify the model.
+[08:47 - 08:50] So what I like to have is two people in finance
+[08:50 - 08:51] and two people in accounting.
+[08:51 - 08:52] Accounting person gets sick,
+[08:52 - 08:54] we're still sending out invoices,
+[08:54 - 08:55] we're still collecting cash.
+[08:55 - 08:56] So we have redundancy in accounting.
+[08:56 - 08:58] And for finance, we have redundancy
+[08:58 - 09:00] in our modeling and forecasting.
+[09:00 - 09:02] Director of Finance builds the models,
+[09:02 - 09:04] VP of Finance approves the models.
+[09:04 - 09:06] I get to think strategically
+[09:06 - 09:10] and not be cross-verifying everything they're building
+[09:10 - 09:12] because I'm now the checks and balance.
+[09:12 - 09:14] We're about 25 million now.
+[09:14 - 09:17] So our team is still VP of Finance,
+[09:17 - 09:19] Director of Finance, head of accounting,
+[09:19 - 09:21] treasurer, let's say, cash.
+[09:21 - 09:22] So we have four people.
+[09:22 - 09:25] I would say within the next 10 million
+[09:25 - 09:29] is when we're gonna get to this full org chart.
+[09:29 - 09:31] So you'll have someone on the treasurer side.
+[09:31 - 09:32] This gets more important for us
+[09:32 - 09:34] because we're expanding internationally.
+[09:34 - 09:36] So as we grow internationally,
+[09:36 - 09:40] we have more and more bank accounts in different countries
+[09:40 - 09:43] and we have to do more and more cash management
+[09:43 - 09:44] of our business.
+[09:44 - 09:47] Controller for month and close reporting,
+[09:47 - 09:49] working with the taxes in the CPA firm
+[09:49 - 09:51] so we get more efficient in our capital.
+[09:51 - 09:53] And then over here, Director of Finance
+[09:53 - 09:54] doing the modeling, the reporting,
+[09:54 - 09:55] the business partnerships
+[09:55 - 09:59] And then on the VPCFO level, you got debt, right?
+[09:59 - 10:02] So line of credit, debt facilities, business development
+[10:02 - 10:06] and sense of M&A and acquisitions, risk,
+[10:06 - 10:09] essentially understanding security systems.
+[10:09 - 10:11] I kind of put a lot on this role and then legal
+[10:11 - 10:13] around like working with our lawyers
+[10:13 - 10:17] in not only entity creation and managing our entities,
+[10:17 - 10:20] but also legal in lawsuits and things like that.
+[10:20 - 10:23] I don't wanna be doing that as the owner of the business.
+[10:23 - 10:24] We let finance deal with that
+[10:24 - 10:27] because lawsuits these days are less about going to court
+[10:27 - 10:28] and more about settling.
+[10:28 - 10:31] So we let that kind of ROI decision live there.
+[10:31 - 10:34] So frankly, you need something in finance.
+[10:34 - 10:36] You will need something in accounting.
+[10:36 - 10:38] Hold off from doing them as long as you can,
+[10:38 - 10:40] but don't hold off so long that you run out of cash.
+[10:40 - 10:42] So hopefully that helps.
+[10:42 - 10:43] And we're going to dive deeper
+[10:43 - 10:44] throughout this finance series
+[10:44 - 10:45] into all these different elements.
+[10:45 - 10:47] And you're going to learn hopefully a ton
+[10:47 - 10:49] about the financial mechanism of your agency
+[10:49 - 10:51] and how you can better operate it as a leader.
+[10:51 - 10:53] So thanks.
+[10:53 - 10:53] Hi everyone.
+[10:53 - 10:55] Sean Dooley here, VP of Finance at Directed.
+[10:55 - 10:57] Another video for y'all.
+[10:57 - 10:59] I wanna go over org charting
+[10:59 - 11:03] and what I believe is, you know,
+[11:03 - 11:06] the way you could set it up for a small agency, right?
+[11:06 - 11:07] Obviously I'll be a little bit biased
+[11:07 - 11:10] because this is how Directed is set up.
+[11:10 - 11:12] So anyways, we'll kind of get into the integrity, right?
+[11:12 - 11:13] I do wanna kind of preface this
+[11:13 - 11:17] is when you hire your back office finance leader,
+[11:17 - 11:19] you know, usually their expertise
+[11:19 - 11:22] will either be finance or accounting focused.
+[11:22 - 11:27] you kind of progress in your career, you dabble in both quite a bit. So it really just kind of
+[11:27 - 11:32] depends on if you had to pick one thing, what do you want their main strength to be, right?
+[11:32 - 11:37] My, you know, explain like I'm five definition for the main difference between finance and
+[11:37 - 11:42] accounting is you take a point in time and everything prior to today is mainly accounting
+[11:42 - 11:47] focus, right? Like that's what accounting is. It's everything historical. Finance is everything
+[11:47 - 11:53] forward facing, right? So what's going on with the future projections? It's very gray, whereas
+[11:53 - 11:59] historical is very black and white. I know it's a lot more complex than that, but that's my very,
+[11:59 - 12:03] very simple basic understanding. If you had to explain it to your kid or like a really young
+[12:03 - 12:10] niece or nephew, something like that, right? So within directive, you know, I manage finance,
+[12:10 - 12:15] accounting, risk, legal and treasury. Those are the main back office functions that I own. And then
+[12:15 - 12:18] And then we've got separately people offs,
+[12:18 - 12:20] sales and marketing, right?
+[12:20 - 12:22] So those are our back office functions
+[12:22 - 12:23] for what hits off-acts.
+[12:24 - 12:25] As far as the org chart goes,
+[12:25 - 12:28] you know, obviously we've got Garrett as CEO.
+[12:28 - 12:31] Next level down would be CFO or VP of finance
+[12:31 - 12:32] or head of finance could even be,
+[12:32 - 12:34] you can move this up to director of finance
+[12:34 - 12:35] and have an analyst in there
+[12:35 - 12:37] and controller and treasurer reporting
+[12:37 - 12:39] into the director of finance.
+[12:39 - 12:41] It's very fluid and really just kind of depends on
+[12:41 - 12:43] what your needs are of the business
+[12:43 - 12:45] and what you can afford, right?
+[12:45 - 12:47] So keeping it very simple, it's what can you afford?
+[12:47 - 12:48] What are your needs?
+[12:48 - 12:50] I'm kind of balancing that with your strength
+[12:50 - 12:52] or with your personal strengths
+[12:52 - 12:53] or if you've got other co-founders,
+[12:53 - 12:55] what are their personal strengths, right?
+[12:55 - 12:59] So as VP of Finance, head of Finance, CFO,
+[12:59 - 13:02] number one job should be managing cash and debt, right?
+[13:02 - 13:04] You cannot let the business run out of money,
+[13:04 - 13:06] whether it's they're growing organically
+[13:06 - 13:08] and they're able to fund themself
+[13:08 - 13:11] or if you have to go out to the debt markets,
+[13:11 - 13:12] private markets, whatever,
+[13:12 - 13:14] to be able to fund the business
+[13:14 - 13:16] until you achieve profitability.
+[13:16 - 13:18] Next level is business development,
+[13:18 - 13:19] which might not be relevant here,
+[13:19 - 13:20] but it's calling it out.
+[13:20 - 13:22] It's really focused on M&A.
+[13:22 - 13:25] So at some point, you might get into that,
+[13:25 - 13:29] but either way, this will kind of all fall into the CFO app.
+[13:29 - 13:30] Then we've got risk and legal.
+[13:30 - 13:33] Due to the size for us,
+[13:33 - 13:36] and just not wanting to pay someone full time,
+[13:36 - 13:39] we kind of use professional services
+[13:39 - 13:41] and have these all handled externally, right?
+[13:41 - 13:43] So risk is basically corporate insurance,
+[13:43 - 13:45] business insurance, things like that.
+[13:45 - 13:48] For our organization, it's pretty simple
+[13:48 - 13:50] because again, we have no fixed assets.
+[13:50 - 13:51] That's usually the biggest thing, no inventory.
+[13:51 - 13:54] So it's usually mainly tied to, you know,
+[13:54 - 13:58] DNO, cybersecurity, and then just general liabilities
+[13:58 - 13:59] for corporate insurance, right?
+[13:59 - 14:03] So we use Sequoia for legal, we use Rutan and Tucker.
+[14:03 - 14:05] That's, they give us expertise when we have,
+[14:05 - 14:07] if you turn an employee, you have to handle severance.
+[14:07 - 14:10] If you have a client that's not paying their bills
+[14:10 - 14:12] and you have to come to a settlement,
+[14:12 - 14:16] and then just any other general legal matters,
+[14:16 - 14:18] contract reviews, things like that.
+[14:18 - 14:21] And then when you start getting into taxes
+[14:21 - 14:25] or business development, legal will play a big part
+[14:25 - 14:28] where you have legal coordinating with your CPA firm.
+[14:28 - 14:31] Our main three verticals that I have passed down
+[14:31 - 14:34] to my directs are, we've got a controller
+[14:34 - 14:36] to manage accounting, treasurer that manages treasury,
+[14:36 - 14:37] and then director of finance
+[14:37 - 14:41] that manages finance, self-explanatory.
+[14:41 - 14:43] With the controller and these different levels,
+[14:43 - 14:45] again, just depending on the size of the business you have
+[14:45 - 14:47] and how much revenue you have available
+[14:47 - 14:49] as it flows down and you get into OpEx,
+[14:49 - 14:51] like what can you allocate to the back office?
+[14:51 - 14:55] You might maybe have one account, one specialist,
+[14:55 - 14:57] and one analyst, and then if you're really young,
+[14:57 - 14:59] let's say sub five million, as you grow,
+[14:59 - 15:01] hopefully these people grow with you
+[15:01 - 15:04] and they're able to become an accounting manager
+[15:04 - 15:07] or finance manager, and then they're able to aspire
+[15:07 - 15:10] to these upper, more senior level roles, right?
+[15:10 - 15:13] If you can afford one experience, one straight out the gate, perfect,
+[15:13 - 15:17] more power to you, but it's, it's, it's very custom and it really just depends
+[15:17 - 15:20] on the needs of your business and where you are, right?
+[15:20 - 15:22] Again, the biggest question is what can you afford, right?
+[15:23 - 15:25] I will say the good thing about working in the agency world from the
+[15:25 - 15:29] accounting perspective is most likely you're just, you know, U.S.
+[15:29 - 15:33] domestic, uh, just one legal entity, closing the books should be very simple.
+[15:33 - 15:35] I mean, you've got obviously payroll.
+[15:35 - 15:38] So mainly, you know, 89% of your costs are going to be tied to labor.
+[15:38 - 15:39] Then you've got software.
+[15:39 - 15:41] those are going to be your biggest buckets. And then, you know,
+[15:41 - 15:44] maybe you got a little bit T and E and you got some commissions and stuff like
+[15:44 - 15:48] that. But the reason you should be able to have a smaller accounting team is
+[15:48 - 15:50] because you have no inventory, no fixed assets.
+[15:50 - 15:53] You probably don't have a lot of leases. Um,
+[15:53 - 15:55] cause that's a lot of the, uh,
+[15:55 - 15:59] things that just take time and grunt work and effort to really polish and have
+[15:59 - 16:00] them clean. Right.
+[16:00 - 16:04] The other thing is making sure you had a good CPA firm don't necessarily need to
+[16:04 - 16:08] go big for we've got a really strong regional CPA firm. Um, Moss Adams. Um,
+[16:08 - 16:11] I think there might be top eight or top six or something like that,
+[16:11 - 16:15] um, accounting, um, out in California, um, that we use, right?
+[16:15 - 16:17] And you can obviously, again, what's your budget?
+[16:17 - 16:18] You might just start smaller.
+[16:18 - 16:20] That's more of like a really local firm.
+[16:20 - 16:24] Um, just depending again, what's your budget number one, job.
+[16:24 - 16:26] The controller is obviously going to be month and close, making sure
+[16:26 - 16:27] your financials are clean.
+[16:27 - 16:30] So that way, when you get data from your controller, you have the
+[16:30 - 16:34] utmost confidence of what you're seeing is accurate, clean, and represents
+[16:34 - 16:36] the true status of your business.
+[16:36 - 16:36] Right.
+[16:36 - 16:42] Um, and so the big thing with accountants, um, is being able to, in my
+[16:42 - 16:48] experience is train them up to be able to report out on the financials of
+[16:48 - 16:53] business in an easy to digest format for you and your senior leaders, right?
+[16:53 - 16:57] Sometimes accountants can be very technical and it's just the nature
+[16:57 - 16:58] of how they got into that business.
+[16:58 - 16:59] They really enjoy it.
+[16:59 - 17:00] That's what they're good at.
+[17:01 - 17:04] And so when they try to translate what they're seeing into what you need to
+[17:04 - 17:08] see, there's usually a big bridge, which sometimes you can get lucky and account knows how to
+[17:08 - 17:13] present financial information. But usually you have to kind of train them up into their technical
+[17:13 - 17:19] legalese into the more layman's terms of, okay, but what does all that mean? Right? So that's why
+[17:19 - 17:24] I've got reporting here. And again, this is can go hand in hand with the director or your finance
+[17:24 - 17:28] person for their reporting, right? So maybe this analyst or the director is that bridge from
+[17:28 - 17:31] from accounting to senior leadership, right?
+[17:31 - 17:33] Next piece is treasury.
+[17:33 - 17:35] This could be a hybrid with an accountant
+[17:35 - 17:37] or a hybrid with finance,
+[17:37 - 17:39] depending on what you're able to afford.
+[17:39 - 17:42] Or if you get larger, you can have a dedicated one, right?
+[17:42 - 17:44] If you're just a single entity within the US,
+[17:44 - 17:47] all your customers are within the US,
+[17:47 - 17:48] your account might be able to handle it, right?
+[17:48 - 17:51] Most important thing is making sure your bills
+[17:51 - 17:53] get paid on time and your customers pay on time, right?
+[17:53 - 17:54] So you get DSO and DPO.
+[17:54 - 17:56] DSO is day sales outstanding.
+[17:56 - 17:58] How long does it take for you to collect invoices
+[17:58 - 18:02] for your clients and the DPO days payable at standing?
+[18:02 - 18:04] How long does it take you to pay your vendors, right?
+[18:04 - 18:05] So ideally in a perfect world,
+[18:05 - 18:07] everyone wants to get their money as fast as possible
+[18:07 - 18:10] and then delay payments out as long as possible.
+[18:10 - 18:14] So that kind of creates that net surplus of cash on hand.
+[18:14 - 18:15] So that's the biggest role of the treasurer
+[18:15 - 18:18] is just cash management, which kind of goes into this,
+[18:18 - 18:21] making sure the company doesn't run out of business,
+[18:21 - 18:22] or sorry, the company doesn't run out of cash
+[18:22 - 18:24] and therefore goes out of business.
+[18:24 - 18:26] So they're usually working with the bank.
+[18:26 - 18:30] We use JP Morgan because we've got global needs.
+[18:30 - 18:33] So we wanted to have one centralized partner.
+[18:33 - 18:35] If you're more small, if you're smaller,
+[18:35 - 18:38] you can just use a local regional bank or a smaller bank.
+[18:38 - 18:39] It's just, you know, and what are your needs?
+[18:39 - 18:42] And then we used to use Pacific Premier Bank.
+[18:42 - 18:43] And then once we went international,
+[18:43 - 18:46] we had to elevate our partner.
+[18:46 - 18:47] And so that's why we went with JP Morgan
+[18:47 - 18:51] because of the universal global shared services
+[18:51 - 18:52] across several different countries
+[18:52 - 18:55] with just one banking portal that can have multiple accounts
+[18:55 - 18:56] in different currencies.
+[18:56 - 18:59] Most of the time, if you're a smaller agency,
+[18:59 - 19:01] their biggest focus is just gonna be ARAP, like I said,
+[19:01 - 19:03] making sure customers pay on time,
+[19:03 - 19:05] handling any billing questions,
+[19:05 - 19:08] and then working with your internal team
+[19:08 - 19:10] for any purchases that they need, right?
+[19:10 - 19:12] So that way instead of everyone having a credit card,
+[19:12 - 19:14] for example, you've got that one centralized credit card
+[19:14 - 19:17] for your paid media department,
+[19:17 - 19:19] and this treasurer handles all purchases
+[19:19 - 19:21] for software or whatever, right?
+[19:21 - 19:24] And then again, within the finance realm,
+[19:24 - 19:26] number one piece is gonna be just those four
+[19:26 - 19:29] looking projections, so the financial modeling,
+[19:29 - 19:31] reporting with the board deck, the exec dashboard,
+[19:31 - 19:34] and just partnering with your different department leaders
+[19:34 - 19:36] so that they understand what's going on
+[19:36 - 19:37] within their business unit.
+[19:37 - 19:39] And I think the most important thing is,
+[19:39 - 19:43] depending on your strengths as your head of finance
+[19:43 - 19:46] or whoever, you could do an analyst,
+[19:46 - 19:47] a specialist, a controller, right?
+[19:47 - 19:51] Or accountant, director of finance, treasurer.
+[19:51 - 19:53] These are kind of just what your different tiers are.
+[19:53 - 19:54] Again, very, very simplified
+[19:54 - 19:56] because obviously you can have accounting manager,
+[19:56 - 19:59] treasury manager, finance manager that's between there.
+[19:59 - 20:01] And maybe that's what you can afford.
+[20:01 - 20:04] Either way, pretty simple, straightforward.
+[20:04 - 20:06] If you've got any questions, please let us know.
+[20:06 - 20:07] Thank you.
+[20:07 - 20:09] Staffing the team, Sean.
+[20:09 - 20:10] Yes.
+[20:10 - 20:13] I always think we could do with less.
+[20:13 - 20:14] You always say we need more.
+[20:14 - 20:19] So there's a healthy balance,
+[20:19 - 20:25] But you know, on my video, I kind of went through the journey of, you know, me doing it all myself
+[20:25 - 20:32] and having an outsourced shop, then kind of slowly progressing over the years. From your perspective,
+[20:32 - 20:36] you know, when do you need finance? Because accounting is different. So let's just talk
+[20:36 - 20:41] finance for a second, though. When do you think organizations need like full time finance in house?
+[20:42 - 20:47] Yeah, I mean, I think, because I watched your, your personalized video, and I think it really
+[20:47 - 20:51] it just kind of depends on the milestones of the business.
+[20:51 - 20:54] And when the CEO kind of shifts their strategic decision-making
+[20:54 - 20:57] from historicals and just accuracy of books
+[20:57 - 21:00] to understand what's going on, to being more future focused.
+[21:00 - 21:04] Because that's the easy, explain like a five-year-old version
+[21:04 - 21:05] for me of finance accounting.
+[21:05 - 21:08] Accounting is all everything historical from today,
+[21:08 - 21:10] and then finance is everything forward.
+[21:10 - 21:12] So when that CEO kind of gets that shift,
+[21:12 - 21:14] and they're more focused on forward projections,
+[21:14 - 21:17] and strategy, and capital allocation,
+[21:17 - 21:20] then that's when you need a stronger finance team, right?
+[21:20 - 21:21] When they're just focused on,
+[21:21 - 21:22] hey, how did I do last month?
+[21:22 - 21:23] Are my books closed?
+[21:23 - 21:24] Do I have money?
+[21:24 - 21:25] Are the bills getting paid?
+[21:25 - 21:29] Are my collecting revenue from my clients on time?
+[21:29 - 21:31] And when they make that pivotal shift,
+[21:31 - 21:33] that's when they want to start bringing finance
+[21:33 - 21:34] in-house, right?
+[21:34 - 21:37] When do you, what revenue size do you think
+[21:37 - 21:38] you gotta be more forward-looking?
+[21:38 - 21:40] 10 million, five million?
+[21:40 - 21:41] I mean, you know, I'm always gonna be biased.
+[21:41 - 21:44] So as soon as you can afford it, right?
+[21:44 - 21:46] Just because it's really important
+[21:46 - 21:49] to be able to properly direct the future of your business,
+[21:49 - 21:53] especially as you lead your department heads.
+[21:53 - 21:56] And also a lot of these people probably just kind of got into
+[21:56 - 21:59] where they are because they're strong operators, right?
+[21:59 - 22:01] So finance won't be their strong suit.
+[22:01 - 22:04] And so, as we've seen with some smaller agencies,
+[22:04 - 22:09] sometimes they just go without thinking of taxes,
+[22:09 - 22:13] cash, different methodologies of what-
+[22:13 - 22:15] But accounting can do that in the future, right?
+[22:15 - 22:19] I mean, technically, it does technically. Yeah. But I think
+[22:19 - 22:22] it's accountants are very, in my opinion, and the experience are
+[22:22 - 22:22] very black and white.
+[22:26 - 22:29] Yeah, they're very, they're very rigid. They're very black and
+[22:29 - 22:32] white. And so finance kind of lives in that gray area. And
+[22:32 - 22:35] they kind of are able to be a little bit more fluid, in my
+[22:35 - 22:37] opinion, obviously being biased.
+[22:38 - 22:40] I'm like, dude, finance, you're so black and white, Sean.
+[22:42 - 22:44] Budgets, right with budgets, because if you give me a budget,
+[22:44 - 22:46] I'm trying to stick with it, right? But if it's like, if it's
+[22:46 - 22:49] with forecasting, because you and I go back and forth with like,
+[22:49 - 22:51] well, hey, what should we set the goal? Like, what do we want
+[22:51 - 22:53] to do for the baseline model for the growth? What are the sales
+[22:53 - 22:56] targets? Well, here's what it was historically, but once we set
+[22:56 - 23:00] those numbers, then I try to hit those numbers be very black and
+[23:00 - 23:03] white, be very rigid, right? But in the kind of planning phase,
+[23:03 - 23:06] it's a little bit more fluid because it's like, well, you
+[23:06 - 23:07] know, do we want to be very extreme? Or do we want to be
+[23:07 - 23:10] very conservative? And so that's where you and I usually go back
+[23:10 - 23:13] and forth a lot. So we kind of meet in the middle of like, hey,
+[23:13 - 23:16] what's realistic or do we want to set those growth targets
+[23:16 - 23:17] for the team?
+[23:17 - 23:19] Yeah, no, you're spot on there.
+[23:19 - 23:21] I think one of the things that you think about too
+[23:21 - 23:24] and the way I look at it is finance and accounting
+[23:24 - 23:26] should be 3% of revenue.
+[23:26 - 23:28] Then we take Sean's logic, which was,
+[23:28 - 23:29] I love Sean was a little open ended,
+[23:29 - 23:31] like as soon as you can afford it,
+[23:31 - 23:32] as soon as you can afford someone
+[23:32 - 23:37] without utilizing more than 3% of your revenue,
+[23:37 - 23:40] I think could be like that thing for someone
+[23:40 - 23:43] because I don't think finance should be more than 3%
+[23:43 - 23:45] or other, finance and accounting, frankly,
+[23:45 - 23:47] like just financial back office.
+[23:48 - 23:50] When did we need a director of finance?
+[23:50 - 23:52] So two people in the finance department.
+[23:52 - 23:54] When do you think that becomes a necessity?
+[23:54 - 23:58] Well, I mean, I guess if we do the math backwards
+[23:58 - 24:01] on that 3%, we could just have that hard line.
+[24:01 - 24:04] I think for us, we were in a unique situation
+[24:04 - 24:07] just because last year we expanded globally, right?
+[24:07 - 24:09] So like if you were just North American company,
+[24:09 - 24:15] one legal entity, that's it, you can probably do it a lot later, right? When you get where you get
+[24:15 - 24:19] the director of finances of an analyst, right? Because like in the org chart I sent, I have
+[24:19 - 24:23] those two different tiers, we have the more senior level controller, treasurer, director,
+[24:23 - 24:26] and then you have the more junior level accountant, specialist and analyst, right?
+[24:26 - 24:31] So if you want to keep the head count very limited, you what we do is we do one of each of
+[24:31 - 24:36] the senior type roles, right? And then but earlier before, we had just an analyst, and then we
+[24:36 - 24:42] upgraded to a director of finance. We didn't get any leverage from analysts though. I found you and
+[24:42 - 24:50] I both agreed we're better off with the director of finance from let's say Mexico than analysts
+[24:50 - 24:58] who cost similar price from the US. I found we got a lot more leverage off of like the go-getter
+[24:58 - 25:06] do things director of finance but from a foreign country than the analyst who just finished three
+[25:06 - 25:12] years at Deloitte joining us. Yeah. And then again, we were also in a good spot because we already had
+[25:12 - 25:16] the Mexican entity set up. We already had head count. We already had all the administrative
+[25:16 - 25:22] logistics coming in. If you're a younger company and you go like the ER route, like omnipresent
+[25:22 - 25:27] or let's deal, and you kind of have that contractor that's acting as an FTE, then sometimes you kind
+[25:27 - 25:32] of get that permanent establishment. It's a little bit trickier in those situations for us. We have
+[25:32 - 25:37] that, since we have those international entities, we have a much broader labor pool to be able to
+[25:37 - 25:41] choose from, right? So we have a lot more flexibility in there. I think with a lot of these
+[25:41 - 25:45] smaller companies, because their admin and back office is so small, they might just be
+[25:45 - 25:49] forced to have to hire in the US. So then they're kind of limited to maybe they have to get that
+[25:49 - 25:54] three year, big four experience person, when they're, I don't know, sub seven million, that
+[25:54 - 25:59] three to seven million range, and they break 10, then they can kind of expand a little bit more
+[25:59 - 26:03] experience. I think it's really, like all my answers in these
+[26:03 - 26:05] interviews, it's tough to say and put it in the box, right?
+[26:06 - 26:09] No, but it does depend. And, you know, we also use the CEO's
+[26:09 - 26:12] right hand, you and I for occasional projects. It's a
+[26:12 - 26:14] third party vendor we like, they're called the CEO's right
+[26:14 - 26:18] hand, but they've been good too, for like, hey, Sean, you know, I
+[26:18 - 26:21] like your model, but I'm not totally sure on this thing, or I
+[26:21 - 26:24] want to add this ability, like, I've never done that before. We
+[26:24 - 26:27] contract them and they got some weird modeling, dude, who's
+[26:27 - 26:30] create, you just can like bang it all out in a couple hours.
+[26:30 - 26:34] And it's not super expensive for you and I. And then we've got a
+[26:34 - 26:37] pretty good tool to use on an ongoing basis. So you can also
+[26:37 - 26:40] do as well, right, you get some was a little more, a little more
+[26:40 - 26:43] junior, a little less experienced, but then pair them
+[26:43 - 26:47] with like a fractional hourly rate type CFO for or like a
+[26:47 - 26:50] project based person for different infrastructural pieces
+[26:50 - 26:54] you want in the finance org. So a couple ways to do it there.
+[26:54 - 26:57] Yeah, accounting wise, you know, when do you need the first
+[26:57 - 27:00] accountant, obviously, when you can afford it, but, you know,
+[27:00 - 27:03] within that, but you probably got to get the accountant
+[27:03 - 27:05] before the final count to be the first one you hire, right,
+[27:05 - 27:07] accounting, because you want to get right account is the first
+[27:07 - 27:09] one. And if it's like a hybrid of accounting and billing,
+[27:09 - 27:11] because you just got to get everything paid on time, and you
+[27:11 - 27:14] got to collect customers, tables, and be able to track all
+[27:14 - 27:16] that, that's why the number one most important thing is making
+[27:16 - 27:19] sure you get the cash in, pay the bills, and you'll be able to
+[27:19 - 27:22] write off any AR you have and just making sure payments are
+[27:22 - 27:27] time on that. So accounts should be number one, in my opinion. And then finance, probably number
+[27:27 - 27:32] two, and then treasurer number three, right? Because treasury can kind of be a hybrid between
+[27:32 - 27:37] accounting and finance, just kind of depending on it. And again, just level your business,
+[27:37 - 27:42] right? So if you're just domestic, purely domestic, your finance guy or your accountant
+[27:42 - 27:46] can probably do treasury as well. Can you explain treasury to everyone?
+[27:46 - 27:51] Yeah, so treasury, in my opinion, is really just cash management, right? So they're usually
+[27:51 - 27:57] working with the bank, making sure, you know, your accounts open up to date, they're checking
+[27:57 - 28:03] the bank statements, reconciling that, and then making sure your DSO and DPO are within whatever
+[28:03 - 28:08] kind of target metrics you have, right? Ideally, you want your DSO to be less than DPO. So you're
+[28:08 - 28:12] getting cash in quicker than you're paying cash out. So that way, you kind of like a net
+[28:12 - 28:18] positive cash on hand. And that should be their main role is just cash management, right? So
+[28:18 - 28:20] So between the banks, between your clients,
+[28:20 - 28:21] and between your vendors, right?
+[28:21 - 28:24] So they're the first person that your customers see
+[28:24 - 28:27] once they get handed off from sales or operations.
+[28:27 - 28:30] And then there who your internal customers work with
+[28:30 - 28:33] to get any licenses purchased, things like that, right?
+[28:33 - 28:36] So that way you're able to have better controls over payments
+[28:36 - 28:39] because you start handing out credit cards left and right,
+[28:39 - 28:42] then it's hard to manage like, hey, who's spending what?
+[28:42 - 28:44] And just auditing, you know,
+[28:44 - 28:45] expense reports and things like that.
+[28:45 - 28:47] So if you get it all centralized,
+[28:47 - 28:54] a little bit more admin. But I think, you know, in our industry, it's not too aggressive, because
+[28:54 - 29:00] again, we just have labor, software and travel, right? There's no there's no fixed assets.
+[29:00 - 29:07] There's no leases, exactly. There's no inventory. So it's a software, T&E and labor. So that's why
+[29:07 - 29:12] I think we're in a unique situation where, you know, our team can be pretty lean, just because
+[29:12 - 29:14] of the nature of the business with what we're working with.
+[29:14 - 29:19] Yeah, and we're looking at if you think about it too, we have one woman doing AR AP for
+[29:19 - 29:25] up to 115 accounts right around there. So I mean, that's another thing too, is like,
+[29:25 - 29:30] you know, we can have one person doing up to 100 invoicing AR stuff, you know, every
+[29:30 - 29:35] month, which I think is also a good litmus test for people like how money because I'm
+[29:35 - 29:40] sure a lot of people might not be as hard nosed as I am all the time with like limiting
+[29:40 - 29:44] headcount. And they might have way too many, frankly, people in
+[29:44 - 29:46] their back office. The other thing you do is automations,
+[29:46 - 29:50] right? So AR, AP automations, revenue reconciliation,
+[29:50 - 29:53] automation, you know, we were on zero and QuickBooks for a while.
+[29:53 - 29:55] And then once we got international and probably past
+[29:55 - 29:58] 20 million, we've been on net suite for the most part, right?
+[29:59 - 30:02] Yeah, yeah, we've been on that suite since January, officially.
+[30:03 - 30:07] Yeah. So you got that. And then we got two people in the
+[30:07 - 30:10] accounting. One's like the CPA background, kind of like the
+[30:11 - 30:14] more like official accounts and then other ones more like
+[30:14 - 30:18] Treasury Controller, Bookkeeper, ARAP, like Hustler. You kind of
+[30:18 - 30:20] need both on the team though, right?
+[30:20 - 30:23] Yeah, I mean, think about how we originally started, that we
+[30:23 - 30:26] had officially jockeyed out why there were two senior staff
+[30:26 - 30:29] accountants. It really was like one and a half because one of
+[30:29 - 30:33] them was had half her foot in accounting and the other half in
+[30:33 - 30:36] Treasury. And then the CPA was really acting as the controller
+[30:36 - 30:38] or making sure books were closed on time,
+[30:38 - 30:40] books were accurate, and things like that,
+[30:40 - 30:44] and working with our external vendor, Moss Adams,
+[30:44 - 30:46] for all your normal taxes,
+[30:46 - 30:50] Nexus Studies, international taxes as well,
+[30:50 - 30:52] just making sure everything's, all the books are clean,
+[30:52 - 30:54] right, so she kinda managed that relationship,
+[30:54 - 30:58] and then the senior staff account
+[30:58 - 31:00] that worked with Treasury, worked with JP Morgan,
+[31:00 - 31:02] and then works with all of our clients
+[31:02 - 31:04] and our vendors directly.
+[31:04 - 31:07] Yeah, I mean, when do you think we need more than that?
+[31:07 - 31:09] Like, what would you add to our team?
+[31:09 - 31:09] Once we get to let's say-
+[31:09 - 31:10] Yeah, that's a great question.
+[31:10 - 31:14] So we will be sending you a business case
+[31:14 - 31:17] after we get NetSuite really fully implemented
+[31:17 - 31:19] with all the quirks and bells and whistles
+[31:19 - 31:20] are all turned on.
+[31:20 - 31:23] So that way we know if there is a gap, right?
+[31:23 - 31:23] Because the most important thing is
+[31:23 - 31:25] we don't obviously want to burn out our controller
+[31:25 - 31:28] and just seeing, you know, if we need to hire, you know,
+[31:28 - 31:31] a low labor cost staff accountant or something,
+[31:31 - 31:32] just to get all the grunt work.
+[31:32 - 31:35] So that way the controller can be a controller
+[31:35 - 31:36] and do the higher elevated type work
+[31:36 - 31:39] instead of being in the weeds all the time.
+[31:39 - 31:41] So potentially it would be end of year.
+[31:41 - 31:43] Obviously with that 3% budget,
+[31:43 - 31:45] it's all a lot, it's contingent on that, right?
+[31:46 - 31:50] But it just kind of depends on where we kind of end up.
+[31:50 - 31:51] And I love that,
+[31:51 - 31:52] because I think it will show people,
+[31:52 - 31:54] notice why do the percent of revenue buckets, right?
+[31:54 - 31:55] A lot of people don't understand it.
+[31:55 - 31:58] Now Sean clearly knows he has up to 3%.
+[31:58 - 32:00] If he's at 2.7, he makes his business case,
+[32:00 - 32:02] I'll say yes, because it's the budget.
+[32:02 - 32:04] If it's out of budget, I won't say yes,
+[32:04 - 32:07] but he knows why and sucks I don't like the idea.
+[32:07 - 32:10] It's cause indirect conflict with our EBITDA strategy
+[32:10 - 32:12] of how we're allocating our capital.
+[32:12 - 32:15] And so it is really important for people watching this
+[32:15 - 32:17] to understand percent of revenue
+[32:17 - 32:19] is into some random theory.
+[32:19 - 32:23] It's a way to really manage how you allocate your capital
+[32:23 - 32:26] and your organization and what your hypotheses are
+[32:26 - 32:28] about what you're willing to invest in
+[32:28 - 32:29] and then what you're not
+[32:29 - 32:31] And then what the underlying principle of what that is,
+[32:31 - 32:33] for me, it's like,
+[32:33 - 32:35] does this improve our customer experience and retention?
+[32:35 - 32:37] If it does, let's fund it more.
+[32:37 - 32:39] If it doesn't, let's fund it less, right?
+[32:39 - 32:41] And so once I have that alignment
+[32:41 - 32:43] and I allocate that information,
+[32:43 - 32:45] essentially, and I spread that information
+[32:45 - 32:48] to my executive group, then that grows.
+[32:48 - 32:49] And within the percents of revenue,
+[32:49 - 32:52] now Sean has budgets for all his departments.
+[32:52 - 32:54] If departments miss these goals more than two months
+[32:54 - 32:58] in a row, we have to make cuts to get us back in budget.
+[32:58 - 33:01] It is really, really hard to have EBITDA
+[33:01 - 33:04] without having this level of discipline.
+[33:04 - 33:06] I can guarantee you that after 10 years
+[33:06 - 33:07] of really knowing our finance,
+[33:07 - 33:09] you need to be able to make very hard decisions
+[33:09 - 33:12] if you wanna have profit in this industry, unfortunately.
+[33:13 - 33:15] And so I think that's important
+[33:15 - 33:17] that obviously minimizing back office headcount
+[33:17 - 33:19] while still operating properly.
+[33:19 - 33:21] And so for us, that's a four person team
+[33:21 - 33:24] at about 25 million in revenue.
+[33:24 - 33:25] I'd love to do it with less, I don't think I could.
+[33:25 - 33:27] And so I think that's just a good note.
+[33:27 - 33:32] Sean's like, please, no, but you know,
+[33:33 - 33:35] I'm always looking for new tech, like NetSuite
+[33:35 - 33:39] or ARAP invoice tools, whatever we can find
+[33:39 - 33:40] to try to keep our head count down.
+[33:40 - 33:43] So yeah, any other thoughts Sean?
+[33:43 - 33:44] I mean, that's pretty, I think.
+[33:44 - 33:46] No, I mean, I think you're right on point.
+[33:46 - 33:47] Like I think it just kind of depends
+[33:47 - 33:49] when you kind of cross those revenue thresholds
+[33:49 - 33:51] where you're able to go away from the junior
+[33:51 - 33:54] or hopefully best case, the junior has been able
+[33:54 - 33:58] to train themself up and hit the opportunity
+[33:58 - 33:59] that they have, right?
+[33:59 - 34:02] And so then you won't need a higher,
+[34:02 - 34:03] more expensive experience, director of finance,
+[34:03 - 34:06] and you have that analyst that becomes a finance manager
+[34:06 - 34:08] and then is able to still do all the same things, right?
+[34:08 - 34:10] So I think that's really the most important thing.
+[34:10 - 34:13] I'm sure you go over a lot of the hiring things
+[34:13 - 34:18] that we do with Haley on the HR lessons.
+[34:18 - 34:22] Yeah, you know, if you hire finance people to that point,
+[34:22 - 34:24] We haven't do practical presentations.
+[34:24 - 34:26] Build us a model, right?
+[34:26 - 34:27] Show us how you do a model.
+[34:27 - 34:29] Show us what you care about when you close the books,
+[34:29 - 34:31] what you're closing the books process, right?
+[34:31 - 34:34] Just practical ways to evaluate talent
+[34:34 - 34:35] is really, really important.
+[34:35 - 34:36] So thanks, Sean.
+[34:36 - 34:38] This has been great.
+[34:38 - 34:39] Yep, thanks guys.
+[34:39 - 34:40] Thanks, Garrett.
+[34:40 - 34:40] See you.
