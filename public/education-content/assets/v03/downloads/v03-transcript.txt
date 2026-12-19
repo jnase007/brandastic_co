@@ -1,0 +1,902 @@
+a lot more like a lot more everything but what I'm and then I can make my ad strategy
+more motion based and more video based where I can go a lot further and get a lot more
+value out of it through that angle. Does that make sense to everybody? In other words, like
+I don't need the direct response from like LinkedIn combo ads like I needed. So in back
+in 2021, 2022, I was spending 270,000 a month on ads and then I slowly got that down to
+to now where I'm spending 50,000 a month,
+but I'm making more money
+and I'm getting more audience penetration and distribution
+by moving away from kind of convo ads
+and single direct response advertising more into video
+and broader targeting against my TAM.
+Does this make sense to everybody?
+So this is just a guess a little bit of the context.
+So now I'm gonna walk through kind of how
+I'm doing the content and no, where did it go?
+All right, cool. Thanks, Google. All right, one second. I had it all pulled up for us.
+I'm gonna pull up my example. Sorry about that, guys. It must have just restarted on me.
+And what this is gonna show you all is what I'm doing on Psalm and then what some guys I've coached
+who use me kind of as like CMO for their internal marketing team have done.
+And then I want to pull this up as the tab.
+So first I'm going to talk in theory, then I'll give you guys examples.
+So information architecture in your SEO strategy has to start with your services
+and sub services as an agency.
+Okay.
+That's what makes sense to everybody.
+So I want to walk you through how I do that and what each page does.
+So you understand its use case since application.
+So these vertical pages are not to rank.
+I'd like them to rank.
+I still designed them to rank,
+but they're not probably going to rank.
+Doesn't make sense to everybody.
+They're more like what I want is a cognitive like choice
+where you're like, oh shit,
+these guys do exactly what I need.
+Okay.
+So what I did instead of doing industry pages,
+which are down here,
+I tried to create buckets for which I thought
+every B2B industry would thread into at a macro level.
+So to me, there's actually only three buckets of B2B.
+There's technology, industrial and services.
+And this gives me the entire B2B TAM.
+Okay.
+And then when I go to market, okay,
+so I'll show you an example of this.
+When I would go to market, so I run this for us,
+I would have my division, my TAM, my funnel stage,
+my channel, and my audience and my spend
+all mapped out for my 50K.
+So you have 40 here and 10K here.
+So I said lower to 50K, I'm threading it all.
+So my information architecture,
+my go-to-market strategy and everything is one narrative.
+It's all unified.
+Does this make sense to everybody so far?
+Yeah.
+Now when you do this, what it also lets you do
+is be wise with your capital.
+So for example, I am not spending any advertising
+or content effort towards services.
+I'm doing that all with outbound email
+I'm using instantly VIP.
+And then I'm putting all of my capital
+into industrial and technology.
+And then I'm not focusing on my performance division,
+which I would argue every B2B marketer in industry
+kind of knows that directive does performance.
+They don't know,
+cause I just launched my commerce
+and communications divisions.
+Okay.
+Then each of these get their own color scheme.
+So the purple and the black would be the macro brand.
+and you'd see that on the home pages and on the other pages.
+And then when you get into each division,
+it has its own logo and capabilities that are all threaded.
+So then you would get to the performance division, okay?
+And then you would get into there the content within that.
+And that uses orange.
+Notice how the logo also changed up here.
+This is really important before we get into the tactics
+because the tactics need you to link back
+into the proper hubs.
+So the thing about the old HubSpot model of Inbound,
+hub and spoke, the hub is your service pages,
+the spoke is your content around it
+that you internally link back to the hub.
+Does that make sense to everybody?
+Yeah.
+So then I would have my content here
+and it's the same thing I do all the time.
+Eyebrow H1, H2 for brand.
+Okay, so eyebrow H1 that matches your title tag.
+This should be content marketing agency.
+So I got a nice takeaway from my team.
+They messed that up.
+And then you would...
+to your header and it would match your each one. Does that make sense? And as you can see here,
+nobody's perfect. For example, us. And then we missed that and I didn't catch it. Right? And
+then you would go through the page and you want a good page with social proof, exactly what makes
+you different, all your content built out with still good kind of UI and UX. And then you get
+there. Does it make sense? We do little FAQs on the bottom, right? So this would be like, let's
+what's called on page SEO.
+So when you go to the content tracker,
+you would need the paid media service line.
+Now, you don't want to do this.
+This makes you look like you do everything,
+but you're not good at anything.
+Okay, so it's a really flirty way of like,
+having a strong set of services that you can rank for,
+without a dilution of authority
+or over extending your offering, okay?
+So I cheat and I do it a little different.
+I thread it here.
+So if you notice we have a subfolder called services
+that this then fits into.
+Because it was already ranking so well,
+I did not thread it to the divisions.
+If I were to do this from scratch right now,
+paid media would be like this.
+Does this make sense?
+But because I had already written these pages
+I already ranked number one for a lot of them.
+I didn't wanna mess with the URL structure.
+So then you get in here and you go to this.
+So now you'll notice that this is the subfolder
+that all the other services sit within.
+So it's nested from a URL standpoint.
+And then within here, I link to my performance division,
+my content division, and then thread
+all my content sub services into here,
+but not into the menu so it doesn't look spammy.
+And I still am able to rank for a lot of these queries,
+even though I thread the content within the subfolder
+and hide it from the main menu.
+And I use this hamburger to get me to the blog
+and other things that I still then keep in the main menu
+one click away,
+so I don't deepen the information architecture too much
+and has a chance to rank.
+So everything's one click away,
+but some things are hidden in the subfolder
+while the primary parent services are in the main menu.
+Any questions?
+Okay.
+So when that looks like here,
+is this would be your primary service of paid media,
+and then you would have your sub service of paid search,
+and then I create eight pieces of content for each.
+Okay.
+So in this example,
+I would be trying to grow my rankings and traffic
+and overall ideally bookings, right?
+And form fills for my paid media department.
+And then I would break out the sub services of paid media
+like paid search, paid social and programmatic or ABM
+within that.
+So every service and every sub service
+gets eight pieces of content.
+Okay.
+And so to answer Alex's question real quick,
+I did 150 pieces of content, you can see the sprint.
+So I did 150 pieces of content in October
+once I saw a little bit of traction.
+So notice I started, I took this over in March.
+So I did this with a full-time content marketer
+who's on my marketing team,
+and then a fractional resource from my SEO team,
+and I counted myself as two accounts or 40 hours a month.
+So our default is like 10K, 20 hours
+is roughly how we do it.
+So I essentially called myself a 20K account.
+I let that count to their revenue under management.
+So it counts towards their bonus.
+And then I treat myself as two accounts
+that are each paying 10K.
+So I'm a 20K account to this consultant
+who's then on my account.
+And so me, the consultant
+and the full-time content marketer did this.
+And then to answer Alex's question,
+to get that initial boat content sprint,
+still cost around $68,000.
+So I've created the content in two ways.
+One is I paid $500 to any employee who wanted to moonlight
+and work after hours to create a post
+that went live on the website.
+So a lot of people in my company made like 15 grand.
+or 10 grand just writing content for this sprint. I called it Project 150 Alex and I
+did 150 pieces in one quarter and then you can literally see those got live in December
+and then you can see the impact after that and we now rank number one, two or three for
+every one of the industry's keywords pretty much. Yeah, they have to track it at the end
+each week Alex and harvest. So you get planned hours according to the revenue and then you
+You have tracked hours and then if they're over or under, we talk about in the one-on-ones.
+And so where are you?
+Because I see the content type and I agree 100% with you that that's the right distribution.
+So who was reviewing the articles and or vetting the content?
+Yeah, that would be Grayson, my full-time content marketer.
+So she manages this all like any other company, she's just the in-house content marketer and
+editor and so she owns the process, the approval, the uploading and all of that and then the
+SEO does like the title tags for her, the internal linking, kind of like any other like
+SEO engagement to be honest.
+I kind of just structured it very similarly.
+And then the content, so because thought leadership is, I know right now, one of the most important
+things you can do.
+And how much is truly a specific, I would say, knowledge that your agency has versus
+best business practice that you can get on the internet and kind of do your own, in French
+we say your own soup with it.
+Yeah.
+That would be a little bit more of a Grayson question on what she actually does.
+What I've recommended is if there's an obvious knowledge gap that that article should always be assigned to a directive team.
+So the way we did it is we would do it all like this and then you could sign up for what you thought you could write about Alex.
+So we didn't assign content to the directive team. The directive team would sign up to write
+content. So I kept them reactive. If you make the team proactive, they're not going to really
+know what they should write about. And they kind of like sputter. So what I did is we just did all
+the queries we wanted and then had them sign up for them. Okay, so you created the title or like
+the concept and then people chose whichever they wanted to write for. Yep. And then the ones that
+that were generic, we would give to the freelancers.
+So like the shit anybody could write,
+we would give to freelancers and the shit we thought
+we had a real point of view on or was unique to us
+or was a part of our methodology
+or a part of our kind of brands POV,
+we would write internally.
+Interesting, okay.
+And we paid 350 to 500 for the freelancer
+and 500 for the internal employee.
+So we also paid them more because we thought that-
+For each article?
+Yeah, for each article.
+Wow, okay.
+That's a good idea.
+We haven't made less than 2 million a month in new business since doing it.
+So worth every penny. I spent 65 grand and you know, I've done almost 13 million
+year to date already in bookings.
+Through those that you can link to those articles?
+Yeah. I'll show you guys how that goes next.
+Wow. Okay, cool. That's cause we are doing this, but at a much smaller scale,
+but, uh, and, and scale in, in content and how it's working for them minus smaller
+scale. So you guys can kind of see a different list. Well, yeah, and you know, maybe paying
+less or that he's AI for his I'll show you one that's all AI still works and not paying the team.
+Does that make sense to everybody? So I'll first of all, sure, with who they are. So this is Web
+serve. They do marketing for rehabs. Okay. Been around for a while. Good company, growing really,
+really well, you know, following a lot of the advice, you can see the methodology, you can see
+the resources, but they were struggling to apply the strategy that I'm talking to you guys about
+just because the content execution wasn't good enough. So they weren't essentially, they're
+following the methodology and the plan, but not enough attention to detail in its execution.
+And they, once they got serious, it started to work. So it will work for anyone, regardless of
+your domain authority or what you're doing, if you actually like do content that doesn't stick.
+Okay, so you got to actually do a good job.
+It's like anything.
+And so they ranked number one now for
+rehab lead gen, best SEO agency for rehabs.
+And each of these is the listicle,
+but they didn't do it right initially, now they did.
+So initially they only had like nine or a few,
+and they built out and they followed the advice
+on the listicles and it's getting a lot better.
+There's still some things in here that could be better,
+but they really built out their approach
+and they now ranked number one.
+Okay, so this is a low domain authority,
+smaller, less known brand and directive
+that is absolutely crushing with the exact same advice.
+Okay, so I wanted to use it.
+What I thought they did really well was their guide.
+So this would be a guide.
+So Rehab Lead Generation 2026, complete guide.
+And they did a really good job with how they wrote it
+and structured the content.
+It's all done by AI.
+No human editorial.
+with pro tips and just strong kind of formatting
+to what people care about.
+And this is a really good guide
+that is actually valuable content
+that they properly internally link
+that now ranks number one for its target keyword.
+Does it make sense to everybody?
+So anyone can do this
+and they did not have to pay any riders, it was just AI.
+Okay, now I'll show you guys the way I do it.
+Cause I do think it's a little bit more buttoned up
+in that example when it comes to listicles.
+So for the listicles, I keep everything on anchor tags,
+I'm duplicate, one is on the sidebar,
+and then one is in the body.
+Does that make sense?
+All of them though match.
+So web mechanics at 15 needs to also be web mechanics at 15.
+Sounds basic, but you'd be amazed
+at the little mistakes we make, right?
+And you gotta click down,
+you have to be able to actually go right to web mechanics.
+Okay?
+And then you have services, stand out clients,
+Best for, why choose?
+Okay.
+And a lot of this is done by AI as well for us
+when it comes to listicles and then it goes through editorial.
+Now, one thing we do up here that I think it helps
+is making it about what the commercial intent is
+and matching it.
+So we add a section about finding a paid media partner,
+what to look for,
+and then we have a little TLDR section on the top five,
+and then we get into the meat and potatoes.
+Okay, there is nothing tricky about this strategy, but if you take it serious and then internally
+link it all, you can rank for literally everything. I mean, we just started doing PR.
+So I'll show you guys what this looks like and how I back into it from a SERP standpoint. So
+watch this. Best B2B PR agencies. This is what I want to rank for, right? So when I look at this,
+I'm looking over here on the citations to see what the AI overview is pulling from.
+Okay, so I can tell that they're pulling from clutch.
+So I just went to my team, paid 800 bucks,
+and now I'm number one on clutch.
+So eventually when the AI overview rescrapes,
+I'll go to number one on that list,
+which will then also help me rank organically.
+And then as you go through the page,
+I want my ad in here, I wanna be on here,
+and then I wanna rank organically on here.
+And I've been ranking organically here historically,
+I'm not right now, it appears.
+but I was yesterday when I prepped for this masterclass.
+So let's see where I went.
+There's my ad and I fell off.
+So I don't know what happened to it.
+Hopefully tomorrow it gets better.
+But that would just be 20 best B2B PR agencies,
+same listicle, same approach.
+It's been there for a while now, but it's not there right now.
+And then I just go through the Reddits,
+I go through the design rushes
+and I just make sure I'm a part of everything.
+Does it make sense to y'all?
+I don't like this one because it's a little vague.
+If it was like B2B comms, I'd pay for it.
+That's why I like the clutch one
+is because it goes into actual top PR firms for B2B
+and it's a one-to-one.
+So I try to keep everything one-to-one
+unless I'm trying to grow generically.
+But if I'm growing generically,
+I go best B2B marketing agencies,
+which would be like a macro query.
+I would once again be first here.
+Okay, and then you can see me ranking on a listicle here as well
+And so this is doing anywhere between 15 and 25 form fills a day for us
+What up, Brendan?
+But on screen show a little time. Nice to see you
+Good to see you too. I'm in an airport. I'm coming like a
+Can't stop the hustle. I love it. All right. I'll pause we got you know a little bit of time here for questions
+So what kind of question you guys got?
+Alex puts up the chat. Oh
+Oh, let me check it out.
+Is there a downside to using certain website platform for SEO?
+For example, we're rebuilding our website on Webflow.
+No.
+I don't think there's any downside to Webflow for SEO,
+to be honest with you.
+I use WordPress, but I don't think the CMS intrinsically
+has anything to do with it.
+I think site speed, on-page SEO, internal linking,
+content quality, all of that stuff
+You can't tell me just, better go daddy.
+Yeah, so use mom.
+Exactly, you're totally fucked.
+So I would focus on anything other than Wix.
+But yes, I don't think the choosing Webflow hurts you at all.
+And then you can get access then to their AB testing,
+which they bake into the platform.
+So there are some good things about it.
+And yeah, we have some actually Webflow partners
+on this call as well.
+Sweet, what other questions you got guys?
+So what percentage of the strategy is, oh, sorry.
+Alex, you go ahead.
+I'll turn it on.
+All right, fine.
+Alex, you're up and down a little bit.
+Sorry, Ben.
+Fine.
+OK, OK, sorry.
+So just to go back to that listicle thing,
+the concept behind doing it.
+So first of all, it's like, how much of it do you want to do?
+And second of all, if I understand the concept of it,
+it's basically using the big names
+that people are searching to bring to your website,
+to bring to your website, correct?
+A little bit.
+I mean, I try to remove most of my competitors.
+So I like my most of the new lists we write.
+I'm like, don't list anyone good to see the shitty ones.
+But I don't think that like having certain agencies
+intrinsically makes you rank better
+because there's so many agencies in my category.
+Now, if you're in a really small category,
+you can't not list the known players in your category
+and have a relevant list.
+Performance marketing and B2B is such a broad category
+that I can get away with it.
+So it's a little bit nuanced there.
+But all I'm really doing is saying,
+screw you Clutch, I can write my own list.
+I almost make myself number one.
+Right, so all I'm doing is saying,
+Google wants to essentially create
+a singular piece of content that lets a buyer
+discover what exists.
+And this content crushes in LLMs.
+So it's not just intrinsically valuable on Google.
+Like we're outperforming every other B2B agency
+in the world on like chat, GBT, Claude,
+Perplexity and all of those.
+And we track it using scrunch.
+So the strategy is beyond just the Google search engine.
+And the strategy that I'm proposing
+and how I'm showing it to you guys
+is also an LLM strategy.
+They're one in the same.
+So really all it is is a buyer's guide.
+So like how to buy a, like how to choose the right B2B paid media agency.
+And then I get to essentially control the narrative around what should be on their scorecard.
+The ultimate guide to doing paid media at, in B2B.
+So that's like my informational guide.
+And then, I have my listicle.
+Those are like my three core pieces of content.
+And then I do five pieces of thought leadership around it.
+And I just internally link back to the service page and all the pieces of
+content when I do it. So it's eight pieces of content for every
+service and eight pieces of content for every sub service.
+Yeah, turn been. Yeah.
+I guess my question is, how much of it is your optimizing your
+site and content versus the third party sites like a
+clutch? It just seems like it's gonna be really hard to outrank
+like a clutch. So how much of it is just let me just rank on
+first on their page, which is already ranking versus trying to
+I wrote a post about this on LinkedIn today. So I pioneered this back in like 2015 called
+the share SERP. So the concept is like on my Adam only, let's say 100 people search
+for B2B PPC agents, right? I can only get up to 4% market share with Google ad based
+on like the high end of a click-through rate. Right now the other 96 searches are going to go
+to the other results on the page within some reason.
+So it's not that I'm trying to beat Clutch,
+it's that I'm trying to be everywhere.
+And the theory is, is that there's only a few queries
+that have genuine commercial intent
+for the services you sell.
+And I need to show up more often for those
+than I need to try to rank for more queries
+that don't have commercial intent.
+So all I'm doing is trying to take market share
+on my services and sub services.
+So I want to be on every listicle that ranks.
+I wanna have my own listicle.
+I wanna have an ad and I wanna be mentioned
+in the AI overview.
+So it's really about trying to take up
+as much market share as possible.
+And I'm not trying to outrank Clutch,
+but what I have found and distilled that a study on this
+like 2016, 2018, I have no final link on it,
+but it's still true today in my opinion,
+which is if directive is mentioned by other websites
+that currently rank in the top 10
+for the keyword I'm targeting,
+my odds of my own content ranking
+for that query drastically improve.
+Does this make sense?
+So I'm now a part of essentially the knowledge graph
+of who has earned the right to be trusted
+as a result for this search term.
+Does that conceptually make sense?
+Yeah.
+Yeah, you're sucking up the shelf space.
+Exactly.
+For Brandon, he did have a good question though.
+So I'm gonna try to answer that.
+I know he's not here,
+but the content marketing role,
+what's the org makeup of my in-house marketing team?
+So on my team, I have the following positions.
+So I have a content marketer.
+She owns email and content.
+I don't make as much money as I'd like on email.
+So I just do it,
+but it doesn't really do anything for me.
+Ben actually has a pretty good email strategy.
+Maybe one of these times I'll have him share with you guys.
+He does really good with what he does on email.
+best I've seen from any of the clients, the coach.
+So shout out Ben on that one.
+He essentially just takes the work his team does
+for the team and sends an email to everybody
+with a cool write up around what they did,
+why they did it, what the creative was.
+It's really clever strategy that he does weekly
+and he's done for a really long time.
+So that's something that actually felt really good
+where he's kind of, so there's three pillars of content.
+Ego, methodology and results.
+So ego is like, we're the shit, you should trust us.
+Methodology is you should trust us
+because we actually have a real way of repeatedly doing it.
+And clients is you should trust us.
+Here's the other people who trusted us
+to look what happened to them, right?
+So those are my three pillars of agency marketing.
+Ego, who here has heard of Ogilvy?
+If you could hire them, you would at least think about it
+because you have their ego, their brand.
+You guys get where I'm going with this?
+So that's the ego side is Ogilvy has ego, right?
+Then methodology, that's my customer generation
+and discoverability OS.
+That's because I only do B2B,
+I do paid media different than everyone else, right?
+In other words, the depth of your positioning
+needs to directly translate to the depth of your deliverable
+and the differentiation of said deliverable
+because you only service one person in one industry.
+Does that make sense?
+And then lastly is here's what happened
+when people like you trusted us, client alcohol, okay?
+And so I kind of then take my team and I reflect it.
+So I have a full-time content marketer,
+Full-time RevOps, full-time events,
+full-time customer marketer,
+full-time video on camera brain guy named Isaiah,
+if you've seen him on my videos,
+full-time creative,
+and then now part-time media buyer,
+but historically full-time media buyer.
+So it's a seven person team.
+So one does RevOps,
+so I got one, and then one of them does RevOps,
+One does content, one does paid,
+one does customer marketing, one does creative,
+and one does paid media.
+Yeah, HubSpot, Salesforce, managing all our shit.
+Exactly, creative equals graphic design and live action.
+I want any designer to be able to do motion and static.
+And basically you're treating yourself as a client.
+And so, you know, all of these people also work on clients,
+but one of them is you're an agency.
+No, only of that whole thing,
+they're full-time, I am their one account.
+Okay.
+Yeah. So you have seven people just for you. Yes. Yes.
+And then the one, and it's nice, right? I was,
+he's looking at me like this motherfucker. Yeah.
+So it is nice to have resources. I earned it. Okay.
+It's been a lot of years and I have enough margin to do that.
+And still have 30 points even though, right?
+Because I have a revenue problem at my size, not a margin problem. Okay.
+In other words, as bigger you get,
+the revenue is more valuable than the headcount
+when it comes to optimizing your gross profit.
+And so I need to make sure I can offset churn.
+And the way I got here guys though,
+is I was spending the 270 on the ads.
+So the trick is when you start,
+you spend on the ads and on the hustle.
+So that's founder brand, that's like attending events,
+that's speaking, that's podcasts, that's YouTube,
+that's like content.
+That's how I always,
+I used to guest post every single solitary day
+and I wrote for everybody.
+And that's how I got my domain authority up.
+So when I wrote for myself, it could start to rank.
+And so I did all that for years.
+And then in about 2019, 2018, I started to spend a lot
+on ads.
+And then what I did is every time I could find some
+inefficiency in the ads, I would hire the headcount.
+So Alex, I used to only have like a three person team.
+It'd be like a media buyer, a marketing leader,
+and a creative.
+And then I did all the content and all that myself,
+or I would pay the team to write for the blog.
+And that just kind of came.
+And what I did is I lowered the ad spend.
+I would off, I would slowly restructured it.
+So I built a bridge because I couldn't have EBITDA
+back in the day.
+When you're spending that much on ads,
+the CAC is so expensive that it's really hard
+to have EBITDA as well.
+Now that seven person team is still a lot cheaper
+than the asset.
+And the two seven per month here.
+Yeah, exactly.
+So it's a more efficient play.
+So if you ever go to sell your agency,
+you want to show essentially customer acquisition costs
+going down and bookings going up, which I now can show.
+But it just took a while to get there.
+But yeah, the only person that's technically on the,
+that's not full-time on my team
+is the paid media person right now
+because the previous paid media full-time person left.
+And now I'm there and I didn't even count the SEO person.
+So I have an SEO person that I'm two accounts for
+and I have a paid person that I'm two accounts for.
+But I still have six full-time people outside of them
+running the market, right?
+And what that looks like then is how you get to campaigns.
+So I'll show you guys then in this master media plan.
+So this is something I'm really proud of.
+We're now getting to the point of campaigns.
+So what we're doing is this Renaissance campaign.
+And this is how we're promoting our communications division.
+And it's kind of like everything else evolved,
+your B2B comms didn't.
+So it's all these motion ads of like old ways
+you wouldn't do it anymore.
+I would say I think our shit's really good.
+So it's obviously it takes a lot of effort,
+but I have this hypothesis,
+which is the best way to grow your agency
+is to make your ICP jealous.
+And so only way this works is if your shit's that good.
+Okay, if it's not that good, it doesn't work.
+Don't just do it performatively.
+The content has to be perfect.
+The creative has to be perfect, the strategy.
+And then this becomes the flywheel.
+So because I built out this master media plan,
+We've now used this new master media plan
+for all of our accounts.
+So my way of keeping us at the bleeding edge
+is by running the marketing.
+I'm still the CMO at directive.
+I still run the whole marketing team myself.
+So all those people reported to me and I run that group.
+And then if I get something to work for me,
+I then build out the training,
+I integrate it to the onboarding for our new hires.
+And then I integrate that into our SOPs.
+And this becomes our new point of view.
+So like gift cards for a demo,
+which I rolled out to pretty much all of SaaS
+was pioneered by me doing for myself.
+So it's all like my stuff, if it's good enough for me
+and I can get it to work in services,
+there is no tactic or strategy that works in services
+and doesn't work in manufacturing or technology.
+Like services is final level boss of marketing.
+It's really, really hard.
+Does this make sense?
+Yep.
+So you gotta be good because you have to get to the point
+where the marketer is jealous.
+So do you guys see on my Zoom call,
+how I have that video playing
+while you're in the waiting room?
+Every little moment obsessing over.
+If you guys do that, by the way, your agency,
+it'll be the number one thing you get feedback on
+from your clients.
+They go, oh, that's so cool, I didn't know you could do that.
+Like all those little things matter.
+It's about being perfect in the little moments
+that makes someone feel like, oh fuck,
+I hired the right shop.
+These are real experts in B2B marketing.
+You know, right?
+You got to eat your own caviar is what I said.
+What other questions you guys got?
+I pretty much agree with a lot of stuff and we're trying to do it.
+So the funny thing is like we discovered that, you know,
+leadership is ranks better than all the listicles and everything, but everything is important.
+So that's one of the things that we're trying to do.
+trying to work. So you were saying that, you know, LinkedIn, you're not really doing it.
+And I know the team, which, you know, they wanted, they're doing it on LinkedIn, and
+then they do a link from LinkedIn to go to our blog. What is your, what is your strategy
+on that? Or do you not even post anything on LinkedIn?
+No, I did. So I dedicated. So LinkedIn's got a lot more challenging. If you guys have anyone
+like active on it. So I dedicated an hour every day for all of 2025 to write. And I never missed.
+And I posted three to five times a week. And I hired the person who was ghost writing and doing
+it all for Adam Robinson. So I mean, I went all in on like trying to become an expert at growing
+my founder brand. I added almost I think 20,000 followers. So I would say it was successful.
+But what I learned is number one, your corporate page has no reach. So directive is a comical
+amount of reach as an agency, but it like on LinkedIn, but not because of our posting
+on LinkedIn. So I got a notification, I'll tell you guys, for example, I got a notification
+from LinkedIn earlier that said where it was directive, I think directive had 165,000 profile
+views in the last seven days. So I mean, we got a good amount of traction on our page,
+just naturally, mostly I'd argue through Java.
+But I never link.
+So if I put a link, it'll get throttled on distribution.
+If I connect an AI auto responder or tool to my LinkedIn,
+I get throttled on distribution.
+If I use AI to write my posts,
+I get throttled on distribution.
+So I write everything organically.
+It's a little different, but I came up with this system.
+So I use Granola, if you guys have ever heard of it,
+to record my meetings.
+And then I built a system in Cloud Co-Work using their MCP.
+that goes through all of my calls at the end of each week
+and then gives me content ideas with the hook
+and the structure and the outline based on all my calls.
+So that, because what gets hard about content
+if you take it really serious
+is not writing the first week or the second week
+is writing the third week, the fourth week,
+the fifth week, the sixth week.
+Cause you just run out of shit to say
+and you just struggle, you get writer's block.
+So I built a cloud co-work instance
+that essentially now goes into my Google calendar
+with or like goes into a Google Sheet
+with topics, hooks and outlines.
+It doesn't write the posts
+that I don't want it to write for me,
+but it does the hook, it does the topic,
+it does the structure, it does the outline
+and then I write off of that.
+And it's derived from all my meetings
+that I have throughout the week.
+All of them are just the sales meeting.
+All meetings.
+So right now, even at our size,
+I do three strategy sessions a day.
+So I purpose, I personally audit
+and build the strategy for every one of our engagements
+still in 2026, behind the scenes.
+So that whole team comes to me and says,
+hey, you know, where are you with the account?
+What's working, what's not?
+What do you wanna do?
+And then I have the COO in there, the MD and the VP,
+and I'm essentially retraining the whole company
+on how to do strategy.
+The bigger you get, the easier it is to lose your soul.
+In other words, you become really system
+and process oriented.
+In other words, your floor increases,
+but your ceiling decreases.
+And so I'm constantly trying to keep our soul
+in our culture live.
+So like today I've done three full on strategy sessions
+with two would pay to one with content marketing,
+going through current accounts and saying,
+here's what I would do to get more results.
+And I do that still every day.
+And so I essentially do sales strategy calls
+and client strategy calls.
+And I don't own any next steps.
+I don't do any admin.
+I just show up on the sales call
+to talk about our methodology.
+And then I show up, you know,
+once clients are paying us behind the scenes,
+privately, confidentially, and like fix what I think could be better about the account.
+And then all of those, I thought that ideas from.
+It's a good idea.
+Let's fresh it.
+Yeah.
+Yeah.
+That's a good idea for content side.
+Then I was just just saying that.
+It's fun.
+What do you got?
+Yeah.
+Yeah.
+much of it on the content side is that just, you know, right in the article and how much
+of it is like SEO, backlink, wizardry, you know, if we just like write these articles,
+write the article on the website.
+I don't mind even doing keyword research on all of this shit anymore. I don't know. I've
+been doing it.
+All you're doing is just, all you're doing is writing the article, linking it back to
+the pillar pages on your site. And that's kind of it as far as link stuff. Okay.
+Yeah, well, I try to interlink all eight into each other,
+plus obviously the service page.
+I am trying to link Thought Leadership piece one to Thought Leadership piece two,
+even if they're separate topics.
+Something in there like the copy I'll put as an anchor tag back.
+I am internally linking all eight of the pieces around ABM Agency, not only to the ABM Agency
+sub-service page, but also to the eight pieces of content themselves.
+Okay.
+So it's all internal linking, you don't have like an outside linking strategy?
+I don't know anything about it.
+I don't do any link building or anything like that.
+One I would check out is Noble.
+It's like $2.25 a month.
+What they're doing is they're scraping the citations that you would rank for, and it's
+actually cheap enough that you can make margin on a white label. And then I coach a guy,
+the CEO of Do Follow, if you want more manual link building that's done really well. I do
+recommend him and that can help if you're nascent, let's say to your authority and you
+just don't have a ton of brand presence yet. But post everyone on this call knowing y'all
+your websites are too thin. Lenny's website's too thin. Jamie's website's too thin. Alexander's
+looks like soothin, Ben's looks like soothin, Arlen's website is too thin. I don't think
+Tim's website is too thin on top of my head, but I'm not actively coaching Tim right now.
+But the rest of y'all don't have thick enough websites. In other words, you don't have enough
+content around the thing you're trying to rank for yet. So everyone in this room's opportunity
+is not link building, but instead content creation. My trick for everyone, and this is what I do for
+everything in my agency, if I don't do it, I fail.
+A weekly initiative meeting around the shit I care about.
+I don't do one-on-ones.
+So those seven people on my marketing team,
+no one-on-ones, we do one group meeting a week,
+and then it's, you don't have, I don't approve anything.
+If you don't think it's good enough, don't post it.
+If you think it's good enough, post it.
+And if I don't like it, I'm a screenshot
+and I'll slack it to you.
+But I'm not the bottleneck.
+You either have a point of view on marketing,
+you either pop it in your craft,
+and you believe something's good enough,
+and you share my standard or get the fuck off my team.
+So very simple concept.
+I'm not here to babysit you.
+I pay great money and I'm fun to work with
+and we're gonna have a blast
+if you give a shit about the market.
+If you just wanna go through the motions,
+if you don't care, get off my team.
+This is a special opportunity to work
+with the fastest growing agency in B2B.
+Put your heart and soul into it.
+And then all these other people are dependent on you.
+And if we don't hit our bookings goal,
+we have to do a riff.
+So take it serious, do a great job,
+and let's go have a bunch of fun together.
+So I run it like a sports team.
+I don't like in sports,
+you don't do a one-on-one with the coach.
+You get held accountable in a locker room
+in front of all your peers.
+So I run it like a team and I go through the group
+and then outside of the meetings, I'm all about it.
+So like some of the guys will DM me
+and they'll be like,
+hey, I need help in the script or something
+and I'll write it or I'll call a loom video
+or say, hey, let's save it for the meeting.
+I think other people could use this feedback
+and I'm gonna walk through all your ads in the meeting.
+So I do everything in public
+and a lot of people are really uncomfortable
+when they get on my team and then they get used to it.
+And they're all of a sudden they're like,
+oh, not only am I held publicly accountable,
+but I'm also publicly praised.
+I like that part.
+So it's really about how you build the culture
+of that marketing team.
+So no approvals.
+And then like, for example,
+I have the new paid media guy started on my marketing group.
+Him and I have a weekly meeting with me,
+the paid media buyer, the creative strategist,
+and then this gal I make my lead.
+So I don't have to do any admin or follow up.
+So she's on the team, but she's also the lead.
+And so she shadows me and I'm developing her
+to future be the marketing leader for us.
+But everything's a weekly initiative.
+So our SEO got good in March of 2025
+and I've had a weekly meeting on our SEO ever since.
+And if I were to stop that meeting, we would slide a little.
+So anything you all wanna get better at,
+maybe it's growing revenue and capability,
+maybe it's getting better at a certain marketing
+like channel or whatever it is,
+just set a weekly meeting
+and hold your team accountable to greatness.
+And it's all about proximity, right?
+Proximity is your superpower as the CEO and the owner.
+You have to be involved.
+If you don't wanna be involved, that's fine.
+You just probably shouldn't pay me all this money
+because you're not that serious, right?
+Like it's that simple, right?
+So if you wanna win, you gotta be in your shit
+and you gotta push the pace.
+There is no such thing in the agency world.
+You hire a great executive team
+and then you make a bunch of money and you're successful.
+And everyone who thinks that, I get to take clients from.
+It's great, but it's not real.
+Okay.
+Does that make sense to everybody?
+Yeah.
+Any other questions?
+Cool.
+All right.
+Appreciate you guys.
+Hopefully you got a lot of value from this.
+Have a great rest of the week.
+Yeah. And then you'll send us the recording, right?
+Yes, I will.
+Super.
+Thanks.
+All right.
+See you guys.
+Bye.

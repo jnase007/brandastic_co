@@ -64,6 +64,38 @@ const NAV = [
           { slug: 'v4-brandastic', label: 'Brandastic' },
         ],
       },
+      {
+        kicker: 'Video 05',
+        title: 'How To Structure Employee Bonus Programs At Your Agency',
+        tone: 'v5',
+        items: [
+          { slug: 'video-05-employee-bonuses', label: 'Video title' },
+        ],
+      },
+      {
+        kicker: 'Video 06',
+        title: 'How To Hire And Manage An Executive Team',
+        tone: 'v6',
+        items: [
+          { slug: 'video-06-executive-team', label: 'Video title' },
+        ],
+      },
+      {
+        kicker: 'Video 07',
+        title: 'How To Manage Sales & Marketing',
+        tone: 'v7',
+        items: [
+          { slug: 'video-07-sales-marketing-assets', label: 'Assets only' },
+        ],
+      },
+      {
+        kicker: 'Video 08',
+        title: 'How To Do Annual Planning For Your Agency + Follow Thru Afterwards',
+        tone: 'v8',
+        items: [
+          { slug: 'video-08-annual-planning', label: 'Video title' },
+        ],
+      },
     ],
   },
   {

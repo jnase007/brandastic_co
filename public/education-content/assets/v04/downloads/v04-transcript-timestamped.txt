@@ -1,0 +1,1165 @@
+[00:00 - 00:03] Anyone spending on it?
+[00:03 - 00:05] Ben, you're running ads?
+[00:05 - 00:06] Who else is running ads to advertise their agency?
+[00:06 - 00:07] Anyone else?
+[00:07 - 00:10] Trevor, Clifton, Neil?
+[00:10 - 00:12] Just launched.
+[00:12 - 00:13] Just launched this one.
+[00:13 - 00:15] They're all sick.
+[00:15 - 00:19] All right, so I'm gonna talk about what I've done,
+[00:19 - 00:21] what's working, what's not working,
+[00:21 - 00:24] how I structure it, how I manage it.
+[00:25 - 00:27] I'm not gonna be able to give you any templates today,
+[00:27 - 00:29] okay, so you guys are gonna have to kind of just,
+[00:29 - 00:30] it's not hard to copy,
+[00:30 - 00:33] I just can't give it to you, it's true, like directive IP,
+[00:33 - 00:34] but I'm gonna share it with you.
+[00:34 - 00:38] So use your brain a little bit, you'll be fine, okay?
+[00:41 - 00:43] Little background on me and how I grew directive.
+[00:43 - 00:46] So when I first started growing directive,
+[00:47 - 00:49] I grew it with SEO.
+[00:49 - 00:54] So it's 2013, and I was doing essentially guest posting.
+[00:56 - 00:59] So I was writing for all the blogs on the industry,
+[00:59 - 01:02] And I ranked this number one for SEO agency
+[01:02 - 01:05] and top three for PPC agency.
+[01:05 - 01:09] And then I was using 10 best SEOs, top SEOs and Clutch.
+[01:09 - 01:13] So I was doing review sites and I was doing SEO.
+[01:13 - 01:15] Threw us like crazy.
+[01:15 - 01:17] And then when the algorithms changed
+[01:17 - 01:19] and it became really hard to rank for commercial queries
+[01:19 - 01:21] as an individual website,
+[01:21 - 01:23] I had to figure out something else.
+[01:23 - 01:25] And that's when I started doing advertising.
+[01:25 - 01:33] So has anyone here seen the gift cards for a demo type ads?
+[01:33 - 01:35] I'm the grandfather of that.
+[01:35 - 01:41] So I started gift cards for a demo for the entire SaaS
+[01:41 - 01:43] industry, and I did it for my agency.
+[01:43 - 01:47] So what I developed was a methodology
+[01:47 - 01:51] called customer generation.
+[01:51 - 01:54] And I'm going to walk you through today how to do it.
+[01:54 - 01:58] And I was spending $270,000 a month
+[01:58 - 02:02] on directives, on advertising, on LinkedIn.
+[02:02 - 02:05] So I do think I am fully credentialed to talk about this
+[02:05 - 02:08] as I have spent more on advertising than any agency
+[02:08 - 02:11] in the history of agencies for myself, okay?
+[02:11 - 02:14] When I did that, I had 10,000 target accounts
+[02:14 - 02:16] I wanted to break into.
+[02:16 - 02:21] I held sales calls with 6,800 of them in 18 months, okay?
+[02:22 - 02:24] I grew the business from 6 million to 22 million
+[02:24 - 02:27] in 18 months off of these types of ads.
+[02:27 - 02:31] then stopped working as well.
+[02:31 - 02:33] They got commoditized.
+[02:33 - 02:35] I did go on every stage possible
+[02:35 - 02:36] and told everyone how to do it.
+[02:36 - 02:38] And then everyone else started to do it.
+[02:38 - 02:42] And like anything, tactics come and they go.
+[02:42 - 02:46] Okay, now I still do use this tactic and it still does work,
+[02:46 - 02:47] but I've been able to evolve it.
+[02:47 - 02:50] And I have other tactics that don't require me
+[02:50 - 02:52] to spend as much money to pull it off.
+[02:52 - 02:57] Okay, so the first principle of advertising your agency,
+[02:57 - 03:03] your agency is to build your TAM, your total addressable market.
+[03:04 - 03:04] Okay.
+[03:05 - 03:07] Does everyone here have a TAM already?
+[03:07 - 03:08] Or does anyone have one yet?
+[03:10 - 03:11] Not really.
+[03:12 - 03:12] Okay.
+[03:13 - 03:16] This is not the shitty list that your outbound agency uses.
+[03:16 - 03:17] Okay.
+[03:17 - 03:18] Emails are free to send.
+[03:20 - 03:21] Ads are not free.
+[03:21 - 03:23] So we're going to use the list we actually like.
+[03:24 - 03:29] So the way you build it is you got to first get your positioning
+[03:29 - 03:30] right of your agency.
+[03:30 - 03:36] Okay, so if your agency boils the ocean, your ads can't also then boil the ocean or else it won't work.
+[03:36 - 03:38] You guys got to try explaining?
+[03:38 - 03:45] So I call it the triple niche. I do something for someone in some industry.
+[03:45 - 03:51] Okay, something for someone in some industry.
+[03:51 - 03:59] So for directive, I did demand generation for directors of demand gym in B2B SES.
+[03:59 - 04:04] And yeah, I would have the VP title in there, the manager title, the CMO title.
+[04:04 - 04:08] But the persona was the director demand jet.
+[04:08 - 04:12] Now the thing I've learned about agencies is champions are more important than decision makers.
+[04:13 - 04:15] You do not advertise to decision makers.
+[04:15 - 04:17] You advertise the champions.
+[04:17 - 04:19] Okay, CMOs don't hire agencies.
+[04:21 - 04:23] There's too much risk associated with it, too.
+[04:23 - 04:31] What they do is they have some minion go out and get three, four, five quotes and then bring them a recommendation and they might hop on on the final two.
+[04:32 - 04:33] Does it make sense to everybody?
+[04:33 - 04:36] So you're not advertising to the C-suite.
+[04:36 - 04:38] I'm not saying you're not including them,
+[04:38 - 04:40] but your goal is not, I'm gonna meet with CMOs.
+[04:40 - 04:43] Your goal is that you're gonna meet with directors and VPs.
+[04:43 - 04:46] That's who you wanna be meeting with, okay?
+[04:46 - 04:47] And the way you're gonna grow your agency
+[04:47 - 04:49] is not through Google ads.
+[04:49 - 04:51] Has anyone here gone Google ads to work for their agency,
+[04:51 - 04:55] like in an actually significant business impacting way?
+[04:55 - 04:57] I haven't, I've been trying for 13 years.
+[04:57 - 04:59] I have full-time person running my ads.
+[04:59 - 05:00] I haven't been able to get them to.
+[05:00 - 05:08] genuinely impact my P&M. Okay, now I can't figure out why I'm trying because I'm crushing
+[05:08 - 05:14] on organic. So you'd think it's on the same exact SERP. Like I ranked number one, that's
+[05:14 - 05:21] crushing. I run the ad doesn't do shit. Okay, I don't know if it's because marketers just
+[05:21 - 05:26] like discredit and they scroll past or if they don't believe it. I don't know what the
+[05:26 - 05:35] gap is, but organic is crushing. Paid on the same SERP is not. Okay. And I'm spending thousands
+[05:35 - 05:40] every month to try to figure it out. I have no figure out. So the unlock is paid social. Okay.
+[05:41 - 05:47] When we advertise on paid social, we need to bring our own list. This goes back to the TAM.
+[05:47 - 05:56] So what I would do is I would go into a zoom info, a graph IQ, a Apollo.
+[05:57 - 05:59] Every database is equally shit.
+[05:59 - 06:00] Okay.
+[06:00 - 06:01] None of them are good.
+[06:02 - 06:05] And then you have to do the painstaking work.
+[06:06 - 06:07] Clay's equally shit.
+[06:07 - 06:09] Clay is just using APIs and other people.
+[06:09 - 06:12] So I think Clay's using Apollo's data, Alex or whatever correctly.
+[06:12 - 06:16] So it depends on which like you buy from them, but it's, it's more of a
+[06:16 - 06:20] marketplace and a reseller than it is its own data like provider from what I understand.
+[06:20 - 06:30] So what you do, you go build out your TAM and you have to audit it.
+[06:30 - 06:34] Whatever time you think is necessary to make a TAM perfect, you're 10x under.
+[06:34 - 06:35] Okay?
+[06:35 - 06:37] Advertising comes to two things every time.
+[06:37 - 06:42] Audience and offer, audience and offer, audience and offer, audience and offer.
+[06:42 - 06:44] It is a count level list.
+[06:44 - 06:51] You have to manually verify the list.
+[06:51 - 06:58] It could take you a week to do it.
+[06:58 - 07:04] I have built AI agents, so then click on the websites on the list and do the verification
+[07:04 - 07:05] for me.
+[07:05 - 07:07] But even after all of that, I still have to audit.
+[07:07 - 07:09] I do over 20 lists a week.
+[07:09 - 07:13] I have a whole AI software that we built internally to do it.
+[07:13 - 07:14] It still misses.
+[07:14 - 07:15] And I've been doing this for seven years.
+[07:15 - 07:18] So it makes sense to everybody.
+[07:18 - 07:20] So you get your account list.
+[07:20 - 07:22] Yeah, I ain't verifying shit, Alex.
+[07:22 - 07:24] I got a whole team doing that.
+[07:24 - 07:25] I'm not verified.
+[07:25 - 07:26] Yeah, you give your team.
+[07:26 - 07:28] I am not the one verifying, okay?
+[07:28 - 07:30] What I do at the end to verify
+[07:30 - 07:32] is what I call a hundred random scrolls.
+[07:32 - 07:34] It's the easiest way to do this, okay?
+[07:34 - 07:38] So you get the list, it might have now 12,000 accounts.
+[07:38 - 07:39] By the way, I did this last week,
+[07:39 - 07:42] one of my smartest gals, she's brilliant.
+[07:42 - 07:44] Ads weren't working.
+[07:44 - 07:46] I said, your list has to be wrong.
+[07:46 - 07:48] We're running my same copy, my same offer.
+[07:48 - 07:49] Your list has to be wrong.
+[07:49 - 07:50] She's like, I don't think it's wrong.
+[07:50 - 07:52] I said, okay, do me a favor.
+[07:52 - 07:56] I'm pausing all ads until you guarantee me it's not wrong.
+[07:56 - 07:59] I paused all ads, she went from 24,000 to 16,000.
+[07:59 - 08:01] It was fucking wrong.
+[08:01 - 08:04] Okay, I guarantee everyone,
+[08:04 - 08:08] if your ads are not working, your audience is wrong.
+[08:08 - 08:10] Does anyone here think they're so bad at advertising
+[08:10 - 08:14] they can't write a good ad?
+[08:14 - 08:16] Okay, your offers, like your audience is wrong.
+[08:16 - 08:19] Okay, so when you get your account list
+[08:19 - 08:22] and your team says they've verified it,
+[08:22 - 08:25] and it should be, you know, most of y'all,
+[08:25 - 08:27] Like I was doing SaaS when I had the audience perfect,
+[08:27 - 08:30] there was about 17,000 accounts in SaaS.
+[08:30 - 08:31] Okay, that makes sense.
+[08:31 - 08:34] So you're not gonna get like infinite amount of accounts.
+[08:34 - 08:36] That is a crap ton to audit though.
+[08:36 - 08:40] Okay, so I just gave it to my team or to an intern
+[08:40 - 08:42] and we would batch them all out
+[08:42 - 08:44] and we'd use AI first to try to save it
+[08:44 - 08:45] as much time as possible.
+[08:45 - 08:46] And then we would verify it.
+[08:46 - 08:48] So you might start with like 20,000
+[08:48 - 08:50] and get the AI gets it down to like 8,000
+[08:50 - 08:52] and you got to verify the 8,000 accounts.
+[08:52 - 08:55] And then your job as CEO and owner, at the end,
+[08:55 - 08:58] scroll and stop, 100 times.
+[08:58 - 09:03] If you do a 100 scrolls and 90 of the scrolls are legit,
+[09:03 - 09:04] you're fine.
+[09:04 - 09:05] Okay, there's always gonna be some ways,
+[09:05 - 09:08] their teams are still mis-suffering, there'll be disagreements.
+[09:08 - 09:10] But I want a 100 random scrolls.
+[09:10 - 09:13] If you do a 100 random scrolls and it's good,
+[09:13 - 09:14] then put your own money.
+[09:14 - 09:15] Remember, we're spending our own money.
+[09:15 - 09:16] This isn't client money.
+[09:16 - 09:18] So I tell everybody, like, I do it,
+[09:18 - 09:19] like, because I'm spending my,
+[09:19 - 09:22] this is the bonus I'm not taking.
+[09:22 - 09:25] This is a distribution I'm reinvesting in the business.
+[09:25 - 09:27] You think I'm gonna go spend it on some bullshit.
+[09:27 - 09:28] That's crazy, right?
+[09:28 - 09:29] Like we need to make sure
+[09:29 - 09:32] that we're going after the right accounts.
+[09:32 - 09:33] So I'm gonna pause right there.
+[09:33 - 09:34] What do you guys think about building the TAM
+[09:34 - 09:35] and how that works?
+[09:41 - 09:45] I have a quick question with modern algorithms like meta,
+[09:45 - 09:48] where a lot of the times the algorithm
+[09:48 - 09:50] can just find the best audience
+[09:50 - 09:52] rather than you uploading first party data.
+[09:52 - 09:54] Like do you still find that you're using audience lists for-
+[09:54 - 09:56] Reporting to meta.
+[09:56 - 09:58] Yeah.
+[09:58 - 09:59] Uh, yeah.
+[09:59 - 10:00] So I test this every time.
+[10:00 - 10:01] I just non-native versus native.
+[10:01 - 10:03] So I'm going to get to that point where I run the list.
+[10:03 - 10:05] So the reason the list is so important
+[10:05 - 10:07] is that I use primer to upload it.
+[10:07 - 10:10] So the tool is called Say Primer.
+[10:10 - 10:13] Tell them Garrett sent you.
+[10:13 - 10:16] So it's Say Primer.
+[10:16 - 10:19] And what that does is it's a matching tool.
+[10:19 - 10:21] So when I do that as I upload my TAM.
+[10:21 - 10:24] So I can natively upload my TAM to LinkedIn
+[10:24 - 10:26] and get almost 100% match rate at the URL level.
+[10:26 - 10:29] There is no list upload function on meta
+[10:29 - 10:31] at the account level that's native.
+[10:31 - 10:37] So what I do is I use primer to enrich that audience to the meta profiles.
+[10:37 - 10:40] And then I push the audience from primer into meta.
+[10:41 - 10:45] So that's how I'm creating the scale on meta.
+[10:45 - 10:48] And I'm going to get real tactical here for you guys, like what I use for what
+[10:48 - 10:49] channels and how in a second.
+[10:50 - 10:51] Does that make sense to everybody?
+[10:53 - 10:57] So, and then I tested because I do agree that Andromeda and how
+[10:57 - 11:01] metas targeting works and like for my coaching business, native out
+[11:01 - 11:04] not for someone's non-native, but I'm going after CEOs who put their agency in their bio,
+[11:04 - 11:06] so I have a way better hit rate.
+[11:06 - 11:09] When you're going after professionals, they don't have the same hit rate because they
+[11:09 - 11:11] don't put that shit in their bios.
+[11:11 - 11:13] You see what I'm trying to explain here?
+[11:13 - 11:17] So the matching is a lot harder to get a director of demand gen on meta.
+[11:17 - 11:18] So I use Primer for that.
+[11:18 - 11:23] To get an agency CEO on meta, it's actually quite easy, and Primer doesn't do better than
+[11:23 - 11:25] native does.
+[11:25 - 11:26] So I'm always testing.
+[11:26 - 11:29] So there's no universal rules in life, but I'm going to give you guys principles of me
+[11:29 - 11:32] like spending millions of my own dollars on this stuff. So it's not like thousands of them. I've
+[11:32 - 11:36] spent millions. And so I'm like trying to get this to work and I've wasted millions too.
+[11:37 - 11:42] So you get the list perfect and then we run broad shit. Okay. So this kind of actually
+[11:42 - 11:49] goes to Neil's point more. So like, let me give you an example. I have Wizz, Sentinel One,
+[11:49 - 11:54] Zscaler, New Relic, Arctic Wolf, Human. I have eight of the largest 10 cybersecurity companies
+[11:54 - 12:03] in the world. If I take my TAM and I segment out cybersecurity and I run a cybersecurity only
+[12:03 - 12:10] campaign, it still does worse than my macro campaign that just name drops whiz. So the way
+[12:10 - 12:16] I create a mental model for you to think about accounts like segmentation and doing is that the
+[12:16 - 12:22] click-through rate, the conversion rate, and the win rate has to increase at such a greater rate
+[12:22 - 12:27] that it offsets the drastic increase in CPM and CPC
+[12:27 - 12:31] and it never fucking has, okay?
+[12:31 - 12:33] Does this make sense to everybody?
+[12:33 - 12:35] Now I am gonna give you guys an asset today
+[12:35 - 12:37] that I hope changes your lives financially
+[12:37 - 12:38] and I'm gonna teach you guys how to use it.
+[12:38 - 12:40] And then I'm gonna get into how I run the campaigns
+[12:40 - 12:41] or anything else.
+[12:41 - 12:44] I'm gonna give everyone here this asset, okay?
+[12:44 - 12:45] So this is my baby.
+[12:45 - 12:48] I now run this on like AI and on my Stratos portal better
+[12:48 - 12:51] but this was my baby that I built like 10 years ago
+[12:51 - 12:52] on a Google sheet.
+[12:52 - 12:55] And what it does is it lets you understand
+[12:55 - 12:58] how much you can spend to acquire a customer.
+[12:58 - 12:59] So who knows their financials pretty well?
+[12:59 - 13:00] I'm gonna use you as an example
+[13:00 - 13:05] and I'll tell you how this spreadsheet works.
+[13:05 - 13:09] Come on, Neil, you wanna come off mute?
+[13:09 - 13:10] Go for it.
+[13:10 - 13:11] What do you got?
+[13:11 - 13:16] What's your gross profit margin?
+[13:16 - 13:17] It's 55%.
+[13:17 - 13:19] Okay.
+[13:19 - 13:21] And how many months do we keep apply for?
+[13:21 - 13:23] 36.
+[13:23 - 13:25] Nice to be you, baby, good job.
+[13:25 - 13:29] And then what's the monthly average order value?
+[13:30 - 13:32] This has changed a lot lately,
+[13:32 - 13:40] but it is currently average. Yeah, so yeah. Okay, 21. Yeah,
+[13:40 - 13:43] let's say 18. So yeah, I was gonna guess 18. So yeah, same
+[13:43 - 13:47] idea. So you're right here. Okay, you have a lifetime value of
+[13:47 - 13:51] $415,000. Okay, so for you, this was gonna blow your eyes is
+[13:51 - 13:54] mine. If Neil wanted to have an LTV CAC ratio of three to one,
+[13:55 - 13:57] and he was honest about how much you could spend and he can he
+[13:57 - 14:00] has fully weight this so it's gonna be ad spend plus overhead
+[14:00 - 14:06] all team costs. So I take all of sales, all of marketing, and all the technology, everything
+[14:06 - 14:11] associated with my growth org. Does this make sense to everybody? Plus my ad spent. Okay,
+[14:11 - 14:19] for Neil to acquire a customer, because of how long he retains them for, he can roughly
+[14:19 - 14:32] spend let's go $135,000 roughly to acquire one customer. That's how under invested you
+[14:32 - 14:39] you are, Neil, allocating your own capital back into advertising right now on the inverse.
+[14:39 - 14:45] It's fucking embarrassing. I mean, I want you to see how amazing your financials or
+[14:45 - 14:49] your business are and what you need to be doing with your cash. Yeah. Right. So what
+[14:49 - 14:55] I tell everyone is you obsess over this number. Okay. And you reinvest your OpEx back in a
+[14:55 - 14:59] top line revenue until you're at a point where you can get to 5 million in EBITDA if you
+[14:59 - 15:00] you want to.
+[15:00 - 15:03] If you exit at less than 5 million in EBITDA, you don't get the multiples.
+[15:03 - 15:07] Once you cross the 5 million in EBITDA, you go into God status in the marketplace with
+[15:07 - 15:08] PE and investors.
+[15:08 - 15:12] Okay, so if you want to make generational wealth, you need 5 million in EBITDA.
+[15:12 - 15:15] If you want to just be exceptionally rich, you don't.
+[15:15 - 15:16] That's fine.
+[15:16 - 15:17] You still be exceptionally rich.
+[15:17 - 15:22] But if you want to make fuck you money and you want to trade at 10 to 12X, you got to
+[15:22 - 15:23] have 5 million in EBITDA.
+[15:23 - 15:26] Does this make sense to everybody?
+[15:26 - 15:28] But you cannot get there with more than 30% EBITDA.
+[15:28 - 15:33] So what I try to explain to everyone is that how do you make the real money?
+[15:33 - 15:36] You got to, you're never going to have more than 30 points EBITDA once you have enough
+[15:36 - 15:37] revenue.
+[15:37 - 15:38] Okay.
+[15:38 - 15:44] So the minimum revenue you need in our industry to make insane money is 15 million.
+[15:44 - 15:50] Does it make sense guys?
+[15:50 - 15:51] And now you're roughly there.
+[15:51 - 15:52] See my point?
+[15:52 - 15:58] A couple adjustments here there.
+[15:58 - 16:02] So if you're not here yet, you should have three months cash runway.
+[16:02 - 16:07] And if you want to get here, you need to reinvest everything into advertising and the marketing.
+[16:07 - 16:13] He already has better retention than like anything I've seen.
+[16:13 - 16:14] Right?
+[16:14 - 16:16] This number is not bad.
+[16:16 - 16:20] The way I look at this number is 65 is the top, 50 is the floor.
+[16:20 - 16:21] Okay?
+[16:21 - 16:23] So he could still push 10 points here, but he might lose some of this that might not
+[16:23 - 16:24] be worth it to him.
+[16:24 - 16:26] You see what I'm saying guys?
+[16:26 - 16:28] So that's the exchange you're looking at.
+[16:28 - 16:31] And then you need 100% NRR.
+[16:31 - 16:32] Gold standard is 110%.
+[16:32 - 16:37] So that means if you start the month with 10 clients, each paying you $100, you lose
+[16:37 - 16:43] one and now you got 90, you need to make up the $10 loss from the nine accounts you still
+[16:43 - 16:46] have upsells cross sells variable projects.
+[16:46 - 16:49] Does it make sense?
+[16:49 - 16:52] Okay, this is the game.
+[16:52 - 16:55] So I'm giving you guys your KPIs and why you need to advertise more.
+[16:55 - 16:58] So once you have three months cash runway, I ran off on five to 10 points EBITDA for
+[16:58 - 17:01] 10 years, and I just reinvested all my cash.
+[17:01 - 17:02] I outspent everybody.
+[17:02 - 17:06] It's called delayed gratification.
+[17:06 - 17:08] And yeah, now I got a bunch of boats and houses and shirts.
+[17:08 - 17:09] Nice as fuck.
+[17:09 - 17:12] But for the first 10 years, it wasn't.
+[17:12 - 17:15] Okay, I was paying myself $170,000
+[17:15 - 17:18] and I was taking 4% of revenue according to equity.
+[17:18 - 17:20] And then I just worked my ass off.
+[17:20 - 17:21] And now I get to take distributions
+[17:21 - 17:22] and I got tons of EBIT,
+[17:22 - 17:24] I get to do all sorts of stuff.
+[17:24 - 17:26] But if you don't have enough top line revenue,
+[17:26 - 17:27] you can't have it.
+[17:27 - 17:28] And the way you get the top line revenue
+[17:28 - 17:29] is through your sales and marketing.
+[17:29 - 17:33] Does it make sense to everybody?
+[17:33 - 17:36] Any questions around this?
+[17:36 - 17:38] Okay, so we have our audience,
+[17:38 - 17:39] we have our financial model.
+[17:39 - 17:41] Okay, and the way you guys do with this model,
+[17:41 - 17:44] is you put in your win rates.
+[17:44 - 17:47] And this is always from a proposal held.
+[17:47 - 17:50] Okay, so what I'm looking at is from proposal held.
+[17:50 - 17:54] You can't be less than 20% proposal held to close one.
+[17:54 - 17:55] You don't want more than 40%.
+[17:55 - 17:57] If you're more than 40%,
+[17:57 - 18:00] you're essentially under pricing yourself.
+[18:00 - 18:04] Does it make sense to everybody?
+[18:04 - 18:04] So it's win rate.
+[18:04 - 18:05] Keep repeating that one more time.
+[18:05 - 18:07] Do you repeat that last one?
+[18:07 - 18:08] Yeah.
+[18:08 - 18:11] So on this KPI, so this is opportunity to customer.
+[18:11 - 18:12] I call an opportunity proposal held.
+[18:12 - 18:15] So that's my like translation of it.
+[18:15 - 18:20] I need to win no less than 20% of my proposals held
+[18:20 - 18:25] and no more than 40% of my proposals held.
+[18:25 - 18:27] If I'm winning more than 40% of my proposals held,
+[18:27 - 18:28] I have a pricing problem.
+[18:28 - 18:30] If I'm losing more than 20% of my proposals,
+[18:30 - 18:32] I have a positioning problem and a pricing problem
+[18:32 - 18:35] on the other end of it.
+[18:35 - 18:38] I'm trying to stay between those variances.
+[18:38 - 18:39] That make sense to everybody?
+[18:39 - 18:41] Proposal being your pitch.
+[18:41 - 18:44] So pitch given, not your SOW, not your contract,
+[18:44 - 18:47] You're pitch given, okay?
+[18:47 - 18:50] I'm roughly aiming for like anywhere between 30 and 40
+[18:50 - 18:54] is kind of where I try to keep directive, okay?
+[18:54 - 18:59] Now, we have our audience, we've manually verified it.
+[18:59 - 19:01] We know how much we can spend per proposal held
+[19:01 - 19:03] and per customer won now.
+[19:03 - 19:04] And you guys can use my model
+[19:04 - 19:05] and my financial modeling to do that.
+[19:05 - 19:07] Does that make sense to everybody?
+[19:07 - 19:09] Okay, so we kind of have our foundation.
+[19:09 - 19:11] Next is the campaigns,
+[19:11 - 19:12] and I'm just gonna open up the kimono.
+[19:12 - 19:15] You guys are gonna know how to do this too after the call.
+[19:15 - 19:20] And I'm gonna show you the exact ads I run, okay?
+[19:20 - 19:23] And how they work and what co-dependencies they have.
+[19:23 - 19:27] Now, I'm a monster with sales process.
+[19:27 - 19:29] So I'm gonna be crystal clear about that.
+[19:29 - 19:32] You have to be strong in sales process, okay?
+[19:32 - 19:35] So if you got a fucking spreadsheet and no CRM,
+[19:35 - 19:36] like I know some of you guys do,
+[19:36 - 19:38] and you don't have discipline in your stages,
+[19:38 - 19:40] hey, I'm not calling anyone out, okay?
+[19:40 - 19:42] But if you have those things,
+[19:42 - 19:44] you're gonna underperform on your capital deployed
+[19:44 - 19:45] when it moves away from just you.
+[19:45 - 19:48] and even just you is not as good as you could be
+[19:48 - 19:50] if you don't have a system.
+[19:50 - 19:53] Okay, so I've done the call before about this.
+[19:53 - 19:55] You can kind of see sales process template
+[19:55 - 19:58] and other people I've used and how this works, okay?
+[19:58 - 20:00] But you build out your sales process.
+[20:00 - 20:05] Okay, and that goes in here and then you need I use Gong as a tool. So I'm being honest about your
+[20:05 - 20:10] codependencies. I use Gong. I have HubSpot for marketing, Salesforce for sales and Gong
+[20:10 - 20:14] as my portal to manage. So to give you guys context, you know, I'm not blowing smoke.
+[20:15 - 20:27] I got 3.49 in legal, 9, 5.6 million in SOW, 3.5 in proposal, 21 in strat and 41 in intro. Okay,
+[20:27 - 20:32] Notice I have activity going on on everything or next call scheduled or the days open is one day
+[20:33 - 20:37] Okay, and I have expectations of every AE and they need to be managing their ops
+[20:37 - 20:38] Look how well they're managing every one of their ops
+[20:38 - 20:42] I can see everything now in two seconds using the deals tool and gone
+[20:42 - 20:49] It is life-changing for building out of sales work as an agency managing a ease is like pouring salt in your eyeballs
+[20:49 - 20:53] Okay, it is a thousand times better to have gone so you can see if they're actually doing what they got to do
+[20:53 - 20:56] So make sense to everybody
+[20:56 - 21:02] Okay, so we have our audience, we have our financial model, we have our sales process.
+[21:04 - 21:08] Now we're gonna have fun, we're gonna go advertise. Okay, so what does that look like?
+[21:09 - 21:18] We're gonna use meta for webinar ads guys. Meta is for webinars. Okay, you can do it for other
+[21:18 - 21:23] stuff as well, but it is absolutely crushing for webinars. So let me just show you an example.
+[21:23 - 21:39] example, Mariana, look at Tricia, Tricia Gelman,
+[21:40 - 21:44] CMO of Box, Facebook Pay Dad, right?
+[21:44 - 21:48] I can take you up market using Meta with this strategy.
+[21:48 - 21:50] Does this make sense to everybody?
+[21:50 - 21:53] See all the quality coming through here, okay?
+[21:53 - 21:55] So what does this look like on the website
+[21:55 - 21:58] and what we're using on Meta right now and why it's working?
+[21:58 - 22:00] So first thing it does is I moved away
+[22:00 - 22:02] from BookIntro call to explore partnership.
+[22:02 - 22:04] I'm trying to increase ACV.
+[22:04 - 22:07] So I need every part of my brand and my experience
+[22:07 - 22:09] to reflect an upmarket enterprise experience.
+[22:09 - 22:11] Does it make sense to everybody?
+[22:11 - 22:14] Okay, big agencies, you don't know who the CEO is,
+[22:14 - 22:18] small agencies you do.
+[22:18 - 22:19] We might in our industry,
+[22:19 - 22:23] but the face of a big agency is not the CEO.
+[22:23 - 22:25] So how do we go about it?
+[22:25 - 22:27] We run a monthly webinar with the people
+[22:27 - 22:30] you're actually gonna be working with if you hire us.
+[22:30 - 22:35] Okay, and then this is explicitly promoted
+[22:35 - 22:37] via Meta Ads and on the website.
+[22:37 - 22:41] What this is doing is it's integrating thought leadership
+[22:41 - 22:44] with LeadGen to create brand exposure
+[22:44 - 22:46] at this cost per impression level.
+[22:46 - 22:49] And it's associating us with expertise in our category,
+[22:49 - 22:53] which is then giving us elasticity on price.
+[22:53 - 22:54] Okay?
+[22:54 - 22:58] Then what you do is every person who's hosting the webinar
+[22:58 - 23:03] must create an ad for the webinar
+[23:03 - 23:08] and I will promote it to support their personal brand.
+[23:08 - 23:10] Okay, so let me give you guys an example.
+[23:10 - 23:13] They're all 30 second spots.
+[23:13 - 23:14] Hers is really good.
+[23:14 - 23:16] So I call this like the gold standard of what I want.
+[23:16 - 23:18] I'll show you guys.
+[23:18 - 23:22] Q4 is no longer a low space time for me to understand.
+[23:22 - 23:24] Your high value buyers are on the scene shopping
+[23:24 - 23:26] for the rest of us are on the Q4.
+[23:26 - 23:29] Yet so many brands are sending you these boring
+[23:29 - 23:31] and sporadic campaigns that are capturing
+[23:31 - 23:33] low attention online.
+[23:33 - 23:34] My name is Lauren Marks.
+[23:34 - 23:36] I'm the managing director of commerce here at Directly
+[23:36 - 23:37] on September 16th.
+[23:37 - 23:38] We are hosting a webinar to talk about
+[23:38 - 23:41] how we can use this goal and fluid of ideas
+[23:41 - 23:43] or keyboard or really drive pipeline.
+[23:43 - 23:44] It doesn't have to be recorded
+[23:44 - 23:50] that just as for you to see, register now.
+[23:50 - 23:51] Makes sense?
+[23:51 - 23:53] Feels natural.
+[23:53 - 23:56] You get that leverage off of all your different voices
+[23:56 - 23:57] of your company.
+[23:57 - 23:58] Imagine how big your agency looks
+[23:58 - 24:01] when all of a sudden all your different team members
+[24:01 - 24:03] are a part of the campaigns.
+[24:03 - 24:05] Builds culture, builds audience,
+[24:05 - 24:07] builds enterprise perception,
+[24:07 - 24:09] and then gives you a lot of intensity on price.
+[24:09 - 24:10] Okay?
+[24:10 - 24:12] you go to meta ad library, go to directive,
+[24:12 - 24:13] and then you can search webinar
+[24:13 - 24:15] and you see all the examples here.
+[24:15 - 24:16] Okay.
+[24:16 - 24:19] And then you host them on the website here.
+[24:19 - 24:22] And then you have what we call directive on demand.
+[24:22 - 24:24] And then you can see all the different webinars
+[24:24 - 24:26] and everything organized.
+[24:26 - 24:27] Okay.
+[24:27 - 24:32] Now, I need everyone here to say it with me.
+[24:32 - 24:37] It's okay if I can't tie ads back to direct conversions.
+[24:37 - 24:40] Hey, for the love of fucking God, okay.
+[24:40 - 24:44] Don't be the worst client you currently have for yourself.
+[24:44 - 24:46] Do you guys get what I'm saying here?
+[24:46 - 24:48] It works.
+[24:48 - 24:50] This is why the audience matters.
+[24:50 - 24:53] If the audience is right, what I always ask myself is,
+[24:53 - 24:55] how much am I willing to spend to be in front of the right
+[24:55 - 24:56] person at the right account?
+[24:56 - 24:57] And it's pretty much unlimited.
+[24:57 - 24:59] And I run the financial model to be explicit
+[24:59 - 25:00] on what that is.
+[25:00 - 25:06] right? So the point is if I got the right audience and I have something I'm proud to distribute,
+[25:06 - 25:14] it's pretty hard to overspend. Okay, I am not asking myself how much money did I make from the
+[25:14 - 25:23] webinars. I'm not not looking. I don't not care, but I'm not stopping doing webinars because my
+[25:23 - 25:31] webinar to deal rate is below 15%. Just get my point here. If you are a professional services
+[25:31 - 25:40] provider education has to be a linchpin of your strategy. Full stop. Okay. Now, that's
+[25:40 - 25:45] not all we run on meta. So when we're doing this on meta, right, so you guys can see we're
+[25:45 - 25:51] using say primer, 800 bucks a month, it's not insane. And now I can advertise to the
+[25:51 - 25:56] same audience I'm advertising to on LinkedIn. But now my daily active users skyrocket. The
+[25:56 - 26:00] problem with LinkedIn isn't that they don't have a world class audience said they don't
+[26:00 - 26:06] have a world-class active audience. Okay, and the CPM is insane compared to it. So I have over
+[26:06 - 26:13] 150 million spent on the platform. I did this post, let me find it. My team did a full data analysis.
+[26:14 - 26:22] So I want to find this so I can show you guys why you have to get on Meta right here.
+[26:22 - 26:28] So look at how what's going on in the CPM. So Q1 CPM on LinkedIn 2025 was 41 bucks.
+[26:29 - 26:36] Right now it's gone to 80. Q2 is 57. Now it's up to 114. Platforms where they don't have an
+[26:36 - 26:39] increase in volume of advertisers jack up their CPM
+[26:39 - 26:43] so they don't report losses.
+[26:43 - 26:44] Okay?
+[26:44 - 26:46] Look at CPC.
+[26:46 - 26:49] Went from eight to 15.
+[26:49 - 26:51] Compare that to LinkedIn.
+[26:51 - 26:54] In other words, the reason I only do webinars on meta
+[26:54 - 26:56] is because I can afford to do webinars on meta
+[26:56 - 26:59] and not ask how many conversions did I get?
+[26:59 - 27:00] But if I do it on LinkedIn,
+[27:00 - 27:02] I need a webinar to be something it's not,
+[27:02 - 27:04] so it fundamentally can't work
+[27:04 - 27:05] because it's the first principle problem
+[27:05 - 27:07] between the CAC I'm allowed to have
+[27:07 - 27:09] at the lifecycle conversion rates of a webinar attendee
+[27:09 - 27:12] against the cost per impression cost per click.
+[27:12 - 27:14] That's why I only advertise them on Meta.
+[27:14 - 27:17] It's kind of makes sense.
+[27:17 - 27:19] I'm gonna pause for a second before I go to something else.
+[27:19 - 27:25] So any questions are on the webinar advertising on Meta.
+[27:25 - 27:27] I have a quick one.
+[27:27 - 27:27] Yeah.
+[27:27 - 27:28] Oh, sorry.
+[27:28 - 27:30] No, go ahead, Neil.
+[27:30 - 27:32] No, please.
+[27:32 - 27:33] I'm always running my mouth.
+[27:33 - 27:34] Somebody else go.
+[27:34 - 27:35] Oh, I should have.
+[27:35 - 27:37] That's a monthly live webinar
+[27:37 - 27:40] and you're in ads all month on Meta.
+[27:40 - 27:41] They sign up.
+[27:41 - 27:42] Yeah.
+[27:42 - 27:44] But if I sign up today and the thing September 16th,
+[27:44 - 27:49] I got a, you just kind of have to, I have to wait, you know, two weeks with
+[27:49 - 27:52] Robert and I have to basically, and you send emails between now and then.
+[27:52 - 27:53] I got workflows.
+[27:53 - 27:53] Exactly.
+[27:53 - 27:53] Yeah.
+[27:53 - 27:54] That's all my HubSpot workflows.
+[27:54 - 27:56] So everything's going into a campaign.
+[27:56 - 27:59] So it's a Salesforce campaign paired with the HubSpot workflow that then
+[27:59 - 28:04] is doing a cadence and then I add the event reminder too.
+[28:04 - 28:08] So I use the Google event calendar for event reminders plus the email.
+[28:08 - 28:09] So I'm using both.
+[28:10 - 28:14] You find live being worth it versus just being like opt in, watch this
+[28:14 - 28:19] like recorded webinar video that already happened.
+[28:19 - 28:21] Yeah, because we do polls
+[28:21 - 28:23] and that's where we get the monetization.
+[28:23 - 28:25] So we poll people live and then,
+[28:25 - 28:27] so we're not actually looking,
+[28:27 - 28:28] so like sometimes we'll have lower attendees
+[28:28 - 28:29] but more hand raisers.
+[28:29 - 28:32] So we're optimizing webinars to like total hand raisers
+[28:32 - 28:37] and we're getting around six hand raisers per webinar.
+[28:37 - 28:38] And a lot of times we're getting it from clients,
+[28:38 - 28:39] that's the other part.
+[28:39 - 28:41] So remember you have to add the value prop.
+[28:41 - 28:43] Why does an agency exist?
+[28:43 - 28:45] Right, so your agency can create customer marketing value
+[28:45 - 28:47] through getting clients to attend
+[28:47 - 28:48] and then you're driving NRR.
+[28:48 - 28:52] So I'm trying to get clients to attend my AEO webinar
+[28:52 - 28:54] if they're only paying me for paid search.
+[28:54 - 28:55] So I can cross-sell up into content.
+[28:58 - 28:59] Yeah, Arthur.
+[28:59 - 29:01] Yeah, I have a quick question.
+[29:01 - 29:02] We're a little bit more early on
+[29:02 - 29:06] and when do you know a service,
+[29:06 - 29:10] let's say a new service line is ready for ad spend?
+[29:10 - 29:11] Yeah.
+[29:11 - 29:14] Like, can you talk about positioning a little bit?
+[29:14 - 29:15] Yeah.
+[29:15 - 29:20] So I advertise all my services,
+[29:20 - 29:23] even if they're not ready, if they're nascent.
+[29:23 - 29:26] Now if they're legacy and I know I can't monetize it,
+[29:26 - 29:27] I don't advertise it.
+[29:27 - 29:29] So for example, I don't advertise RevOps,
+[29:29 - 29:32] but I do advertise communications and PR,
+[29:32 - 29:34] even though they're new.
+[29:34 - 29:39] So it's more my gauge of a service that I can sustain
+[29:40 - 29:41] is just two ways.
+[29:41 - 29:43] There's either a minimum viable department,
+[29:43 - 29:45] I call it NVD, that's RevOps for me.
+[29:45 - 29:50] I can't be a big agency and not be able to fix your Salesforce or HubSpot.
+[29:50 - 29:55] So I'm trying to keep that team as small as possible until something changes with demand.
+[29:55 - 29:57] But nobody has sharper elbows than a RevOps person.
+[29:57 - 29:59] They don't want anyone else in their kitchen fucking up there.
+[30:00 - 30:04] their CRM. So it's a very hard sell. RevOps is a pretty nasty sell and it's a better sell to get
+[30:04 - 30:10] packaged almost as like data analytics with media. But if you isolate it into like a RevOps, like a
+[30:10 - 30:15] Salesforce Enablement or like a HubSpot Consultative, very hard to sell a new business, it's much easier
+[30:15 - 30:21] to sell as a cross-sell. So some services like RevOps, I only cross-sell and I don't put any paid
+[30:21 - 30:26] advertising. That'd be the only one though. I do paid advertising around everything else, but I
+[30:26 - 30:28] But I don't advertise the capability.
+[30:28 - 30:30] I advertise the division or the department
+[30:30 - 30:32] paired with the outcome.
+[30:32 - 30:35] And I'm gonna show you guys my media plan in a second.
+[30:35 - 30:38] So I have never been able to advertise capabilities
+[30:38 - 30:39] because when you advertise capabilities,
+[30:39 - 30:41] you would advertise to a persona
+[30:41 - 30:43] and the persona you would advertise to
+[30:43 - 30:45] would see you as a threat.
+[30:45 - 30:48] So what I mean by that is I don't advertise SEO
+[30:48 - 30:49] to an SEO manager.
+[30:49 - 30:51] I advertise SEO to a VP of marketing
+[30:51 - 30:54] who wants to fire their current SEO person or agency.
+[30:54 - 30:58] But if I advertise SEO to an SEO manager, they see me as a threat and my conversion
+[30:58 - 31:01] rates and my everything else goes to shit.
+[31:01 - 31:06] So I stayed macro and I advertised more of the performance division and I always try
+[31:06 - 31:09] to advertise my AOR positioning.
+[31:09 - 31:13] So in other words, to get the value, you need to buy it all together and that needs to start
+[31:13 - 31:15] with the marketing, not just the sales.
+[31:15 - 31:18] Does that help answer your question, Arthur?
+[31:18 - 31:24] Yeah, that helps, but on the positioning side, yeah, I mean, we can go deep on that on a
+[31:24 - 31:28] call or something Arthur, but there's a lot of work that goes into positioning and methodology
+[31:28 - 31:34] development and how you frame it. And you know, I'll talk about that a little bit when I get to
+[31:34 - 31:41] the campaign stuff. Yeah, Neil. We've always looked at the sales market as you know, 3% of our
+[31:41 - 31:47] potential buyers are actively in the market. And what we found with webinars in the past,
+[31:47 - 31:52] that are obviously not as sophisticated as yours,
+[31:52 - 31:57] is we can get qualified people to show up,
+[31:58 - 32:01] but they're not ready to buy.
+[32:01 - 32:03] I'm just wondering, do you feel like
+[32:03 - 32:06] there's just some compound interest return
+[32:06 - 32:09] that over time and over so many webinars
+[32:09 - 32:12] that people who are eventually pushed into the 3%
+[32:12 - 32:14] are eventually gonna buy from you,
+[32:14 - 32:16] or how do you look at that?
+[32:16 - 32:17] Yeah, I mean a thousand percent.
+[32:17 - 32:20] Like when I tell everyone on my clients
+[32:20 - 32:22] is marketing takes three sales cycles.
+[32:24 - 32:25] I would direct it out.
+[32:25 - 32:27] This and the US like, Neil,
+[32:27 - 32:30] are you selling your agency tomorrow?
+[32:30 - 32:31] No.
+[32:31 - 32:32] All right, then perfect.
+[32:32 - 32:33] Do webinars.
+[32:33 - 32:36] Like don't overthink it.
+[32:36 - 32:40] If you help people and you create great content,
+[32:40 - 32:42] make sense. Eventually they're gonna buy from you.
+[32:42 - 32:43] Yep, okay.
+[32:43 - 32:45] Right now, are they gonna buy right away?
+[32:45 - 32:47] Fuck no, they don't buy right away from you either guys.
+[32:47 - 32:49] There's real talk, okay?
+[32:49 - 32:52] Well, what I am doing is I'm cementing myself
+[32:52 - 32:54] as the market leader in B2B,
+[32:54 - 32:57] because I'm doing all the stuff that no one else
+[32:57 - 33:00] on the Zoom right now is doing consistently, right?
+[33:00 - 33:02] Like all I'm doing is differentiating myself
+[33:02 - 33:04] through execution, right?
+[33:04 - 33:07] So remember execution when sustained
+[33:07 - 33:09] creates differentiation.
+[33:09 - 33:14] Execution when sustained creates differentiation.
+[33:14 - 33:16] So it's not that you ran a webinar,
+[33:16 - 33:19] is that you did 16, 18, 24 months
+[33:19 - 33:21] straight of world-class webinars
+[33:21 - 33:23] and now webinars work for you.
+[33:23 - 33:25] So for example, when I ran the gift cards thing,
+[33:25 - 33:26] I was spending 270K a month.
+[33:26 - 33:29] It's gonna blow your guys' mind and it's a true story.
+[33:29 - 33:32] I didn't monetize one for six months.
+[33:32 - 33:37] So I spent $270,000 times six before I cracked the code.
+[33:37 - 33:41] I didn't get one deal and I never bitched out.
+[33:41 - 33:43] That's the key to all this shit.
+[33:43 - 33:44] I'm gonna keep it real with you guys.
+[33:44 - 33:46] I don't have any magic bullets.
+[33:46 - 33:49] I just am willing to have a fucked up relationship
+[33:49 - 33:53] with my own cash to just burn it until it works.
+[33:53 - 33:54] Swear to God.
+[33:54 - 33:56] Like I got a fucked up relationship with money
+[33:56 - 33:58] where like I don't treat it like it's mine.
+[33:58 - 34:01] I've never taken bonuses and taken it out.
+[34:01 - 34:03] And I will just burn it until I find something
+[34:03 - 34:06] that lets me beat everyone else.
+[34:06 - 34:07] But there is no magic bullet.
+[34:07 - 34:09] So don't think you're gonna do any of these things
+[34:09 - 34:10] and they work.
+[34:10 - 34:14] Like literally it changed my life.
+[34:14 - 34:18] But I mean, I was taking the fucking intro calls
+[34:18 - 34:19] to figure out why we weren't converting them.
+[34:19 - 34:22] Like I was doing, I was writing the ads,
+[34:22 - 34:24] I was hopping on the intro calls,
+[34:24 - 34:26] I was on every sales pitch,
+[34:26 - 34:29] I was flying out to the good ones in person.
+[34:29 - 34:31] I was doing, because like, think about it,
+[34:31 - 34:33] I figured out how to get the right person
+[34:33 - 34:35] from the right account to hear my pitch,
+[34:35 - 34:36] but then nobody was buying.
+[34:36 - 34:39] That's when I went all in on customer generation
+[34:39 - 34:41] and then Discoverability OS, my methodology.
+[34:41 - 34:44] That's when I went out on my positioning and my packaging,
+[34:44 - 34:47] my pricing, my sales process.
+[34:47 - 34:49] Marketing is kind of get the right person
+[34:49 - 34:52] from the right account to a sales mom.
+[34:52 - 34:54] Well then fuck they don't want you, that's on you.
+[34:54 - 34:57] Make it better, figure out why, but don't give up.
+[34:57 - 35:00] You got the right person from the right account to the.
+[35:00 - 35:05] salesmen, right? And then if you can just outlast every other person who runs an agency, you
+[35:05 - 35:11] win. You get what I'm trying to explain? Like there's no magic bullet. It's just the right
+[35:11 - 35:15] person from the right account heard my vet message. And until they heard my message and
+[35:15 - 35:19] started buying, I just kept busting my ass at the message part. It wasn't the marketing
+[35:19 - 35:28] fault. I just couldn't monetize yet. See what I'm saying? Now the good news is you guys
+[35:28 - 35:31] can just copy all my stuff. So let me show you the ad library of how it works. And then
+[35:31 - 35:35] I'll walk you through the campaign library, but I think that seeing the ads is helpful.
+[35:35 - 35:39] So on Meta, you can do this on Hermosy,
+[35:39 - 35:41] you can do this on anyone, by the way, okay?
+[35:41 - 35:43] So it's a really good way to get inspiration
+[35:43 - 35:45] is use ad libraries, LinkedIn in here.
+[35:45 - 35:50] So I run this campaign called Everything Else Evolved.
+[35:50 - 35:54] Okay, so Everything Else Evolved is my macro campaign.
+[35:54 - 35:57] And then I have all this micro content I put in it.
+[35:57 - 35:58] And I do like cheeky little shit.
+[35:58 - 35:59] Have you guys ever seen these?
+[35:59 - 36:01] The fake podcast ad?
+[36:01 - 36:02] Here's a fake podcast ad.
+[36:02 - 36:03] So I flew my team out of Austin
+[36:03 - 36:06] and I recorded a bunch of these 30 second ads.
+[36:06 - 36:08] There's just my team on a call,
+[36:08 - 36:10] but it looks like an ad, so watch.
+[36:12 - 36:14] What is your favorite part of your business?
+[36:14 - 36:18] It is amazing to play one for VR and one for marketplace.
+[36:19 - 36:20] You know, one of the biggest things I've ever seen.
+[36:20 - 36:21] Not once.
+[36:21 - 36:25] I had it always been with a CFO, but I've come to watch.
+[36:25 - 36:27] That's the whole model coming from my brain.
+[36:27 - 36:30] That's why the record was built as the agency record.
+[36:30 - 36:32] Performance, commerce, communications,
+[36:32 - 36:36] one team, one of our new world, and one of the new authors.
+[36:36 - 36:45] So you're essentially mixing in different mediums and different styles, but they all
+[36:45 - 36:46] have a tagline.
+[36:46 - 36:50] So every one of this, every one of these was, I wish I had this two years ago.
+[36:50 - 36:53] Every one of these is everything else evolved.
+[36:53 - 36:54] Right.
+[36:54 - 36:56] And then we just integrate other things.
+[36:56 - 36:58] So we have some ads for talent.
+[36:58 - 37:00] Here we're trying to get people to join directives.
+[37:00 - 37:01] I'm starting a career.
+[37:01 - 37:04] Directive is a great place to do it.
+[37:04 - 37:06] Every day you're learning something new.
+[37:08 - 37:11] Everyone has a place here that's motivated and good to get big.
+[37:12 - 37:13] Right.
+[37:13 - 37:14] We're just running.
+[37:14 - 37:16] Remember the cost is cheap, right?
+[37:16 - 37:18] So now we're a marketplace, right?
+[37:18 - 37:20] All we have is a differentiated way of delivering results.
+[37:20 - 37:21] And we're connecting clients to talent.
+[37:22 - 37:24] So you got to be advertising and thinking about both.
+[37:24 - 37:27] You're trying to always get the best marketers in the world to
+[37:27 - 37:29] want to have a preference to one day work at your agency.
+[37:29 - 37:31] And you want the best accounts in the world to one day have a
+[37:31 - 37:32] preference for the agency.
+[37:32 - 37:33] This goes to Neil's question earlier.
+[37:33 - 37:34] There was something one day.
+[37:34 - 37:39] Okay, so I'm not asking, oh, how many marketers have like applied from this ad?
+[37:39 - 37:45] Like all the direct response thinking is the number one reason why people fuck up advertising.
+[37:45 - 37:46] Is they're trying to go dollar in, dollar out.
+[37:46 - 37:49] It's the number one mistake everyone makes.
+[37:49 - 37:53] And all you have to do is feel good about your offer and your audience and you just
+[37:53 - 37:55] run this shit forever.
+[37:55 - 37:56] Because one day you're going to win.
+[37:56 - 38:00] And you got to know that nobody else you're competing against is willing to do it.
+[38:00 - 38:02] So if all you do, so when everybody says, well, what's my budget?
+[38:02 - 38:03] What's my budget be?
+[38:03 - 38:08] I was talking, enough that you don't stop, but not more.
+[38:08 - 38:10] So don't invest so much that you have so much pressure
+[38:10 - 38:11] that the ads have to do something
+[38:11 - 38:15] in a timeline unreasonable, right?
+[38:15 - 38:18] The least amount that you don't have to stop
+[38:18 - 38:20] and then just slowly build that up.
+[38:20 - 38:22] But don't stop and start your ads, okay?
+[38:22 - 38:23] So you see all the different ones I'm running here
+[38:23 - 38:27] and this is how we organize it, okay?
+[38:27 - 38:29] So I have divisions.
+[38:29 - 38:31] This is really important how it breaks down.
+[38:31 - 38:32] So I'll show it to you from the homepage.
+[38:32 - 38:37] Okay, so I took all of B2B and every industry in B2B
+[38:37 - 38:39] and I surmised it into three macro verticals.
+[38:39 - 38:42] I believe that you could categorize every B2B company
+[38:42 - 38:43] in the world as a technology company,
+[38:43 - 38:46] an industrial company or a services company.
+[38:46 - 38:48] Okay, I still have industries, they're hidden down here,
+[38:48 - 38:51] but I don't wanna run industry-based audiences.
+[38:51 - 38:53] The audiences are too small and it shit doesn't scale.
+[38:53 - 38:56] So I roll everything up into verticals, okay?
+[38:56 - 38:59] And then within the verticals, I have my divisions,
+[38:59 - 39:01] performance, commerce, and communications.
+[39:01 - 39:03] And then within each division, I have the capabilities,
+[39:03 - 39:05] content, pay media, performance, creative,
+[39:05 - 39:07] programmatic, RevOps, startups,
+[39:07 - 39:09] Marketplace shopping, product fee management,
+[39:09 - 39:12] PR, influencer paid social, organic social.
+[39:12 - 39:13] Okay, everything fits.
+[39:13 - 39:16] And then I just go to market as a reflection
+[39:16 - 39:18] of my infrastructure and my org chart.
+[39:18 - 39:21] So here you have my AOR.
+[39:21 - 39:23] So here what I'm trying to show is like someone
+[39:23 - 39:24] who would need everything.
+[39:24 - 39:27] So there's been an example of that.
+[39:34 - 39:39] So every ad is in the theme of everything else evolved.
+[39:39 - 39:44] tagline, unique value prompt each ad, CTA, motion,
+[39:46 - 39:48] every app, okay?
+[39:48 - 39:50] Then I run that through each division.
+[39:50 - 39:52] This is my baby, okay?
+[39:52 - 39:54] And then you get down here in a performance
+[39:54 - 39:56] and you run it again, all the same things.
+[39:56 - 39:58] And we do two new assets a week.
+[40:07 - 40:12] Right, so I can come up with ideas like this till I die of just old shit that's new.
+[40:12 - 40:14] Does it make sense to everybody?
+[40:14 - 40:20] And so what you're looking at is an evergreen campaign because you don't ever want to stop
+[40:20 - 40:25] advertising and you can just run everything else evolved and then I'd see how I'd personalize
+[40:25 - 40:27] it to the comms division.
+[40:27 - 40:28] Okay.
+[40:28 - 40:35] And then comms is going after my technology team.
+[40:35 - 40:39] I've already saturated that tech team over the last seven years with my performance offer.
+[40:39 - 40:44] Now I'm saturating it with my communications offer.
+[40:44 - 40:45] So then I take my Tams, so I have the three Tams
+[40:45 - 40:48] or my three verticals, tech, industrial services.
+[40:48 - 40:50] I don't advertise the services
+[40:50 - 40:51] because their CAC won't be high enough
+[40:51 - 40:52] so they don't spend enough.
+[40:52 - 40:55] So I only advertise the tech and industrial.
+[40:55 - 40:57] So just because something's on my website
+[40:57 - 40:59] doesn't mean I have to advertise to it.
+[40:59 - 41:00] And then I do that across everything,
+[41:00 - 41:03] performance, communications, and then commerce.
+[41:03 - 41:05] Each one of these unique,
+[41:05 - 41:08] each one of them with their own parent guidelines.
+[41:08 - 41:14] my parent brand, which is the purple. And then I have unique brands for each division. So see how
+[41:14 - 41:19] it's the commerce logo, which then has the commerce colors and everything changes to the sub brand
+[41:19 - 41:25] guidelines of the commerce division, which is separate from the guidelines of the performance
+[41:25 - 41:31] division, which is separate from the guidelines of the communications division, which is separate
+[41:31 - 41:40] from the guidelines of the OR brand. So now I can have unity in my AOR positioning with differentiation
+[41:40 - 41:47] it might go to market. So there's relevance without disintegration. So it's very kind of
+[41:47 - 41:54] cheeky and hard to balance. What I'm not trying to become is power, where I have a fuck ton of
+[41:54 - 41:59] everything. So it looks like I do everything. I'm a master of none. So I'm trying to have
+[41:59 - 42:05] constraint with how I structure my services. So I don't look like I do everything and nothing at
+[42:05 - 42:14] the same time. You guys get what I'm saying? And then at the end, you're on these ads. So I'll
+[42:14 - 42:16] I'll pause.
+[42:16 - 42:17] Then on LinkedIn, I guess last thing I'll show you
+[42:17 - 42:37] is the LinkedIn ads.
+[42:37 - 42:40] So you'll see a lot of the same stuff.
+[42:40 - 42:41] So you're gonna see some content clips
+[42:41 - 42:42] because I don't wanna come across
+[42:42 - 42:43] as only direct response.
+[42:51 - 42:53] So this is, by the way, this guy's full-time job
+[42:53 - 42:57] is just to create videos for me, that's all he does.
+[42:57 - 42:59] Okay, so he creates the videos and then I push them out
+[42:59 - 43:01] and we have a studio in Austin that he goes to
+[43:01 - 43:03] we record all of our content there.
+[43:04 - 43:04] Okay.
+[43:05 - 43:16] And then you'll see that you have different campaigns going to different audiences.
+[43:17 - 43:17] Okay.
+[43:18 - 43:22] So you're always running different ads and you still have your normal campaign ads.
+[43:22 - 43:26] You have some sponsored content from me on thought leadership ads.
+[43:26 - 43:28] And then you're going to still have your Convo ads.
+[43:29 - 43:30] This is old faithful.
+[43:30 - 43:34] I'm only running these right now for my commerce division going after my industrial
+[43:34 - 43:38] Tam. Okay, so this is my best ad I've ever written. It's worked
+[43:38 - 43:43] for seven years straight and it still works today. Hey, Aram,
+[43:43 - 43:46] 29 minutes, $105 Amazon gift card, you'll find it out if
+[43:46 - 43:48] your agency's product feed is quietly killing your margins.
+[43:48 - 43:50] I lead Director of Commerce, the only agency obsessed with B2B
+[43:50 - 43:53] commerce advertising. Bad feed and poor ads don't just lose
+[43:53 - 43:56] clicks loses margin. We'll show you exactly how to fix it. Take
+[43:56 - 43:58] a call with our experts. I'll send you a gift card right after
+[43:58 - 44:02] interested. This is the gold standard of direct response
+[44:02 - 44:05] I've made $30 million on this ad.
+[44:05 - 44:07] Okay, so let me break down how it works.
+[44:07 - 44:08] You don't use any subject line.
+[44:08 - 44:10] So if you don't use any subject line on a convo ad,
+[44:10 - 44:12] it pulls their first name into the ad,
+[44:12 - 44:14] which you can't do natively.
+[44:14 - 44:17] So you can't use a merge tag of first name in the subject line.
+[44:17 - 44:21] But if you do no subject line, it'll pearl the first letters of the ad.
+[44:21 - 44:23] So that's how I get their name in the subject line.
+[44:23 - 44:24] A little check there for you guys.
+[44:24 - 44:28] I set my bids at a minimum of 100, even if they recommend $3.
+[44:28 - 44:29] So I get my sends out.
+[44:29 - 44:30] It's an auction.
+[44:30 - 44:32] Humans can't receive more than two convo ads every 15 days.
+[44:33 - 44:37] Something like that. I've changed their own style, but it's roughly, it's a throttled auction. Okay.
+[44:37 - 44:42] And then I use what I call charm timing and charm pricing. I say 29 minutes instead of 30.
+[44:42 - 44:47] I say 105 instead of 100. Okay. And then my top offers in order, I'm going to give them all
+[44:47 - 44:57] together now. AirPods one, Kindle two, Amazon three. Okay. And then no more than three lines
+[44:57 - 44:59] whether it's on a website or an ad.
+[44:59 - 45:00] You write more than.
+[45:00 - 45:04] lines people scroll. These are all my like Bible rules of copywriting. So you have this here and
+[45:04 - 45:09] then you only use active language. I lead directive commerce. Take a call. If interested,
+[45:09 - 45:15] fuck that. Take a call. Okay. So you're using active powerful language to influence people.
+[45:18 - 45:22] And that is how you advertise your agency. I will do questions for the last 10 minutes.
+[45:26 - 45:29] What's the ratio you spend on meta versus LinkedIn?
+[45:29 - 45:34] Right now I'm spending 75K per month.
+[45:35 - 45:38] I'm spending 65K across LinkedIn, Google and Meta.
+[45:41 - 45:43] And then I'm moving that down right now
+[45:43 - 45:45] because I'm only really running brand awareness
+[45:45 - 45:47] and I'm gonna start doing native ad sponsorships.
+[45:47 - 45:49] So remember I've been advertising millions of dollars
+[45:49 - 45:54] to the same audience for since 2018, so eight years.
+[45:55 - 45:57] I'm seeing a bit of saturation
+[45:57 - 46:00] and I've seen diminishing marginal returns
+[46:00 - 46:01] for the amount of times I've told the director
+[46:01 - 46:03] demand. I've been telling the director of management at every
+[46:03 - 46:07] software company in this country to hire us for eight years
+[46:07 - 46:11] straight. Right. So I'm now trying to do stuff like marketing
+[46:11 - 46:16] profs, sponsored webinars, exit five native sponsorship for
+[46:16 - 46:20] 2027, more like community ecosystem stuff because of where
+[46:20 - 46:23] I'm at in our journey of how much I've advertised. So I'm
+[46:23 - 46:25] whittling this down. I'm not not spending on there. So I'm moving
+[46:25 - 46:28] the ad spend out of 35k. And I'm running all this awareness all
+[46:28 - 46:31] the time. And then remember, I ranked number one for every one
+[46:31 - 46:35] of my keywords on LLMs and on organic and on review sites.
+[46:35 - 46:37] So I still have my demand capture layer
+[46:37 - 46:40] and then I'm running brand awareness like crazy to my TAM.
+[46:40 - 46:42] So what I'm finding is that the industrial
+[46:42 - 46:45] manufacturing marketers are not on LinkedIn.
+[46:45 - 46:47] They're only on Meta and they're not as active.
+[46:47 - 46:50] The SaaS marketers who are listening to like Chris Walker
+[46:50 - 46:52] vibrate them are the ones on LinkedIn.
+[46:52 - 46:53] You see what I'm saying?
+[46:53 - 46:55] Like that shit's different.
+[46:55 - 46:58] So I don't like, you gotta know what audience is where.
+[46:58 - 47:00] Do you see what I'm saying?
+[47:00 - 47:08] But I would say I spend, right now I'm doing 5K per webinar, so it's not much, by the way,
+[47:08 - 47:15] and I'm getting like on a big webinar, I've gotten 400 attendees off of like the combined stuff.
+[47:15 - 47:20] So I mean, you can get a ton of leverage and scale on the meta ads, like mind blowing them.
+[47:22 - 47:25] Not attendees, sorry, registrants. I still, you know, the attendee rate is always challenging,
+[47:25 - 47:28] but I get the registrants, I get the leads, I put them in the workflows. And then there's also
+[47:28 - 47:31] I also go into the outbound emails from the AE's.
+[47:31 - 47:32] So I have two cadences on everything.
+[47:32 - 47:34] You have your marketing that's coming out of HubSpot,
+[47:34 - 47:36] then you have your individualized sequences
+[47:36 - 47:41] coming out of Gong and Gage from the AE.
+[47:41 - 47:42] Does that make sense?
+[47:42 - 47:43] So that's a plain text email,
+[47:43 - 47:45] and then there's your marketing corporate email.
+[47:45 - 47:49] They're coming from different people for every attending.
+[47:49 - 47:52] 45 days is how I do it out.
+[47:52 - 47:54] So I try to be 45 days out.
+[47:54 - 47:55] We're optimizing that.
+[47:55 - 47:57] I don't have the perfect ratio yet.
+[47:57 - 47:59] Yeah.
+[47:59 - 48:01] Uh, yeah, Justin, what do you got? Sorry.
+[48:03 - 48:08] Uh, Justin, uh, yeah, I was just curious, like, you know, thank you, by the way.
+[48:08 - 48:13] I'm really loving this. Um, what did the webinars look like once they, once you get them in,
+[48:13 - 48:18] do they look something like this where people can talk or how many people show up? Like what's the,
+[48:18 - 48:23] what is it? What do you teach on? Just kind of curious when actual webinars.
+[48:23 - 48:24] I've never been.
+[48:24 - 48:25] I've never been.
+[48:26 - 48:27] Yes.
+[48:29 - 48:32] Your AEs do the webinar and they figure it out.
+[48:32 - 48:34] The team runs the webinars.
+[48:34 - 48:37] I have a seven person full time marketing team that I lead.
+[48:37 - 48:41] So I that are only working on my stuff.
+[48:41 - 48:43] So I haven't actually attended the webinar yet.
+[48:43 - 48:44] I'm being honest with you.
+[48:44 - 48:45] That's cool.
+[48:45 - 48:46] That's cool. Okay.
+[48:46 - 48:47] I don't lie about anything.
+[48:47 - 48:48] So I haven't been on a webinar.
+[48:48 - 48:50] So I don't know exactly what they look like.
+[48:50 - 48:51] I know that they do a deck.
+[48:51 - 48:52] So it's not like me.
+[48:52 - 48:56] me. I do screen share style, because of just how I am and how
+[48:56 - 48:59] I know you guys are what you actually want from me. I do
+[48:59 - 49:03] screen share style, not deck. But my team does deck I do not
+[49:03 - 49:06] recommend you do my style screen share if you are not me.
+[49:06 - 49:09] Yeah, that makes sense. Like this is what I do. Yeah.
+[49:10 - 49:12] Plan for the market they're going after the target their
+[49:12 - 49:15] Tam and they teach us boom, boom, boom, boom. Okay.
+[49:15 - 49:18] Yeah, we have a calendar and we secret set it out by
+[49:18 - 49:22] capability. So one month will be a rev ops webinar. Another
+[49:22 - 49:25] months will be there. And then we send an email to every client. We send a slack. So
+[49:25 - 49:28] I control like the campaign and the strategy. I haven't actually attended though, which
+[49:28 - 49:33] is kind of fucked up. I should go. But I send the slack messages. I don't say that, but
+[49:33 - 49:38] I haven't sent slack to all our client slack accounts, emails. And then we still do our
+[49:38 - 49:43] corporate email. So we have to do it as customer marketing and prospect marketing.
+[49:43 - 49:44] Cool. Okay.
+[49:44 - 49:50] Cool. 45 minutes, deck. Remember, I'm like a professional speaker. So I like to do my
+[49:50 - 49:53] my style of like doing what I am.
+[49:53 - 49:56] But my team is terrified, does not do webinars
+[49:56 - 49:58] and speak in front of people, right?
+[49:58 - 50:00] So they use a deck and they-
+[50:00 - 50:03] they kind of have different than everybody contributes a couple slides. So it's not too
+[50:03 - 50:08] much pressure on anyone. That's all you'll see how four people on the panel so that then nobody has
+[50:08 - 50:14] to like bear the burden of creating a deck you see so like we're kind of cheeky. Yeah.
+[50:15 - 50:20] Or else you'll burn your team out, you know, and then it's the MD like the the leader like
+[50:20 - 50:25] the managing director of the division or the VP of an apartment or the director of a capability
+[50:25 - 50:30] that's essentially kind of sponsoring and leading and then they'll find hand raisers on their team
+[50:30 - 50:41] to support. Thank you. Of course. Any other questions, guys? You said you had to run the
+[50:41 - 50:45] gift card ads for like six months and spent like a million dollars and had a single deal close.
+[50:46 - 50:51] So you're getting the right people with that offer, but you weren't closing them. What did you change
+[50:51 - 50:57] that then what did you think with actual like agency offer that got people across the line?
+[50:57 - 51:03] Yeah, there was a lot of stuff that happened. So first thing was, I had to create like,
+[51:04 - 51:09] I do a lot more training on my AEs. So I went and bought all the books by Winning by Design.
+[51:09 - 51:13] I read them all and I made my team read them all. And then I took the sales process from Winning by
+[51:13 - 51:17] Design. And I modified it into directive sales process. So if anyone here is just on the
+[51:17 - 51:23] membership, it doesn't do coaching, I do one off calls for 4,500 bucks per call. And I will build
+[51:23 - 51:26] out the whole sales process for you. And you'll have my whole sales process. I can do all that
+[51:26 - 51:30] that kind of custom stuff, I can do the positioning, whatever that is, it's custom to you. What
+[51:30 - 51:36] I did was create a script around what you had to ask to qualify and screen someone.
+[51:36 - 51:41] And then the second call, it was the methodology cell. So that what used to happen is I would
+[51:41 - 51:47] go intro call to proposal or pitch. And sales was like an iceberg. And what was happening
+[51:47 - 51:53] was I was suggesting recommending or telling people their baby was kind of ugly without
+[51:53 - 51:58] enough context. And so I didn't have enough of the iceberg understood. In other words,
+[51:58 - 52:02] I was selling them off of the little shit I gained on the 15, 20, 30 minute intro call
+[52:02 - 52:05] I had with them. And then I was going straight into the pitch, which is almost what everyone
+[52:05 - 52:12] does here. I know, oh, he's not here right now, but Clifton changed this to, and he's
+[52:12 - 52:15] seeing tests, he's going to see in the sales channel. The biggest thing you can do is more
+[52:15 - 52:20] calls, ironically, not less. So you don't want to close your deals too fast. They turn
+[52:20 - 52:23] more often and they win less at lower ACB's.
+[52:23 - 52:26] So first is a screen call with just yay.
+[52:26 - 52:28] Second call is when I would show up and I still show up.
+[52:28 - 52:30] It's called a strategy call.
+[52:30 - 52:32] That's when I walk them through our methodology.
+[52:32 - 52:35] And you can go on directive's website, see our methodology.
+[52:35 - 52:36] You can see my keynote around it.
+[52:36 - 52:38] You can see all sorts of different stuff.
+[52:38 - 52:40] And you can see, this is how you build a methodology.
+[52:40 - 52:41] This is the deck.
+[52:41 - 52:44] This is essentially to answer Arthur's question earlier.
+[52:44 - 52:46] I don't want to sell that directive is better
+[52:46 - 52:47] than other B2B shops.
+[52:47 - 52:49] I want to sell that I'm different.
+[52:49 - 52:52] I want to be an apple and everybody else is a fucking orange because I can price an apple
+[52:52 - 52:53] at whatever I want.
+[52:53 - 52:57] If I price it as an orange and they think I'm an orange, then I'm expensive in some
+[52:57 - 52:59] shit ass agency in India's cheap.
+[52:59 - 53:01] See what I'm saying?
+[53:01 - 53:02] And I get screwed.
+[53:02 - 53:05] So I'm different, not better.
+[53:05 - 53:10] And here's how I do, because all I do is B2B marketing, here's how I do marketing different
+[53:10 - 53:11] than everyone else.
+[53:11 - 53:15] In other words, your positioning drives your differentiation.
+[53:15 - 53:18] But if your positioning isn't deep, it's because your methodology isn't deep.
+[53:18 - 53:21] In other words, your differentiation is derived
+[53:21 - 53:23] through the people you service.
+[53:23 - 53:25] And because you only service these people,
+[53:25 - 53:27] you do your marketing different than everyone else
+[53:27 - 53:29] because it's unique to them.
+[53:29 - 53:32] So I prove that on the second call.
+[53:32 - 53:33] And after the second call,
+[53:33 - 53:35] I get access to all their stuff.
+[53:35 - 53:37] And then I do the pitch on the third call.
+[53:37 - 53:39] And what I like to say is nobody does more free work
+[53:39 - 53:40] than directive.
+[53:40 - 53:44] I am going to do as much auditing recommendation,
+[53:44 - 53:46] get as deep as humanly possible into your business
+[53:46 - 53:50] on that third call than any other pitch you've ever seen.
+[53:50 - 53:53] Then on the fourth call, we're gonna go over the SOW together,
+[53:53 - 53:55] but I'm never gonna send you a contract.
+[53:55 - 53:57] I hate sending a contract getting ghosted
+[53:57 - 53:59] and not knowing why I lost.
+[53:59 - 54:01] So we're gonna review every line item in the SOW,
+[54:01 - 54:03] and then we're gonna go negotiate
+[54:03 - 54:05] and go through procurement from there.
+[54:05 - 54:07] So it goes intro call with just AE,
+[54:07 - 54:10] strap call with AE and Garrett,
+[54:10 - 54:14] or now I have a solution seller who's my ex-Hetipate media,
+[54:14 - 54:18] then proposal would be with the AE, the solution seller,
+[54:18 - 54:21] and any of the divisions who are selling their capabilities
+[54:21 - 54:22] on the call.
+[54:22 - 54:25] And then the SOW is just the AE and the solution seller.
+[54:25 - 54:28] So ops really just has this moment on the pitch.
+[54:28 - 54:30] And then the strap call is really like
+[54:30 - 54:32] the CEO visionary moment.
+[54:32 - 54:34] And the intro call is just the AE moment.
+[54:34 - 54:45] Does that make sense to you guys?
+[54:45 - 54:48] In terms of like when you're separating out by divisions,
+[54:48 - 54:50] like what if it's not as clean cut
+[54:50 - 54:52] or we only have like two, for example, right?
+[54:52 - 54:56] like with us, it's like, do we just do, or it's not as sexy.
+[54:56 - 54:58] Like I feel like with the marketing, it's like performance,
+[54:58 - 54:59] like,
+[55:00 - 55:01] You have three.
+[55:01 - 55:04] So you have AOR because there's going to be clients that you're going to have managed
+[55:04 - 55:06] AI services with custom projects.
+[55:06 - 55:08] So that would be your cross-sell.
+[55:08 - 55:13] We want to cross-sell people from either a custom project into a managed project or from
+[55:13 - 55:15] a managed project into a custom project.
+[55:15 - 55:19] And then we have AOR, which is we not only manage all your agents, but we can also build
+[55:19 - 55:20] custom solutions.
+[55:20 - 55:24] So those would be your three campaigns.
+[55:24 - 55:28] But the custom solutions wouldn't fit under the labs or the custom products?
+[55:28 - 55:29] They fit under labs.
+[55:29 - 55:30] Sorry.
+[55:30 - 55:32] So you have your two divisions,
+[55:32 - 55:33] which is your custom solutions,
+[55:33 - 55:35] and then your managed service.
+[55:35 - 55:38] Right, okay, so kind of just the two divisions.
+[55:38 - 55:40] Yep, you have your two, but you have a third one,
+[55:40 - 55:42] which is your primary, which is trying to tell them
+[55:42 - 55:44] from managed AI to custom solutions,
+[55:44 - 55:46] where your AI comes.
+[55:46 - 55:50] Yep, and that's your AOR, your agency of record.
+[55:50 - 55:53] Yeah, which is just press, okay.
+[55:53 - 55:57] Correct.
+[55:57 - 55:59] Anything else, guys?
+[55:59 - 56:01] A quick one, you, so you're doing webinars now,
+[56:01 - 56:03] you were doing mostly just like,
+[56:03 - 56:06] go to our service page, explore partnership.
+[56:06 - 56:07] Have you ever sent any other offers,
+[56:07 - 56:10] like little like lead magnet things, anything like that,
+[56:10 - 56:12] be worthwhile or no?
+[56:12 - 56:15] Yeah, so I mean, I was the incentive guys.
+[56:15 - 56:17] I mean, so for you, I think I've like literally
+[56:17 - 56:20] have some impact on the Amazon stock at some point.
+[56:20 - 56:22] I was giving out so many gift cards, it was insane.
+[56:22 - 56:24] Like I'm talking, it was truly insane
+[56:24 - 56:26] and I give cards that you're giving out every month.
+[56:26 - 56:33] The reality is offers are really, really hard
+[56:33 - 56:37] hard if they're non-monetary. I haven't found one that actually works well.
+[56:37 - 56:42] Okay. So in other words, what I was doing with the offers, if you zoom out, it was a
+[56:42 - 56:47] theory where I was trying to increase my cost, like I was trying to increase my activation
+[56:47 - 56:53] rate more so than anything. In other words, I was saying I need to get a, so on search
+[56:53 - 56:56] I have intent but non-pharmographics, so I can't move up market and I can't monetize
+[56:56 - 57:00] as a services business, is that well? But on social, I have firmographics, but I don't
+[57:00 - 57:06] of intent. So I use gift cards to manufacture intent. And even with the weighted cost of
+[57:06 - 57:12] the gift card, I could lower my cost per intro call held. In other words, because you can't
+[57:12 - 57:16] get the gift card if you don't show up to the pitch. And all I need you to do is hear
+[57:16 - 57:20] my pitch. So in other words, incentivizing you to attend my pitch lowered my cost per
+[57:20 - 57:27] attended pitch, even while including the cost of the pitch so much that it made it way cheaper
+[57:27 - 57:30] at a customer acquisition cost to do the monetary incentives and not.
+[57:30 - 57:32] Does this make sense?
+[57:32 - 57:36] So I was investing in activation more than acquisition and why these incentives.
+[57:36 - 57:39] If you look here in my roadmap, I do have like
+[57:41 - 57:43] in this GTM plan, let me show you.
+[57:45 - 57:48] I have
+[57:48 - 57:50] this is my retargeting stuff.
+[57:50 - 57:53] So I'm doing this offer like this.
+[57:59 - 58:00] And I'm doing unlock your audit.
+[58:00 - 58:01] It works like dog shit.
+[58:01 - 58:05] Okay, so non incentives, even with really cool creative and good ideas.
+[58:05 - 58:09] I haven't been able to ever get to work yet in my career.
+[58:09 - 58:12] So I'm more using the CAPI.
+[58:12 - 58:17] So the trick to all this guys is you step up the CAPI integration on LinkedIn and on
+[58:17 - 58:22] Meta and all you're essentially trying to do is look at influence revenue, not first
+[58:22 - 58:25] last touch or you based positioning based attribution.
+[58:25 - 58:29] So in other words, if you know that the best click through rate you're ever going to get
+[58:29 - 58:34] on metas gonna be around four or 6%. That means that the very best you still have 94%
+[58:34 - 58:37] of the audience you're not getting any credit for, which is what makes you wuss out on your
+[58:37 - 58:42] spend. So what I use is the influence revenue KPI so that I can then see how much revenue I'm
+[58:42 - 58:51] influencing, not how much revenue I directly drove. Does that make sense? Cool. All right,
+[58:51 - 58:56] guys, any questions I'll see how let's put in the channel. I got to hop to my next meeting,
+[58:56 - 58:59] but hopefully I'll got a ton of value from this and you guys learn how to advertise your agency a
+[58:59 - 59:03] a little better. So thanks guys. Thank you. Great thanks.
