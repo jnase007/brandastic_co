@@ -1,0 +1,1286 @@
+[00:00 - 00:04] Hey everybody, we're going to be talking about budgeting and financial modeling,
+[00:04 - 00:08] essentially from the marketing team in this video. You're going to get to hear from me
+[00:08 - 00:11] and kind of, you know, the channels is where macro level I'm usually involved,
+[00:11 - 00:17] but also why we're tracking estimates for his actuals and how essentially every month
+[00:17 - 00:22] we're debriefing as a marketing group and seeing which of our assumptions are still true,
+[00:22 - 00:26] which are not, what's working, what's not, and really evaluating our success.
+[00:26 - 00:29] From there in the video, you're going to hear from Derek Gerber, our global head of marketing,
+[00:29 - 00:31] and he's gonna be walking you through
+[00:31 - 00:34] exactly how he does it, the systems and automations
+[00:34 - 00:38] he's built to take it from taking five hours to 15 minutes.
+[00:38 - 00:41] And at the end, we have an amazing interview
+[00:41 - 00:44] that talks about how Derek and I work together,
+[00:44 - 00:46] how I get a number from finance,
+[00:46 - 00:48] what my thoughts are when I see that number,
+[00:48 - 00:50] kinda what his thoughts are when I give him a number
+[00:50 - 00:51] that maybe he's never hit before
+[00:51 - 00:53] and I don't give him more budget,
+[00:53 - 00:56] and kinda how we work through that as leaders
+[00:56 - 00:59] to get to our goals and to really stoke the fire
+[00:59 - 01:01] of our ambition, so let's dive in.
+[01:01 - 01:03] I think you're gonna love this asset
+[01:03 - 01:06] and get a ton of value out of the infrastructure we use
+[01:06 - 01:07] to spend over $3 million a year
+[01:07 - 01:10] on our own marketing and advertising.
+[01:10 - 01:12] Well, you've seen the LTV CAC sheet.
+[01:12 - 01:13] You've gotta understand a little bit
+[01:13 - 01:15] about how we do our marketing.
+[01:15 - 01:17] But, you know, that channel sheet's very high level,
+[01:17 - 01:20] and frankly, that's usually where I'm involved,
+[01:20 - 01:23] is thinking at, okay, if I wanna invest X% more,
+[01:23 - 01:26] or I wanna put $100,000 in the marketing,
+[01:26 - 01:28] I want a simple way of working with my head of marketing
+[01:28 - 01:31] to say, all right, what channels do we put it in and why?
+[01:31 - 01:33] And where do we get the most leverage?
+[01:33 - 01:35] Now that is great for the CEO.
+[01:35 - 01:35] It's helpful.
+[01:35 - 01:37] Unfortunately, if you're running the whole
+[01:37 - 01:39] entire marketing department, that LTV CAC sheet
+[01:39 - 01:42] at a macro level is great for decision making,
+[01:42 - 01:44] but not so great for tracking,
+[01:44 - 01:46] especially if you have to take the budget
+[01:46 - 01:48] given to you by finance and turn that into
+[01:48 - 01:50] an actual working budget.
+[01:50 - 01:52] And then you also need to do more,
+[01:52 - 01:55] let's say more than surface CEO Garrett level analysis.
+[01:55 - 01:58] You actually have to go into each little thing
+[01:58 - 01:59] because you're running the marketing.
+[01:59 - 02:02] I'm not running the day-to-day of our marketing.
+[02:02 - 02:05] I'm controlling the do we hit our bookings goal
+[02:05 - 02:06] part of our marketing.
+[02:06 - 02:08] But there's a lot more that goes into it, frankly.
+[02:08 - 02:10] And so here's the sheet.
+[02:10 - 02:12] Our head of marketing took that LTV cact sheet
+[02:12 - 02:15] that I've built over the last three to four years
+[02:15 - 02:17] and then translated that into something he could use,
+[02:17 - 02:19] and you'll hear from him shortly,
+[02:19 - 02:22] around how he tracks each of these stages
+[02:22 - 02:25] and then summarizes it so he has a high-level view
+[02:25 - 02:29] And this team technically is the ones building in the estimates and the actuals data.
+[02:29 - 02:32] So if I asked him a question, you know, how do we do in January versus the forecast?
+[02:32 - 02:36] He can not only say how we did, but also why that occurred.
+[02:36 - 02:40] And I think him being able to do that in a short amount of time gives him a lot of power
+[02:40 - 02:45] and leverage as a leader to make better decisions as well as properly articulate what's occurring
+[02:45 - 02:50] not only to the CEO, but the broader executive team in our meetings legally.
+[02:50 - 02:52] So when you look at the sheet here, we'll just dive right in.
+[02:52 - 02:55] You're going to have your monthly estimates and then his actuals.
+[02:55 - 02:59] So essentially, this is what I want to have happen, here's what actually happened, and
+[02:59 - 03:00] then he can do a 30-day retro.
+[03:00 - 03:05] In other words, here's what went well in January, here's what we learned, here's some hypotheses
+[03:05 - 03:08] I made when we did this forecast, right?
+[03:08 - 03:13] So theoretically, the way this should work is the head of marketing receives a goal for
+[03:13 - 03:17] bookings from the CEO and finance, right?
+[03:17 - 03:22] And finance has essentially said like, Mr. and Mrs. head of marketing, we need you to
+[03:22 - 03:24] make X amount of money in this period.
+[03:24 - 03:29] It is then essentially your responsibility to say, well, this is where I think we should
+[03:29 - 03:30] spend it.
+[03:30 - 03:31] Here's what I think.
+[03:31 - 03:34] If we've never done this before, right, we did 8 million last quarter, we're going to
+[03:34 - 03:37] do 10 million this quarter, we did 7 million last semester, we're going to do 10 million
+[03:37 - 03:38] this trimester.
+[03:38 - 03:39] Right?
+[03:39 - 03:43] Well, how are you going to make the extra $3 million, especially if you don't have any
+[03:43 - 03:44] more budget?
+[03:44 - 03:45] Right?
+[03:45 - 03:49] So for you to grow, you either have to unlock new channels, you have to improve lifecycle
+[03:49 - 03:52] stages, or you have to change something related to pricing or average order value.
+[03:52 - 03:54] You have some levers.
+[03:54 - 03:57] And so in this, what you're going to do at the end of January is you're going to look
+[03:57 - 04:03] at it and be like, okay, so I said we're going to have 375 strats.
+[04:03 - 04:04] We only got 232.
+[04:04 - 04:05] Why is that?
+[04:05 - 04:09] Well, I was saying that I was going to have 100% of intro calls go to strat, but I only
+[04:09 - 04:10] got 75.
+[04:10 - 04:16] In other words, sometimes, and what's so cool about this is like marketing is not on their
+[04:16 - 04:17] own team.
+[04:17 - 04:19] They're a player on a team of growth.
+[04:19 - 04:22] And that means sales and marketing are peers who share a number, right?
+[04:22 - 04:26] So at directive, sales has the same bookings number
+[04:26 - 04:26] as marketing.
+[04:26 - 04:29] And so for both of them to hit it, both have to perform.
+[04:29 - 04:31] In this case, right?
+[04:31 - 04:33] Marketing said they were gonna get 500 form fills.
+[04:33 - 04:34] They didn't get 500 form fills, right?
+[04:34 - 04:36] So marketing's not blameless,
+[04:36 - 04:41] but conversely, they did get them essentially enough
+[04:41 - 04:42] potentially with their goals,
+[04:42 - 04:44] but then let's say sales doesn't hit.
+[04:44 - 04:46] In this case, sales did pretty good
+[04:46 - 04:47] going proposal to customer,
+[04:47 - 04:49] but in this example,
+[04:49 - 04:52] marketing frankly struggled with quality.
+[04:52 - 04:53] So what you'd say by that is,
+[04:53 - 04:55] okay, once we got a good lead in,
+[04:55 - 04:57] they actually outperformed
+[04:57 - 05:00] because they were able to take 35% of their pitches,
+[05:00 - 05:01] turn to customers,
+[05:01 - 05:03] and in our math, we said they only needed 30.
+[05:03 - 05:04] But unfortunately, marketing
+[05:04 - 05:06] didn't essentially get them enough form fills
+[05:06 - 05:08] and the form fills they got them
+[05:08 - 05:10] didn't turn into customers often enough.
+[05:10 - 05:12] So we use this form fill to customer rate
+[05:12 - 05:16] as like a quality filter to see how marketing's doing,
+[05:16 - 05:18] as well as how sales is doing early in the sales process.
+[05:18 - 05:19] And then we have this filter
+[05:19 - 05:22] to see how sales is doing to grow.
+[05:22 - 05:24] So when you put these little KPIs together,
+[05:24 - 05:26] they're somewhat basic.
+[05:26 - 05:27] You could make the argument,
+[05:27 - 05:29] but that's the genius or the beauty in it,
+[05:29 - 05:32] is the more basic it is,
+[05:32 - 05:36] it's also equally easier to quickly decipher
+[05:36 - 05:38] why you hit a number or why you missed a number.
+[05:38 - 05:40] Now, another couple things,
+[05:40 - 05:42] get your sales process consistent.
+[05:42 - 05:45] So if you're constantly changing your life cycle stages,
+[05:45 - 05:48] you won't know period over period how you're doing.
+[05:48 - 05:49] So you can see here,
+[05:49 - 05:51] we have intro, strat, proposal, customer.
+[05:51 - 05:52] It's not really crazy.
+[05:52 - 05:55] We've had the same sales process for five years probably now
+[05:55 - 05:57] in the sense that like we've been doing the same thing
+[05:57 - 06:00] and we haven't been changing how we call things.
+[06:00 - 06:03] Like a proposal's been a pitch given
+[06:03 - 06:05] for at least eight years here at directive.
+[06:05 - 06:07] And because we've been managing proposal to close
+[06:07 - 06:10] for so long the exact same way
+[06:10 - 06:12] with the same nomenclature, the same tracking,
+[06:12 - 06:16] we can look back many years, many periods
+[06:16 - 06:18] and see like, is this normal or abnormal?
+[06:18 - 06:21] So consistency in my opinion is really key
+[06:21 - 06:24] And a lot of clients, especially like when I'm doing consulting for customers, they're
+[06:24 - 06:29] always changing their sales process, their life cycle stages, what an MQL is, what's
+[06:29 - 06:33] an SQL is, what an op is.
+[06:33 - 06:38] And because they're always changing things, it always makes data analysis brutally difficult,
+[06:38 - 06:39] right?
+[06:39 - 06:44] All we need, website, HubSpot, Salesforce, link the three up, keep it simple.
+[06:44 - 06:45] Doesn't need to be crazy.
+[06:45 - 06:48] And from doing that, you're going to have way more accurate data, okay?
+[06:48 - 06:53] If you look here too, we talked about this on the LTV CAC sheet, but when you do CAC,
+[06:53 - 06:56] you have to count the actual CAC.
+[06:56 - 06:59] So you got to count all of your customer acquisition costs.
+[06:59 - 07:04] Now each channel, so like when you do a P&L, and we'll talk about this on the finance
+[07:04 - 07:09] episodes, you have to figure out how you weight overhead, okay?
+[07:09 - 07:14] You can't say every channel gets 100% of the overhead, so you can either distribute overhead
+[07:14 - 07:19] usually in two ways, by revenue or spend in this case, or by people, okay?
+[07:19 - 07:23] So like when you're doing this for let's say a department P&L, you can either say, we're
+[07:23 - 07:28] going to count the cost of recruiting and HR and all that OPEX stuff on a P&L to this
+[07:28 - 07:32] business unit so the business unit has its own P&L, right?
+[07:32 - 07:36] If a business unit doesn't have its own recruiting department, all of its own back office, but
+[07:36 - 07:42] shares a back office with all the other service offerings, then you need to blend the P&L
+[07:42 - 07:44] and I would recommend revenue.
+[07:44 - 07:50] So a percent of the OPEX is attributed to a business unit as a percent of revenue.
+[07:50 - 07:58] Here you could essentially attribute a percent of the CAC to the channel based on the spend.
+[07:58 - 08:03] And by doing so, you'll have an accurate understanding of how efficient a channel is while still
+[08:03 - 08:07] taking account of all the costs required to monetize the channel.
+[08:07 - 08:11] The salespeople, the leadership, the management, all those things.
+[08:11 - 08:15] And then you can see, month over month, estimates and actuals throughout a period.
+[08:15 - 08:20] Then we have our T1, and then we'll have our annuals, and you can have T2, T3.
+[08:20 - 08:23] You can have everything right here, and you can run on quarters.
+[08:23 - 08:28] I like to run on trimesters, but you can run your business however you want there.
+[08:28 - 08:31] The key is just having estimates and actuals.
+[08:31 - 08:34] I think if you're the CEO, and you're the owner, and you're working with your marketing
+[08:34 - 08:41] department, you need them to actually state what they are going to accomplish and what
+[08:41 - 08:45] their hypotheses are on why or how they will accomplish it.
+[08:45 - 08:46] In other words, if your team says,
+[08:46 - 08:48] you give them a booking school, and they say, all right,
+[08:48 - 08:51] we're going to try, and they don't have this infrastructure,
+[08:51 - 08:55] and they miss it, you're going to get an avalanche of excuses
+[08:55 - 08:57] that you can't properly decipher.
+[08:57 - 08:59] And you're not going to understand what they're
+[08:59 - 09:01] telling the truth on and what they're not.
+[09:01 - 09:03] It's not that they're lying to you.
+[09:03 - 09:05] It's that they might not even know themselves.
+[09:05 - 09:07] And your head of marketing might be
+[09:07 - 09:09] going off of what someone else told them.
+[09:09 - 09:11] And that person doesn't know.
+[09:11 - 09:12] So now there's three people who don't know.
+[09:12 - 09:16] The person who did it, the head of marketing, and you.
+[09:16 - 09:19] And so the key here is I always believe
+[09:19 - 09:22] the most important part of a forecast or a model
+[09:22 - 09:24] is the hypothesis.
+[09:24 - 09:27] In other words, what did we think would happen in January
+[09:27 - 09:29] versus what actually happened?
+[09:29 - 09:31] And then let's look at the discrepancy
+[09:31 - 09:33] and that's where we're gonna find our opportunities
+[09:33 - 09:36] for improvement and thus drive consistency
+[09:36 - 09:39] between our forecast and what actually occurs.
+[09:39 - 09:41] Now, if we go a little deeper into the sheet,
+[09:41 - 09:46] what we're going to find is just a really, essentially,
+[09:46 - 09:48] more detailed version of the channel sheet
+[09:48 - 09:49] we've already discussed.
+[09:49 - 09:52] And so in here, you're going to see
+[09:52 - 09:55] all the different areas of what we're trying to do and why,
+[09:55 - 09:56] how much of the budget we're trying
+[09:56 - 10:01] to allocate to a channel, how much it totally costs,
+[10:01 - 10:03] and then actually drive down into the products.
+[10:03 - 10:05] So one of the things that used to happen to me when we first
+[10:05 - 10:09] started this with actually the head of marketing before Derek
+[10:09 - 10:11] was they would measure LinkedIn as a channel
+[10:11 - 10:13] and be like, LinkedIn works.
+[10:13 - 10:15] And I would say, that's awesome.
+[10:15 - 10:17] What part of LinkedIn works?
+[10:17 - 10:20] Because you don't just run ads on LinkedIn,
+[10:20 - 10:24] you run ads on LinkedIn across different ad units.
+[10:24 - 10:26] In other words, if I had $100,000
+[10:26 - 10:28] and I ask you where to spend it and you say LinkedIn,
+[10:28 - 10:29] bravo, good answer.
+[10:29 - 10:33] But a more detailed answer that's a real bravo, bravo,
+[10:33 - 10:34] maybe a little double bravo,
+[10:34 - 10:38] would be I believe you should spend $75,000 on convo ads
+[10:38 - 10:42] and $25,000 on sponsored content, and here's why.
+[10:42 - 10:44] In other words, it's not just that you need
+[10:44 - 10:46] to be spending on a channel, you need to understand
+[10:46 - 10:49] what part of the channel you're investing in and why,
+[10:49 - 10:52] and then is it going to branding, is it going to lead gen,
+[10:52 - 10:54] how much of our budget do we want going
+[10:54 - 10:57] to essentially awareness and consideration
+[10:57 - 11:00] versus like actual commercial intent and purchasing
+[11:00 - 11:01] and direct response.
+[11:01 - 11:04] So by being disciplined in how we break up a channel
+[11:04 - 11:05] like Google, right, it's like, oh,
+[11:05 - 11:07] we're gonna spend $200,000 on search,
+[11:07 - 11:08] How much of that's branded?
+[11:08 - 11:10] How much of that non-branded?
+[11:10 - 11:12] How much are going to individual service lines?
+[11:12 - 11:16] In other words, are you going to spend equally on paid media?
+[11:16 - 11:19] So do you want to show up 100% of the time for SaaS paid media
+[11:19 - 11:20] agency?
+[11:20 - 11:23] Do you want to show up 100% time for SEO, SaaS agency?
+[11:23 - 11:25] Are you advertising your video offering?
+[11:25 - 11:27] Maybe you have a new competency that you
+[11:27 - 11:29] want customers to buy from you, yet you're not
+[11:29 - 11:31] telling customers about.
+[11:31 - 11:33] So you have to start to ask yourself,
+[11:33 - 11:35] how much am I spending on individual product
+[11:35 - 11:36] or service lines?
+[11:36 - 11:38] How much am I spending on direct response?
+[11:38 - 11:40] How much am I spending on brands?
+[11:40 - 11:43] And then how much within each channel am I spending
+[11:43 - 11:45] on their different types of ad units?
+[11:45 - 11:47] Once you start to break all of that down,
+[11:47 - 11:50] that is when this starts to come to life.
+[11:50 - 11:53] And you can have notes and be specific.
+[11:53 - 11:55] And then you start to understand,
+[11:55 - 11:59] oh, when I said I was gonna get X amount of form fills,
+[11:59 - 12:02] the reason I didn't is because my hypothesis
+[12:02 - 12:04] that clutch would work even though we were
+[12:04 - 12:07] in the sixth spot failed, and we might have to go back
+[12:07 - 12:10] to spending more on Clutch so we get to the third spot
+[12:10 - 12:12] to actually get those form fills in.
+[12:12 - 12:14] And now we're having a really articulate,
+[12:14 - 12:17] essentially conversation around what it's gonna take
+[12:17 - 12:18] to be successful.
+[12:18 - 12:21] And then something we don't have in this sheet right here,
+[12:21 - 12:22] but that I hyper recommend,
+[12:22 - 12:26] is connecting your lifecycle stages to your channels, okay?
+[12:26 - 12:29] Because what you really wanna understand is
+[12:29 - 12:31] not just how many leads do we get
+[12:31 - 12:32] and what was our cost per customer,
+[12:32 - 12:35] Holding all your lifecycle stages constant,
+[12:35 - 12:38] regardless of channel, like we have in this example,
+[12:38 - 12:39] it is inaccurate.
+[12:39 - 12:41] It just frankly is.
+[12:41 - 12:43] Like brand campaigns are gonna perform different
+[12:43 - 12:45] than direct response campaigns.
+[12:45 - 12:47] Convo ads are gonna have different lifecycle stage
+[12:47 - 12:49] conversions than sponsored content.
+[12:49 - 12:52] Meta is gonna perform different than LinkedIn.
+[12:52 - 12:54] So in a perfect world, you're taking that essentially
+[12:54 - 12:58] tracking and you're going from channel into your marketing
+[12:58 - 13:01] CRM, into your sales CRM, and then you're updating
+[13:01 - 13:04] these orange rows as well.
+[13:04 - 13:06] And that's what we do in our actuals in this example.
+[13:06 - 13:08] They're all just held constant.
+[13:08 - 13:10] But when we're doing really detailed decision making,
+[13:10 - 13:14] it is very important that we're actually
+[13:14 - 13:17] understanding the lifecycle performance of each channel,
+[13:17 - 13:19] as well as the AOV.
+[13:19 - 13:23] So you can see that here, not all channels are created equal.
+[13:23 - 13:25] So they're going to have different average order
+[13:25 - 13:26] values.
+[13:26 - 13:28] And as you get different average order values in,
+[13:28 - 13:31] you're going to be able to align your vision to your reality.
+[13:31 - 13:34] So if you as the CEO say, look, we're going up market,
+[13:34 - 13:37] then certain channels that do drive a lot of revenue
+[13:37 - 13:43] might also be driving lower AOV revenue.
+[13:43 - 13:46] So some channels, like I remember when I started directive,
+[13:46 - 13:47] one of the first things that really grew us,
+[13:47 - 13:50] and this is like seven, eight years ago now,
+[13:50 - 13:53] was we randomly got number one on 10 best SEO.
+[13:53 - 13:56] And all of a sudden, I had like 15 form fills a day,
+[13:56 - 13:59] and I was getting like 15 form fills every three months
+[13:59 - 14:00] before this.
+[14:00 - 14:02] Like this completely broke our,
+[14:02 - 14:03] like I did not have a sales process.
+[14:03 - 14:05] I didn't have pipeline management.
+[14:05 - 14:08] I was used to doing one, two, three calls a week.
+[14:08 - 14:10] Next thing you know, I'm doing 15 a day, right?
+[14:10 - 14:11] It changed the business.
+[14:11 - 14:12] And it was great.
+[14:12 - 14:14] It really matured us really quickly.
+[14:14 - 14:17] Now, if I were to go back to 10 best SEO
+[14:17 - 14:20] and advertise and be number one,
+[14:20 - 14:22] I'd get a bunch of plumbers, real estate agents,
+[14:22 - 14:23] small restaurants, and that's great.
+[14:23 - 14:25] And as I knock on them,
+[14:25 - 14:27] but I wouldn't get tech companies
+[14:27 - 14:29] that have over a hundred million dollars in funding
+[14:29 - 14:32] that fit my ICP and so the reason I'm bringing that up
+[14:32 - 14:35] is over your years and as your vision
+[14:35 - 14:37] and vertical and niches change,
+[14:37 - 14:41] the channels that work for your business also change
+[14:41 - 14:44] and they change because sometimes you cannot get people
+[14:44 - 14:47] from that channel or from that campaign
+[14:47 - 14:49] to essentially pay you your minimums.
+[14:49 - 14:51] So every year you're raising your minimums
+[14:51 - 14:54] to create that gross margin, to create that EBITDA
+[14:54 - 14:56] to reinvest back in your organization.
+[14:56 - 14:58] Essentially as you get better at delivering results
+[14:58 - 15:01] to customers, you can charge your customers more, okay?
+[15:01 - 15:05] Now, as you do so, some channels will stop working.
+[15:05 - 15:08] So the way I like to think about this
+[15:08 - 15:12] is every channel has its own unique set of competitors.
+[15:12 - 15:17] And that then frames how people see you in that light.
+[15:17 - 15:19] So Clutch used to work great for me.
+[15:19 - 15:21] But if you were to look at Clutch right now
+[15:21 - 15:24] for SEO agencies, you're gonna see a bunch of people
+[15:24 - 15:29] whose minimum project size is maybe $1,500 or $3,000.
+[15:29 - 15:31] I'm $10,000.
+[15:31 - 15:33] So, if I'm number three on there,
+[15:33 - 15:35] and they talk to me and two other people,
+[15:35 - 15:38] and they're also not guaranteed to be a SaaS company
+[15:38 - 15:40] since it's a generic category,
+[15:40 - 15:41] they're gonna think, number one,
+[15:41 - 15:43] I don't have a ton of case studies
+[15:43 - 15:44] for their e-commerce business,
+[15:44 - 15:47] and number two, I'm four times more expensive
+[15:47 - 15:48] than everyone else.
+[15:48 - 15:50] In other words, it's not that clutch doesn't work,
+[15:50 - 15:52] it's that clutch doesn't work great
+[15:52 - 15:54] if you're only trying to sell tech companies
+[15:54 - 15:57] that have at least a 10K a month budget for your services.
+[15:57 - 16:01] And so what you have to do is really evaluate these channels
+[16:01 - 16:04] not just as they're driving leads,
+[16:04 - 16:06] but if you're able to monetize the leads from that channel.
+[16:06 - 16:09] And then the actuals, that's where we track the actual data.
+[16:09 - 16:11] So there is some work here, right?
+[16:11 - 16:12] And this isn't what the head of marketing
+[16:12 - 16:13] is personally filling out.
+[16:13 - 16:16] This is what their team is filling out for them.
+[16:16 - 16:19] But in here, you do have to actually go through
+[16:19 - 16:23] what's occurring and why and really break it down.
+[16:23 - 16:25] And once you're actually tracking everything,
+[16:25 - 16:27] and you have your numbers, estimates against actuals,
+[16:27 - 16:29] because you can see the estimates in that one,
+[16:29 - 16:30] and that will put the actuals in.
+[16:30 - 16:32] So now you're actually saying, we
+[16:32 - 16:36] said we'd get these types of essentially lifecycle stage
+[16:36 - 16:37] conversion rates.
+[16:37 - 16:39] What did we actually get?
+[16:39 - 16:41] And when you fill this all out, and you got your estimates
+[16:41 - 16:43] and your actuals at the end of each month,
+[16:43 - 16:46] you're going to see what occurred, what didn't.
+[16:46 - 16:49] And I'd highly recommend you do a debrief meeting
+[16:49 - 16:51] with all the people on the marketing team
+[16:51 - 16:53] to show, here's what we said would happen,
+[16:53 - 16:55] here's what actually happened,
+[16:55 - 16:57] what do you all think we should do about?
+[16:57 - 16:59] Now, your head of marketing should come prepared
+[16:59 - 17:00] with their own recommendations,
+[17:00 - 17:02] but then this is a moment for the team to say,
+[17:02 - 17:04] what if we did this, what if we tried that?
+[17:04 - 17:06] And now the people actually running the campaigns
+[17:06 - 17:08] have a voice, have an opinion, and can help.
+[17:08 - 17:11] Now, if you don't have a team right now, that's okay,
+[17:11 - 17:12] I didn't always have a team myself,
+[17:12 - 17:15] but what you can use is fractional resources.
+[17:15 - 17:16] One of the most beautiful parts
+[17:16 - 17:18] about having a marketing agency
+[17:18 - 17:20] is you have a bunch of people on your team
+[17:20 - 17:21] that are good at marketing.
+[17:21 - 17:23] One of the easiest ways to promote people
+[17:23 - 17:25] or have better access to your top performers
+[17:25 - 17:27] and what I've always done here at Directiv
+[17:27 - 17:30] is make sure we treat Directiv like our biggest account.
+[17:30 - 17:33] Remember, clients come and go, your brand is forever.
+[17:33 - 17:37] So your own website, your own brand, your own marketing
+[17:37 - 17:41] is always the largest account you have
+[17:41 - 17:42] and you should treat it as such.
+[17:42 - 17:44] You should have your top talent on there,
+[17:44 - 17:46] you should be a percent of their utilization
+[17:46 - 17:50] and you should build a team of rock stars
+[17:50 - 17:53] that are able to essentially market you
+[17:53 - 17:54] to your market exceptionally well.
+[17:54 - 17:57] Until you get big enough, you can use fractional resources.
+[17:57 - 18:01] So let's say your top senior strategist in paid media
+[18:01 - 18:02] has five accounts or three accounts.
+[18:02 - 18:05] Now they have four and you're one of the five, right?
+[18:05 - 18:07] So they have four customers as well as you.
+[18:07 - 18:09] And then you get the same amount of hours
+[18:09 - 18:10] as your customers.
+[18:10 - 18:11] Now, if you're your biggest account,
+[18:11 - 18:13] you might get a little bit more.
+[18:13 - 18:15] So now maybe your top person doesn't have five accounts.
+[18:15 - 18:18] They only have four and you're taking up
+[18:18 - 18:20] maybe two of their customer slots
+[18:20 - 18:25] they have two customers. Whatever that is, figure out how you get enough hours and time available
+[18:25 - 18:31] to treat your own agency as your largest account and then actually grow. But now with this asset,
+[18:31 - 18:35] you're going to have the infrastructure to do it and now you just got to build that team. So,
+[18:35 - 18:40] thank you. And hopefully this helps. You better understand how frankly we at Directiv spend over
+[18:41 - 18:44] $3 million a year on our marketing using these types of resources.
+[18:45 - 18:49] Hello, my name is Derek Gerber. I'm the global head of marketing here at Directiv Consulting.
+[18:49 - 18:53] And today I'm going to show you how we use the LTV-CAC ratio modeling in order to budget
+[18:53 - 18:56] and forecast for future marketing performance.
+[18:56 - 18:57] So here's how we're going to get started today.
+[18:57 - 19:01] In this example, we've loaded some static data for you to realize that when you're starting
+[19:01 - 19:05] to build out the rest of your year and what you want to be able to do, you want to understand
+[19:05 - 19:09] that you need to be able to get a monthly benchmark of performance of what you think
+[19:09 - 19:11] would be most predictable for success.
+[19:11 - 19:13] Again, we don't want to guess.
+[19:13 - 19:15] We're tired of guessing, we're tired of guesstimations.
+[19:15 - 19:20] You want to know that you have data that you can rely on that you can use to start predicting
+[19:20 - 19:22] the future and the outcomes that come with this.
+[19:22 - 19:28] So here in this example, I've gone through January, February, March, and April over my
+[19:28 - 19:32] left shoulder to show you that we're modeling out what an example T1 would look like.
+[19:32 - 19:37] Here we'll cover later what a T1 of our trimester is for an agency approach, which is highly
+[19:37 - 19:39] recommended from us.
+[19:39 - 19:42] But in terms of building out a quarter or a trimester, the concept is the same.
+[19:42 - 19:46] You want to be able to understand what your benchmark performance is for every single
+[19:46 - 19:51] month and then learn, adapt, and grow from there as you continue to evolve the game.
+[19:51 - 19:54] So starting over here in January, you can start to use this information to understand
+[19:54 - 19:59] your business at a high level to see how you did with your predictions versus actual information.
+[19:59 - 20:03] So coming over here into the January estimate, you realize that we were aiming for $10 million
+[20:03 - 20:08] here up at the top with an even split between NAMM and International 7525 from the top and
+[20:08 - 20:10] then we came in at 9.6.
+[20:10 - 20:14] So just from most businesses, I'd argue that agencies stop their analysis right there,
+[20:14 - 20:17] and you want to go a little further, and that's the point of this example here.
+[20:17 - 20:20] So we start at the top with how much money we think we're going to need to invest in
+[20:20 - 20:25] terms of branding, events, and lead generation costs, and any additional incentive costs
+[20:25 - 20:28] that you'll need in order to actually produce the amount of form filters required.
+[20:28 - 20:34] At the bottom of the worksheet, you'll also see that there's a sales efficiency lifecycle
+[20:34 - 20:35] stage mapping down here.
+[20:35 - 20:39] So in terms of using the model to predict your outcomes, we're not just talking about
+[20:39 - 20:44] revenue. We're talking about budgeting here. We're talking about all of the
+[20:44 - 20:48] resource costs in terms of allocation of overhead and everything it takes to
+[20:48 - 20:52] produce this much revenue. So you have the marketing expenditures, the overhead
+[20:52 - 20:57] expenditures. You also have again the life cycle stage efficiency of the sales
+[20:57 - 21:01] process in real time to work with in your analysis. So you can see that our
+[21:01 - 21:06] ideal state for what we were trying to predict is that we would have 75% of
+[21:06 - 21:11] form fills go to an actual introduction call held, passing basically 100% of those intros
+[21:11 - 21:16] into a strategic call to go a little deeper, and then working towards close and maintaining
+[21:16 - 21:20] a really healthy proposal or customer close rate of 30%.
+[21:20 - 21:23] If we could do those things, we know that we'll be hitting our LTV-CAC ratio up here
+[21:23 - 21:25] at the top where it says eight.
+[21:25 - 21:29] Now by default, going for three to five is usually a pretty healthy state, but we want
+[21:29 - 21:34] to make sure that we're getting every value dollar out of every single penny that we're
+[21:34 - 21:35] investing in these programs.
+[21:35 - 21:38] So it's just to make sure that we continue to grow the company and get better.
+[21:38 - 21:42] So even while we missed the mark, we know that we underspent a little bit.
+[21:42 - 21:47] We understand that we also know here from the form fill example that while we almost
+[21:47 - 21:51] kind of hit the goal there, we were actually less efficient in the sales process when you
+[21:51 - 21:53] look down here at the bottom.
+[21:53 - 21:57] And because of this math, we obviously missed the overall, but we know that we spent more
+[21:57 - 22:01] on cost per form fill and everything else gets more expensive.
+[22:01 - 22:05] So now something that would be important for you as an agency owner is to understand that
+[22:05 - 22:07] the cost per customer dramatically went up
+[22:07 - 22:10] because we weren't able to translate higher ALVs
+[22:10 - 22:13] with the lower form fields and conversions that we did get.
+[22:13 - 22:15] So the same example now applies to February
+[22:15 - 22:17] where we were also a little bit lower.
+[22:17 - 22:20] We overspent on budget just a little bit more,
+[22:20 - 22:22] but we understand that we're trying to make strides
+[22:22 - 22:24] in getting closer to that 500 leads per month.
+[22:24 - 22:28] We believe from the sales capacity that you would have,
+[22:28 - 22:31] your ability to deliver that much work for your agency,
+[22:31 - 22:33] it's really important to understand your lows
+[22:33 - 22:34] and your highs for understanding
+[22:34 - 22:36] where you can actually deliver the most value
+[22:36 - 22:37] for your clients.
+[22:37 - 22:38] So in this example, again, here,
+[22:38 - 22:41] it's been built to show you that,
+[22:41 - 22:43] wow, your cost per customer can really go up
+[22:43 - 22:44] if you really miss that mark at the end of the day,
+[22:44 - 22:47] but closing more deals makes you a lot more efficient.
+[22:47 - 22:48] So then over here in March,
+[22:48 - 22:51] I'll shift over here behind my left shoulder,
+[22:51 - 22:53] you realize, oh, we crushed it.
+[22:53 - 22:54] You know, from the work that we went
+[22:54 - 22:55] and we did in January and February,
+[22:55 - 22:57] we got a couple spillover deals.
+[22:57 - 22:58] We also know at the end of the day
+[22:58 - 22:59] that while we were moving forward,
+[22:59 - 23:02] we were making better enhancements to our brand.
+[23:02 - 23:03] We were trying more campaigns.
+[23:03 - 23:05] we were doing a lot more A-B testing,
+[23:05 - 23:07] and I'll dive into that in one second.
+[23:07 - 23:10] But as we go through here, we realize we hit the grade,
+[23:10 - 23:13] we got above the LTV-CAC ratio goal that we were wanted for,
+[23:13 - 23:15] we were right on budget, we overproduced on leads,
+[23:15 - 23:17] we were efficient throughout the sales process,
+[23:17 - 23:20] and then again, actually lowered our total cost
+[23:20 - 23:23] per customer significantly through that type of math.
+[23:23 - 23:24] Now you can still see there's an ideal state
+[23:24 - 23:26] and the actual state, but the point is
+[23:26 - 23:29] to predict performance so you know what to go work on.
+[23:29 - 23:31] These numbers will never stay the same.
+[23:31 - 23:33] These numbers will always fluctuate.
+[23:33 - 23:35] sometimes within your control and sometimes not.
+[23:35 - 23:36] But the point is that you don't just want to stare
+[23:36 - 23:37] at the revenue number,
+[23:37 - 23:38] because when you stare at the revenue number,
+[23:38 - 23:40] revenue doesn't happen.
+[23:40 - 23:42] So you want to make sure that when you're going through this,
+[23:42 - 23:44] you want to take your analysis a step further.
+[23:44 - 23:46] But again, we've curated the summarize tab view
+[23:46 - 23:48] so you'd understand and highlight the most important parts
+[23:48 - 23:50] of how we use this information every single day
+[23:50 - 23:51] for ourselves.
+[23:51 - 23:53] All right, so let's jump in and take a look at April
+[23:53 - 23:54] for what's in front of us.
+[23:54 - 23:56] So now we've done January, February, and March.
+[23:56 - 23:59] We are a little under, little under, then over.
+[23:59 - 24:00] So we're about square right now.
+[24:00 - 24:02] But we know that we're going to want to be able
+[24:02 - 24:06] finish April strong. So again, let's take a look at our benchmark estimate for what we have right
+[24:06 - 24:10] now versus what we'll need to do. Now you can understand from top to bottom, from across your
+[24:10 - 24:14] business in this one dashboard view, what you need to be able to do, what you'll be able to
+[24:14 - 24:19] need to do for budgeting and conversions and efficiency all throughout the process. Of course,
+[24:19 - 24:25] this would wrap up into your T1 estimate versus your T1 actuals. I always recommend having those
+[24:25 - 24:28] columns because you want to understand where you're tracking in real time from a very quick
+[24:28 - 24:32] perspective. These types of reports should be available to you within 90
+[24:32 - 24:35] seconds and you should be able to basically grab a cup of coffee and have
+[24:35 - 24:38] a nice time reading your report because the information is supplied to you and
+[24:38 - 24:41] you can trust the data that's in front of you. Now over there on the very far
+[24:41 - 24:44] right again having an annual is also important to you where you're trying to
+[24:44 - 24:47] go. So the last part of what I want to say here is that as you start to do this
+[24:47 - 24:51] exercise and you get more comfortable with quarters or trimesters that you
+[24:51 - 24:55] start to expand this concept into the rest of your year. You always want to be
+[24:55 - 24:59] considering a 12 to 18 month running forecast and estimate just to make sure that you're
+[24:59 - 25:04] always on track for understanding what you need to be able to do today versus six months
+[25:04 - 25:06] from now versus next year.
+[25:06 - 25:09] Now as you start to move into the rest of the examples, we'll dive into more of what
+[25:09 - 25:11] it looks like to actually build out these months.
+[25:11 - 25:12] All right.
+[25:12 - 25:17] Well, you got to hear from both of us on budgeting and LTV CAC modeling.
+[25:17 - 25:22] We talked channels a little bit before we did that with Tim, but Derek, welcome.
+[25:22 - 25:25] Hey, thanks for having me.
+[25:25 - 25:26] I appreciate it.
+[25:27 - 25:28] Excited to have you here.
+[25:28 - 25:29] I mean, Derek actually was cool about Derek
+[25:29 - 25:34] as Derek was a client of directive
+[25:34 - 25:37] and was very good as a point of contact
+[25:37 - 25:39] at what he was doing for tech companies.
+[25:39 - 25:42] And then we just stayed in touch, I feel like,
+[25:42 - 25:43] for the last, what, five or six years now?
+[25:43 - 25:44] Yeah, really.
+[25:44 - 25:46] I mean, watching the agency grow is just miraculous
+[25:46 - 25:48] and staying in touch with you guys.
+[25:48 - 25:49] Like, I had to be a part of it.
+[25:49 - 25:50] Yeah, I love it.
+[25:50 - 25:52] So Derek's always been a fan and, you know,
+[25:52 - 25:54] we'll talk about this more on kind of the HR videos,
+[25:54 - 26:00] people have stuff, but like hiring people who are fans of your agency always works better.
+[26:00 - 26:04] I think it's just like make sure people want the job. You know what I mean? Derek wanted
+[26:04 - 26:11] the job and you know, it's been a great hire and had a big impact. So now Derek, you know,
+[26:11 - 26:15] I'll be working with finance, right? So it's kind of, we'll kind of do a little real talk
+[26:15 - 26:19] on how this kind of all works, right? So I'll be working with finance and finance might
+[26:19 - 26:22] say, you know, we did 5 million in bookings last period.
+[26:23 - 26:25] You know, Garrett, we think we can do 5.1.
+[26:26 - 26:28] And then I look at them like they're insane.
+[26:29 - 26:31] Cause I have a little bit of ambition.
+[26:31 - 26:32] They sure do.
+[26:33 - 26:37] I'm like, okay, well glad your number is accurate.
+[26:37 - 26:42] But if all I did was what we've done, I don't know how you ever plan on growing.
+[26:43 - 26:43] Yeah.
+[26:43 - 26:46] It actually is worse to be in the other situation where there is no vision and
+[26:46 - 26:48] you're wondering, what are we doing here next?
+[26:48 - 26:49] in.
+[26:49 - 26:50] It's nice to get on this side.
+[26:50 - 26:51] It's a funny thing, right?
+[26:51 - 26:52] So there's a little game I got to do is finance, right?
+[26:52 - 26:56] Like, so we have two forecasts in finance, we got baseline and growth, but even sometimes
+[26:56 - 27:02] finance people, shout out you, Sean, love you, will give me like a growth forecast without
+[27:02 - 27:05] much growth because they're so pragmatic.
+[27:05 - 27:08] They're like, well, I, how would we get it?
+[27:08 - 27:12] And I'm like, well, what if we did this on AOV or what if we did this on a life cycle
+[27:12 - 27:13] stage?
+[27:13 - 27:17] So essentially I'll go back to finance and I'll say, well, that's unacceptable.
+[27:17 - 27:23] model out how we could get, let's say, from 5 million to 7 million, what would it take?
+[27:23 - 27:26] Do I need to invest more of our EBITDA because I'm willing to invest?
+[27:26 - 27:29] Do we need to get a higher close rate?
+[27:29 - 27:30] Do we need a better AOV?
+[27:30 - 27:31] What do we need?
+[27:31 - 27:33] So, that's my kind of experience, right?
+[27:33 - 27:38] I'll do all that with finance and then Derek's over here just like, you know, doing his job,
+[27:38 - 27:41] not really donating this is going on, and then I'll show up in a one-on-one, I'll be
+[27:41 - 27:46] like, hey, Derek, the number's going up $3 million next period.
+[27:46 - 27:47] How are we going to do it?
+[27:47 - 27:53] did. So when you get in that moment, right? Because I think the CEOs who buy this course,
+[27:53 - 27:59] they do need to take the number they get from finance, challenge it and say, great, I love
+[27:59 - 28:06] that that's accurate, but my ambition is greater than your accuracy. So what are our hypotheses?
+[28:06 - 28:10] I can't just be like, we're going to do 20 million. And Derek's like, well, you're just
+[28:10 - 28:16] making things up. Yeah. So like, there is like a sense of like, could we do this, right?
+[28:16 - 28:18] And I'll give you scenarios of like, well, Derek,
+[28:18 - 28:21] if we had this close rate,
+[28:21 - 28:23] theoretically we could do it, right?
+[28:23 - 28:25] Like we did, let's say,
+[28:25 - 28:28] way more than we need to do on average in one month.
+[28:28 - 28:30] And then we were way under,
+[28:30 - 28:31] like for example, it was March.
+[28:31 - 28:33] We did 3.5 million here at directive in March.
+[28:33 - 28:36] And now April, it's all looking so great.
+[28:36 - 28:37] It's coming in solid.
+[28:37 - 28:39] And very end hopefully, right?
+[28:39 - 28:40] Sales and marketing guy here.
+[28:40 - 28:41] Yeah, it's gonna be great.
+[28:41 - 28:42] Yeah, it's gonna be great.
+[28:42 - 28:46] But we've got one deal and it's like the 21st of the month.
+[28:46 - 28:49] Don't let your deals always slip to the end of the month
+[28:49 - 28:51] as an agency owner.
+[28:51 - 28:52] Please work with your salesperson
+[28:52 - 28:54] to hold them accountable for that.
+[28:54 - 28:55] That's a poor position for yourself.
+[28:55 - 28:58] Yeah, so now my point being is like,
+[28:58 - 28:59] I could go back to Derek and be like,
+[28:59 - 29:02] hey Derek, what if we didn't do 3.5 and 600?
+[29:02 - 29:05] What if we just did 2.5 for four months?
+[29:05 - 29:06] Could we do that?
+[29:06 - 29:07] And what would we have to do?
+[29:07 - 29:10] So I'll go to Derek and our one-on-one and say,
+[29:10 - 29:11] here's what I want.
+[29:11 - 29:13] Here's this planning period that's coming up.
+[29:13 - 29:15] Here's why I think it's attainable.
+[29:15 - 29:16] What do you think, right?
+[29:16 - 29:18] Yeah, and it's good to have a little bit of a stretch too.
+[29:18 - 29:20] You don't want to be setting too passive of goals,
+[29:20 - 29:22] and we've talked about that.
+[29:22 - 29:23] If you're gonna grow 25% year over year
+[29:23 - 29:26] and be serious about it, it's time to buckle up.
+[29:26 - 29:28] I mean, you gotta push the pace,
+[29:28 - 29:28] you gotta set the standard,
+[29:28 - 29:31] and you already know that you do those things every day.
+[29:31 - 29:33] So getting the team to get out of the comfort zone
+[29:33 - 29:36] of the everyday operational things,
+[29:36 - 29:38] that's the whole point of trying to do the modeling
+[29:38 - 29:41] is to push where can I go, what would it take,
+[29:41 - 29:42] show me the model,
+[29:42 - 29:44] and then we can make decisions from there.
+[29:44 - 29:48] And so I do think that it's not unrealistic to push, but if no one from the leadership
+[29:48 - 29:52] perspective is pushing, you'll find everyday behavior start to slip in and people get more
+[29:52 - 29:56] comfortable and do something more conservative instead of trying to push the envelope in
+[29:56 - 29:57] terms of growth.
+[29:57 - 30:00] So you got to find a way to work it backwards and make sense of it and build the plan from
+[30:00 - 30:01] there.
+[30:01 - 30:02] Yeah.
+[30:02 - 30:04] So as you saw in the estimates and the actuals, we can work back from it.
+[30:04 - 30:09] We could say, okay, we only close 28% of proposals to a close one.
+[30:09 - 30:13] So like one of the things we're doing to get really practical is I came back to Derek and
+[30:13 - 30:15] we literally in our one-on-one and this is kind of what I do.
+[30:15 - 30:17] So I want you guys to see what I do
+[30:17 - 30:18] and then you'll actually get to hear
+[30:18 - 30:19] what Derek does from it.
+[30:19 - 30:22] So like I pulled up all the sales people's calendars
+[30:22 - 30:23] and I put Derek in the room
+[30:23 - 30:25] and I put the head of sales in the room.
+[30:25 - 30:29] And I said, look, we got a lot of waste here.
+[30:29 - 30:34] Like if my vision as CEO is we're gonna fix retention
+[30:34 - 30:36] by going up market.
+[30:36 - 30:37] Because if you look at all our data,
+[30:37 - 30:39] we're retaining larger accounts
+[30:39 - 30:40] better than smaller accounts.
+[30:40 - 30:42] and the larger someone's spend is,
+[30:42 - 30:46] theoretically the smaller of a percent of their budget we are.
+[30:46 - 30:48] So in a tough macroeconomic time,
+[30:48 - 30:50] when everybody's cutting budgets,
+[30:50 - 30:52] if someone's spending less than 50K,
+[30:52 - 30:55] and let's say my retainer's 30% of spend,
+[30:55 - 30:56] it's hard for me not to get fired,
+[30:56 - 30:58] even if I'm doing a good job.
+[30:58 - 30:59] Yeah, that's right.
+[30:59 - 30:59] So I go to Derek and I'm like,
+[30:59 - 31:02] we're gonna go up market, we're gonna grow AOV.
+[31:02 - 31:05] So then I can tell when I say that,
+[31:05 - 31:07] to be honest, in the moment,
+[31:07 - 31:09] Derek and my head of sales are not happy necessarily
+[31:09 - 31:10] about this in the sense that like,
+[31:10 - 31:11] It's a big stretch.
+[31:11 - 31:13] You're never supposed to just take the number
+[31:13 - 31:13] at face value.
+[31:13 - 31:14] It's my job to banter with you.
+[31:14 - 31:16] Yeah, there's a little pushback.
+[31:16 - 31:18] Let's be honest, I lost my phone.
+[31:18 - 31:19] There's a little pushback, right?
+[31:19 - 31:22] In the moment where they're looking at me like,
+[31:22 - 31:23] are you high, essentially?
+[31:23 - 31:24] And I'm like, no, no.
+[31:24 - 31:27] So I'll come in with my business case prepared
+[31:27 - 31:30] around why I do believe the number I want is possible.
+[31:30 - 31:32] I don't just pull it out of my butt
+[31:32 - 31:33] and be like, hit it, Derek.
+[31:33 - 31:35] I'm like, here's why I think we could do this
+[31:35 - 31:38] and I'll have my business case prepared
+[31:38 - 31:41] in the sense of, let's look at all our AEs calendars, right?
+[31:41 - 31:43] And so we publicly with the head of sales
+[31:43 - 31:45] and head of marketing, click on all their calendars
+[31:45 - 31:47] and you'll start to see a couple of things.
+[31:47 - 31:49] We're not doing outbound, right?
+[31:49 - 31:51] So we need to do better outbound in our case, let's say,
+[31:51 - 31:56] or half of their intro calls are with unqualified accounts
+[31:56 - 31:57] that are tech companies,
+[31:59 - 32:01] but they're probably not spending enough to hit,
+[32:01 - 32:03] if I'm saying the vision for how we get
+[32:03 - 32:07] the new bookings goal is through growing AOV
+[32:07 - 32:09] and that we retain our larger accounts better
+[32:09 - 32:13] than our smaller accounts, then I want us to do so.
+[32:13 - 32:13] Then what we do is we take
+[32:13 - 32:16] our customer generation methodology,
+[32:16 - 32:20] we go back to our TAM and we re-manually verify it
+[32:20 - 32:22] and delete essentially companies
+[32:22 - 32:26] that won't be big enough to fit our new vision.
+[32:26 - 32:29] And then with that excess capital,
+[32:29 - 32:30] in other words, we didn't increase the budget,
+[32:30 - 32:32] but we decreased the waste.
+[32:32 - 32:34] We, I then say, look,
+[32:34 - 32:36] let's take that additional capital we've created
+[32:36 - 32:40] let's reinvest it into campaigns that are specifically targeting higher
+[32:40 - 32:41] AOV accounts.
+[32:42 - 32:47] So then Derek goes, he's not wrong essentially, right?
+[32:47 - 32:50] In the moment, it's like a, okay, he's not wrong thing, but then Derek still has
+[32:50 - 32:51] to figure out how to do it.
+[32:51 - 32:56] Cause I didn't tell him how I never try to tell Derek how I try to tell him what
+[32:56 - 32:56] and why.
+[32:56 - 32:57] Yeah.
+[32:57 - 33:00] And even working backwards when they're trying to navigate safely so that we can
+[33:00 - 33:04] all get there without having to make any types of risks or sacrifices or
+[33:04 - 33:08] jeopardize our positioning as a company, that will make a safer transition into
+[33:08 - 33:11] growing. And then the everyday stuff that we'll talk about, we also have to
+[33:11 - 33:14] understand too, in terms of sales capacity, our ability to deliver all
+[33:14 - 33:18] those things. Um, those come into the modeling for sure for what we can do. So
+[33:18 - 33:22] we can't do 1000 leads a month. We can't handle the capacity to do that. So you
+[33:22 - 33:25] have to find a way to get the right quality, higher value leads 100%.
+[33:25 - 33:28] Well, that's where that KPI comes in, fam. So from the video form fill the
+[33:28 - 33:33] customer, huge KPI. We didn't even have that until what, a month ago. Yeah.
+[33:33 - 33:37] I've been in the doing this for 10 years, I didn't have that, because to Derek's point,
+[33:37 - 33:43] what I didn't learn about scale was the way scale creates.
+[33:43 - 33:45] So hear me out on this.
+[33:45 - 33:51] If you go from doing 100 form fills to 300 form fills, you have to hire a lot of people
+[33:51 - 33:52] for that.
+[33:52 - 33:57] And if you don't monetize that extra 200, you're actually experiencing diminishing marginal
+[33:57 - 33:59] returns, not increasing marginal returns.
+[33:59 - 34:03] For example, if you're doing 100 form fills, you probably don't need a marketing ops person.
+[34:03 - 34:05] If you're doing 300 form fills, you need a marketing ops person.
+[34:05 - 34:10] If you're doing 100 form fills, you might not need SDRs to help do follow up.
+[34:10 - 34:13] If you're doing 300 form fills, you need SDRs to do follow up.
+[34:13 - 34:16] If you're doing 100 form fills, you might need two AEs and they've both been with you
+[34:16 - 34:17] for a while.
+[34:17 - 34:22] If you're doing 300 form fills, you might need five AEs and two of those new AEs might
+[34:22 - 34:23] stink.
+[34:23 - 34:28] And so, in other words, you're going off of historical life cycle stage conversion
+[34:28 - 34:31] rates that you are getting at a hundred form fills.
+[34:31 - 34:36] Now at 300 form fills, you're no longer converting 70% of intro calls to strats.
+[34:36 - 34:38] You're only converting 50%.
+[34:38 - 34:44] So essentially you're getting worse and worse returns traditionally when you scale volume.
+[34:44 - 34:48] And so that becomes problematic and there becomes a breaking point.
+[34:48 - 34:54] And I think directive even is experiencing a breaking point where there aren't enough
+[34:54 - 34:58] in-market, mid-market accounts to justify our volume.
+[34:58 - 35:00] And if you're in EBITDA mode,
+[35:00 - 35:01] not top line revenue growth mode,
+[35:01 - 35:03] and you gotta choose which mode you're in,
+[35:03 - 35:04] you can't have your cake and eat it too.
+[35:04 - 35:06] Yeah, and that's exactly right,
+[35:06 - 35:07] is that I actually like to label that
+[35:07 - 35:09] the glass ceiling, if you work.
+[35:09 - 35:11] And we're really close to that right now.
+[35:11 - 35:12] If you continue doing what you're doing,
+[35:12 - 35:14] you'll see nice growth, little growth, though,
+[35:14 - 35:16] not 25% year-over-year growth.
+[35:16 - 35:17] So if you're serious about that,
+[35:17 - 35:19] it is a completely different mindset.
+[35:19 - 35:20] You just have to build your modeling in
+[35:20 - 35:22] and understanding of where to work backwards
+[35:22 - 35:23] from what's available to you.
+[35:23 - 35:25] but it'll never scale linearly.
+[35:25 - 35:27] It'll never be a one for one.
+[35:27 - 35:28] You start bringing in more leads,
+[35:28 - 35:29] it'll change the whole perspective,
+[35:29 - 35:32] but that's why you keep a daily monitoring,
+[35:32 - 35:33] a weekly monitoring, and a monthly monitoring
+[35:33 - 35:35] going with it, so you're not at the end of a quarter
+[35:35 - 35:37] or a trimester going, what happened?
+[35:37 - 35:38] Yeah, don't do that.
+[35:38 - 35:40] Don't get caught with your pants down.
+[35:40 - 35:42] And I love how Derek says 25%, like I want 50.
+[35:42 - 35:43] You see what I'm saying?
+[35:43 - 35:44] Like this is the dissonance.
+[35:44 - 35:48] Like last year I did 56, and Derek wasn't here.
+[35:48 - 35:49] Now he's here.
+[35:49 - 35:50] I gotta do more than that, baby.
+[35:50 - 35:51] You see what I'm saying?
+[35:51 - 35:54] These are the moments where like the ambition,
+[35:54 - 35:56] I love how Derek, you know, 25, 25, like that's great.
+[35:56 - 35:58] I'm like, I kind of want 50, you know?
+[35:58 - 36:01] And so that right there is that healthy rub.
+[36:01 - 36:04] Now, when I love to hear from you, Derek.
+[36:04 - 36:04] Yeah.
+[36:06 - 36:08] So we, you're in that sheet, right?
+[36:08 - 36:09] You got your actuals and your estimate.
+[36:09 - 36:11] How do you get your team to update it?
+[36:11 - 36:12] How often are they updating it?
+[36:12 - 36:14] Who's the one updating what?
+[36:14 - 36:15] Is it the, is it the channel owner
+[36:15 - 36:17] that's updating each channel?
+[36:17 - 36:21] Or like, how do you think about maintaining
+[36:21 - 36:24] your essentially financial analysis infrastructure.
+[36:24 - 36:26] Yeah, and even when I first walked into the role,
+[36:26 - 36:28] as you know, we knew that we had a lot of gaps.
+[36:28 - 36:30] So getting everyday reporting figured out,
+[36:30 - 36:31] figuring out what type of stats
+[36:31 - 36:32] were most important to track
+[36:32 - 36:34] became most obvious right away.
+[36:34 - 36:36] And then eventually we got into those pointers
+[36:36 - 36:38] that every day we knew what the activities needed to be
+[36:38 - 36:40] for each individual specialist and talent on our team.
+[36:40 - 36:42] So getting into the modeling,
+[36:42 - 36:43] there was a bit of a process
+[36:43 - 36:44] to make sure we were all aligned.
+[36:44 - 36:47] But once they're there, the next challenge was to realize,
+[36:47 - 36:49] well, it takes me every week, four to five hours
+[36:49 - 36:51] to run the report to make sure that I'm updated
+[36:51 - 36:55] on actual, it was four or five hours before
+[36:55 - 36:58] you realized it was a gap, but now 15 minutes.
+[36:58 - 36:59] Whoa, okay.
+[36:59 - 37:02] Now that right there is a knowledge bomb, right?
+[37:02 - 37:03] For this audience.
+[37:03 - 37:05] So Derek, how'd you go from five hours
+[37:05 - 37:07] of wanting to like blow your brains out essentially
+[37:07 - 37:09] of just like, I can't imagine, like,
+[37:09 - 37:10] would you have a bottle of wine?
+[37:10 - 37:11] You just got a glass of wine there.
+[37:11 - 37:13] You're just updating each cell.
+[37:13 - 37:13] Like how did you do it?
+[37:13 - 37:16] Cause like mentally I would have just lost it.
+[37:16 - 37:16] Yes.
+[37:16 - 37:18] And I can understand that from a people management
+[37:18 - 37:22] perspective, people can work very hard and still not get anything done.
+[37:23 - 37:26] So to, to add on to the fun, I get how true that is.
+[37:26 - 37:29] It is you to be very busy and not accomplish a lot.
+[37:29 - 37:31] And so I try to unlock traction.
+[37:31 - 37:33] So when I asked, why does it take so long?
+[37:34 - 37:36] Well, there's a lot of reason and avalanche of reasons.
+[37:36 - 37:38] If you would, of course, well, let's get to the root of it.
+[37:38 - 37:41] So instead of Salesforce was our master system of record for everything.
+[37:41 - 37:43] Always have a master system.
+[37:43 - 37:45] It just wasn't optimized to set up.
+[37:45 - 37:48] basically, automations could have taken place
+[37:48 - 37:50] that automated parts of the report that didn't exist before.
+[37:50 - 37:51] So once we identified it,
+[37:51 - 37:53] we had our marketing ops manager go in,
+[37:53 - 37:55] recreate the automation so that on export,
+[37:55 - 37:57] everything came out the way it needed to,
+[37:57 - 38:00] instead of having to manually human go through, right?
+[38:00 - 38:03] You know, line by line, thousands of lines to do this work
+[38:03 - 38:06] is now completely automated from that perspective.
+[38:06 - 38:07] And then there's actually just a couple more.
+[38:07 - 38:09] So your team went from like four or five hours
+[38:09 - 38:11] to fill out that estimates actual sheet,
+[38:11 - 38:14] which is like down to 15 minutes.
+[38:14 - 38:16] Yeah, that's crazy.
+[38:16 - 38:18] My rule really is that all your reports should be able
+[38:18 - 38:19] to be delivered to you within 90 seconds.
+[38:19 - 38:21] And if you can't do, you're not setting it up correctly,
+[38:21 - 38:23] but there will be an asterisk from time to time.
+[38:23 - 38:26] This report has a human layer of verification involved
+[38:26 - 38:28] to make sure that the source data is most correct.
+[38:28 - 38:30] There's nothing I can do at the moment about that,
+[38:30 - 38:31] but we know it's a gap,
+[38:31 - 38:33] but we've automated as much as we could,
+[38:33 - 38:35] and we can rely on that data.
+[38:35 - 38:36] And now the team, again,
+[38:36 - 38:38] they never would have thought about that on their own
+[38:38 - 38:39] if I didn't challenge it.
+[38:39 - 38:41] They didn't know any better.
+[38:41 - 38:43] It was just the way things were done.
+[38:43 - 38:44] And that's the next thing
+[38:44 - 38:45] that I would just wanna highlight is that just because
+[38:45 - 38:47] it's been done that way, doesn't mean you need
+[38:47 - 38:49] to continue doing it that way.
+[38:49 - 38:52] Reporting should work for you, not the other way around.
+[38:52 - 38:53] I love that too, cause we said there,
+[38:53 - 38:56] a lot of times that we as agency owners,
+[38:57 - 39:00] most all of us are bootstrapped to some extent
+[39:00 - 39:02] in the sense that like there's not a lot of funding
+[39:02 - 39:03] in our industry.
+[39:03 - 39:04] That's right.
+[39:04 - 39:05] So when we see a marketing ops role
+[39:05 - 39:09] for our tiny little marketing team with a very small budget,
+[39:09 - 39:11] we go like, well, how does that person make me money?
+[39:11 - 39:13] And I think what you showed there is,
+[39:13 - 39:16] there are some roles like a marketing ops person
+[39:16 - 39:18] where it might not be about them making you money
+[39:18 - 39:20] and sometimes it's about them saving you money.
+[39:20 - 39:23] In the case that now you've freed up, right?
+[39:23 - 39:26] So especially like directive still uses fractional resources
+[39:26 - 39:27] for some people on its marketing team.
+[39:27 - 39:31] And so let's say you only have eight hours of Susan's time.
+[39:31 - 39:34] Well, if Susan's spending five hours
+[39:34 - 39:37] doing administrative busy work and three hours making money,
+[39:38 - 39:40] then you're not really getting leveraged off of Susan.
+[39:40 - 39:41] That's right.
+[39:41 - 39:43] Now, if you add the marketing ops person,
+[39:43 - 39:45] Now, Susan's spending all eight of her hours
+[39:45 - 39:47] in revenue-generating activities,
+[39:47 - 39:50] but you have one human who's actually doing
+[39:50 - 39:53] the cost savings element and the automations
+[39:53 - 39:54] and the reporting.
+[39:54 - 39:57] You can have your cake and eat it too.
+[39:57 - 39:58] That's right.
+[39:58 - 40:00] Because you have all the reporting that we have at Directed,
+[40:00 - 40:01] which you all just got to see,
+[40:01 - 40:04] delivered in a very short amount of time.
+[40:04 - 40:05] And that's exactly right,
+[40:05 - 40:07] is that when everyone is involved in their day-to-day
+[40:07 - 40:10] and you have an ad specialist or a design specialist,
+[40:10 - 40:12] guess what, they're not Salesforce experts.
+[40:12 - 40:13] So they're never gonna figure it out.
+[40:13 - 40:16] not going to solve it. And unless you can figure it out yourself, it would be best to
+[40:16 - 40:21] invest to make sure that you're cutting back on any of that waste. And I'm talking about
+[40:21 - 40:25] time, because you're going by hour for all these people. And the amount of hours are
+[40:25 - 40:28] just like you said, also turns into things like stressful, Derek, I can't do anything
+[40:28 - 40:32] else because I'm completely overwhelmed. This report takes forever. I know you wanted it
+[40:32 - 40:36] yesterday, but I got to wait till the end of Friday. It's just that will always be the
+[40:36 - 40:42] reality. So I don't mean any judgment. I don't mean bad, but constructively, that's an opportunity
+[40:42 - 40:43] to use someone like that as leverage
+[40:43 - 40:46] to not only create transparency in your organization,
+[40:46 - 40:48] but more accountability.
+[40:48 - 40:50] And then everything evolves and gets better from there
+[40:50 - 40:52] because once you have that data, now there's no debate.
+[40:52 - 40:54] It's out of the master system.
+[40:54 - 40:56] Everyone can see it in basically real time
+[40:56 - 40:59] and we can make faster, better business decisions together.
+[40:59 - 41:00] I love that.
+[41:00 - 41:04] Now, Derek, this is something I want to talk about,
+[41:04 - 41:07] I think, because, okay,
+[41:07 - 41:10] so when I was doing all our marketing for a long time,
+[41:10 - 41:12] even before I hand it over to Brian
+[41:12 - 41:15] and then before, you know, to you essentially,
+[41:17 - 41:20] founders, us agency owners,
+[41:20 - 41:22] we're usually pretty good at marketing
+[41:22 - 41:25] and we're quick and we're very T-shaped.
+[41:25 - 41:27] In other words, like I set up our whole HubSpot instance
+[41:27 - 41:29] in like a day.
+[41:29 - 41:30] Sounds right.
+[41:30 - 41:32] And then I'll look at our team and they'll be like,
+[41:32 - 41:34] Garrett, we need 90 days to roll out HubSpot.
+[41:34 - 41:36] And I'm like, I'm gonna explode.
+[41:36 - 41:39] Or, you know, to Derek's point when he said like,
+[41:39 - 41:42] you do it yourself. I'm like, yeah, I built our whole Salesforce instance. It took a little
+[41:42 - 41:46] bit, but you know, when I say a little bit, it was like two days, you know, I built it
+[41:46 - 41:49] all out of the screen. I learned layouts. I watched a couple of YouTube videos, figured
+[41:49 - 41:52] it all out. I've never worked for anybody. I kind of just figure crap out, right? That's
+[41:52 - 41:59] why I'm the owner. How do you help? Cause I think one of the things I've matured a lot
+[41:59 - 42:04] over the last 10 years in this understanding that just because I can do something doesn't
+[42:04 - 42:08] mean that's how a functioning team will do things.
+[42:08 - 42:08] Yeah.
+[42:09 - 42:17] So how as a director of marketing, do you think CEOs can be more aware of like the
+[42:17 - 42:20] people watching this video, like what do they need to be aware of, of the truth of
+[42:20 - 42:25] what they did versus what their marketing team will do and how can you help them in
+[42:25 - 42:26] this moment?
+[42:26 - 42:26] You get what I'm saying?
+[42:27 - 42:33] Process that dissonance between like, I, I, I, I, I, like I could do these things.
+[42:33 - 42:41] And then you're over there like, yes, but they can't do it as fast as you, or they
+[42:41 - 42:43] don't do it like you do it.
+[42:43 - 42:47] And I've learned that that's actually a good thing, but it takes a lot of maturity and
+[42:47 - 42:49] time to get there.
+[42:49 - 42:53] So like, what can you tell CEOs around the truth of like their marketing team and what
+[42:53 - 42:57] they really need to be successful versus like the one person they think they can do it all.
+[42:57 - 42:58] Yeah.
+[42:58 - 43:01] And I think a great way to touch on that too, would be like, even when I was a client year
+[43:01 - 43:04] year three and we're year 10 now, um, things were very different. You were heavily involved
+[43:04 - 43:09] with the account, but going from 50 people to 150 people without better processes and
+[43:09 - 43:13] procedures can lead to a lot of frustration. And what would seemingly seem like wasted
+[43:13 - 43:18] time. I used to do this in a day, you know? And I mean, it, that's actually common for
+[43:18 - 43:21] many of you. The ones who are investing in this course are most likely those types of
+[43:21 - 43:25] go getters. So we want to keep that same pace. The only thing is that I would understand
+[43:25 - 43:29] is that your job as the leader of the owner of your agency would be to focus on like vision.
+[43:29 - 43:31] Where are we going to go next?
+[43:31 - 43:36] It's nice to have someone in your team here, like between us two, they can apply traction
+[43:36 - 43:38] to that vision.
+[43:38 - 43:42] Many different business models talk about the same thing in different ways, but at the
+[43:42 - 43:45] end of the day, you have to know that you're going to hire the team that can come in and
+[43:45 - 43:48] solve those problems and provide a fresh perspective on it.
+[43:48 - 43:51] Of course, they're going to need an appropriate amount of time, but the whole point is to
+[43:51 - 43:55] maintain somewhat of the same pace, even at a larger size.
+[43:55 - 43:57] So again, it won't go one for one.
+[43:57 - 44:01] The thing you used to do before that took an hour is going to take maybe four hours
+[44:01 - 44:02] in the future.
+[44:02 - 44:07] But if you invest that time in terms of automation, in terms of reporting, like we just discussed,
+[44:07 - 44:11] you're now saving weeks and months of time going into the future and creating systematic
+[44:11 - 44:15] masterful systems with reporting that you can always rely on no matter who's in charge
+[44:15 - 44:16] of it.
+[44:16 - 44:20] So getting things done on time, getting it faster, that takes a lot of morale, being
+[44:20 - 44:26] a good leader, being obviously in terms of holding people accountable and responsible
+[44:26 - 44:30] on top of the game for each one of these projects, you have to have some project
+[44:30 - 44:31] management skills that go with it.
+[44:31 - 44:34] But one of the most important things that you can do is take the vision and apply
+[44:34 - 44:36] traction through easy steps.
+[44:36 - 44:37] Don't over-complicate it.
+[44:38 - 44:40] Don't micromanage and over-task yourself to death on those things.
+[44:41 - 44:41] Yeah.
+[44:41 - 44:44] Now, one of the things you said there was take the vision.
+[44:44 - 44:49] Now between Brian Bowie and Derek Gerber, we had a lot of marketing leaders that
+[44:50 - 44:52] struggled, frankly, and weren't wildly successful.
+[44:52 - 44:57] I think one of the reasons, frankly,
+[44:57 - 44:59] was how I decided to work with them.
+[45:00 - 45:05] And as the owner, when you hire this new, any new leader,
+[45:07 - 45:08] there are two things you can do.
+[45:09 - 45:11] Now, I'm a little unique, I think,
+[45:11 - 45:13] in the sense that I like to be an expert
+[45:13 - 45:16] in every facet of the agency.
+[45:16 - 45:17] So over the last 10 years,
+[45:17 - 45:20] I've bought and booked or taken courses
+[45:20 - 45:24] or built relationships or followed on Twitter or whatever,
+[45:24 - 45:28] whoever I thought was the smartest in the area of the game,
+[45:28 - 45:30] I try to become the best at recruiting,
+[45:30 - 45:31] the best at compensation management,
+[45:31 - 45:33] the best at finance, the best at marketing,
+[45:33 - 45:34] the best at sales.
+[45:34 - 45:38] I'm like kind of obsessive over getting better at my craft.
+[45:38 - 45:41] And as a CEO, especially a bootstrapped one,
+[45:41 - 45:44] I felt it to be very important
+[45:44 - 45:48] to not be the ignorant or dumb CEO
+[45:48 - 45:50] who's okay with being great at what they're great at
+[45:50 - 45:52] and then bad at a bunch of things.
+[45:52 - 45:53] I've always had the mentality,
+[45:53 - 45:56] be great at one thing and good at everything else.
+[45:56 - 45:58] So I'm not ever gonna actually be the best
+[45:58 - 45:59] at everything in my agency,
+[45:59 - 46:01] but I at least wanna try to be.
+[46:01 - 46:03] But I don't have enough hours in the craft of each thing
+[46:03 - 46:05] to be better than my leaders,
+[46:05 - 46:06] but I have enough hours to know
+[46:06 - 46:09] when they're not doing their best
+[46:09 - 46:11] and when I can pull them up to their potential.
+[46:11 - 46:14] Now, the reason I'm saying this is many CEOs,
+[46:14 - 46:16] especially many taking this course,
+[46:16 - 46:19] are not good at everything and great at one thing.
+[46:19 - 46:20] They're actually great at a couple things
+[46:20 - 46:22] and bad at a lot.
+[46:22 - 46:24] And so when they hire a new, let's say head of marketing,
+[46:24 - 46:26] like a Derek, they'll just be like,
+[46:26 - 46:28] well, Derek's head of marketing.
+[46:28 - 46:29] I'm gonna let Derek do the same.
+[46:29 - 46:32] And they kind of like wipe their hands of it.
+[46:32 - 46:33] And they're like, why would I,
+[46:33 - 46:35] like that's why I hired Derek.
+[46:35 - 46:37] Now the truth is when I onboarded Derek,
+[46:37 - 46:39] I not only gave him the vision,
+[46:39 - 46:44] I gave him the, like the rocks, the pillars,
+[46:44 - 46:47] the structural things I wanted out of them
+[46:47 - 46:48] in the first six months.
+[46:48 - 46:49] That's right.
+[46:49 - 46:52] I didn't do that with the previous leaders,
+[46:52 - 46:57] and they meandered through nothingness and averageness,
+[46:58 - 47:00] and then they get in front of the executive team
+[47:00 - 47:03] at the offsite saying all the stuff they want to do,
+[47:03 - 47:04] but they're already six months in
+[47:04 - 47:06] and haven't done any of it.
+[47:06 - 47:08] And I didn't want that to essentially keep happening,
+[47:08 - 47:10] so I took a different route with Derek,
+[47:10 - 47:13] and I found it to be very impactful,
+[47:13 - 47:15] And I'm actually seeing other execs in my organization
+[47:15 - 47:17] who are hiring people into certain roles,
+[47:17 - 47:21] and they're letting them kind of like,
+[47:21 - 47:22] you know, do their due diligence,
+[47:22 - 47:24] take their interviews, meet their team,
+[47:24 - 47:26] and come up with their ideas.
+[47:26 - 47:29] But without prescribing anything to them,
+[47:29 - 47:30] they're very much struggling to find traction
+[47:30 - 47:32] and they're kind of running out of time,
+[47:32 - 47:34] and they're not establishing their authority.
+[47:34 - 47:36] Because, in my opinion, I took away
+[47:36 - 47:39] some of like the strategic pressure.
+[47:39 - 47:40] When you got into the role,
+[47:40 - 47:43] you could immediately focus on structure,
+[47:43 - 47:47] execution, culture, not how the heck
+[47:47 - 47:48] am I gonna hit Garrett's number.
+[47:48 - 47:50] It was like, okay, Garrett gave you this number
+[47:50 - 47:53] and he gave you these things to do to hit the number.
+[47:53 - 47:55] You could focus primarily on just culture,
+[47:55 - 47:59] execution, budgeting, and like running it.
+[47:59 - 48:01] How much of a difference do you feel like that made
+[48:01 - 48:03] compared to if I didn't give you those things
+[48:03 - 48:04] when you stepped into the role?
+[48:04 - 48:06] 100% required if you're gonna see traction
+[48:06 - 48:07] and results faster.
+[48:07 - 48:09] Otherwise, you're just gonna end up six, nine months later
+[48:09 - 48:10] going, what are we doing?
+[48:10 - 48:12] Well, I did the thing you told me
+[48:12 - 48:13] and I got four more leads over here
+[48:13 - 48:16] and we did 1.7% better on this button.
+[48:16 - 48:17] And you're like, but where's the future?
+[48:17 - 48:19] Yes, like where's the money?
+[48:19 - 48:22] Where's my 50% growth before someone says 25.
+[48:22 - 48:24] All those different things that come into play.
+[48:24 - 48:26] I mean, that's a part of the banter,
+[48:26 - 48:27] but also pushing the envelope.
+[48:27 - 48:31] If we're here just to be an average growth agency
+[48:31 - 48:34] or whatever, and you're just gonna hang out at five,
+[48:34 - 48:35] maybe 10% growth, I don't know.
+[48:35 - 48:36] Like what are you doing?
+[48:36 - 48:37] Why would you buy the course?
+[48:37 - 48:38] So that's the way I would look at it is that
+[48:38 - 48:39] If you're really gonna push the envelope,
+[48:39 - 48:42] having the system, the structure in place
+[48:42 - 48:43] to remove those different things
+[48:43 - 48:45] so you could focus on your skillset
+[48:45 - 48:47] and I can apply it as executing and getting it done,
+[48:47 - 48:49] that's what the company needed at that moment.
+[48:49 - 48:52] And as you grow your agency, I think you'd argue too,
+[48:52 - 48:53] that you need different people
+[48:53 - 48:55] at different times of your organization.
+[48:55 - 48:57] So applying things that I've learned
+[48:57 - 48:58] from like more of a corporate environment
+[48:58 - 49:01] to this place in terms of still staying creative
+[49:01 - 49:04] in an agency, but applying more mature processes
+[49:04 - 49:06] and intelligent automation throughout,
+[49:06 - 49:08] that's been the game changer
+[49:08 - 49:09] to get that foundation in,
+[49:09 - 49:11] that's gonna unlock next year's future growth.
+[49:11 - 49:13] Yeah, no, 100%.
+[49:13 - 49:15] I think last thing I wanna end on this little concept,
+[49:15 - 49:17] we talked budgeting, financial modeling, it's a lot of that.
+[49:17 - 49:20] We kind of, I think, talked a little macro around that all,
+[49:20 - 49:23] which is important for everybody who's watching the course.
+[49:23 - 49:27] But there's this fairy tale,
+[49:27 - 49:29] I think a lot of agency owners believe in,
+[49:29 - 49:32] where they think they're gonna get 50% growth,
+[49:32 - 49:37] 25% growth, frankly, even, without putting in the hours.
+[49:37 - 49:38] Yeah.
+[49:38 - 49:43] So as directives director of marketing, you know, how many hours a day are you putting
+[49:43 - 49:45] in right now?
+[49:45 - 49:48] You don't get trophies for saying things like this, by the way.
+[49:48 - 49:52] But getting started, I was doing 60, 80 hour weeks and I was willing, I mean, I was willing
+[49:52 - 49:53] to have my choice.
+[49:53 - 49:54] Right.
+[49:54 - 49:56] I never like was like, Derek need to work more.
+[49:56 - 49:57] I don't like tracking Derek's hours or anything.
+[49:57 - 50:01] It's not really what I would argue that you don't like me hearing that I'm working till
+[50:01 - 50:02] 2 a.m.
+[50:02 - 50:03] That's more of me.
+[50:03 - 50:04] I'm sorry.
+[50:04 - 50:05] My father is a workaholic.
+[50:05 - 50:06] I don't know what to say.
+[50:06 - 50:10] to me I put my name on it so it was going to be done right and that was just
+[50:10 - 50:13] something from like pure self accountability that mattered of course
+[50:13 - 50:17] but moving forward the idea was how do I get to my 40 or 50 hours it was the
+[50:17 - 50:22] point if I take this extra time I take six or eight back-to-backs and do one on
+[50:22 - 50:26] ones you know all single it worked through every single piece of copy every
+[50:26 - 50:31] word that they write every ad everything else right that upfront time with the
+[50:31 - 50:35] team would be no different than the time love and attention that I got from
+[50:35 - 50:36] Garrett onboarding into my own role.
+[50:36 - 50:38] It's like it understand what I expected.
+[50:39 - 50:41] The expectations for success were very clearly set.
+[50:42 - 50:45] I'm not quite, my, my OCD will kick off, but again, you know, me,
+[50:45 - 50:47] I, we're not going to have typos.
+[50:47 - 50:48] We're not going to have formatting errors.
+[50:48 - 50:50] This is how we're going to write about things.
+[50:50 - 50:54] This is how our, our ads or images or contents going to look
+[50:54 - 50:55] everything I went into.
+[50:56 - 50:58] And now they have a daily understanding of what's important.
+[50:58 - 51:01] They have their weekly and monthly goals in front of them, and they know what
+[51:01 - 51:05] I expect so we can operate independently as we go take the next steps together.
+[51:05 - 51:09] So I do think that I'm like getting to the 40 or 50 hours a week, a normal
+[51:09 - 51:13] work week is healthier because you do need to create that own space for
+[51:13 - 51:17] yourself so you could focus on working on the business, not inside the business.
+[51:17 - 51:19] So I did that part upfront to get inside the business.
+[51:19 - 51:23] And now I can tell you, I'm, you know, three months ago, we couldn't have had
+[51:23 - 51:25] some of the reporting conversations, let alone six months ago.
+[51:26 - 51:29] So every day now we evolve and we actually uncover new data points
+[51:29 - 51:33] because of that investment over time, I knew it would pay off and we're at that sweet spot
+[51:33 - 51:34] moment right now.
+[51:34 - 51:39] Derek's been added to the executive team and he's getting new opportunities and new compensation.
+[51:39 - 51:45] My point being is, as the CEO, you do need to reward your top performers, but do not
+[51:45 - 51:49] think you're going to magically accomplish things you have not historically accomplished
+[51:49 - 51:52] without a lot of hard work.
+[51:52 - 51:57] That is not what we expect out of Derek's direct reports at directive at all.
+[51:57 - 52:00] It's not remotely fair, but out of the leaders
+[52:00 - 52:04] who are leading business units, we expect performance.
+[52:04 - 52:06] And when you get into a new role,
+[52:06 - 52:08] there's this lie on LinkedIn and Twitter
+[52:08 - 52:10] and all this crap where it's like,
+[52:10 - 52:14] you can just like think your way to success.
+[52:14 - 52:17] None of us are that smart.
+[52:17 - 52:18] We don't think our way to success.
+[52:18 - 52:19] By the way, the smartest people in the world,
+[52:19 - 52:22] like Elon Musk, they're not working 40 hours a week, fam.
+[52:22 - 52:24] This is not how it goes in life.
+[52:24 - 52:27] And so if you wanna be the best of your craft,
+[52:27 - 52:31] You want to essentially grow faster than your competition.
+[52:31 - 52:33] The truth is, is you have to work more hours
+[52:33 - 52:34] than your competition.
+[52:34 - 52:36] I wish there was a simpler way.
+[52:36 - 52:37] There is not.
+[52:37 - 52:39] You have to put in the work.
+[52:39 - 52:41] And then over the years,
+[52:41 - 52:44] you'll spine yourself putting in the hours
+[52:44 - 52:46] into different things.
+[52:46 - 52:48] But I found that you don't necessarily end up
+[52:48 - 52:49] working less hours.
+[52:49 - 52:53] You just spent less hours doing things you used to do.
+[52:53 - 52:56] Yeah, but there is no fairy tale, okay?
+[52:56 - 52:59] I work more hours now than I've ever worked
+[52:59 - 53:01] in the history of directive.
+[53:01 - 53:04] But I'm also accomplishing all the goals
+[53:04 - 53:06] I dreamed of when I started.
+[53:06 - 53:10] And to think that the two, it was very hard for me.
+[53:10 - 53:11] Seriously, as an owner of the company,
+[53:11 - 53:13] I thought there was this magical fairy tale
+[53:13 - 53:16] where I'd be able to not work Fridays and fish or surf
+[53:16 - 53:17] or be with my family.
+[53:18 - 53:19] And I can do that.
+[53:19 - 53:20] Technically, I could not work at all
+[53:20 - 53:23] and I'd make millions of dollars every year.
+[53:23 - 53:24] I'd be fine.
+[53:24 - 53:26] That's not the point.
+[53:26 - 53:31] I wouldn't be able to say that I fulfilled my potential
+[53:31 - 53:33] or the potential of my firm
+[53:33 - 53:36] if I were to take my foot off the gas.
+[53:36 - 53:39] And so when you're watching this course,
+[53:39 - 53:42] know that my mentality is I'm trying to build
+[53:42 - 53:43] the largest agency in the world.
+[53:43 - 53:45] That is what I am trying to do.
+[53:45 - 53:47] If you're trying to build a lifestyle business,
+[53:47 - 53:48] that is amazing.
+[53:48 - 53:51] Take all the course, take the assets and apply it.
+[53:51 - 53:53] The world doesn't need more big agencies, okay?
+[53:53 - 53:55] So that is not what I'm saying.
+[53:55 - 53:57] What I'm saying is know exactly who you are
+[53:57 - 53:59] and don't cheat yourself
+[53:59 - 54:01] and hold your team accountable to who they are.
+[54:01 - 54:02] Knowing I wanna be the biggest agency in the world,
+[54:02 - 54:06] I hire people like Derek who like to put in the work.
+[54:06 - 54:08] If I'm trying to be a lifestyle business
+[54:08 - 54:10] and the thing is, is like, I'm not a hypocrite.
+[54:10 - 54:12] When Derek, when I'm working with Derek,
+[54:12 - 54:14] I'm alongside Derek.
+[54:14 - 54:16] I'm not on vacation wondering what,
+[54:16 - 54:18] and then sending Derek, why'd you miss your number?
+[54:18 - 54:20] We're in it together.
+[54:20 - 54:21] And I think that's important.
+[54:21 - 54:24] I wanted to express that because if you wanna spend
+[54:24 - 54:26] what we spend on marketing and you want to drive,
+[54:26 - 54:29] the bookings we drive from our marketing,
+[54:29 - 54:31] it's not just a bunch of money,
+[54:31 - 54:33] it's a bunch of hours and effort too.
+[54:33 - 54:35] And I think everybody needs to realize that.
+[54:35 - 54:40] So that is our video on budgeting and how we go about it.
+[54:41 - 54:44] And hopefully that helps you understand the sheet,
+[54:44 - 54:46] how we use it, how we work with finance,
+[54:46 - 54:48] how we build it, and then also at a macro level,
+[54:48 - 54:50] how we think about all the things that frankly
+[54:50 - 54:52] influence the results we're tracking on the sheet.
+[54:52 - 54:53] Thanks for having me, man.
+[54:53 - 54:54] It was super fun.
+[54:54 - 54:55] I appreciate it.
