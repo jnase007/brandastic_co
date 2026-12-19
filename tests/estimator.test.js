@@ -34,8 +34,8 @@ function growthCalc(overrides = {}) {
 describe('pricing estimator', () => {
   it('loads the Growth Multi-Channel preset at the approved default numbers', () => {
     const calc = growthCalc()
-    assert.equal(calc.monthlyHours, 51.6)
-    assert.equal(money(calc.price), '$9,030')
+    assert.equal(calc.monthlyHours, 48)
+    assert.equal(money(calc.price), '$8,400')
     assert.equal(pct(calc.margin), '46.2%')
     assert.equal(calc.oneTimePrice, 0)
     assert.equal(calc.multi, true)
@@ -102,6 +102,38 @@ describe('pricing estimator', () => {
     assert.equal(calc.delivery, 24)
   })
 
+  it('sets client calls and technical SEO to the audited monthly ranges', () => {
+    const calls = SERVICES.find((s) => s.id === 'calls')
+    const techseo = SERVICES.find((s) => s.id === 'techseo')
+    assert.deepEqual(
+      { name: calls.name, low: calls.low, typical: calls.typical, high: calls.high, role: calls.role },
+      { name: 'Client calls & check-ins', low: 2, typical: 3, high: 6, role: 'aimee' }
+    )
+    assert.deepEqual(
+      { name: techseo.name, low: techseo.low, typical: techseo.typical, high: techseo.high, role: techseo.role },
+      { name: 'Technical & on-page SEO', low: 1, typical: 2, high: 4, role: 'maxwell' }
+    )
+    const growth = buildLines('growth')
+    assert.equal(growth.calls.on, true)
+    assert.equal(growth.calls.hours, '3')
+    assert.equal(growth.calls.role, 'aimee')
+    assert.equal(growth.techseo.on, false)
+    assert.equal(growth.techseo.hours, '2')
+    assert.equal(growth.techseo.role, 'maxwell')
+    const enclave = buildLines('enclave')
+    assert.equal(enclave.calls.on, true)
+    assert.equal(enclave.calls.hours, '6')
+    assert.equal(enclave.calls.role, 'aimee')
+    assert.equal(enclave.techseo.on, false)
+    assert.equal(enclave.techseo.hours, '2')
+    assert.equal(enclave.techseo.role, 'maxwell')
+    const blank = buildLines('blank')
+    assert.equal(blank.calls.on, false)
+    assert.equal(blank.calls.hours, '3')
+    assert.equal(blank.techseo.on, false)
+    assert.equal(blank.techseo.hours, '2')
+  })
+
   it('keeps photoshoots off by default and assigned to Maxwell', () => {
     const lines = buildLines('growth')
     assert.equal(lines.photoshoots.on, false)
@@ -114,7 +146,7 @@ describe('pricing estimator', () => {
 
   it('allocates overhead as monthly overhead times hours over the client-hours base', () => {
     const calc = growthCalc()
-    assert.equal(calc.overhead, 40000 * (51.6 / 738))
+    assert.equal(calc.overhead, 40000 * (48 / 738))
     assert.equal(JSON.stringify(ASSUMPTIONS).includes('tax'), false)
   })
 

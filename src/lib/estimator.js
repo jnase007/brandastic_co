@@ -22,7 +22,7 @@ export const SERVICES = [
   { id: 'psocial', category: 'Paid Media', channel: 'paid', name: 'Paid Social (Meta & LinkedIn)', low: 10, typical: 10, high: 16, min: 10, role: 'jonathan', bullet: 'Paid social campaigns on Meta and LinkedIn with ongoing creative testing', hint: 'Plan at least 10 hrs a month' },
   { id: 'organicStrategy', category: 'Organic Social & Creative', channel: 'social', name: 'Organic Social Strategy, Copy & Scheduling', low: 4, typical: 6, high: 10, role: 'chloe', bullet: 'Organic social strategy, copy, and scheduling, including the content planner', hint: 'Covers Content Planner, social copy/creative, and scheduling' },
   { id: 'organicDesign', category: 'Organic Social & Creative', channel: 'social', name: 'Organic Social Design', low: 5, typical: 8, high: 14, role: 'maxwell', bullet: 'Organic social design, including the social design deck, posts, reels, carousels, graphics, and photo editing', hint: 'Covers social design deck, posts, reels, carousels, graphics, and photo editing. Excludes email/newsletter design' },
-  { id: 'techseo', category: 'SEO, Local & AI Search', channel: 'seo', name: 'Technical & on-page SEO', low: 4, typical: 6, high: 10, role: 'maxwell', bullet: 'Technical and on-page SEO improvements' },
+  { id: 'techseo', category: 'SEO, Local & AI Search', channel: 'seo', name: 'Technical & on-page SEO', low: 1, typical: 2, high: 4, role: 'maxwell', bullet: 'Technical and on-page SEO improvements' },
   { id: 'blogseo', category: 'SEO, Local & AI Search', channel: 'seo', name: 'Content / blog SEO', low: 6, typical: 8, high: 11, role: 'chloe', bullet: 'Search-optimized content and blog articles' },
   { id: 'gbp', category: 'SEO, Local & AI Search', channel: 'seo', name: 'Google Business Profile', low: 1, typical: 1, high: 3, role: 'maxwell', bullet: 'Google Business Profile updates and local visibility' },
   { id: 'aiseo', category: 'SEO, Local & AI Search', channel: 'seo', name: 'AI Search / GEO visibility', low: 2, typical: 3, high: 6, role: 'samantha', bullet: 'AI search visibility so your brand is recommended in AI answers' },
@@ -30,7 +30,7 @@ export const SERVICES = [
   { id: 'flows', category: 'Email / SMS & Lifecycle', channel: 'email', name: 'Automated flows & SMS', low: 1, typical: 2, high: 4, role: 'chloe', bullet: 'Automated email and SMS follow-up flows' },
   { id: 'crm', category: 'Email / SMS & Lifecycle', channel: 'email', name: 'CRM & list management', low: 1, typical: 2, high: 4, role: 'chloe', bullet: 'CRM, list, and segmentation management' },
   { id: 'reporting', category: 'Account Management & Reporting', channel: 'account', name: 'Monthly reporting', low: 2, typical: 2, high: 4, role: 'aimee', bullet: 'Monthly performance reporting with insights and next steps' },
-  { id: 'calls', category: 'Account Management & Reporting', channel: 'account', name: 'Client calls & check-ins', low: 6, typical: 8, high: 12, role: 'aimee', bullet: 'Regular strategy calls and review check-ins', hint: 'Biweekly calls with 2–3 team members, plus prep and recap' },
+  { id: 'calls', category: 'Account Management & Reporting', channel: 'account', name: 'Client calls & check-ins', low: 2, typical: 3, high: 6, role: 'aimee', bullet: 'Regular strategy calls and review check-ins', hint: 'Plan 2–6 hrs a month for strategy calls, check-ins, prep, and recap' },
   { id: 'strategy', category: 'Account Management & Reporting', channel: 'account', name: 'Strategy check-ins', low: 1, typical: 2, high: 3, role: 'stacy', bullet: 'Ongoing strategy guidance and roadmap updates' },
 ]
 
@@ -64,10 +64,10 @@ export const ASSUMPTIONS = {
 }
 
 export const PRESETS = [
-  { id: 'growth', label: 'Growth Multi-Channel', lines: { gads: 10, psocial: 10, organicStrategy: 6, organicDesign: 8, gbp: 1, reporting: 2, calls: 6 } },
+  { id: 'growth', label: 'Growth Multi-Channel', lines: { gads: 10, psocial: 10, organicStrategy: 6, organicDesign: 8, gbp: 1, reporting: 2, calls: 3 } },
   {
     id: 'enclave', label: 'Full-Service (Enclave V2)',
-    lines: { gads: 10, psocial: 10, organicStrategy: 10, organicDesign: 13, gbp: 1, aiseo: 2, reporting: 2, calls: 8 },
+    lines: { gads: 10, psocial: 10, organicStrategy: 10, organicDesign: 13, gbp: 1, aiseo: 2, reporting: 2, calls: 6 },
   },
   { id: 'blank', label: 'Blank / Custom', lines: {} },
 ]
