@@ -1,0 +1,1182 @@
+Hey, how's your neck? Look at it. I'll give me right now. I'm
+done. I got it. This is my last day in this little like setup I
+have here. I'm missing a button. What is wrong? I just got back
+from PT Jesus Christ. I'm uh, yeah, dude. I'm uh, I'm excited
+though. So I challenge you up and on my neck is dying. It's
+terrible. So I'm on this like, so you know, like I saw I'm in
+this house. It's just empty or I'll show you guys. So I'm
+I guess completely empty.
+Today's my last day in this house.
+So I'm in this like chair I found on a plastic table,
+but nothing's the right angle.
+So all day, you know, I'm like,
+this is just cranked my neck.
+It's brutal, but I'll be done soon.
+What's up, Tim?
+How you doing, man?
+Doing well.
+Thanks, how are you?
+You're moving.
+I'm just excited to chat restructuring.
+You're moving into new house?
+Yeah, eventually.
+I bought a house in Florida.
+Ah, that's...
+Yeah, directive is doing well.
+And I got to start thinking about taxes a little bit.
+Yeah, we did more even in March than I've done in my pretty much career.
+It feels like so.
+Well, now we have to think about that differently.
+So nice.
+Congrats.
+Yeah, I guess that's a good way to look at it.
+Right.
+I'm so it's a good problem to have.
+Yeah.
+So there's worse places to live than Key West.
+I think I'll survive.
+Yeah.
+I'm pretty sure you will.
+Yeah, I would say I want to give it like two more minutes. Sorry, guys. I know not to punish the people around time, but
+If not, they're gonna start asking questions. Like what about this? I'm like, bro. Well, you were a little late
+Sweet well, we'll get started so
+um
+You know, I haven't done big formal announcements yet, but i've kind of folded more good capital from as a holdco strategy
+and gone to a platform strategy at directive.
+The reason being is we ran into this conundrum
+where the founders that I could afford
+weren't better than the leaders I already had.
+And so to acquire their revenue was expensive
+and they didn't pair the revenue
+with enough differentiation or depth or strategy.
+So for everyone who's kind of sub 10 million in here,
+I think it's a good thing to like listen
+as why I kind of pivoted away from it.
+So, you know, the founders I didn't think were better
+than Larissa and Lauren.
+And I didn't think that their businesses had enough value
+outside of their revenue and their contracts were all
+so poor that the multiple I was paying on the revenue.
+I didn't feel like there was enough other things I got,
+if that makes any sense.
+And then most of the founders didn't want to,
+Let's say my level of expectation for work
+isn't necessarily theirs,
+which is why I was in the position to acquire them.
+That makes any sense also.
+So there was just a lot of challenges
+to find a good acquisition target.
+And I was paying 45,000 in cost a month
+just to do origination and manage it all
+because there's just so much work
+that goes into getting enough volume.
+So I decided to pivot away from it
+and do what I'd already done well.
+I'd incubated startups well and gone that P&L of 3 million.
+I'd gotten AIDS around 3 million in less than 12 months.
+And I was like, okay, I can do incubation better
+and it's more efficient and I enjoy it more.
+And so I pivoted away from that.
+And the two types of organizations I was trying to acquire
+at the time was a communications firm and an e-commerce firm.
+But in the Holodecombe model,
+I was going after different verticals.
+So the e-commerce was going to be B2C
+because I couldn't find B2B e-commerce.
+And the communications was going to be B2C
+because there weren't a lot of B2B communications firms.
+So instead, I put everything back in
+and I built everything B2B internally.
+And due to our rankings, I would already
+ranked number one in a lot of the LLMs for best B2B e-commerce
+agency or best B2B PR firm.
+and I didn't even offer those services.
+And so I was like, okay, I could just launch these services.
+So what we're gonna talk today about
+is how we launched these services.
+We started this in March and late Feb
+and got everything live, including the website
+and everything around it.
+So the vision that I presented to the group
+and what you guys can see here,
+and I'll kind of walk you through it real quick
+and I'll show you how you do it,
+but it gives you good context.
+So it was really about expanding beyond SaaS.
+And then I had kind of deep branded directive from SaaS
+in January of 2025, but just deep branding us from SaaS
+wasn't deep enough.
+So like the same advice I give you guys, I didn't frankly,
+I kind of bullshitted myself and I was like,
+I could just remove SaaS and I'll magically get the things
+outside of SaaS and it didn't happen.
+So what I did instead is I took all the different industries
+B2B and I try to create three core verticals or the simplest form of what I believe to every
+industry and B2B would roll into technology, industrial or services. And then from there,
+I built divisions and flats into the org chart. So I built out for the first time a CS division.
+So anyone spending more than 20k and has multiple services gets a counter-director. So I kind of
+of went away from the solo model for my multi-service engagements because we were starting to have
+more churn than I liked because you would have like an SEO strategist, a media strategist,
+a creative strategist, then all three and then maybe the client has three meetings a week with
+each group and it started to become inefficient. So we centralized comms on anything over 20k
+and then we built commerce with these offerings, performance which is a 30 million dollar P&L for
+for us now, and then I built communications.
+So how do you build commerce and communications
+when for almost 13 years you've been a performance shop?
+And that's what we're gonna talk about today.
+So any questions so far
+about kind of the foundation of the macro?
+So this is how I did it.
+I like to do my life in initiatives.
+So let me zoom in a bit, I'll make it a little easier to see.
+So I've set a week meeting.
+So I'll talk a little bit about the CEO role
+and then how I do it in the day to day.
+But as the CEO, I first start with creating a vision.
+So that vision deck,
+I just kind of micro shared with you guys.
+That was step one.
+So that there was clarity amongst the exec team.
+I did not roll that out to the whole company right away.
+I first rolled that out to the exec team.
+And then I rolled that out to the leadership
+slash management team, got all their feedback.
+Hey, what am I missing?
+What am I doing different?
+I flew out to Denver to promote the gal running commerce and then I did a lot of meetings with
+Larissa to talk about reverse integrating Abe. So Abe becomes the foundation for communications
+and then commerce becomes a new division. So did that and then I set up a meeting with
+all the necessary parties. So the head of communications, head of commerce, head of sales,
+head of marketing, head of CS, head of finance and head of HR, Monday and Thursday for one hour.
+Okay. And then what I did is I gave each of them their roadmaps, just like this, with a status, you know, just be blank to start. Okay.
+No due date. No notes, but I designed this for them. And I've given this to you guys as a template. And I've kind of removed all the sensitive information.
+And so this became the hub from which I onboarded them.
+I gave them all this a week before our first meeting.
+Does it make sense for everybody?
+Okay, so this is overall kind of the way I saw it.
+So first I had to map out the divisions.
+I had to essentially create the service map
+of what services lived in what division.
+I had to set up client strategy,
+which never existed in the business.
+To do this, what I did is I took all my top ASD's.
+ASD's for us are middle managers.
+And I took those people that had been with me
+for over three years and I knew
+wanted a career opportunity,
+but I didn't think we're ready to be directors,
+but I didn't want them to churn.
+So I let them move into this account director role,
+kept their salary.
+So average account director for us makes between 150, 175
+with OTE sub 200, okay.
+And then those people now are on,
+let's say the constant contact and account,
+this paying, let's say 85K a month, right?
+So now that constant contact has the full-time dedicated,
+high level, senior true, like very gifted marker, right?
+And then I had to redo my discoverability OS deck,
+so our methodology.
+So what I did here,
+and this is where it starts to get interesting,
+I parallel path it.
+So we have two methodologies now at directive,
+one for all non e-commerce clients and a separate methodology for all e-commerce clients. Because
+if I start talking LCB CAC and if I start talking all the things we do in B2B, it doesn't really
+apply to contribution margin in e-commerce. Does that make sense to everybody? So now we have two
+two methodologies, they're both called discoverability OS,
+but one is for the...
+B2B e-commerce and then everything else is the other deck that I initially built.
+And then I integrated comms into my performance methodology.
+So now it's like an earned and owned media point of view.
+Does that make sense?
+Um, and then from there, how to integrate a, how to route.
+So we think about like routing.
+So like something we did that I thought was really cool that I came up with
+was when you book an intro call.
+Okay, so if you do this, what you have to be able to do is you have to thread the whole
+story.
+So you have to have verticals, right?
+Of like who do you actually service?
+But I didn't want to do industry.
+So who are you starting to do industries and realize, oh, I don't have enough logos in
+every industry to make it real.
+And then the industry concept kind of falls apart.
+Do you guys get what I'm talking about?
+We're like, you look now like you're just really good at cyber or something.
+And it's like, well, no, I have, I do other things, but it's like, I only have two logos
+or something, you know?
+So I did one away from the industry concept.
+I kept it in the footer, okay?
+But in the actual primary nav, went to verticals
+and then I did divisions, but then within capabilities,
+I threaded the capabilities into the division.
+So you had clarity as a buyer.
+And then on the homepage, integrated all the concepts
+into these and then I created logos for each.
+This was kind of my baby.
+So then with, let's say in the performance division,
+you would get this performance logo
+with now a performance child brand.
+And then you would have your commerce child brand.
+And then you would have your communications child brand
+and each thread.
+So what I'm trying to do is I'm trying to like
+have my cake and eat it too.
+I'm trying to prove to you that I'm an expert in B2B
+and but my expertise is deep within
+these different verticals
+as well as these different capabilities.
+And I wanted to portray that depth
+through the cognitive choices of how I structured
+the way you articulate the way I serve you.
+And I had to integrate that all the way through.
+And then when you get to here,
+you can kind of choose your own adventure.
+You'll notice once you have this,
+this is why you need CS.
+Because without CS, how do you go across the vision
+and not create a disjointed client experience?
+But now everything you do from the way you select
+my services to the way you understand my services
+is integrated into a division plus capability model.
+So you still have the depth
+that if you were looking for a B2B comms firm,
+you believe I am a B2B comms firm,
+but if you also wanted me to do this,
+you would believe I'm this,
+but you wouldn't also think I also do this,
+but that I specialize in this
+because in my performance division.
+So I want you to believe that I can do many things,
+but not that I'm good at one thing, it's shitty at a bunch.
+And that's why I came up with this structure.
+So I'll pause for a second.
+Does this make sense to everybody?
+All right.
+And so then this goes into form fill and routing.
+So what I did is to not F up my Salesforce,
+I created essentially parent and child,
+so that if you were to fill out my form
+and you were to convert like this,
+you would still have now a pipeline view for performance,
+commerce and communications,
+where I could see anyone who selected
+any of the services within each,
+and I could still run reports on,
+okay, how's my pipe or TAM
+for comms or commerce or performance.
+And then I still would have my normal product
+any conventions in Salesforce.
+So I just created a new object field for division
+and then threaded the child within each parent.
+Kind of extends a little technical, but it matters.
+And then you have the legal stuff.
+Okay, the big thing I learned on legal
+that you got to do a really good job on,
+I didn't do well enough is assignability.
+So if you ever create another brand or another company,
+make sure that the contracts are always assignable
+to your any business you have.
+So then you don't have to renegotiate the contracts.
+That makes sense to everybody.
+It also helps if you are selling your company.
+So even right now, if you don't have another company,
+if someone does an asset deal,
+okay, so most people are gonna wanna acquire you
+through an asset deal, not an equity deal, okay?
+That means that they can pick and choose
+what they wanna buy,
+but if you don't make your contracts assignable,
+they can't assign your contracts,
+and then when they buy you,
+you don't trade it the same multiple,
+because there's a lot of risk on their end,
+on if the client will say yes or no
+to assign the contract to the acquirer.
+So you could have churn in the integration post acquisition.
+So something for everyone to do today is make sure
+that you have assignability rights
+in your contracts moving forward.
+Okay. It will just help you one day.
+You'll appreciate this.
+Then the menu layout or chart operational SOPs bonus plans.
+Right? So then when you get into comms,
+this is how we launch the division from scratch.
+So first concept is Larissa has done PR.
+She used to run digital PR for Sierra Interactive and some big agencies.
+Okay.
+But it's not truly her depth of expertise.
+So I gave her one hire.
+So we just took the head of...
+PR from NP Digital, primarily because I wanted someone who came from a performance shop,
+and she had the deepest POV on LLMs. So I don't want to do PR to improve discoverability
+and ranking via LLMs. I think it's kind of fucking lame. But I know my clients want it
+right now. And I know it's the fastest way for me to grow revenue. So if I can pair PR
+with content and prove to my clients that are paying us a crap ton of money for SEO,
+but I can improve their visibility through L and placements and through press.
+They'll buy that a lot more than they'll buy.
+Like what I want to do is I want to rent a field in Iowa and then contact the Guinness
+Book of World Records and then put like 3000 gongs into the field and see if I can break
+it the decibel level for the loudest gongs and then try to get it picked up in the media
+by involving influencers or something.
+That's the kind of shit I want to do for like gong.
+But the easier thing for me to sell is like 15k a month, have you rank better on LLMs
+through digital PR.
+So we're going to start there and expand.
+Okay, so you hire the head of PR, so you have the competency in depth.
+And you always want to have two people, right?
+So in communications, you now have LaRissa, you have paid social, which now is about a
+15 person department with a $3 million P&L.
+But then you now have organic social influencer and PR.
+So now I want to get ahead of PR.
+And so that woman will sit over the PR function,
+and then she'll sit over both,
+and then you still have the ASD's
+sitting over the paid social, okay?
+And then when we're integrating
+the paid social back to directive,
+anyone spending more than 50K a month
+can now get a paid social expert allocated to their account.
+So whenever I do this,
+I wanna make sure I'm doing it through the lens
+of why this is best for my clients and for my people, right?
+So you either have a PR,
+then you gotta build a methodology, right?
+So how do we do PR at directive?
+All right, what's our point of view?
+Gotta get the timing right for when you integrate it.
+Gotta understand the tax implications.
+And then you gotta break it down.
+So what you wanna do, right,
+is you always wanna do a macro level AOR pitch,
+but you never want to be irrelevant.
+Has anyone here ever hired a real estate agent?
+Done like on a real estate agent tour before?
+Yes, anybody?
+Yeah, okay.
+Did you guys ever tell me your budget where you're like,
+You know, I want to spend 1.2 million on a home and then they show you like all the fucking houses are 1.6 million
+You're like, what the hell?
+You don't want to do that in your sales process, right?
+So if someone says hey, I want influencer. That's all I want. You're like, no, let me tell you about paid media
+You're kind of doing the same thing as a real estate agent that doesn't listen to your budget
+Okay, so you always want to pull people up, but you don't want to create
+Friction. Okay. So what I mean by that is if someone does like say
+Uh does this fills out my form like this?
+I'm going to give them my discoverability OS deck on the
+strap call. But if someone does just this, if on the intro,
+right, I can't my AEs job someone feels it like this is
+on the intros to see if they want this and then I would give
+them the methodology deck for this but they're like, no, we
+just want influencer then I don't want to give them like
+this high level shitty deck that only has two slides around
+influencer. I want to give them a full POV on how we do
+influencer. Does that make sense to everybody? So you need the communications POV and then you need
+an individual POV so you can scale your sales motion around meeting the client where they're
+at while still trying to pull them up. Does this make sense? So then you need a methodology deck
+for each individual offering. Okay. How detailed are they? How many slides do they have roughly?
+30. Pretty fucking good to be honest. It's deep. Or else remember depth, it creates confidence.
+Have you guys ever gone somewhere like a mechanic and you can tell they've never worked on a car
+like yours and you're like okay this is going to be worrisome or you go to a mechanic and you're
+like yeah I just had this six other like so I remember going like I had this 930 turbos like
+it's classic 1978 Porsche sports car right and I would go to this one mechanic and he had a bunch
+of BMWs and Nowties in there and Mercedes and he did German cars. It wasn't very good. And then
+I found this guy called 911 Design. He has like $3 billion worth of classic Porsches in this
+warehouse with a bunch of racing trophies and I'm like, and he was awesome. So my point is,
+is like the depth of your niche is incredibly important to winning large deals and having
+elasticity on price and having confidence in the buyer. But you can create that even if you don't
+have it through the depth of your POV. Okay, so you can always manufacture expertise through
+the depth of your point of view because none of your competitors are willing to actually
+sit down and articulate why they do what they do different from everyone else. Does that
+make sense?
+And then you have your overall, figure out pricing, how, you know, if we, now we have this paid social team, how do we integrate that to our paid media team?
+We've never had search and social separate before.
+Legal assignment, like I learned the hard way.
+Proposal deck, now you need proposal deck, you need to have your email.
+So we sent the email and then we got it approved by legal for how we could assume assignability via the email.
+Then you do your proposal decks, right?
+So you also need decks for each.
+So someone comes in, right?
+Once again, and you're giving them this big pitch
+where they want influencer, organic social, rev ops, right?
+And paid media.
+You don't want your billable operational team
+now busting their butt and building all these decks.
+You got to bet on your own success, right?
+Like this week, we launched comms last week.
+We already have three pitches this week.
+So if the AE is trying to pitch these new services, right?
+So all day Monday this week, we did exec team rollout
+of all our capability decks and our methodology
+with exec and leadership.
+Then we did all of operations.
+And then we did all of CS and sales.
+It was about a six hour rollout on Monday
+where everyone gets asked questions
+and we go through all our capability decks
+and all our slides.
+Here's what we are doing, right?
+Cause your strategist need to know
+or else they can't be active listeners.
+Be like, oh, right.
+Cause you don't want your strategist listening to say,
+can you do manage our social for us?
+you want your strategist listening for,
+hey, we wanna grow our brand
+or we're looking to lower our CAC
+or the CPM on social seems too high for us.
+We're trying to look for use case listening.
+So we're trying to educate 150 strategists
+for what to listen to in the moment
+so that we can white space map the opportunity
+and then involve our CS or sales group
+to go sell that opportunity.
+And so they build all this
+and now the AE gets this opportunity,
+well, they need the slides for RevOps,
+pay media influencer organic social, right?
+So ops builds the template
+and then the AEs build the deck each time.
+Does that kind of make sense?
+So then you get all your decks
+and then you have your overall deck, right?
+So you have your overall B2B comms deck,
+BLSO social deck, influencer deck and a PR deck.
+We already have the paid social deck.
+Then you do the SOWs,
+then you gotta have a North Star metric tracker.
+So if you're gonna take someone's money, in my opinion,
+it's honorable to them to then show
+if they're getting results or not, right?
+You have to actually know if it's working.
+Then you got to build all your service pages,
+and build your logo in this case,
+you got to build your sub-brand guidelines,
+you got to build all your content.
+So we like to do a listicle, a guide,
+and then five pieces of leadership for even two guides.
+Then you got to bring the technology,
+the content from A to Bover.
+You got to figure out who you're gonna use for your PR tech.
+I think we want to melt water over precision just as a note.
+Then you got to get your ASD,
+but I don't give it to her right away,
+you've ever triggered. So once you've earned five, essentially
+strategists, I'll give you a middle manager, training and
+onboarding. And this is essentially how we rolled out a
+brand new department in 30 days. So I'll pause on this part. So
+I think this is kind of like, you know, how you would
+essentially launch a new service in your business or in this case,
+a new division which mold with multiple new services. So what
+kind of questions you guys have about this?
+I have a question. Is this listed in order in the chronological order?
+Kind of. Yeah, I'm pretty sequential. But I don't micromanage them. I just give them
+my guidelines of what I would do.
+You know, when you were thinking about it, you're like, okay, I need this as the first
+thing I should really do with higher head of PR.
+Well, yeah, because you know, I can technically like I want her to get the rec life because
+I know what's gonna take about 30 days to fill and we did take us about 25 days to fill.
+Yeah, so yeah, I'm pretty sequential. I do believe sequentiality gives you a lot of room.
+Some of these people did burn out, you know, so I do push them pretty hard. So you got
+to be kind, right? You got to be in there with them. You got to be able to love on them
+in the moment and encourage them because this is really special with the team built and
+how quickly they built it. But I don't set their due dates. You guys will notice a key
+of how I do management is I manage you to excellence on the deliverable according to
+the due date you set. And if the due date is unreasonable, I might say, Hey, you know,
+two months seems like a while. Could we do it a little faster? You know, or whatever
+that is, but I still let them pick their own dates and then I don't want to miss the dates
+they pick or reset the dates, but you pick the date, right? And then I hold you accountable
+and I make sure I'm not a bottleneck.
+Do you come across people that are like underestimating what it takes to do something and they're
+I'll do this in three days.
+Yeah, and then I'll push back on the other end too.
+Yeah.
+100% letting.
+Yeah.
+So if someone's like, I could do this tomorrow, I'm like, well, you know, our
+time to fill is quite a bit longer than I don't think that's probably reasonable
+time, right?
+And so it's more about honoring them and having a healthy conversation about, you
+know, if they were to do this at like 95%, how quickly could it be done?
+It's usually what I'm trying to aim for.
+Kind of makes sense.
+I'm going to give this to you guys all as a template after CS had it.
+I got a quick question.
+Yeah.
+What up Neil?
+What's silent? How many offices do you have, bro?
+Dude, just one.
+Oh, is that, where do I work?
+I don't live here, so I live at home.
+That's right. So that's where I normally live.
+So yeah.
+Okay, yeah.
+Yeah.
+How you doing, man?
+What do you got?
+Good, dude. I appreciate this.
+So do you, is there any type of workflow
+or delivery process as a part of this,
+or is that just basically the methodology?
+I don't know what that means.
+Sorry, can you say that again?
+Sure.
+So as it comes to actually delivering the work,
+the process, the steps of delivering work.
+Is that basically what you rely on in terms of
+the methodology in its current state or do you actually build out a delivery process?
+So when you grow the department,
+you have standardization and something to train people on and accountability.
+Yeah. I have that last down here.
+To your point, it's like what is the training and onboarding and the SOPs.
+I don't like to assume it though.
+kind of what I try to do is have the team documented
+as they go because like we technically haven't done this.
+Makes sense, yeah.
+That's why I made this the first thing, right?
+So I'm like, I'm gonna go find the like best damn head of PR
+I can find, because like we need their SOPs,
+their expertise, we know what we want.
+We know the angle we want to articulate
+for how we want to frame our POV on B2B communications.
+And we know the types of things that they'll buy,
+What we believe will have impact and what we want to sell.
+How do we do it?
+Honestly, that's up to this person.
+That's why I bust my ass to hire.
+Cool, makes sense.
+One other quick follow up there.
+So in this particular situation,
+did you rough out a methodology before the head of PR hire
+or you just completely waited for them
+and they're gonna build without?
+No, we built it because Laura Vassa did run digital PR
+for Sierra Interactive for you.
+So like she is good at it,
+she's not like, head of PR for Edelman. Good. Right. Right. Got
+it. Yeah, yeah. So like, she's gifted and smart. And what she
+did a really good job on and what I wanted to do as well was
+like, currently, let's say you hire a PR shop. And they might
+try to get you coverage across 10 placements. But if they miss
+because you can't guarantee placements, they don't have paid
+social with our customer Gen methodology on how to like
+actually build out a TAM to promote the campaign. So we're
+preparing paid promotion of the campaign with the PR so there's
+no leakage in gaps. So we had a whole POV of what we wanted to
+do different because we tried to acquire like 10 different PR
+shops. So we've gone through all these different PR shops
+trying to buy one, we just couldn't get a deal done. So
+eventually said, fuck it. Here's what we would build if we were
+to do it.
+Got it. Makes sense. Thanks.
+Yeah. Now commerce, we didn't have any exposure to. So we did
+it a little different with market research. So we did a ton
+market research here to figure out, okay, what does like the head of marketing at Granger need?
+Because we know essentially what the technology and services faces. We have so much market share
+and so much experience there. We haven't done a ton of B2B e-commerce and the B2B e-commerce we
+did was actually usually historically more requested quote commerce. Like we were the
+agency behind Pelican cases for the last six years, but only on the B2B side and they never
+I never even went full e-commerce over there.
+So a lot of our B2B commerce experience
+was kind of like this like high ACB request quote
+via distributor type go to market companies.
+And so we developed this through interviews
+and this gal is awesome.
+And she literally like interviewed
+head of marketing for Snap on head of marketing for Granger
+head of marketing for like Schneider,
+like all of these people she interviewed
+and did the market research for
+to come up with what our POV is and what they really need.
+So what's the problem with working with an agency right now
+when they're using feedonomics?
+What would you do different?
+Why?
+Really getting into the weeds.
+And so I didn't let her develop her methodology
+to kind of go off of Neil's question
+until she finished her market research.
+And then we built our POV
+for what we think B2B e-commerce actually needs
+based on the market research.
+Okay, and then it's the same concept again,
+service pages, methodology pages,
+proposal pages, sub-brand guidelines,
+listicles, guides, SOD.
+use training onboarding and then NSM tracking.
+And then once again, she can get, you know, her,
+I just said, you can't even get it a strategist
+until you have five accounts.
+So I'm making her wait even longer
+because she doesn't have the revenue from paid social
+and I don't want her to absorb too much.
+So the best way to love on someone is to protect them
+from expectations, right?
+So if I give her too many resources too early,
+it'll shrink my timeline for how much time I give her
+to be successful.
+So she asked me for another resource yesterday
+and I was like, look, I hear why you want it.
+I don't disagree with you,
+but are you willing to have to get to this goal
+three months faster?
+Cause that's the exchange you're really making
+with me right now.
+And she's like, no.
+And I'm like, all right, well, let's wait a little bit.
+Okay.
+So you want to always be honest about your own emotions
+as a leader and owner and CEO
+around when someone's asked for something
+because they don't necessarily know what you're thinking.
+Right? They're not mind readers.
+So you wanna honor the exchange of expectations
+that changes when someone does something like this.
+Okay, so these are the two division launches
+and then I'll go to sales, marketing
+and the rest of the co-dependencies in a second
+but I wanna make sure anyone who has any other questions
+on how to launch a service or a division
+using internal people.
+I love the market research part.
+If you could provide a little bit more detail
+on exactly how you get those insights,
+That'd be super helpful.
+Yeah, but I don't know how she did it.
+We gotta pay more for that.
+Let's see, is that the upgrade?
+I don't know.
+No, no, no, I don't know how she did it.
+I just told her she has to do market research.
+Yeah, that's smart.
+I like it.
+So I actually don't know, Neil.
+Oh good, oh good.
+I told her what I wanted.
+I was like, hey, I want you to make sure
+you ask the same questions
+and I want you to make sure you have a recorder
+and then we can use Stratos,
+our AI platform to do the analysis for you.
+but I want you to really focus on getting the meetings,
+standardizing the questions.
+That was it, but I didn't pick the questions.
+I never reviewed your questions.
+I'm really not a micromanager.
+I'm like a macro micromanager, if this makes any sense.
+Like I micromanage the macro.
+And like guys, I don't know where my mortgages are.
+I can't log into my bank accounts on my phone
+because my wife has it all.
+Like I don't know the day-to-day admin stuff.
+I'm just really strong at pace and macro and prioritization
+and leadership and motivation.
+And then I let these people do it.
+I like, what I always say is I control what and why
+and you control how and who.
+So I let them power their own teams.
+I let them choose how they do things,
+but I don't let them choose what we do or why we do it.
+I've micromanaged the fuck out of that.
+Does that make any sense?
+And that's how I can get the leverage
+and the speed and the pace at the sides
+and staying successful and not collapsing.
+Cause the hardest part about being successful
+once you break 20 million is that 96% retention,
+you can get to about 1.2 million in churn.
+So you gotta be able to offset 1.2 million
+while not doing a bad job with retention.
+So how do you sustain your success?
+That's actually the hardest part of the agency game
+that no one is honest about.
+And the breakthrough I had there was NRR.
+And so what happens though is NRR goes against
+what I call a service addressable market.
+So a total addressable market, guys,
+you have to be like a thousand fucking times better
+than you think you currently are to get to the point
+of diminishing marginal returns on a TAM.
+Like there is no niche too small
+that you've truly saturated it.
+I really don't buy that.
+So the TAM is almost always unlimited.
+What is genuinely not unlimited is your SAM.
+So if you think about it,
+the only way to scale past 20 million,
+and this is not my opinion,
+this is power, tenuity, PMG,
+every big shop in our category
+is through net revenue retention.
+So the concept is that you have to build bonus plans
+in your organization that every middle manager,
+leader and strategist has a comp plan
+and a bonus around how they offset chart.
+Okay, so you offset churn by selling things outside of what you do. Okay, so every middle manager,
+if they lose an account, has to upsell, cross sell, get a referral or get a return point of contact
+to replace the money they lost. And if they have 100% NRR in the month, they get a bonus.
+And that bonus is divided by 12 and cruise monthly. That's the key to getting past 20 million.
+Okay, because you can't out.
+offset your churn with new biz alone. Now the problem with that mentality of why I'm doing
+this whole thing here and how it ties back to this conversation is your service addressable
+market has massive diminishing marginal returns. Okay, so think about if you have 100 accounts
+today and you have five services, okay, knowing all of us, we're going to do a big Q1 push and
+we're going to try to pitch all of our clients content. You don't have it. What the fuck are you
+going to do in Q2? What are you going to do next year? What are you going to do in Q3? What are
+What are you gonna do with Q4?
+So if you don't keep expanding your service offering
+while also increasing volume of accounts,
+you cannot keep hitting the NRR at 100%.
+And that means you're gonna stagnate in your growth.
+And the more, right, you have to invest in newbies
+to offset churn, the more EBITDA you absorb
+and the less valuable you come.
+So with applying this methodology directive
+for the first time in its history,
+just broke 30 points EBITDA non-adjusted in March
+through the NRR strategy,
+paired with volume of newbies, right?
+So if you can keep creating incremental growth on newbies,
+even if it's not massive,
+you create net new opportunities to cross sell.
+And then if you keep expanding services
+that you don't suck ass at, that part's important,
+that fit within your narrative,
+you can then keep expanding.
+Now, what you wanna make sure of
+is that your services don't expand
+to new points of contact.
+So a lot of people do this where it gets a little tricky.
+What gets really tricky is trying to like,
+if you're a marketing company
+and now you wanna offer sales ops,
+I have sales ops to support the marketing person,
+but I don't ever really get an intro
+into the CRO or VP to sales.
+So it's very hard,
+like I don't really have relationships
+with the brand leaders at these companies.
+Like new points of contact are hard.
+I have VP and marketing director of marketing.
+Those are my two kind of personas.
+So I try to make sure I don't offer services
+that are outside their KPIs, right?
+So I have to stay within my archetypes KPIs
+while still expanding services.
+And if I do that well, that's how I could build the engine.
+So I kind of brain dubbed on you guys for a second.
+So I'll pause for a second.
+I have a question at a much smaller scale, right?
+I don't, would you say that just focus on getting new
+accounts versus putting too much energy
+into adding services?
+Yeah, to a certain extent.
+So I, there are no brainer services in my mind.
+I've told most of you guys all this,
+if you offer SEO, you have to offer paid media.
+It's just a no brainer.
+So I offered, I started as a SEO shop
+and then at roughly one and a half to three million
+that launched paid media.
+And then what I never did though,
+is I never took ad hoc stuff.
+So I remember when we were small,
+my business partner would be like,
+hey, you know, they need email.
+I'm like, we're not gonna do email.
+We're not experts at email.
+I don't wanna do email.
+So when we were small, I had the opposite mentality.
+Anytime, so you know those like the shitty accounts
+where like they just have some like gal who's like
+in her fifties who's like their marketing leader
+because she's somehow got that role
+and she wears like a thousand hats
+and she does all the marketing.
+Don't say yes to her.
+Okay, so that's not what the advice I'm giving you.
+Okay, so.
+That's literally what I'm dealing with.
+Like the-
+Yeah, I lived it guys.
+I've been you, okay, I promise.
+Don't say yes to her.
+That is not what I'm saying.
+You should only offer services.
+This is my exact mentality at Toto Team.
+You should only offer services
+that if you were invited to win the best account
+in your categories RFP, you could actually win the RFP.
+And if that is not true, don't fucking offer it.
+Okay, so for example, I used to offer video.
+I got my ass kicked anytime it was a real video account.
+So you can't offer any services
+that you can only cross sell.
+So if you can't actually win in a competitive
+new business pitch, don't offer the service.
+It is not valuable just because you can cross sell it.
+You'll never be able to have gross profit
+because you're gonna run out of accounts
+you can cross sell it to,
+except a lot faster than you're thinking.
+Does it make sense to everybody?
+So I never offer a service that I can only cross sell.
+This is a really important nuance of like how to expand
+without absorbing EBITDA and like becoming broad
+unfocused. So you got to stay focused.
+But in that example, isn't video part of paid media, like part of
+the creative mix?
+Yes. So I still offer video, but I don't do it like I did. So I
+call it like what's called like, this is constantly calling MVD
+to the Minimum Viable Department. So you have to flirt
+with this idea of, do I absolutely the effing need it?
+So like, for example, I believe RevOps has to be an MVD for us,
+even if I don't have a ton of like I don't believe I'm gonna get rev up still like 10
+million P&L in the next three years. I do think I can get to
+on a $3 million P&L and I kind of think that's where it's going
+to be stuck for us because it's such an expensive service, but
+I can't manage millions and millions of dollars of spend if
+I can't connect the CRM and I can't integrate their Salesforce.
+So I'm calling that a minimum viable department. Now, to Tim's
+point, the minimum viable department for video, I found
+that now new designers know how to do static and motion. So
+So all I offer for video is 30 second hype videos
+that fit the paid media.
+And I actually integrated the creative department
+to paid media.
+And then when I get enough traction and revenue
+from commerce and communications, I'm gonna build.
+And if you notice from my vision deck,
+you can see me already highlighting this.
+I'm gonna launch the creative division,
+but I'm not gonna do it concurrently with commerce
+or communications,
+because I'll go into EBIT absorption.
+So the trigger is once each of these is that 60%,
+the goal is 65, but once they're each at 60% gross profit
+on their individual P&Ls fully weighted,
+I'll trigger the creative division.
+Okay, and then Tim, I'm gonna try to offer live action video
+and real video.
+Right now I do like fake video
+or what's called minimum viable video
+so that I can run your media and lower your CPMs.
+And we are very good at those types of videos,
+but we're not doing like hero brand videos
+campaign videos. We're running like motion graphic videos that
+are great for advertising. Does that make sense?
+Yeah.
+So it's about being humble and honest. I tried for five years
+to grow a video and I lost money all fucking five years. It's
+really hard. Because you have to be able to win. I only won one
+six figure plus contract and video was a live action
+campaign for accountability. We crushed it's a great video. We
+did over 100 awesome videos. The problem is is I have to be able
+to beat sandwich and I'm not better than sandwich. You got to
+always be self aware and humble. Right. So if I can't compete
+with sandwich or 72 and sunny, or like a real video shop on a
+real video pitch that has real video margin, then I'm not a
+real video shop. And then what that means is I don't ever have
+enough demand or margin to have a producer, a music guy, sound
+person, an FX person, a voiceover group, like there's real things you need to win a $500,000
+video pitch. And if you don't have those things, because you can't afford them, you can't win the
+pitch. So you never actually break containment. So you're just kind of lying to yourself. So
+eventually I had to like man up and just shut the department down. So took that guy who I
+thought was awesome. And I thought he's doing a great job as my video leader,
+took him out to dinner. And I said, Hey, man, I fucked up. Like that's on me. Like we couldn't
+to make this work, you know, and I gave them like a six month exit plan to find a new job
+and wind down the department with our active projects, you know, and I just had to eat
+it and it sucked because, you know, I wanted to be great at video. I wanted to do CTV and
+programmatic. I wanted to do like, my goal is always still to like do a Super Bowl commercial
+for a B2B brand. Like, I feel like that'd be fun. Like I have those big aspirations,
+but I've never earned it yet. Right. And so I just got to stay humble and keep working
+so I can earn it.
+On sales, here's kind of how we did.
+So really the big dependencies,
+and I put this in the vision, so I'll give them to you guys.
+This is what I said were my dependencies
+for the go-to-market strategy,
+or I call first principles, okay?
+Can we effectively create demand for each division
+and service within each division?
+This is like my first principle, right?
+If I can't win new business to my point before,
+I can't sustain the communications or commerce divisions,
+okay?
+Outcome alignment, this is really important.
+Can we properly perform intro calls in such a manner
+that we not only meet prospects where they're at,
+but also encourage them to expand their perspective
+and desire to properly solve the outcome
+they are pursuing, not just the service?
+Okay, so the intro call becomes incredibly important
+if you're gonna have a broad set of services
+because you gotta say, okay, I hear you want this,
+but I feel like you want this for this reason, is that true?
+Okay, would you be open to exploring these other things
+that we think could help accomplish this outcome, right?
+So that's the new intro call process.
+And then lastly, can we integrate all our services
+in a compelling clear manner
+when pitching our methodology
+and servicing customers through the client strategy function?
+So these are my three first principles
+of what have to be true for this to be successful.
+Does this make sense to everybody?
+So I always say I obsess on the stupid shit,
+the macro stuff.
+This is what I'm obsessive about.
+And then this is how I like thread it, right?
+So then you can see, okay, when you want this, you want that,
+how do they fit together, right?
+That's it, kept it really simple for everybody.
+You don't need to go into too many details for them.
+So from here, your intro call script and process,
+I had to build a pricing and resourcing desk.
+So we've never had this before.
+So I'm now COO, I'm C-everything it feels like,
+but I'm COO right now.
+And so what I realized was with me not doing
+the value-based, so I've pitched for almost 13 years, right?
+I'm on the call, on the second call, I talk price.
+Well, if I'm not on that call value selling,
+How do the AEs know what to quote something out of price it?
+So we've now built a pricing desk
+between the strategy call and the proposal.
+So it was intro strategy proposal SOW.
+Between strategy and proposal, we now have a pricing desk
+and we bottom up price from the hours
+with the division heads.
+So historically, we gave our team hours based on the price.
+Now we're coming up with the price based on the team
+giving us the hours.
+And I'm really excited about it.
+I think it's going to improve the culture and sustainability of the business by letting
+operations tell us how many hours they need and they're fully integrated to the strat.
+So after the strat, after we learn all the details post-intro, those same people get
+off and they debrief and they say, okay, I think we're going to need this much hours
+for this much service to hit their ambitions or their intent.
+And then that takes into account all our fully weighted overhead plus the hours at a cost
+rate for each individual person plus the regional multiplier based on which country they're in
+and then says this is how many hours and then it gets us the price and we do that through each
+division and each capability. Does that make sense? And then you have the methodology deck,
+then you have kind of SOP right? So where does client strategy show up? So like for example,
+if I have a really big off that I know is going to be 20k plus or 50k plus or something,
+I want the account director kind of paired with the AE because the biggest question every client
+has for all of us is okay, you're great Garrett. It's cool. Love that. You're smart. Love that.
+Cool. You're a good dude. Yep. Cool. Cool. Who the fuck's on my account? Right. That's what they
+care about. Like cool dude. Great story. Yeah. You're great. Sure. Love you dude.
+Awesome. Cool. Who am I working with? Right? That's what it's really like in mid-market
+and enterprise. They want me to do my thing and then that's about it. They want about 45 minutes
+of Gary. That's about the amount of dosage they want. Then they want to never see me
+again because they're not stupid and they know I'm not going to be there. Right. Then
+they're like, okay, you're great. Can your team actually deliver anything you just said,
+bro, or are you full of shit? Right. And now it's up to the team to prove we're not full
+of shit. Right. So I actually need to only be in there in a moment. If I'm there more
+than a moment, I actually fuck myself over. So I got to do my thing and I got to get out.
+Does that make sense?
+And then, so you do the divisions, you get the decks,
+you gotta do the playbooks,
+you gotta figure out the cross-sell motions.
+I mean, there's so much work that goes in
+on the sales and marketing side.
+And I'm giving you guys all this as a template from today.
+So you guys will have exactly what you have to do.
+You know, Salesforce pipeline views
+and opportunity stages, division level forecast models.
+Like you gotta actually be able to run the mechanics of it.
+On the marketing side, same thing, like Master Calendar,
+internal launch, grassroots announcements.
+So on Thursday, we're gonna be launching this publicly.
+So hopefully it breaks containment.
+Do you guys see it?
+What's the PR motion?
+Budget allocation models, right?
+So how do you allocate capital into what channel
+and into what TAM at what size across, you know,
+what offer, creative briefs, videos,
+so that we can do brand campaigns,
+all the content required to rank organically,
+how we talked to our return point of contact,
+so people have hired us before
+to let them know about new offering.
+So you gotta like actually have
+the full go to market strategy.
+How do you report once again,
+on the client strategy level,
+how do you make sure you have your own revenues
+so you're not a cost center
+so the client strategy has their own P&L,
+what are the titles, what are relationship capacities,
+What are JDs, comp plans, hireings, meetings,
+sales process involvement, white space mapping,
+finance, what are the new bonus plans, what's the legal,
+what are the service level budgets, division budgets,
+what are the KPIs, how do you consolidate the banking?
+And on the HR side, how do you do the comms?
+How do you do the rate cards?
+How do you articulate the values?
+How do you go through the state taxes?
+How do you shut down the FEINs?
+How do you reset lattice for one-on-ones?
+How do you shut down payroll, right?
+So all the stuff you gotta do.
+So yeah, that's essentially what we've been doing
+for the last 30 days.
+I have a question.
+So.
+So for a service, like, you know, adding a new service, right, that you're bringing in
+essentially a new hire to help develop that, like you mentioned, some of that come in with
+SOPs, right?
+So then you're basically working with that person to define what that product is, how
+it's going to be delivered, and then how long it should take, like, so you're, before you
+sell it, you want to figure out like, how much is it going to cost to deliver and how
+making a delivery, right? That's like step on, I'm assuming.
+No, I mean, because I kind of there's no basic pricing. So what
+I mean by that is like, if I don't charge 10k, I probably
+ain't making money. Right. So the reason I want to do
+communications is when I audited and interviewed all these
+companies, they all had 20k minutes. I mean, I don't know
+what communications did to all get on the same page to not fuck
+each other over. But like, it's the opposite of SEO, where it's
+like, Oh, you want it for a nickel? Yeah, we can do it.
+Yeah, I mean, like, it's, it's brutal, comparatively, if that
+makes any sense. So like, I already knew what the min
+pricing was, and what I need to charge, I need 10k mins. So like,
+I don't want to offer something that I don't think I can have a
+$10,000 retainer for. Does that make any sense?
+Yeah, but if my case from adding paid media, right, I'm not
+gonna jump, probably start lower than that.
+You got started at five in your case. So for all you guys, I
+think your size five was always my break even. So anything like
+if you're sub 10 million in revenue, 5K was kind of usually where I had to be given my
+overhead costs with middle management and leadership.
+Then once I was over 10 million, it was kind of like I went to 7,500.
+And then once I went to over 20 million, I went to 10K.
+And I'm still, I would say competitively priced.
+A lot of you guys might even price higher than I do, which I think helps me with new
+bids and then keeps building my service addressable market.
+So I think a lot of you guys are not invested enough in the classic land and expand.
+you're being a little ambitious on price, I try to stay humble on price and then I try
+to win through upselling. So if you think about like, like SEO, I have variable based
+pricing through content production there. If you think about paid media, I have variable
+based price pricing through spend, right? So I got to win them where I can have a 65%
+gross profit margin and still have enough hours to retain them. But I don't try to get
+greedy. I just try to make sure I have a 65% gross profit when I
+win it. And then I can actually get that to like 85% gross
+profit through upselling, through cross selling, or for
+referrals or remember through to turn POC 60% plus of my revenue
+comes from x clients coming back. So volume is really
+powerful for EBITDA when you want to go into EBITDA mode,
+because you can start to have network effects for your to
+lower your CAC. But for Lenny, if I were you, my number one tip I found for launching anything
+is like, I like the ASD role. That associate director is what I want that first hire to
+be because they're like, they're that like 28 to 35 year old person who still has gas
+in the tank, still is trying to grow in their career, still knows how to do individual contributorship.
+And still I can afford and I can take a bet on talent without having to pay for their
+So that's like my sweet spot.
+If I'm like, if I'm like, okay, I want, I'm an SEO shop.
+I want to launch pay media.
+I'm looking for an associate director level person
+that I can either promote or could still hire above
+or could still be an individual contributor.
+It gives me all sorts of flexibility on the board.
+You rely on that person to create SOPs or are you still?
+Okay. Okay.
+My, and I've got, I told this a bunch of guys
+that I did coaching with like this.
+I have not done a singular deliverable,
+and I can't tell you how long.
+The only thing I individually built
+was those fucking vision decks.
+That's it.
+And I don't design them,
+but I do the blank slides with all the copy
+and that I send to the designer.
+But that's all I individually contribute anymore
+to the entire company as an actual physical made deliverable.
+I do not do that.
+So every-
+the Excel sheet that you just did with the steps.
+Yeah, I only did the overall steps and then one division steps. I didn't actually build
+the marketing one. I build them the macro once again. So if I were like marketing one, it was
+like video for each division, media plan for each. So I do like all the 50 things on there.
+I do maybe eight of them. Once again, what and why. So when it's really CEO level work that's
+It's true lady for me and I'm managing a group.
+Yes, I will do the what,
+but I'm not gonna fill in the subtext.
+Like I still need them to take the time to say,
+this is what I need.
+to do for what I own at the company for what my role is.
+So I guess to your point, Tim, it's yes,
+I did do some of that, but like you can see what I did
+for real on this.
+I did this one.
+You know, it's pretty macro.
+You know what I mean?
+And I did this and I knew exactly what I want,
+but I have to leave space.
+Remember if a human doesn't, like if leaders don't own
+and like feel like they had a part in shaping it
+and doing it, they don't have the backbone or spine
+to implement it, execute and uphold it
+over the next 12 months.
+I need them emotionally connected to what they built, right?
+So I gotta still leave space for them
+to have that emotional connection to their work
+or else they can't roll it out.
+Rolling shit out is way too hard guys, it's brutal.
+Like they have to genuinely feel like it's theirs
+or else it won't work.
+It's too complicated.
+Going back just real quick about the SOP piece,
+and I know you don't do it,
+but do you have the same type of methodology around
+kind of sharing the what and the why around creating those?
+I asked specifically because we've seen a lot of
+micromanaging on the ASD level from our team,
+and having some methodology around how you even create
+those SOPs so they're effective,
+is sometimes where we struggle.
+I haven't looked at our SOP since 2019 when I built them,
+but unfortunately they're still there.
+So I'm ironically a COO.
+I did the same thing I'm doing now.
+So I brought on a consultant and a team
+and I'm doing what I call the moments that matter.
+So I'm trying to figure out in the first 90 days,
+what are the moments that matter?
+And then I'm working with the team
+for them to build the SOP or on how we do the moments that matter.
+And I'm forcing the codification and integration, but once again,
+I'm not doing any of the work.
+I'm forcing, Hey, I believe, right.
+If every engagement at directive can get through its pilot phase,
+we literally can't have churn.
+It's legally impossible to, and then I would get to a hundred percent MRR.
+So it's a clear first principle of how I could get to a hundred percent retention.
+And so for me to earn that, I want to understand the moments that matter and then codify that.
+But like the SOP of all the details, right?
+A lot of times what happens with SOPs, and I want to say I'm going to go theoretical, because that's all I know how to do.
+You want to raise the floor without lowering the ceiling.
+So it's a delicate balance, right?
+Because if you over scope, you lower your ceiling for greatness.
+So I'm always trying to find this line on how I approach it.
+Does that make sense?
+Yeah, that makes sense.
+All right, so lastly,
+is anyone who hasn't signed up for the retreat?
+I'm trying to get all everybody signed up
+if you guys haven't yet.
+Anybody have any questions about the retreat?
+Steakhouse's boats, dinner, that's about it.
+It's my kind of retreat, so cool.
+All right.
+I'm gonna share the sheet with you guys sometime today, tomorrow.
+So you guys have it.
+And thanks for the questions.
+Hopefully you guys learned something.
+Thanks man.
+Later.
+Later.

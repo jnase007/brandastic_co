@@ -1,0 +1,1074 @@
+[00:00 - 00:04] No, I'm over there all the way, but it's hot.
+[00:04 - 00:07] So I'm over here.
+[00:07 - 00:10] The southernmost point of the US.
+[00:10 - 00:12] I bet it's hot, man.
+[00:12 - 00:13] Oh, yeah.
+[00:13 - 00:14] But it was great as I went.
+[00:14 - 00:16] Well, I also went to the World Cup game.
+[00:16 - 00:18] So five for the US opener.
+[00:18 - 00:19] That was sick.
+[00:19 - 00:20] Nice.
+[00:20 - 00:21] That was really fun.
+[00:21 - 00:22] All right.
+[00:22 - 00:23] I'm going to give it one more minute.
+[00:23 - 00:24] Now we got to go.
+[00:24 - 00:28] I'm gonna give it one more minute and now we'll get going.
+[00:43 - 00:45] So what I did for you guys is I gave you probably more
+[00:45 - 00:48] than I've ever given out today,
+[00:48 - 00:52] just because bonuses are hard to talk about theoretically.
+[00:54 - 00:58] And so what I'll do is I'll walk you guys kind of through how I've thought about it.
+[00:58 - 01:05] You know, I've been doing this a long time and tried a bunch of different ways of doing
+[01:05 - 01:12] different things and kind of found I think this is the best program that I've been able
+[01:12 - 01:16] to come up with with my team.
+[01:16 - 01:25] And none of it, I would say like the beauty of it is none of it really costs a ton of
+[01:25 - 01:26] money.
+[01:26 - 01:31] What I mean by that is like, I don't think you the, I think it gives you a competitive
+[01:31 - 01:32] edge when recruiting.
+[01:32 - 01:36] I think it gives you a competitive edge when retaining talent, but I don't think you're
+[01:36 - 01:40] going to notice it on your P&L and like a negative cost center sense.
+[01:40 - 01:44] So the idea here is how do you get more clever
+[01:44 - 01:48] in how you compensate teams according to performance?
+[01:49 - 01:52] But then where do you set those levels and those moments
+[01:52 - 01:55] and what are the triggers that drive that?
+[01:55 - 01:59] So with that being said, I'm gonna kind of,
+[01:59 - 02:04] I'll share my screen because I built this out for you all.
+[02:06 - 02:08] I'm gonna zoom out so it's even more snobscamming soon.
+[02:08 - 02:11] All right, can everybody see?
+[02:11 - 02:11] Yep.
+[02:11 - 02:12] Okay, beautiful.
+[02:12 - 02:16] So what I've done here is created
+[02:18 - 02:21] a bunch of different hierarchies of roles for you all.
+[02:21 - 02:22] Okay.
+[02:22 - 02:26] So these are all the people that all the different roles
+[02:26 - 02:27] that I do bonus programs with
+[02:27 - 02:29] and I'll kind of walk you guys through each.
+[02:29 - 02:31] And then I have a deeper tab that'll show you
+[02:31 - 02:35] how I develop and think about the analysis
+[02:35 - 02:37] to drive the bonus levels.
+[02:37 - 02:41] So, first, does everybody here agree
+[02:41 - 02:43] that money motivates people more than anything else,
+[02:43 - 02:46] no matter what you fucking read in books and here online?
+[02:47 - 02:48] Okay, that's the only reason,
+[02:48 - 02:50] who here runs an agency for any other reason than the money,
+[02:50 - 02:51] because it's super easy and fun.
+[02:52 - 02:55] Okay, well you own the thing and you still hate it,
+[02:55 - 02:57] so imagine being the employee, okay?
+[02:58 - 03:03] So you should come up with ways to create upside financial,
+[03:03 - 03:06] right, and if you think about that's how the world works.
+[03:06 - 03:11] And what I mean by that is who here recognizes
+[03:11 - 03:13] that hedge funds have better, more talented, smarter people
+[03:13 - 03:15] than we do as marketing agencies?
+[03:16 - 03:18] Just as a generic statement.
+[03:18 - 03:19] Why do you guys think that is?
+[03:23 - 03:24] The money, right?
+[03:24 - 03:25] They pay them a lot more.
+[03:25 - 03:27] It's not rocket science, okay?
+[03:27 - 03:31] Now, we have certain constraints
+[03:31 - 03:33] and certain price pressures that exist
+[03:33 - 03:35] due to AI and other things going on right now,
+[03:35 - 03:40] where it does make it harder and harder to compete for talent
+[03:40 - 03:43] because it's harder and harder to raise our prices.
+[03:43 - 03:44] Okay?
+[03:44 - 03:46] Who here is trying to move up market in their agency?
+[03:46 - 03:49] Who would like to have bigger clients that pay more?
+[03:49 - 03:50] Right?
+[03:50 - 03:51] So we're all pursuing the same thing,
+[03:51 - 03:53] but it's not that easy to get there.
+[03:53 - 03:55] And so we need ways of having variable bottom up comp
+[03:55 - 03:57] through our teams,
+[03:57 - 04:00] so that when they experience individual wins, they win.
+[04:00 - 04:01] Right?
+[04:01 - 04:03] Concurrently, we need to drive executive alignment
+[04:03 - 04:06] to our P&L so that our team makes hard decisions
+[04:06 - 04:08] and doesn't make us be the bad cup all the time.
+[04:10 - 04:12] So you guys want me to start bottom up or top down?
+[04:12 - 04:14] What do you think will be more valuable?
+[04:22 - 04:24] I'll start with the top, yeah.
+[04:25 - 04:30] So on the execs team, I have everyone traditionally bonus.
+[04:30 - 04:35] Traditionally, bonus, I don't have anyone on growth right now. Hello, I'm growth.
+[04:35 - 04:41] You can be at $30 million top line, $9 million in EBITDA and still be the best sales and marketer at your agency.
+[04:41 - 04:43] That's where our industry works.
+[04:43 - 04:49] So you guys think you can get out of the business of promoting and winning deals? You're wrong.
+[04:49 - 04:54] Tenuity will do $100 million plus in EBITDA and their CEO still attends all their biggest sales calls.
+[04:54 - 05:00] Okay, so you can you just won't be an agency any of us have heard of before.
+[05:00 - 05:04] So like don't forget like you can still set all your own rules.
+[05:04 - 05:10] But like I think Kobe would have had a hard time being a really good basketball player if you practice less.
+[05:12 - 05:15] Okay, so if you want to run a lifestyle agency, you can.
+[05:15 - 05:17] And if you want to run a big agency, you can.
+[05:17 - 05:20] But don't ever confuse the effort required between the two.
+[05:20 - 05:23] Okay, there's no fairy tales and agencies.
+[05:23 - 05:24] and agencies.
+[05:24 - 05:26] So on growth, I just do it on bookings,
+[05:26 - 05:28] and then I don't give them, I don't let them double dip.
+[05:28 - 05:31] So I don't do bookings and then like separate revenue comp.
+[05:31 - 05:34] So they would just get the bookings comp, okay?
+[05:34 - 05:36] And the way we do bookings comp at directive,
+[05:36 - 05:38] I started paying monthly, then I went quarterly,
+[05:38 - 05:39] and now I'm bi-annual.
+[05:39 - 05:42] I just wanna try to keep my cash as long as possible.
+[05:43 - 05:46] And I pay really well, so I don't,
+[05:46 - 05:49] my AEs don't have a hard time waiting.
+[05:49 - 05:50] But if you don't pay well, that's hard.
+[05:50 - 05:53] So like I have 150 base for AEs,
+[05:53 - 05:55] and then one of my guys, like everyone on the team
+[05:55 - 05:57] is expected to do over 10 million a year in bookings
+[05:57 - 06:00] and most can comp over 400.
+[06:00 - 06:02] So I would say I have pretty high comp
+[06:02 - 06:04] for the AE position in our industry,
+[06:04 - 06:07] but that lets me have also high booking targets.
+[06:07 - 06:08] So also I was like, hey, you want me to hire another AE?
+[06:08 - 06:10] That's fine, I guess I'm gonna get, you know,
+[06:10 - 06:12] 30% of your intro calls.
+[06:13 - 06:14] Right, and most AEs don't want that,
+[06:14 - 06:15] they wanna make more money.
+[06:15 - 06:18] Right, so this would be if I had a CRO or a CMO,
+[06:18 - 06:20] I would comp them on new business bookings, okay?
+[06:20 - 06:23] I don't have one, I pay myself a percent of revenue
+[06:23 - 06:25] like I have for 13 years.
+[06:25 - 06:29] So every month I pay myself 4% of revenue as the CEO
+[06:29 - 06:30] at my equity share.
+[06:30 - 06:33] So I own 70, my partner owns 30.
+[06:33 - 06:35] I take essentially 70% out.
+[06:35 - 06:37] Does this make sense to everybody?
+[06:37 - 06:39] So 4% of revenue at 70%.
+[06:39 - 06:42] I've done that start at the beginning
+[06:42 - 06:44] because as a famous full officer for once said,
+[06:44 - 06:46] no money, no problems.
+[06:47 - 06:49] And so if you want to make a bunch of money doing this,
+[06:49 - 06:53] you need to be motivated because it never gets easier.
+[06:53 - 06:55] The bigger you get, the harder it gets.
+[06:55 - 06:57] The money is what makes it worth it.
+[06:58 - 06:59] And so you wanna make sure
+[06:59 - 07:01] you're copying yourself properly.
+[07:01 - 07:03] And I think a lot of people make the mistake
+[07:03 - 07:05] of copying themselves off of EBITDA.
+[07:05 - 07:09] And then they make this really challenging decision
+[07:09 - 07:11] of whether they're gonna put the future of the business
+[07:11 - 07:13] or their current financial aspirations
+[07:13 - 07:15] and which one are they gonna prioritize.
+[07:15 - 07:16] And what I've found is everyone
+[07:16 - 07:19] prioritizes financial aspiration.
+[07:19 - 07:20] The reason I was able to build directive well
+[07:20 - 07:22] is I took less than five bonuses
+[07:22 - 07:24] for the first 12 years of the company.
+[07:24 - 07:26] So I never cheated.
+[07:26 - 07:27] For me to make more, I had to make more.
+[07:27 - 07:29] This is really, really important for founders.
+[07:29 - 07:31] If you cop yourself off EBITDA,
+[07:31 - 07:33] you're gonna be under invested in AI,
+[07:33 - 07:34] you're gonna be under invested in marketing,
+[07:34 - 07:36] you're gonna be under invested in recruiting,
+[07:36 - 07:39] you're gonna be under invested in sales,
+[07:39 - 07:41] and you're gonna have a poor gross profit.
+[07:43 - 07:45] That's kind of just what happens every time.
+[07:45 - 07:47] On the non sales and marketing side,
+[07:47 - 07:49] I do NRR in gross margin.
+[07:49 - 07:51] So this includes HR, this includes finance,
+[07:51 - 07:52] this includes everybody.
+[07:52 - 07:57] So the way I set this up is NRR would be 100%
+[07:57 - 08:02] NRR plus X percent gross profit margin.
+[08:04 - 08:07] I'll do this so you guys don't confuse your acronyms later.
+[08:07 - 08:10] Okay, this makes sense.
+[08:10 - 08:15] So what this means is if I start the month with $100,
+[08:15 - 08:20] I need to end the month with a hundred dollars from the same clients I started the month with.
+[08:20 - 08:24] Okay.
+[08:24 - 08:33] Garrett, if you remember when we did our our NRR structure, so we start paying at 100% and then it goes all the way up to 120.
+[08:33 - 08:38] Is that similar to what you've done? So like I have different multipliers up until 120% NRR.
+[08:38 - 08:41] I've never had 120% must be nice.
+[08:41 - 08:42] Maybe I've had it.
+[08:42 - 08:45] I don't know how not at that level.
+[08:47 - 08:49] Right now we're some months we hit it.
+[08:49 - 08:54] I think we're right now we're three out of six months.
+[08:55 - 08:57] I think it's because it's because my obviously
+[08:57 - 08:58] we're percentage of spend, right?
+[08:58 - 09:00] So that's why you're able to increase spend
+[09:00 - 09:01] with your clients.
+[09:01 - 09:02] That's why you'll get higher.
+[09:02 - 09:04] But if you're on like a strict like retainer structure
+[09:04 - 09:05] for hourly, it'll be more.
+[09:05 - 09:07] Yeah, it depends on your client makeup 100%.
+[09:07 - 09:08] Very variable.
+[09:08 - 09:11] So what are the drivers of NRR upselling?
+[09:12 - 09:15] Variable Adsent, cross-selling,
+[09:15 - 09:18] and then I count referrals and return POCs.
+[09:18 - 09:23] So I wanna get my team fully motivated for this.
+[09:23 - 09:25] And then all of these roles are on leaderboards.
+[09:25 - 09:27] I don't do it for the execs or this group.
+[09:27 - 09:29] And COO is the same thing,
+[09:29 - 09:33] but I have a larger amount for this person
+[09:33 - 09:34] because they're the ones in the trenches
+[09:34 - 09:36] and in the fire all day.
+[09:36 - 09:40] And then this is the same comp, just a different amount.
+[09:40 - 09:42] So this is a custom comp plan for this.
+[09:42 - 09:44] And then all the other kind of let's call them
+[09:44 - 09:49] administrative execs share the same amount equally.
+[09:51 - 09:52] Does that make sense?
+[09:53 - 09:57] Managing director, same as COO, just a smaller amount.
+[09:57 - 10:02] VP, head of director, same as COO, an MD, but a smaller amount.
+[10:02 - 10:05] AEs go off of bookings.
+[10:06 - 10:09] We're at one and a half percent of contracted value.
+[10:09 - 10:11] Now, if you have smaller contracts,
+[10:11 - 10:13] you might have to pay a higher percent.
+[10:13 - 10:16] You want OTE for AEs, like a good AE,
+[10:19 - 10:21] if they can get up near 200,
+[10:21 - 10:24] you'll be able to keep them in our industry.
+[10:24 - 10:25] And then as they get better,
+[10:25 - 10:27] they're gonna wanna get to two to three,
+[10:27 - 10:27] and then as they get really good,
+[10:27 - 10:29] they're gonna go three to four.
+[10:29 - 10:30] But I'm talking like I've had AEs with me now
+[10:30 - 10:31] from up to 10 years.
+[10:32 - 10:36] So you can keep these people for a long time if you pay well,
+[10:36 - 10:38] which is really important for just stability of your business.
+[10:38 - 10:40] It's really hard to find good AEs,
+[10:40 - 10:41] it's really hard to train them.
+[10:41 - 10:42] This is one of the hardest roles in
+[10:42 - 10:45] agency life is account executives.
+[10:45 - 10:47] That's because our whole industry is founder sales.
+[10:47 - 10:49] So who here is a founder that does
+[10:49 - 10:51] most of the sales process themselves?
+[10:51 - 10:54] Yeah, exactly why it's hard to recruit.
+[10:54 - 10:58] Account managers, these are like portfolio sales people.
+[10:58 - 11:02] So we have these people dedicated to growing the existing accounts.
+[11:02 - 11:07] And then ASD would be middle manager,
+[11:09 - 11:11] also NRR gross margin.
+[11:12 - 11:14] Resourcing would be the person who's in charge of staffing.
+[11:14 - 11:17] We hire anywhere from 10 to 15 people a month.
+[11:17 - 11:19] So we keep that.
+[11:19 - 11:21] This is like a full-time position for us,
+[11:21 - 11:22] which is different than recruiting.
+[11:22 - 11:24] It's like the person who's managing
+[11:24 - 11:27] billable utilization rate, hours tracking, all of that.
+[11:27 - 11:31] And then strategist, we comp on monthly recurring revenue.
+[11:31 - 11:34] The concept here is you want to increase revenue per head,
+[11:34 - 11:37] which then drives gross profit in EBITDA.
+[11:37 - 11:40] And then you have recruiter, which we call a variable
+[11:40 - 11:43] based on amount per rec filled.
+[11:44 - 11:46] So I'll pause for a second.
+[11:46 - 11:50] What kind of question do you guys have around this?
+[11:50 - 12:05] I don't want to be the one like, but I just wanted to ask about like for media buyers
+[12:05 - 12:11] specifically. So would that be your account like account managers? No, that's your strategist.
+[12:11 - 12:15] We would have a CS group. So the CS group would be this account director person. And
+[12:15 - 12:20] So this would be like, let's say up to five to eight accounts, and then this would be
+[12:20 - 12:25] someone that would just be across maybe each or across 50 accounts and they need to do
+[12:25 - 12:26] SOW's paperwork.
+[12:26 - 12:30] So we would set up listening within GONG and then they would be the ones who would show
+[12:30 - 12:32] up to drive.
+[12:32 - 12:36] You know, someone's got to manage the renewal and do the paperwork.
+[12:36 - 12:38] Someone's got to do the cross-sell paperwork.
+[12:38 - 12:40] Someone's got to get through procurement and legal, right?
+[12:40 - 12:44] So they're doing that across the existing clients.
+[12:44 - 12:47] And then the AE's are doing this for new business.
+[12:47 - 12:49] The account director is like classic,
+[12:49 - 12:52] let's call it more the senior account manager type role.
+[12:52 - 12:54] And then the strategist would be the, you know,
+[12:54 - 12:57] content marketer or paid media strategist,
+[12:57 - 12:58] designer, whatever that is.
+[12:59 - 13:02] So do you ever get into NPS surveys with your clients?
+[13:02 - 13:04] Yeah, we run ESAT, not NPS,
+[13:04 - 13:06] just because we found that clients in our industry
+[13:06 - 13:10] treat really good vendors as if they refer them,
+[13:10 - 13:13] they will get less hours in attention.
+[13:13 - 13:16] So, NPS, same with employees.
+[13:16 - 13:19] So we don't do, we do like ESAT and CSAT.
+[13:19 - 13:21] Cause if you have a really intense culture,
+[13:21 - 13:23] people will, you'll get really low ENPS score,
+[13:23 - 13:25] but that doesn't mean that you're a bad company.
+[13:25 - 13:26] It just means they don't have anyone in their life
+[13:26 - 13:28] that they think is a good fit.
+[13:29 - 13:30] Right? So it's really important
+[13:30 - 13:31] you understand the questions you're asking
+[13:31 - 13:33] cause it'll get you different responses.
+[13:33 - 13:34] Right? So that's why I did,
+[13:34 - 13:36] how satisfied are you with directive
+[13:36 - 13:38] or how satisfied are you with, you know,
+[13:38 - 13:40] working here or paying us?
+[13:40 - 13:42] And that's why I do ESAT or CSAT over ENPS
+[13:42 - 13:45] or NPS.
+[13:45 - 13:45] Makes sense.
+[13:47 - 13:51] For this though, then Alex, how frequently do the clients
+[13:51 - 13:52] meet with the counter?
+[13:52 - 13:54] I mean, I want daily comms.
+[13:54 - 13:57] So I mean, I try to get the team to talk every day on Slack
+[13:57 - 13:58] with the client, right?
+[13:58 - 14:03] You don't want to treat yourself like a vendor
+[14:03 - 14:05] and then wonder why you get fired.
+[14:05 - 14:07] All right, you want to treat yourself like a partner
+[14:07 - 14:09] and you want to be like, hey, you know, great.
+[14:09 - 14:10] We just got increased, you know,
+[14:10 - 14:12] your pure drink, he's by 33%.
+[14:12 - 14:14] Like I'm really stoked on this, right?
+[14:14 - 14:17] A good little DM like that goes a hell of a long way
+[14:17 - 14:20] and then gives you space and freedom
+[14:20 - 14:22] when you make mistakes, right?
+[14:22 - 14:23] Cause everybody here, right?
+[14:23 - 14:25] So think about it logically.
+[14:25 - 14:28] If an organization outsources to you
+[14:28 - 14:29] some part of their work,
+[14:29 - 14:31] they probably outsourced to other people.
+[14:31 - 14:32] Who here has hired a contractor
+[14:32 - 14:34] on their house who didn't suck?
+[14:36 - 14:38] Whoever's gone to an auto mechanic
+[14:38 - 14:40] or a motorcycle mechanic or a boat mechanic
+[14:40 - 14:42] that didn't suck, right?
+[14:42 - 14:44] So think about how hard it is to find good work
+[14:44 - 14:45] and good help, right?
+[14:45 - 14:47] So if you can be one of the few people
+[14:47 - 14:48] that an organization outsources things to
+[14:48 - 14:50] that they enjoy working with,
+[14:50 - 14:52] and they enjoy the experience,
+[14:52 - 14:53] you get a ton of ton of leverage.
+[14:53 - 14:54] And the bar is so low,
+[14:54 - 14:56] like what would make a contractor good?
+[14:56 - 14:58] They show it up on time,
+[14:58 - 15:03] and they follow it up with you, right?
+[15:03 - 15:04] Like that's the bar.
+[15:05 - 15:07] And you get what I'm saying?
+[15:07 - 15:11] So the key to retention is doing the most simple things
+[15:11 - 15:13] on a consistent basis.
+[15:13 - 15:16] Nobody thinks like very few clients think we're David Blaine
+[15:16 - 15:18] and want magical results.
+[15:18 - 15:21] Okay, most just want good work done on time
+[15:21 - 15:23] with passion for their business, right?
+[15:23 - 15:25] And understanding of their organization.
+[15:25 - 15:26] Most clients churn over the years.
+[15:26 - 15:28] You'll notice they churn for the same reasons.
+[15:28 - 15:30] I felt like your team got complacent.
+[15:30 - 15:31] They stopped bringing us new ideas.
+[15:31 - 15:35] We've had too many transitions on our account, right?
+[15:35 - 15:37] Those are usually the two biggest reasons.
+[15:37 - 15:39] And then it's not always results.
+[15:39 - 15:41] Most people know that they're their own problem
+[15:41 - 15:42] when it comes to results.
+[15:42 - 15:43] Okay.
+[15:43 - 15:44] Right?
+[15:44 - 15:45] Like I do gongs marketing, I look like I'm good,
+[15:45 - 15:47] I do gangs marketing, I look like I suck,
+[15:47 - 15:48] what's the difference?
+[15:51 - 15:54] So, any questions around comping all these different roles?
+[15:59 - 16:00] They don't have to be crazy things.
+[16:00 - 16:04] Recruiters, I pay like 150 per rec, $150 per rec, right?
+[16:04 - 16:06] But I still want some motivation on the outcome.
+[16:07 - 16:11] You know, so you're not having to give away millions of dollars to have good comp plans.
+[16:13 - 16:22] Okay, the goal here is lowering base slightly and then using the variable to get to OT and you want to be talking in OT not base in your comp. Yeah.
+[16:23 - 16:30] And what are the different percentage that that of the bonuses or always it fixed amounts?
+[16:30 - 16:33] Oh, I'm not fixed on the same.
+[16:33 - 16:38] The only one that's not a fixed amount is the sales because I'm trying to have them
+[16:38 - 16:41] increase ACV.
+[16:41 - 16:44] And then I'll do a dynamic amount for renewals.
+[16:44 - 16:48] So I'll give people like I don't give comp on a flat renewal, like it'll be like a small
+[16:48 - 16:52] amount of comp, but any increase on the renewal will give you good comp because I want people
+[16:52 - 16:53] to fight for growing accounts that renewal.
+[16:53 - 16:54] Right.
+[16:54 - 16:57] So it's just about like mode it like figuring out what behaviors you're trying to influence
+[16:57 - 17:00] or motivate.
+[17:00 - 17:05] And so for the renewal, you're only giving a bonus if they increase the renewal.
+[17:05 - 17:09] Yeah, that's harder to renew.
+[17:09 - 17:13] If you renew a client, like, think about like you're a property manager and you have an
+[17:13 - 17:14] apartment, right?
+[17:14 - 17:16] Like how hard is it to keep your tenant if you don't raise the rent?
+[17:16 - 17:18] Does that make you a good property manager?
+[17:18 - 17:19] No.
+[17:19 - 17:20] Right.
+[17:20 - 17:21] And so it's the same kind of concept.
+[17:21 - 17:25] So I'm paying on the delta of increase, and I want them to add services.
+[17:25 - 17:28] I want them to increase the existing services.
+[17:28 - 17:33] So any type of growth at the account, I'll call it, but they're new.
+[17:33 - 17:36] But I'll try to make that a bigger amount than like the totality of a new business,
+[17:36 - 17:37] right?
+[17:37 - 17:39] Because I know someone who's paying me 100 might renew at 120, right?
+[17:39 - 17:43] So if you're getting the fight for the 20K, if I just pay them 1%, they're not going to
+[17:43 - 17:46] go send a hard email to make 1%.
+[17:46 - 17:51] So you got to kind of set your tiers according to kind of where your leverage or elasticity
+[17:51 - 17:56] on price exists.
+[17:56 - 17:58] Any other questions around this part, Tim?
+[18:03 - 18:05] Okay, so one big thing I've done
+[18:05 - 18:07] that I think is counterintuitive
+[18:07 - 18:08] to what I would argue everyone else says
+[18:08 - 18:11] and every exec on my team wants,
+[18:11 - 18:14] is I do not taut based on what you individually own.
+[18:15 - 18:17] That is bullshit, it does not work.
+[18:17 - 18:20] Everybody wants it, it doesn't actually motivate them more
+[18:20 - 18:22] and the business underperforms and has really,
+[18:22 - 18:24] like it's really misaligned.
+[18:24 - 18:27] So I totally believe in this.
+[18:27 - 18:30] This is the best comp I've ever been able to come up with
+[18:30 - 18:32] is NRR with a gross margin hurdle.
+[18:33 - 18:35] Okay, so what I mean by that is
+[18:35 - 18:36] I need everyone in the business for us.
+[18:36 - 18:38] So why would finance care?
+[18:38 - 18:40] Well, if you think about your staffing meeting, right?
+[18:40 - 18:42] So every Thursday we're on a staffing meeting
+[18:42 - 18:43] where you got the head of talent acquisition,
+[18:43 - 18:45] you got the resourcing lead,
+[18:45 - 18:47] you've got the different managing directors of the departments,
+[18:47 - 18:50] you have the COO and you have the head of finance.
+[18:52 - 18:54] They all want extra people.
+[18:54 - 18:57] Does anyone here have a direct report who doesn't feel like their overwork's burnt out
+[18:57 - 19:00] and wants more resources?
+[19:00 - 19:02] That's the nature of running an agency.
+[19:02 - 19:05] Then there's this fine line where you have to honor what they're saying so you retain
+[19:05 - 19:10] them but also make this thing called profit so you can pay them.
+[19:10 - 19:13] The two are you're always kind of balancing.
+[19:13 - 19:18] The broader point is NRR rallies the whole business around retention.
+[19:18 - 19:23] Every person in this room, when they get bigger, is going to hit this point where it's really
+[19:23 - 19:30] hard to grow. Okay. For me, I got stuck at 22 million where it got hard to offset churn
+[19:30 - 19:35] without using all my EBITDA to replace it. So I had to come up with new ways to grow.
+[19:35 - 19:40] And the easiest way to grow on paper, not an actual out of the is improve retention.
+[19:40 - 19:45] The hardest thing to do at your agency is to improve retention. Okay. And now that what
+[19:45 - 19:52] people do is they absorb gross margin by increasing their cost of goods sold and still up end up
+[19:52 - 19:57] at the same shitty retention. So now you have bad retention and you're broke. Who here has experienced this?
+[20:00 - 20:06] Okay, so what you want to do is you need a hurdle. Okay, so what I do is I set the bonus
+[20:06 - 20:13] hurdle five points below the target. So my gross profit target would be 65% and then the bonus
+[20:13 - 20:19] hurdle would be at 60. That gives them five points of elasticity to invest in the future without
+[20:19 - 20:25] taking money out of their own pocket while still running the business efficiently.
+[20:25 - 20:32] Gross margin as a KPI is your way of evaluating how efficiently you can deliver value to your
+[20:32 - 20:41] clients and retain them with the least amount of cost possible.
+[20:41 - 20:47] And so that's why organizations like myself are really deeply invested in AI, not for
+[20:47 - 20:49] for any other reason that we're trying to have
+[20:49 - 20:51] increasing marginal return on our headcount,
+[20:51 - 20:54] which is our largest cost on our P&L.
+[20:54 - 20:57] So we're trying to invest in AI for productivity.
+[20:57 - 20:59] And let me tell you, it's fucking hard,
+[20:59 - 21:01] because this thing called Parkinson's Law exists.
+[21:01 - 21:03] Parkinson's Law states that the,
+[21:06 - 21:09] work expands as time allows, is essentially the theory.
+[21:09 - 21:11] So what happens in Parkinson's Law is as you gain
+[21:11 - 21:13] productivity on keyword research,
+[21:13 - 21:15] they reallocate it to content briefs.
+[21:15 - 21:18] And then as you get productivity gains on content briefs,
+[21:18 - 21:19] they reallocate it to strategy.
+[21:19 - 21:22] As you get, so does this make sense?
+[21:25 - 21:28] So, this goes to kind of point to
+[21:28 - 21:30] how you get in the nuance of rolling this out
+[21:30 - 21:31] for your strategist,
+[21:31 - 21:36] which would be your largest amount of employees.
+[21:36 - 21:40] And also I would argue the most challenging.
+[21:40 - 21:43] So this is kind of, I guess, my Mona Lisa of bonus thing
+[21:43 - 21:46] that I worked on for a few years and it works.
+[21:47 - 21:49] But it's really kind of nuanced.
+[21:49 - 21:51] So for years I ran the business on client count
+[21:51 - 21:52] without tracking hours.
+[21:52 - 21:54] So I only started tracking hours
+[21:54 - 21:56] like religiously enforcing it.
+[22:02 - 22:04] October of last year.
+[22:05 - 22:09] So I mean, I went 12 years without worrying about it
+[22:09 - 22:11] because I would just use mid pricing.
+[22:11 - 22:13] So I've always controlled gross profit.
+[22:13 - 22:17] through client count times min pricing.
+[22:17 - 22:20] Right, so if I knew to have a 65% gross profit margin,
+[22:20 - 22:24] I needed each strategist to manage $50,000,
+[22:24 - 22:27] I would set the min price for SEO at 10K
+[22:27 - 22:30] and make the min capacity and max capacity five.
+[22:30 - 22:34] So every strategist had to have five accounts
+[22:34 - 22:35] at at least 10K.
+[22:35 - 22:37] So that would set the floor of 50K.
+[22:37 - 22:39] Does that make sense to everybody?
+[22:39 - 22:40] Right, and then obviously if I can,
+[22:40 - 22:42] the strategist isn't in the sales process
+[22:42 - 22:44] and they're not in charge of pricing or quoting, right?
+[22:44 - 22:46] So in fact, I'm obviously motivated
+[22:46 - 22:48] and the AE is motivated as a percent of revenue.
+[22:48 - 22:50] I get my comp as a percent of revenue
+[22:50 - 22:53] and the AE gets their comp as a percent of bookings, right?
+[22:53 - 22:54] So they're always trying to grow ACV.
+[22:54 - 22:58] So I just set mins to protect essentially margin erosion,
+[22:58 - 23:00] but I don't set maxes, right?
+[23:00 - 23:01] And I always try to value sell.
+[23:01 - 23:05] So it's min-based pricing with value selling, okay?
+[23:05 - 23:06] Where the sales is motivated on a percent.
+[23:06 - 23:10] Strategists though, I found was not motivated
+[23:10 - 23:11] to grow their accounts
+[23:11 - 23:13] because they weren't making more money.
+[23:13 - 23:15] I told you, does anyone here actually bonus
+[23:15 - 23:16] their day-to-day strategist team
+[23:16 - 23:19] for managing more accounts or money?
+[23:22 - 23:23] Daniel does, okay?
+[23:23 - 23:25] So very few of them, right?
+[23:25 - 23:27] And so the reason you wanna do this
+[23:27 - 23:29] is this is how you drive NRR, right?
+[23:29 - 23:30] You wanna drive net revenue retention
+[23:30 - 23:32] through a bottom-up function,
+[23:32 - 23:35] where the employee, 99.9% of our employees,
+[23:35 - 23:37] of everyone in this room,
+[23:37 - 23:39] whether we wanna be honest about it or not,
+[23:39 - 23:41] does not cross-sell or upsell their accounts
+[23:41 - 23:42] because it would be more work for them
+[23:42 - 23:43] and it's not worth it.
+[23:43 - 23:45] Does everybody here recognize that?
+[23:46 - 23:48] You have a demotivated apathetic labor force
+[23:48 - 23:50] that doesn't share in the growth of their accounts
+[23:50 - 23:51] so they don't grow them.
+[23:52 - 23:53] Okay.
+[23:54 - 23:56] And so what I wanted to do
+[23:56 - 23:58] was move away from client count
+[23:58 - 24:00] because if you run your business on client count,
+[24:00 - 24:03] you have no incentive to increase productivity
+[24:03 - 24:07] because the productivity gains would be capped
+[24:07 - 24:09] because you wanna be able to increase client count.
+[24:09 - 24:10] Does it make sense to everybody?
+[24:11 - 24:13] All right, and so what I use is a bottom-up model
+[24:13 - 24:18] of client count plus average MRR to create bonus tiers,
+[24:19 - 24:22] which you could still get to through account growth.
+[24:22 - 24:25] So in a perfect world, you no longer have client count.
+[24:25 - 24:28] So I don't do, like I don't, we have this in the analysis,
+[24:28 - 24:32] but I do not use client floor anymore, okay?
+[24:32 - 24:35] So all I care about is your MRR floor,
+[24:35 - 24:37] and then I have a tier one bonus threshold
+[24:37 - 24:38] and a tier two bonus threshold.
+[24:38 - 24:41] to your one bonus amount, to your two bonus amount.
+[24:41 - 24:42] Okay?
+[24:42 - 24:46] So the way you set them is based on your average MRR
+[24:46 - 24:49] at what you find your default capacity to be.
+[24:49 - 24:51] So whether you're using client count or not,
+[24:51 - 24:52] there's this concept in agency life
+[24:52 - 24:55] called relational capacity.
+[24:55 - 24:58] And relational capacity, I have found to be,
+[24:58 - 25:02] if you're button pushing and communicating, to be five.
+[25:02 - 25:03] And if you're just communicating
+[25:03 - 25:05] to be anywhere between around like eight.
+[25:06 - 25:07] Okay?
+[25:07 - 25:14] And so then what I do is I take this where the consultant is pushing the funds and communicating.
+[25:14 - 25:21] I take the average recurring revenue in the department and I times that by five.
+[25:21 - 25:23] That then gets me my floor.
+[25:23 - 25:25] So I no longer have a client count.
+[25:25 - 25:30] I just want you to manage at least X amount of revenue per month.
+[25:30 - 25:35] That then allows someone to theoretically have only three accounts, which is every one
+[25:35 - 25:40] of our strategists here's dream is to have less accounts that are bigger and more time
+[25:40 - 25:45] to do great work. Every strategist in the agency world wants that. We as owners want to maximize
+[25:45 - 25:53] productivity and cost of goods sold. And so for each department, I look at their average
+[25:53 - 25:59] recurring revenue, set the floor, and then I make tier one six times that average, and
+[25:59 - 26:04] I make tier two eight times that average. The concept here is that you can either manage
+[26:04 - 26:09] bigger accounts or you can take on additional accounts and if you do either you will be
+[26:09 - 26:15] compensated for the month that you qualify and it's the entire year divided by 12 and
+[26:15 - 26:21] then it accrues monthly paid out every six months at our same six month bonus bonus cadence.
+[26:21 - 26:30] Okay, so you would have your different employees here and then they would essentially have
+[26:30 - 26:32] They're different clients, there's for an MRR,
+[26:32 - 26:34] if they qualify or not.
+[26:34 - 26:35] And all you all would have to do,
+[26:35 - 26:37] and I'll give you guys a sheet after,
+[26:37 - 26:39] is update the amount and then it'll calculate it
+[26:39 - 26:41] and then it'll say if they qualify or not.
+[26:41 - 26:43] And everything's custom built for you.
+[26:44 - 26:45] And then you can see how many strategies you have,
+[26:45 - 26:48] total MRR, and at the bottom here,
+[26:48 - 26:50] you can see your total annual liability.
+[26:50 - 26:53] For me, this is only gonna cost me $36,000 or so
+[26:53 - 26:56] on the entire year to roll this out
+[26:56 - 26:58] to 15 different strategies and pay immediate.
+[26:58 - 27:01] Which what's tier one and tier two?
+[27:03 - 27:06] Tier one would be average time six
+[27:06 - 27:09] and then tier two would be average time eight, types eight.
+[27:11 - 27:14] So all I wanted it to be is two,
+[27:14 - 27:17] like one more than your average.
+[27:17 - 27:21] So like we all make a ton of money.
+[27:21 - 27:23] If everyone's managing, let's say 60,000
+[27:23 - 27:25] and someone says, hey, I'll take another account
+[27:25 - 27:26] and I'll manage 70,
+[27:26 - 27:29] you make a ton of profit off of that
+[27:29 - 27:33] versus hiring another headcount and ramping them, right?
+[27:33 - 27:35] And then remember, when you ramp your headcount,
+[27:35 - 27:37] for us it takes almost six months to break even
+[27:37 - 27:39] because you can't just give them six accounts, right?
+[27:39 - 27:41] You gotta give them committee two the first month
+[27:41 - 27:42] or one the first month,
+[27:42 - 27:44] and then you kinda gotta slowly ramp them, right?
+[27:44 - 27:45] So they're not even getting
+[27:45 - 27:48] debilable utilization very quickly, right?
+[27:48 - 27:50] So you wanna maximize your labor on the top end.
+[27:50 - 27:52] So you have a blend, right?
+[27:52 - 27:54] So you're not overly rushing new hires to ramp.
+[27:56 - 28:02] Now you're not using client count.
+[28:02 - 28:06] Ironically, it says my company did client count for 12 years, so it was ingrained into
+[28:06 - 28:08] the fabric of the culture.
+[28:08 - 28:13] So I then use the MRR bonus off the client count to then transpose essentially it from
+[28:13 - 28:15] client count to MRR.
+[28:15 - 28:19] So you can do this any way you want, but you'll still find that your organization has an average
+[28:19 - 28:21] client capacity per person.
+[28:21 - 28:26] person and then you could essentially say if you increase that by one, I'll give you X.
+[28:26 - 28:32] If you increase that, you know, by, you know, to eight, I'll give you Y amount.
+[28:35 - 28:38] So they can either grow their accounts or they can take on more accounts. Either way,
+[28:38 - 28:42] you'll pay them a bonus, which then increases your gross profit and gets you leverage on
+[28:42 - 28:49] your costs to get sold. So I'll pause for a second. Okay, questions you guys got around this.
+[28:51 - 29:02] When did you change that the way that you said this last year, the way that you give
+[29:02 - 29:05] the bonus to the strategists?
+[29:05 - 29:16] I started doing that in May of 2025.
+[29:16 - 29:20] how long did that take to get people more excited about getting more accounts?
+[29:21 - 29:22] They still aren't.
+[29:26 - 29:29] So I wouldn't say that it does that for you. I think it just,
+[29:31 - 29:33] I think in life there's this thing I tell a lot of you is this like,
+[29:34 - 29:36] there's a line between hard ass and asshole.
+[29:37 - 29:40] And giving someone a six account and not paying them or makes you an asshole.
+[29:40 - 29:46] giving you a six-time on a six account and paying them a little more makes you a hardass.
+[29:46 - 29:51] It doesn't mean they're like, oh my God, I want a seventh and eighth. Now some people do, right?
+[29:51 - 29:59] But most people, honest to God, as marketers in our industry, they don't make, they didn't go
+[29:59 - 30:03] into that field to make money compared to like the way an exec team or a management team works.
+[30:03 - 30:07] Most of them are just, this is what they went to school for us, what they're good at,
+[30:07 - 30:11] and they enjoy it and they'd like to make more money when they're working more hours.
+[30:11 - 30:15] So it's almost like you're doing overtime pay or you're doing kind of client growth pay,
+[30:15 - 30:22] but you're not, I wouldn't say like, let's say cops don't like working overtime, but
+[30:22 - 30:28] if you take their overtime away, they revolt.
+[30:28 - 30:38] So it's more of like a alignment between the ruling class and the people on the floor.
+[30:43 - 30:45] Right, but think about factory, right? If a factory says, hey, everybody's going to
+[30:45 - 30:50] work an extra two hours, they pay it over time in the two hours. All right. I don't think anyone's
+[30:50 - 30:55] necessarily super stoked about working extra two hours, but the overtime hopes. So I think it also
+[30:55 - 30:58] really helps. Who here is that someone suddenly quit had to
+[30:58 - 31:02] transition too many accounts to one person and that person was
+[31:02 - 31:04] burnt out. But if that person quit, it became domino effect
+[31:04 - 31:09] that really fuck you over. Yeah, for sure. That's like my
+[31:09 - 31:15] entire existence, by the way. Like, if you want to have a 65%
+[31:15 - 31:19] gross profit margin, you got to either have crazy elasticity on
+[31:19 - 31:22] price or you got to be really cognizant of how you do later.
+[31:22 - 31:25] And you got to probably do both.
+[31:25 - 31:26] It's really hard, right?
+[31:26 - 31:29] So the broader point is not that I don't,
+[31:29 - 31:31] I have a bunch of people that are like,
+[31:31 - 31:35] give me a six account, I want the extra 500 bucks or whatever.
+[31:35 - 31:39] You know, I think it's more that when Susie quits
+[31:39 - 31:41] and Rick who's been here for three years
+[31:41 - 31:43] has to take on Susie's accounts for 30 days
+[31:43 - 31:46] while we backfill Susie, Rick doesn't feel like
+[31:46 - 31:47] he got fucked.
+[31:47 - 31:52] And I think that's way more valuable than anything else.
+[31:52 - 31:55] Cause you want to retain Rick and for it quits,
+[31:55 - 31:57] who are you going to give Rick ANSI's accounts to?
+[32:00 - 32:01] Yeah.
+[32:01 - 32:02] Right. It's not so bad when you're small,
+[32:02 - 32:04] but it gets really bad on your big.
+[32:04 - 32:07] Like it happens really fast and I,
+[32:07 - 32:08] it happens really, really fast.
+[32:08 - 32:10] So like we run, like see,
+[32:10 - 32:13] then you start to run with like planned extra hours
+[32:13 - 32:15] available in your departments.
+[32:15 - 32:20] But even that causes gaps because of like,
+[32:20 - 32:21] if you think about a human, right?
+[32:21 - 32:24] We do 150 hours billable.
+[32:24 - 32:26] We want to bill out 150 hours.
+[32:27 - 32:30] But if you get a new human, they don't have 150.
+[32:30 - 32:31] They might only have 20
+[32:31 - 32:33] because they're still ramping and they're onboarding.
+[32:33 - 32:35] So you might have to hire three or four people
+[32:35 - 32:39] to get 150 hours back for losing Sizzy.
+[32:41 - 32:43] This is where it gets really hard.
+[32:43 - 32:46] And so then I, for example, in paid media,
+[32:46 - 32:51] I'll keep three fully available humans open at all times.
+[32:51 - 32:53] So I'm winning over 2 million a month
+[32:53 - 32:55] in new business on just paid media.
+[32:55 - 32:58] So I run with a ton of fat in the paid media department.
+[32:58 - 33:01] But then in RevOps, where I have a lot less pipe
+[33:01 - 33:03] and a lot less new business, more cross-selling,
+[33:03 - 33:05] I run a lot leaner, right?
+[33:05 - 33:10] So I base like unused capacity,
+[33:10 - 33:13] min thresholds based on bookings and pipeline.
+[33:13 - 33:15] And then we evaluate that every Thursday.
+[33:15 - 33:17] So I call it just-in-time labor.
+[33:17 - 33:19] So we have a 60-day time to win
+[33:19 - 33:21] with a 45 to 30-day time to fill.
+[33:21 - 33:24] And then we're essentially measuring off
+[33:24 - 33:25] of our life cycles,
+[33:25 - 33:27] stage conversion rates off of strike calls.
+[33:27 - 33:29] So that'd be our second life cycle stage
+[33:29 - 33:30] in the sales process.
+[33:30 - 33:34] We know X percent win rate, Y percent time.
+[33:34 - 33:36] And that then goes into a future forecast
+[33:36 - 33:40] of clients that are gonna need bodies at Z date, right?
+[33:40 - 33:42] And then that triggers recs,
+[33:42 - 33:43] but then we also do the staffing side of it.
+[33:43 - 33:47] Okay, who's on performance reviews, who might be leaving,
+[33:47 - 33:48] right, who do we need to backfill?
+[33:48 - 33:51] And so you have kind of like existing labor,
+[33:51 - 33:54] pipeline and new labor, right?
+[33:54 - 33:57] Those three levers, we review every Thursday
+[33:57 - 33:58] to make sure that we stay ahead of it.
+[33:58 - 34:01] And we still suck, like it's still really hard.
+[34:01 - 34:03] Despite me having four full-time recruiters,
+[34:03 - 34:05] full-time resourcing person,
+[34:05 - 34:08] it's an FPNA function in a massive organization.
+[34:08 - 34:09] It is still hard.
+[34:09 - 34:12] Our number one problem still at directive is labor.
+[34:13 - 34:15] So that's why you wanna do the bonus program, right?
+[34:15 - 34:16] To come all back to it,
+[34:16 - 34:19] the longer and better you can retain your people.
+[34:19 - 34:22] Well, right, so like capacity drives expectation.
+[34:22 - 34:24] Who here didn't feel like they could have
+[34:24 - 34:25] a hard conversation with Rick?
+[34:25 - 34:27] Because if Rick quit, they were fucked.
+[34:27 - 34:29] So they let Rick's lazy ass exist in their company forever
+[34:29 - 34:31] because they didn't wanna lose Rick.
+[34:31 - 34:34] See what I'm saying?
+[34:34 - 34:37] So capacity can drive expectation which then drives retention.
+[34:37 - 34:41] So you should treat capacity as a weapon to drive the P&L forward through the improvement
+[34:41 - 34:44] of retention.
+[34:44 - 34:45] And quick question.
+[34:45 - 34:51] So let's say for example, you hire, I know you have it differently, but let's say that
+[34:51 - 34:57] we have two account manager or three account manager and we're starting to get new business.
+[34:57 - 35:16] you tell the three existing one is like, hey, you're gonna need to take, you know, one or two extra clients this month while we hire somebody and then we'll pay you extra for these extra clients. And then when we onboard the new strategist, then we'll take this, you know, we'll take some clients and then move them over.
+[35:16 - 35:19] Yeah, I just don't do it at Hawk like that.
+[35:19 - 35:20] When I was smaller, I did.
+[35:20 - 35:23] The reason I'm trying to give you guys such structure is that gets weaponized against
+[35:23 - 35:24] you, Alex.
+[35:24 - 35:28] Or then they might say, okay, well, I'll quit if I don't get to keep that money.
+[35:28 - 35:33] Or like I would you get like you get into these like shitty HR moments, Alex, if you
+[35:33 - 35:39] if you don't, I don't like I have this thing where like if someone wants to talk comp with
+[35:39 - 35:43] me before their annual to say, well, no, I understand if you want to quit.
+[35:43 - 35:49] So I don't have any elasticity or nuance with how I treat money because I hate talking money.
+[35:49 - 35:55] So like I never allow any, now I might proactively give someone a raise if they're crushing it,
+[35:55 - 35:59] but I won't reactively give someone a raise just because they ask for it.
+[35:59 - 36:02] Because when you get bigger, you'd have to submit that to HR and finance.
+[36:02 - 36:07] And once they realize it's off schedule, it creates a new norm in your culture.
+[36:07 - 36:11] And so if you do it once, within the next 90 days, you're gonna have four or five requests.
+[36:11 - 36:17] So my point being is like you have to run comp like a dictator, not like a republic.
+[36:17 - 36:21] Like it needs to be autocratic and it needs to be consistent.
+[36:21 - 36:26] But if you make it nuanced and dynamic, you're going to find yourself getting in trouble.
+[36:26 - 36:31] Now you do have to be nuanced and dynamic if you haven't taken the time and energy to
+[36:31 - 36:33] set it up structurally.
+[36:33 - 36:38] And that's what this masterclass is about, is getting away from like the hamster wheel
+[36:38 - 36:44] of these one-off money combos and like, okay, well, I feel bad because Susie just cried
+[36:44 - 36:47] until he gave her a six account.
+[36:47 - 36:49] But like, should I pay her more?
+[36:49 - 36:53] And then Susie tells his gym who's had six accounts, she was like, what the fuck?
+[36:53 - 36:54] Why not get paid?
+[36:54 - 36:55] It just, it unravels.
+[36:55 - 36:58] If you, if you start to do these things, once people start talking money and you treat it
+[36:58 - 37:03] ad hoc, it really hurts you longterm.
+[37:03 - 37:08] So that's why I'm trying to give us the structure so that people can just fit within the structure.
+[37:08 - 37:11] And then it's not about screwing them on a transition,
+[37:11 - 37:13] it's about them growing their accounts.
+[37:13 - 37:16] But because of the way you structured it,
+[37:16 - 37:18] if you have to increase their client load in any one period,
+[37:18 - 37:20] they still get calm for it.
+[37:20 - 37:21] But you never make that the narrative.
+[37:21 - 37:23] You make the narrative that we want you to grow
+[37:23 - 37:25] your own accounts, and when you grow your accounts,
+[37:25 - 37:26] you make more money.
+[37:26 - 37:27] So you never lean into the fact
+[37:27 - 37:29] that you might get screwed on transitions.
+[37:29 - 37:31] But you essentially cover for that
+[37:31 - 37:33] with the way it's structured.
+[37:38 - 37:41] Greg, welcome to the group. Nice to see you.
+[37:41 - 37:43] Yeah, good to see everybody.
+[37:43 - 37:45] I feel like I just jumped into the deep end.
+[37:45 - 37:46] Yeah, you did.
+[37:46 - 37:48] Yeah. It's good.
+[37:48 - 37:52] Any questions from anyone else?
+[37:53 - 37:57] It's really nuanced, so don't feel bad if anyone here wants to ask a lot of questions.
+[37:57 - 38:00] Everybody gets value from the questions.
+[38:00 - 38:03] You said you listened to Gons.
+[38:03 - 38:10] Have you been able to put like some sort of rubric together or like for your CSM calls?
+[38:11 - 38:16] Yeah, we have all that. So, you guys want to see something cool?
+[38:19 - 38:19] Always.
+[38:22 - 38:27] So, I use Gong to run sentiment analysis in real time on every single one of our client calls.
+[38:30 - 38:32] Great, let me do this offline. Sorry, guys.
+[38:33 - 38:35] I didn't even know I was good at security.
+[38:35 - 38:39] I was just for a...
+[38:39 - 38:41] This is my Google, of course.
+[38:41 - 38:43] Alright, give me one second, guys. Sorry about that.
+[38:58 - 39:01] So, I built this platform with my team called Stratos.
+[39:01 - 39:06] So this would be like the client portal that you would get if you're a customer.
+[39:06 - 39:10] Where you could see like you'd have a vector database fully layered with AI so you could
+[39:10 - 39:11] go in here.
+[39:11 - 39:15] So we moved off of like Looker Studio onto this and built it all proprietary.
+[39:15 - 39:17] So it's like our own platform.
+[39:17 - 39:21] And you got like AI layered in to ask any question about your data.
+[39:21 - 39:22] And it'll give it to you.
+[39:22 - 39:23] It's pretty cool.
+[39:23 - 39:25] Um, clients like it.
+[39:25 - 39:27] We can do MMM and all sorts of really cool stuff.
+[39:27 - 39:31] We even have like all of our reporting in here.
+[39:31 - 39:34] So you can like literally automate all your client ad
+[39:34 - 39:36] reporting through templates and AI.
+[39:36 - 39:38] Right, so we've done a lot here.
+[39:38 - 39:41] But what he's talking about is like clients.
+[39:41 - 39:44] So what this would let us do is you could see every client
+[39:45 - 39:50] in content with a five
+[39:51 - 39:54] that you'd maybe want to go to and grow.
+[39:54 - 39:57] So this would be, let's say achievers and then achievers.
+[39:57 - 40:04] You could see literally how their sentiment has changed over time across every Slack message,
+[40:04 - 40:10] every phone call, and every email. And then you can see exactly what's going on in the account
+[40:10 - 40:14] at any moment across every single one. If they're hitting their North Star metric,
+[40:14 - 40:18] what we built them in variable last month, how confident we are in the renewal,
+[40:19 - 40:24] who the points of contact are, who the decision makers are, everything fully mapped out
+[40:24 - 40:28] across every street.
+[40:28 - 40:30] The what else, sir?
+[40:30 - 40:45] I said it's pretty good to use this, to use the history of the communication to get a sentiment of how the clients feel because sometimes you might not realize it because it's day to day, but here it's month to month.
+[40:45 - 40:51] Yeah. And maybe when I'm old and different, if I built this software for agency owners, how much would you guys want to have something like this?
+[40:51 - 40:54] Pretty cool.
+[40:54 - 40:57] Yeah, one day I think I'll build something like this.
+[40:57 - 41:11] I have a question for like account directors or managers or strategists that are like, when you have, you know, kind of accounts that have multiple service lines with you, for example.
+[41:11 - 41:14] So how does like that makes sense.
+[41:14 - 41:19] Um, yeah, we'll see here.
+[41:19 - 41:22] It's actually I did account for this for you guys.
+[41:22 - 41:24] Love that. Thanks.
+[41:27 - 41:29] New password.
+[41:29 - 41:31] It's always going to happen while you're past.
+[41:31 - 41:32] One, two, three.
+[41:32 - 41:33] I know.
+[41:35 - 41:37] Are you fucking figuring out?
+[41:37 - 41:38] You fucking get it.
+[41:39 - 41:41] I'm saying he's the same one.
+[41:41 - 41:45] All right, one second, I gotta do.
+[41:45 - 41:47] They got me doing two factor too.
+[41:47 - 41:48] All right, give me a sec.
+[41:50 - 41:51] I'm sock too compliant, yay.
+[41:51 - 41:52] All right.
+[41:52 - 41:53] There you go.
+[41:53 - 41:58] So, this lets me win whiz in the biggest tech companies,
+[41:58 - 42:01] but it's a bitch in the day to day.
+[42:01 - 42:03] So what I did here is you'll see down below,
+[42:03 - 42:06] I'll do an MRR split based on the hours
+[42:06 - 42:08] you allocated to the account, right?
+[42:08 - 42:11] So let's say you've got an account,
+[42:11 - 42:16] and you're essentially, you gotta allocate how much,
+[42:16 - 42:18] maybe you have a junior person on a massive one.
+[42:18 - 42:21] So maybe someone's paying you 50K a month
+[42:21 - 42:23] and you've got a primary senior, pay me a strategist,
+[42:23 - 42:24] you've got a junior, pay me a strategist
+[42:24 - 42:26] and you have an account director,
+[42:26 - 42:28] you would do essentially like a client P&L
+[42:28 - 42:30] or a timesheet for that account
+[42:30 - 42:32] and then you would allocate their revenue split
+[42:32 - 42:34] according to their hours at their bill rate.
+[42:37 - 42:39] How are you finding how many hours,
+[42:39 - 42:40] this might be really dumb
+[42:40 - 42:41] because we don't track hours at all.
+[42:41 - 42:44] But like, how are you finding how many hours somebody's
+[42:44 - 42:46] like running on an account?
+[42:46 - 42:46] Is it?
+[42:46 - 42:47] They just track it.
+[42:47 - 42:48] They just track it in Harvest.
+[42:48 - 42:49] Now.
+[42:49 - 42:50] Manual.
+[42:50 - 42:51] Yeah, manual.
+[42:51 - 42:53] I mean, there's a million ways to make it better.
+[42:53 - 42:54] Employees don't listen.
+[42:54 - 42:56] Like, you can spend as much time as you want on hours.
+[42:56 - 42:59] The key is just making them actually do it.
+[43:00 - 43:02] And then you might have to do a public hanging.
+[43:02 - 43:04] So you might have to have an under performer
+[43:04 - 43:05] who also doesn't track their hours.
+[43:05 - 43:07] You guys, hey guys, you know, really, really tough news.
+[43:07 - 43:09] We had to let go of Rick today.
+[43:09 - 43:11] Unfortunately, Rick hasn't been tracking his hours,
+[43:11 - 43:13] but as a reminder, hours are due this Friday,
+[43:13 - 43:15] I'm sure we won't have any gaps.
+[43:15 - 43:18] And then you fix your time tracking problem.
+[43:18 - 43:19] When I talk to you later on today,
+[43:19 - 43:20] let's talk about how we're gonna do that.
+[43:20 - 43:22] Cause I have to set it up for my video editing team.
+[43:22 - 43:23] I have 14 video editors.
+[43:23 - 43:24] Yeah, it's hard.
+[43:24 - 43:26] It's really hard, but like I'll have this thing going on too.
+[43:26 - 43:29] Where like managers will come to me and they'll be like,
+[43:29 - 43:32] Susie's like really burnt out.
+[43:32 - 43:33] Like she can't take any more stuff.
+[43:33 - 43:35] And I go, well, I'm looking at your time stream right now.
+[43:35 - 43:38] She only worked 87 hours in the last 30 days.
+[43:38 - 43:40] How is that possible?
+[43:41 - 43:43] And then they go, well, that's not possible.
+[43:43 - 43:45] And then they go, oh, well, she was in tracking her hours.
+[43:45 - 43:46] I said, well, fuck her.
+[43:46 - 43:48] I'm busting my ass to make her life better.
+[43:48 - 43:50] You want me to go fucking feel bad?
+[43:50 - 43:52] It says in the last 30 days, she worked the eight, seven hours.
+[43:52 - 43:55] We ask every Friday, you put your hours in.
+[43:55 - 43:58] I agree that she shouldn't work more than 150,
+[43:58 - 44:02] but you don't get made out of it.
+[44:02 - 44:04] You don't get to break policy and they make me the bad guy.
+[44:04 - 44:06] Like I got four full-time recruiters.
+[44:06 - 44:08] I got a rec open for Susie tomorrow.
+[44:08 - 44:10] Susie has to track your time.
+[44:10 - 44:13] That's not like, so I hold the managers
+[44:13 - 44:14] incredibly accountable to that
+[44:14 - 44:16] because then they'll come to you and be like,
+[44:16 - 44:17] the whole team's burnt out and worked out.
+[44:17 - 44:19] You go, okay, cool, let me pull the timesheet.
+[44:19 - 44:22] Like nobody's even working more than four hours a day.
+[44:22 - 44:23] What do you mean they're burnt out?
+[44:24 - 44:26] And then they go, well.
+[44:26 - 44:28] And so I think the biggest, hopefully,
+[44:28 - 44:30] takeaway you guys get from me when you work with me
+[44:30 - 44:33] is you have to be tough.
+[44:34 - 44:36] Because it depends on the company.
+[44:36 - 44:38] I run a performance marketing shop.
+[44:38 - 44:39] If I ran a branding shop,
+[44:39 - 44:40] I would treat it a little different.
+[44:40 - 44:43] So every business is a little different.
+[44:43 - 44:45] But if you're running a performance marketing shop,
+[44:45 - 44:47] or you're running a web development shop,
+[44:47 - 44:48] or you're doing anything like that,
+[44:48 - 44:52] you have to run it hard and tight.
+[44:52 - 44:55] Because web dev meets that deadline's done on time.
+[44:55 - 44:57] Who here has done a good web dev project with an agency
+[44:57 - 44:59] and enjoyed it at the end?
+[45:00 - 45:02] No one ever, why?
+[45:02 - 45:05] Because there's scope creep, the deliverables are so bad,
+[45:05 - 45:07] and then the devs don't have it to spec.
+[45:07 - 45:09] Who here has hired a PPC agency?
+[45:09 - 45:10] I thought it was great, nobody.
+[45:10 - 45:13] We all run organizations that are intrinsically hard
+[45:13 - 45:18] because our labor is like any other group form of labor.
+[45:18 - 45:19] It's inconsistent.
+[45:19 - 45:22] No matter how great our people are and how much we love them,
+[45:22 - 45:24] there can be inconsistency across a large group of people.
+[45:24 - 45:26] There's the bell curve.
+[45:26 - 45:28] As management, we need to have visibility
+[45:28 - 45:32] into the first principles that pull our best people
+[45:32 - 45:33] to the right of the bell curve,
+[45:33 - 45:37] where we're trying to keep people performing at their best.
+[45:37 - 45:38] But that means visibility.
+[45:38 - 45:40] So most of everyone in this room,
+[45:40 - 45:42] their biggest problem they have as a leader
+[45:42 - 45:45] is they don't have visibility into the right things.
+[45:45 - 45:46] I'm not talking dashboards.
+[45:46 - 45:47] I'm not talking anything.
+[45:47 - 45:49] I'm saying like, where you actually have systems
+[45:49 - 45:52] to track the visibility of the business, right?
+[45:52 - 45:53] Like who here knows if the clients
+[45:53 - 45:56] are hitting their goals right now this month?
+[45:56 - 45:58] Who knows which strategists are hitting goals
+[45:58 - 46:01] for their clients more often than other strategists?
+[46:01 - 46:02] Who knows how many hours strategists
+[46:02 - 46:04] have spent on their accounts, right?
+[46:04 - 46:08] Talk about visibility into those things.
+[46:08 - 46:09] Do you guys get what I'm saying?
+[46:09 - 46:11] That's where you're gonna drive your success
+[46:11 - 46:13] and your impact from, is visibility.
+[46:13 - 46:16] And then you can slowly develop policy.
+[46:16 - 46:17] You don't wanna rush to develop policy.
+[46:17 - 46:20] You don't wanna develop policy out of anger or frustration.
+[46:20 - 46:22] You wanna develop, you wanna have the least amount
+[46:22 - 46:25] of policy as possible that's structural
+[46:25 - 46:27] and based on the visibility of the inputs.
+[46:27 - 46:30] Everyone here tries to have visibility on outputs.
+[46:30 - 46:32] Like knowing what their gross profit is
+[46:32 - 46:34] makes them more gross profit.
+[46:34 - 46:35] You see what I'm saying?
+[46:35 - 46:37] Like the output isn't what makes you better.
+[46:37 - 46:39] It's visibility into the quality and speed
+[46:39 - 46:44] and timeliness of the inputs, inputs drive outputs, right?
+[46:44 - 46:45] And so what we're trying to motivate
+[46:45 - 46:47] to go back to the bonus is we're trying to make sure
+[46:47 - 46:49] that people are motivated on their inputs.
+[46:50 - 46:53] And by motivating them on their inputs, we get our outputs.
+[46:53 - 46:56] Like notice that I ever have any bonuses comped on EBITDA.
+[46:58 - 47:00] Right, no, did I have any bonuses comp?
+[47:00 - 47:04] Like everything's bonus on inputs that they can control.
+[47:04 - 47:07] but not unique to them, shared across the group,
+[47:07 - 47:10] so that there's a macro KPI that the HR department,
+[47:10 - 47:12] the finance department, and the operational team
+[47:12 - 47:14] are all building towards.
+[47:18 - 47:19] Any other questions?
+[47:22 - 47:25] Hey, how do you, and maybe not to mention,
+[47:25 - 47:28] how do you handle AI and all this stuff?
+[47:28 - 47:31] So right now we track everything.
+[47:31 - 47:32] We started this time in the material,
+[47:32 - 47:35] So just like in our DNA, we track everything.
+[47:36 - 47:38] But I'm pushing the team to leverage Claude
+[47:38 - 47:40] to be more efficient.
+[47:42 - 47:43] But then when they look at a client,
+[47:43 - 47:45] it's gonna mess up their hours, right?
+[47:45 - 47:48] Like they may lose hours directed to a client
+[47:48 - 47:49] because, hey, they got more efficient
+[47:49 - 47:52] or they automated a process or these types of things.
+[47:52 - 47:53] So how do you balance that?
+[47:53 - 47:54] Cause I don't wanna put somebody in a position
+[47:54 - 47:57] where maybe they automate a bunch of their work
+[47:57 - 47:59] or they like, you know, get way more efficient
+[47:59 - 48:00] and then they're punished
+[48:00 - 48:02] because I look at their utilization rates
+[48:02 - 48:03] and that's, you know, they're-
+[48:03 - 48:04] That's why you motivate.
+[48:04 - 48:07] Yeah, that's why I run on the revenue per head, right?
+[48:07 - 48:09] So if you ever sell, right?
+[48:09 - 48:11] Your enterprise value, a big part of it's gonna be derived
+[48:11 - 48:14] by, you know, revenue per head, okay?
+[48:14 - 48:17] And so I only track hours internally
+[48:17 - 48:20] for my own internal like efficiency and stuff,
+[48:20 - 48:21] but I don't bill hourly.
+[48:21 - 48:23] Do you bill hourly, Greg?
+[48:24 - 48:25] Depends on the client, but yeah,
+[48:25 - 48:27] we have a lot of time on material clients.
+[48:27 - 48:28] So I have no T in it.
+[48:28 - 48:31] So I essentially don't have that problem, Greg.
+[48:31 - 48:33] So I've tried, I've always avoided that
+[48:33 - 48:35] because to your point, I didn't,
+[48:35 - 48:38] I want to charge for expertise, not for hours, right?
+[48:38 - 48:40] So that I can have increasing marginal return
+[48:40 - 48:44] against my faucet of goods sold over time.
+[48:44 - 48:47] So I think AI is gonna really fuck up
+[48:47 - 48:49] hourly-paced billing, Craig,
+[48:49 - 48:50] and you probably want to get the hell out of that.
+[48:50 - 48:51] I'm well aware of that.
+[48:51 - 48:54] Yeah, we've switched a lot of them over
+[48:54 - 48:56] to more deliverable based.
+[48:57 - 48:57] And then the one-
+[48:57 - 48:58] Because it's me off of my lawyer,
+[48:58 - 49:00] it charges me four grand for some template
+[49:00 - 49:02] that I know we use AI on, right?
+[49:02 - 49:03] Yeah, no shit.
+[49:03 - 49:06] Yeah, the ones we keep, T&M, are like these large scale,
+[49:06 - 49:10] kind of more complex, or where clients just send us
+[49:10 - 49:12] random requests, but yeah, we're trying to switch,
+[49:12 - 49:15] because I think in two years, we're dead in the water,
+[49:15 - 49:16] if we don't kind of get there.
+[49:16 - 49:18] Yeah, well, you're gonna have too much price pressure,
+[49:18 - 49:20] and then you're not gonna be able to essentially
+[49:20 - 49:21] charge for your expertise.
+[49:21 - 49:23] So I would encourage you to sprint
+[49:23 - 49:25] towards value-based pricing,
+[49:26 - 49:27] because I don't think, I think Greg,
+[49:27 - 49:31] you might be trying to screw a flat head in
+[49:31 - 49:32] with the Phillips head,
+[49:33 - 49:36] if you try to solve your problem right now.
+[49:37 - 49:40] Like I think there is no solution to what you just asked
+[49:40 - 49:43] other than pivoting the billing model.
+[49:43 - 49:45] It's why like SaaS is going away from seat-based pricing
+[49:45 - 49:47] to usage-based pricing, right?
+[49:47 - 49:49] Cause tokens are gonna evaporate their 85%
+[49:49 - 49:50] gross profit margins internally.
+[49:50 - 49:52] It's like, I don't think,
+[49:52 - 49:54] I think you got a round peg in a square hole
+[49:54 - 49:55] trying to figure that out.
+[49:55 - 50:01] And I think the whole T&M game is going to be dead to your point in the next 24 months.
+[50:01 - 50:06] Yeah, and that's what we've done, I think, since the beginning of last year.
+[50:06 - 50:12] And even a little bit before that, same thing that we used to do.
+[50:12 - 50:21] Seems not specifically hourly, but trying to sell hours of work and just went away with
+[50:21 - 50:24] that and just say you want to grow your business work with us.
+[50:24 - 50:28] And that's kind of it. And you're selling your expertise and
+[50:28 - 50:31] strategy rather than like a service.
+[50:33 - 50:36] It's just, yeah, they're not, you know, you have deliverables.
+[50:36 - 50:38] But once again, you're kind of pricing against the outcomes,
+[50:38 - 50:40] right? And then I've standardized deliverables, right?
+[50:40 - 50:44] So I don't have really that custom of scopes or anything.
+[50:44 - 50:47] Right? It's like same as a W for paid media, same as a W for
+[50:47 - 50:50] content, same as a W for creative, then you have min
+[50:50 - 50:54] based pricing and that becomes your base SOW and then you can just increase the volume
+[50:54 - 51:00] of deliverables or volume of spend and that's where you get your kind of pricing from.
+[51:00 - 51:02] And then now what we'll do too is we'll add in hours, right?
+[51:02 - 51:06] So we'll like translate that internally but not to the client.
+[51:06 - 51:10] So then the managing directors could go in and say, okay, I need eight hours for this
+[51:10 - 51:13] and then that would get the price for the creative product.
+[51:13 - 51:16] So we've developed that, we haven't pivoted over to it because I still run sales and marketing
+[51:16 - 51:18] so I'm pretty good at pricing.
+[51:18 - 51:21] But if I were to stop running sales and marketing,
+[51:21 - 51:23] we would immediately bring back the spreadsheet
+[51:23 - 51:26] or we would quote on kind of T and M internally.
+[51:26 - 51:28] Great, but we wouldn't bring that externally.
+[51:28 - 51:30] It would go deliverables and retainer
+[51:30 - 51:32] or deliverables and price externally,
+[51:32 - 51:36] but internally it would be hours to get to the price.
+[51:39 - 51:40] Does that make sense?
+[51:41 - 51:42] Okay.
+[51:43 - 51:46] And then we got like 85% overhead multiplier too
+[51:46 - 51:51] on top of that, on top of their bill rate.
+[51:53 - 51:54] All right, so you have like a direct margin target,
+[51:54 - 51:57] let's say 85% on the cost of goods sold.
+[51:57 - 52:00] And then we still add in like 85% overhead accelerator
+[52:00 - 52:03] on top of that so we can get to a proper gross profit.
+[52:07 - 52:08] But yeah, to your point, if I were to do,
+[52:08 - 52:10] if I weren't to add overhead even accelerator
+[52:10 - 52:11] in my model, my price would be so low,
+[52:11 - 52:13] I wouldn't be able to make money.
+[52:16 - 52:18] Any other questions, Tim?
+[52:24 - 52:30] Okay. Good. All right. Well, have a great rest of the week. Don't get a little bit of time back.
+[52:30 - 52:36] And yeah, have a great week. Thanks, Tim. Thanks. See you guys. Bye.
