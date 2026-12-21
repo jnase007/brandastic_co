@@ -250,7 +250,7 @@ function projectKeySlug(key) {
   return `key-${String(key || "").toLowerCase()}`;
 }
 
-function payingAllocatedHours(allocations) {
+export function payingAllocatedHours(allocations) {
   let total = 0;
   for (const allocation of allocations.values()) {
     if (allocation.hours != null && allocation.hours > 0 && allocation.billableRate != null && allocation.billableRate > 0) {
@@ -260,7 +260,7 @@ function payingAllocatedHours(allocations) {
   return total;
 }
 
-async function loadAllocations() {
+export async function loadAllocations() {
   const allocations = new Map();
   try {
     const response = await fetch(RETAINER_SHEET_CSV, { redirect: "follow" });
@@ -295,7 +295,7 @@ async function loadAllocations() {
   return allocations;
 }
 
-async function loadCostSheet() {
+export async function loadCostSheet() {
   try {
     const response = await fetch(COST_SHEET_CSV, { redirect: "follow" });
     if (!response.ok) return { rates: [], monthlyOverhead: null };
@@ -364,7 +364,7 @@ function parseCsv(text) {
   return rows;
 }
 
-function slugify(name) {
+export function slugify(name) {
   return String(name || "")
     .toLowerCase()
     .replace(/&/g, " and ")
@@ -382,7 +382,7 @@ async function tempoGet(env, path) {
   return response.json();
 }
 
-async function tempoOffset(env, path, limit = 1000) {
+export async function tempoOffset(env, path, limit = 1000) {
   const items = [];
   let offset = 0;
   while (offset <= 50000) {
