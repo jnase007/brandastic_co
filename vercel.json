@@ -2,6 +2,9 @@
   "functions": {
     "api/team-performance-data.js": {
       "maxDuration": 60
+    },
+    "api/profitability-data.js": {
+      "maxDuration": 60
     }
   },
   "redirects": [

@@ -11,22 +11,11 @@ import { listCompetitors, loadCompetitorAds, removeCompetitor, saveCompetitor, S
 import { runRankCheckRequest } from './server/analyticsRankCheck.js'
 import { emptySubscriptions, loadBillingSubscriptions } from './server/billingSubscriptions.js'
 import { getTeamPerformance } from './server/teamPerformanceData.js'
+import { assertProfitabilityAccess, getProfitability, getProfitabilityForSlug } from './server/profitabilityData.js'
 import { assertHoursAccess } from './server/teamAccess.js'
 
 // Generate a build version for cache busting
 const buildVersion = Date.now().toString(36)
-
-function dashDataProxy() {
-  return {
-    target: 'https://dash.brandastic.com',
-    changeOrigin: true,
-    configure(proxy) {
-      proxy.on('proxyReq', (proxyReq) => {
-        proxyReq.setHeader('origin', 'https://brandastic.co')
-      })
-    },
-  }
-}
 
 // https://vitejs.dev/config/
 function readRequestBody(req) {
@@ -305,6 +294,52 @@ function teamPerformancePlugin(env) {
   }
 }
 
+function profitabilityPlugin(env) {
+  return {
+    name: 'profitability-api',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const url = new URL(req.url || '', 'http://localhost')
+        if (url.pathname !== '/api/profitability-data') return next()
+        if (req.method === 'OPTIONS') {
+          res.statusCode = 204
+          res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type')
+          res.end()
+          return
+        }
+        if (req.method !== 'GET') {
+          res.statusCode = 405
+          res.end()
+          return
+        }
+        const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '')
+        const gate = await assertProfitabilityAccess(env, token)
+        if (!gate.ok) {
+          res.statusCode = gate.status
+          res.setHeader('Content-Type', 'application/json')
+          res.setHeader('Cache-Control', 'private, no-store')
+          res.end(JSON.stringify({ error: gate.error }))
+          return
+        }
+        try {
+          const slug = (url.searchParams.get('slug') || '').trim()
+          const data = slug ? await getProfitabilityForSlug(env, slug) : await getProfitability(env)
+          res.statusCode = 200
+          res.setHeader('Content-Type', 'application/json')
+          res.setHeader('Cache-Control', 'private, no-store')
+          res.setHeader('Vary', 'Authorization')
+          res.end(JSON.stringify(data))
+        } catch (error) {
+          res.statusCode = 500
+          res.setHeader('Content-Type', 'application/json')
+          res.setHeader('Cache-Control', 'private, no-store')
+          res.end(JSON.stringify({ error: error.message || 'Tempo could not be loaded.' }))
+        }
+      })
+    },
+  }
+}
+
 function featurePriorityPlugin(env) {
   return {
     name: 'feature-priority-api',
@@ -340,6 +375,7 @@ export default defineConfig(({ mode }) => {
     react(),
     featurePriorityPlugin(env),
     teamPerformancePlugin(env),
+    profitabilityPlugin(env),
     hostingPlugin(env),
     websitesPlugin(env),
     billingPlugin(env),
@@ -368,11 +404,6 @@ export default defineConfig(({ mode }) => {
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
-    },
-  },
-  server: {
-    proxy: {
-      '/api/profitability-data': dashDataProxy(),
     },
   },
   build: {

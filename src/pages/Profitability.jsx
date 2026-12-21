@@ -3,7 +3,7 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import '../profitability.css'
 import { ProfitabilityDashboard } from '../components/ProfitabilityDashboard'
 import { profitRange } from '../lib/profitability'
-import { cachedProfitability, fetchProfitability } from '../lib/profitabilityCache'
+import { cachedProfitability, fetchProfitability, profitabilityStaleMessage, staleProfitability } from '../lib/profitabilityCache'
 import { applyProfitInputs, useLaborRateRows } from '../lib/laborRates'
 import { useAuth } from '../contexts/AuthContext'
 
@@ -21,20 +21,32 @@ export default function Profitability() {
   const slug = clientSlugFromPath(location.pathname)
   const [data, setData] = useState(() => cachedProfitability())
   const [error, setError] = useState('')
+  const [warning, setWarning] = useState('')
   const { rows, overhead } = useLaborRateRows()
   const range = profitRange(searchParams.get('range') || undefined)
 
   useEffect(() => {
     let cancelled = false
+    const cached = cachedProfitability() || staleProfitability()
     fetchProfitability()
       .then((body) => {
         if (!cancelled) {
           setData(body)
           setError('')
+          setWarning('')
         }
       })
       .catch((err) => {
-        if (!cancelled && !data) setError(err.message || 'Could not load profitability')
+        if (cancelled) return
+        const message = err.message || 'Could not load profitability'
+        if (cached) {
+          setData(cached)
+          setWarning(profitabilityStaleMessage(message, cached))
+          setError('')
+        } else {
+          setWarning('')
+          setError(message)
+        }
       })
     return () => {
       cancelled = true
@@ -72,6 +84,7 @@ export default function Profitability() {
         </span>
       </div>
       <ProfitabilityDashboard
+        extra={warning ? <p className="pr-stale" role="status">{warning}</p> : null}
         data={applyProfitInputs(data, rows, overhead)}
         view={slug ? 'client' : 'overview'}
         slug={slug || ''}
