@@ -23,6 +23,9 @@ async function installRoster(page, { fail = {}, gate = false } = {}) {
           design: '',
           monday: 'Kickoff',
           jira: '10445',
+          allocated: '120',
+          rate: '$150',
+          renewal: '6/10/2027',
         },
         {
           id: '22222222-2222-4222-8222-222222222222',
@@ -37,7 +40,10 @@ async function installRoster(page, { fail = {}, gate = false } = {}) {
           seo: '',
           design: '',
           monday: '',
-          jira: '',
+          jira: '10047',
+          allocated: '10',
+          rate: '',
+          renewal: 'MTM',
         },
       ],
       log: [],
@@ -167,7 +173,7 @@ test.describe('brand care roster', () => {
     await expect(page.locator('[data-testid="brand-care-row"][data-client="CalOps West"]')).toBeVisible()
 
     const renamed = page.locator('[data-testid="brand-care-row"][data-client="CalOps West"]')
-    await editCell(renamed.getByRole('cell').nth(4), 'Stacy P')
+    await editCell(renamed.getByRole('cell').nth(6), 'Stacy P')
     await expect(renamed.getByRole('button', { name: 'Stacy P' })).toBeVisible()
 
     await renamed.getByRole('button', { name: 'Kickoff' }).click()
@@ -323,22 +329,27 @@ test.describe('brand care roster', () => {
     await openRoster(page)
     await expect(page.getByRole('columnheader', { name: 'Renewal Date' })).toBeVisible()
     const headers = (await page.getByRole('columnheader').allTextContents()).map((text) => text.trim())
-    expect(headers.slice(-6)).toEqual([
+    expect(headers.slice(0, 4)).toEqual([
+      '',
+      'Client',
+      'Renewal Date',
+      'Hours Used (This Month)',
+    ])
+    expect(headers.slice(-5)).toEqual([
       'Monday notes',
       'Jira Project ID',
       'Allocated Hours',
       'Billable Rate',
-      'Renewal Date',
       '',
     ])
     const row = page.locator('[data-testid="brand-care-row"][data-client="CalOps"]')
     const cells = row.getByRole('cell')
-    await expect(cells.nth(14).getByRole('button')).toHaveText('M/D/YYYY or MTM')
-    await editCell(cells.nth(11), '10446')
-    await editCell(cells.nth(12), '118')
-    await editCell(cells.nth(13), '$160')
-    await editCell(cells.nth(14), '4/1/2027')
-    await editCell(cells.nth(14), 'MTM')
+    await expect(cells.nth(2).getByRole('button')).toHaveText('6/10/2027')
+    await editCell(cells.nth(13), '10446')
+    await editCell(cells.nth(14), '118')
+    await editCell(cells.nth(15), '$160')
+    await editCell(cells.nth(2), '4/1/2027')
+    await editCell(cells.nth(2), 'MTM')
     await expect(row.getByRole('button', { name: 'MTM' })).toBeVisible()
     const log = await page.evaluate(() => window.__BRAND_CARE_E2E_STATE__.log.filter((entry) => entry.op === 'update'))
     expect(log.map((entry) => entry.patch)).toEqual([
@@ -348,5 +359,33 @@ test.describe('brand care roster', () => {
       { renewal: '4/1/2027' },
       { renewal: 'MTM' },
     ])
+  })
+
+  test('shows hours used this month from the retainer cards and a dash when unmatched', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__BRAND_CARE_E2E_PROFIT__ = {
+        bounds: { asOf: '2026-12-22', quarterStart: '2026-10-01', monthStart: '2026-12-01' },
+        clients: [
+          { slug: 'calops', name: 'CalOps', jiraId: '10445', allocatedHours: 28 },
+        ],
+        entries: [
+          { clientSlug: 'calops', date: '2026-12-04', minutes: 36 * 60 },
+          { clientSlug: 'calops', date: '2026-11-20', minutes: 8 * 60 },
+        ],
+      }
+    })
+    await openRoster(page)
+    const calops = page.locator('[data-testid="brand-care-row"][data-client="CalOps"]')
+    await expect(calops.locator('[data-hours-used="over"]')).toHaveText('36 / 28 hrs')
+    const friar = page.locator('[data-testid="brand-care-row"][data-client="Friar Tux"]')
+    await expect(friar.locator('[data-hours-used="missing"]')).toHaveText('—')
+  })
+
+  test('shows a dash for hours used when retainer data is unavailable', async ({ page }) => {
+    await page.goto('/dev/brand-care?e2e=offline')
+    await expect(page.getByRole('columnheader', { name: 'Hours Used (This Month)' })).toBeVisible()
+    const revel = page.locator('[data-testid="brand-care-row"][data-client="Revel Private Wealth"]')
+    await expect(revel.locator('[data-hours-used="missing"]')).toHaveText('—')
+    await expect(page.getByRole('columnheader').nth(2)).toHaveText('Renewal Date')
   })
 })

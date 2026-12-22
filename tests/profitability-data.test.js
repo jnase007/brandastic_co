@@ -96,6 +96,7 @@ test("a retainer row keeps contract dates, labor cost, and the roster name", () 
   assert.equal(report.clients.length, 2);
   const calops = report.clients.find((client) => client.slug === "calops");
   assert.equal(calops.name, "CalOps");
+  assert.equal(calops.jiraId, "100");
   assert.equal(calops.budgetAmount, 1500);
   assert.equal(calops.allocatedHours, 10);
   assert.equal(calops.billableRate, 150);
@@ -106,6 +107,7 @@ test("a retainer row keeps contract dates, labor cost, and the roster name", () 
   assert.equal(calops.contractEnd, "2026-12-21");
 
   const acme = report.clients.find((client) => client.slug === "acme-and-co");
+  assert.equal(acme.jiraId, "200");
   assert.equal(acme.renewalLabel, "Jun 1, 2026");
   assert.equal(acme.renewalMonth, 6);
   assert.equal(acme.contractStart, "2025-06-01");
