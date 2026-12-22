@@ -62,7 +62,7 @@ test("a retainer row keeps contract dates, labor cost, and the roster name", () 
     rows: [
       {
         jiraId: "100",
-        project: { name: "CalOps (retainer)", budget: { amount: { value: 1500 } } },
+        project: { key: "CALOPS", name: "CalOps (retainer)", budget: { amount: { value: 1500 } } },
         allocation: allocations.get("100"),
         labor: [{ worklogId: 9, cost: { value: 80 } }],
         worklogs: [
@@ -97,6 +97,7 @@ test("a retainer row keeps contract dates, labor cost, and the roster name", () 
   const calops = report.clients.find((client) => client.slug === "calops");
   assert.equal(calops.name, "CalOps");
   assert.equal(calops.jiraId, "100");
+  assert.equal(calops.jiraKey, "CALOPS");
   assert.equal(calops.budgetAmount, 1500);
   assert.equal(calops.allocatedHours, 10);
   assert.equal(calops.billableRate, 150);
@@ -108,6 +109,7 @@ test("a retainer row keeps contract dates, labor cost, and the roster name", () 
 
   const acme = report.clients.find((client) => client.slug === "acme-and-co");
   assert.equal(acme.jiraId, "200");
+  assert.equal(acme.jiraKey, "");
   assert.equal(acme.renewalLabel, "Jun 1, 2026");
   assert.equal(acme.renewalMonth, 6);
   assert.equal(acme.contractStart, "2025-06-01");

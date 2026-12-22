@@ -377,8 +377,56 @@ test.describe('brand care roster', () => {
     await openRoster(page)
     const calops = page.locator('[data-testid="brand-care-row"][data-client="CalOps"]')
     await expect(calops.locator('[data-hours-used="over"]')).toHaveText('36 / 28 hrs')
+    await expect(calops.locator('[data-hours-bar="over"]')).toHaveAttribute('data-hours-bar-fill', '100')
+    await expect(calops.locator('[data-hours-bar="over"] .brand-care-hours-fill')).toHaveAttribute('style', /width:\s*100%/)
     const friar = page.locator('[data-testid="brand-care-row"][data-client="Friar Tux"]')
     await expect(friar.locator('[data-hours-used="missing"]')).toHaveText('—')
+    await expect(friar.locator('[data-hours-bar]')).toHaveCount(0)
+  })
+
+  test('shows a green hours bar when logged hours are under allocation', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__BRAND_CARE_E2E_PROFIT__ = {
+        bounds: { asOf: '2026-12-22', quarterStart: '2026-10-01', monthStart: '2026-12-01' },
+        clients: [
+          { slug: 'calops', name: 'CalOps', jiraId: '10445', jiraKey: 'CALOPS', allocatedHours: 120 },
+        ],
+        entries: [
+          { clientSlug: 'calops', date: '2026-12-04', minutes: 36 * 60 },
+        ],
+      }
+    })
+    await openRoster(page)
+    const calops = page.locator('[data-testid="brand-care-row"][data-client="CalOps"]')
+    await expect(calops.locator('[data-hours-used="ok"]')).toHaveText('36 / 120 hrs')
+    await expect(calops.locator('[data-hours-bar="ok"]')).toHaveAttribute('data-hours-bar-fill', '30')
+    await expect(calops.locator('[data-hours-bar="ok"] .brand-care-hours-fill')).toHaveAttribute('style', /width:\s*30%/)
+  })
+
+  test('hides the hours bar when a matched client has no allocated hours', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__BRAND_CARE_E2E_PROFIT__ = {
+        bounds: { asOf: '2026-12-22', quarterStart: '2026-10-01', monthStart: '2026-12-01' },
+        clients: [
+          { slug: 'calops', name: 'CalOps', jiraId: '10445', allocatedHours: null },
+        ],
+        entries: [
+          { clientSlug: 'calops', date: '2026-12-04', minutes: 4 * 60 },
+        ],
+      }
+    })
+    await installRoster(page)
+    await page.addInitScript(() => {
+      const original = window.__BRAND_CARE_E2E_HANDLER__.load
+      window.__BRAND_CARE_E2E_HANDLER__.load = async () => {
+        const rows = await original()
+        return rows.map((row) => (row.client === 'CalOps' ? { ...row, allocated: '' } : row))
+      }
+    })
+    await page.goto('/dev/brand-care')
+    const calops = page.locator('[data-testid="brand-care-row"][data-client="CalOps"]')
+    await expect(calops.locator('[data-hours-used="ok"]')).toHaveText('4 hrs')
+    await expect(calops.locator('[data-hours-bar]')).toHaveCount(0)
   })
 
   test('shows a dash for hours used when retainer data is unavailable', async ({ page }) => {
@@ -386,6 +434,40 @@ test.describe('brand care roster', () => {
     await expect(page.getByRole('columnheader', { name: 'Hours Used (This Month)' })).toBeVisible()
     const revel = page.locator('[data-testid="brand-care-row"][data-client="Revel Private Wealth"]')
     await expect(revel.locator('[data-hours-used="missing"]')).toHaveText('—')
+    await expect(revel.locator('[data-hours-bar]')).toHaveCount(0)
     await expect(page.getByRole('columnheader').nth(2)).toHaveText('Renewal Date')
+  })
+
+  test('opens Jira project links in a new tab and still edits the project id', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__BRAND_CARE_E2E_PROFIT__ = {
+        bounds: { asOf: '2026-12-22', quarterStart: '2026-10-01', monthStart: '2026-12-01' },
+        clients: [
+          { slug: 'calops', name: 'CalOps', jiraId: '10445', jiraKey: 'CALOPS', allocatedHours: 120 },
+        ],
+        entries: [],
+      }
+    })
+    await openRoster(page)
+    const calops = page.locator('[data-testid="brand-care-row"][data-client="CalOps"]')
+    const keyed = calops.getByRole('link', { name: '10445' })
+    await expect(keyed).toHaveAttribute('href', 'https://brandastic.atlassian.net/browse/CALOPS')
+    await expect(keyed).toHaveAttribute('target', '_blank')
+    await expect(keyed).toHaveAttribute('rel', 'noopener noreferrer')
+
+    const friar = page.locator('[data-testid="brand-care-row"][data-client="Friar Tux"]')
+    const numeric = friar.getByRole('link', { name: '10047' })
+    await expect(numeric).toHaveAttribute('href', 'https://brandastic.atlassian.net/issues/?jql=project%20%3D%2010047')
+    await expect(numeric).toHaveAttribute('target', '_blank')
+    await expect(numeric).toHaveAttribute('rel', 'noopener noreferrer')
+
+    await calops.getByRole('button', { name: 'Edit Jira Project ID' }).click()
+    const field = calops.getByRole('textbox', { name: 'Jira Project ID' })
+    await field.fill('10446')
+    await field.press('Enter')
+    await expect(page.getByTestId('brand-care-status')).toHaveText('Saved')
+    await expect(calops.getByRole('link', { name: '10446' })).toBeVisible()
+    const log = await page.evaluate(() => window.__BRAND_CARE_E2E_STATE__.log.filter((entry) => entry.op === 'update'))
+    expect(log.map((entry) => entry.patch)).toEqual([{ jira: '10446' }])
   })
 })

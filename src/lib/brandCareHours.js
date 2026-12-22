@@ -53,6 +53,20 @@ export function hoursAreOverAllocated(hours) {
   return hours.logged > hours.allocated
 }
 
+/** Fill width for the Brand Care hours bar. Over-allocation stays a full red bar. */
+export function hoursBarFillPercent(hours) {
+  if (!hours || hours.logged == null || hours.allocated == null || hours.allocated <= 0) return null
+  if (hours.logged > hours.allocated) return 100
+  const pct = (Number(hours.logged) / hours.allocated) * 100
+  if (!Number.isFinite(pct)) return null
+  return Math.min(100, Math.max(0, pct))
+}
+
+export function hoursBarTone(hours) {
+  if (hoursBarFillPercent(hours) == null) return null
+  return hoursAreOverAllocated(hours) ? 'over' : 'ok'
+}
+
 function monthEntries(data, slug) {
   const bounds = data?.bounds
   const clients = Array.isArray(data?.clients) ? data.clients : []
@@ -101,6 +115,7 @@ export function hoursForRosterRow(row, data) {
     slug: client.slug,
     name: client.name,
     jiraId: jiraKey(client.jiraId) || jiraKey(row?.jira),
+    jiraProjectKey: text(client.jiraKey).trim(),
     logged,
     allocated,
   }
