@@ -180,6 +180,7 @@ export function buildProfitabilityReport({ asOf, allocations, costSheet, roster,
     clients.push({
       slug,
       name: sourceName,
+      jiraId: String(row.jiraId || ""),
       budgetAmount: row.project?.budget?.amount?.value || 0,
       allocatedHours: row.allocation?.hours ?? null,
       renewalKind: renewal.kind,
@@ -283,7 +284,7 @@ function clientDirectory(allocations) {
     let slug = slugify(name) || jiraId;
     if (usedSlugs.has(slug)) slug = `${slug}-${jiraId}`;
     usedSlugs.add(slug);
-    directory.push({ slug, name });
+    directory.push({ slug, name, jiraId: String(jiraId) });
   }
   directory.sort((a, b) => a.name.localeCompare(b.name));
   return directory;

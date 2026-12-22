@@ -28,3 +28,17 @@ html.dark .brand-care-table tbody td.brand-care-group-start {
 html.dark .brand-care-table thead th.brand-care-group-start {
   border-left-color: #94a3b8;
 }
+
+.brand-care-table [data-hours-used="missing"],
+.brand-care-table [data-hours-used="loading"] {
+  color: #64748b;
+}
+
+html.dark .brand-care-table [data-hours-used="ok"] {
+  color: #f8fafc;
+}
+
+html.dark .brand-care-table [data-hours-used="missing"],
+html.dark .brand-care-table [data-hours-used="loading"] {
+  color: #94a3b8;
+}

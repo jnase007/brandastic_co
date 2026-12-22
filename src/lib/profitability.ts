@@ -16,6 +16,8 @@ export type RenewalKind = "date" | "mtm" | "unknown";
 export type ProfitClient = {
   slug: string;
   name: string;
+  /** Jira project id from the Brand Care sheet. Brand Care matches roster rows on this first. */
+  jiraId?: string;
   budgetAmount: number;
   allocatedHours: number | null;
   billableRate: number | null;
