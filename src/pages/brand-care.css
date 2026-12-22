@@ -42,3 +42,82 @@ html.dark .brand-care-table [data-hours-used="missing"],
 html.dark .brand-care-table [data-hours-used="loading"] {
   color: #94a3b8;
 }
+
+.brand-care-hours-used {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+  padding: 4px 8px;
+}
+
+.brand-care-hours-track {
+  height: 6px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.brand-care-hours-fill {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.brand-care-hours-fill.ok {
+  background: #22c55e;
+}
+
+.brand-care-hours-fill.over {
+  background: #ef4444;
+}
+
+html.dark .brand-care-hours-track {
+  background: #334155;
+}
+
+.brand-care-jira {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.brand-care-jira-link {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-weight: 600;
+  color: #1644ed;
+  text-decoration: none;
+}
+
+.brand-care-jira-link:hover {
+  text-decoration: underline;
+}
+
+html.dark .brand-care-jira-link {
+  color: #93c5fd;
+}
+
+.brand-care-jira-edit {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: 6px;
+  padding: 4px;
+  color: #94a3b8;
+}
+
+.brand-care-jira-edit:hover {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+html.dark .brand-care-jira-edit:hover {
+  background: #334155;
+  color: #e2e8f0;
+}

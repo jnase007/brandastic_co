@@ -18,6 +18,8 @@ export type ProfitClient = {
   name: string;
   /** Jira project id from the Brand Care sheet. Brand Care matches roster rows on this first. */
   jiraId?: string;
+  /** Jira project key from Tempo, used to open https://brandastic.atlassian.net/browse/<KEY>. */
+  jiraKey?: string;
   budgetAmount: number;
   allocatedHours: number | null;
   billableRate: number | null;

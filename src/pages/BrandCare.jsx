@@ -1,14 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd'
-import { GripVertical, Trash2 } from 'lucide-react'
+import { ExternalLink, GripVertical, Pencil, Trash2 } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
 import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
 import {
   formatHoursUsed,
   hoursAreOverAllocated,
+  hoursBarFillPercent,
+  hoursBarTone,
   hoursForRosterRow,
 } from '../lib/brandCareHours'
+import { jiraLinkForRosterRow } from '../lib/brandCareJira'
 import {
   applyPatch,
   assigneePills,
@@ -91,6 +94,27 @@ function RenewalValue({ value }) {
   )
 }
 
+function HoursUsedBar({ hours }) {
+  const fill = hoursBarFillPercent(hours)
+  const tone = hoursBarTone(hours)
+  if (fill == null || !tone) return null
+  const rounded = Math.round(fill * 10) / 10
+  return (
+    <div
+      className="brand-care-hours-track"
+      role="progressbar"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(fill)}
+      aria-label={tone === 'over' ? 'Over allocated hours this month' : 'Hours used this month'}
+      data-hours-bar={tone}
+      data-hours-bar-fill={String(rounded)}
+    >
+      <div className={`brand-care-hours-fill ${tone}`} style={{ width: `${fill}%` }} />
+    </div>
+  )
+}
+
 function HoursUsedCell({ hours, loading }) {
   if (loading) {
     return <span data-hours-used="loading" className="px-2 py-2 text-slate-500 dark:text-slate-400">…</span>
@@ -99,21 +123,24 @@ function HoursUsedCell({ hours, loading }) {
     return <span data-hours-used="missing" className="px-2 py-2 text-slate-500 dark:text-slate-400">—</span>
   }
   const label = formatHoursUsed(hours)
-  if (hoursAreOverAllocated(hours)) {
-    return (
-      <span
-        data-hours-used="over"
-        title="Logged hours are over this month's allocation"
-        className="inline-flex items-center rounded-md border border-red-200 bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700 dark:border-red-800 dark:bg-red-950/60 dark:text-red-200"
-      >
-        {label}
-      </span>
-    )
-  }
+  const over = hoursAreOverAllocated(hours)
   return (
-    <span data-hours-used="ok" className="px-2 py-2 font-medium text-slate-800 dark:text-slate-100">
-      {label}
-    </span>
+    <div className="brand-care-hours-used">
+      {over ? (
+        <span
+          data-hours-used="over"
+          title="Logged hours are over this month's allocation"
+          className="inline-flex w-fit items-center rounded-md border border-red-200 bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700 dark:border-red-800 dark:bg-red-950/60 dark:text-red-200"
+        >
+          {label}
+        </span>
+      ) : (
+        <span data-hours-used="ok" className="font-medium text-slate-800 dark:text-slate-100">
+          {label}
+        </span>
+      )}
+      <HoursUsedBar hours={hours} />
+    </div>
   )
 }
 
@@ -185,6 +212,86 @@ function Cell({ value, multiline, onSave, placeholder, renderValue, title = 'Cli
         <span className="text-slate-400">{placeholder || 'Click to add'}</span>
       ) : null}
     </button>
+  )
+}
+
+function JiraProjectCell({ value, href, onSave }) {
+  const [on, setOn] = useState(false)
+  const [draft, setDraft] = useState(value || '')
+
+  useEffect(() => {
+    if (!on) setDraft(value || '')
+  }, [value, on])
+
+  const save = () => {
+    setOn(false)
+    if ((draft || '') !== (value || '')) onSave(draft)
+  }
+
+  if (on) {
+    return (
+      <input
+        autoFocus
+        value={draft}
+        onChange={(event) => setDraft(event.target.value)}
+        onBlur={save}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter') {
+            event.preventDefault()
+            save()
+          }
+          if (event.key === 'Escape') {
+            setDraft(value || '')
+            setOn(false)
+          }
+        }}
+        className="w-full rounded-md border border-[#1644ED] bg-white px-2 py-1 text-sm text-slate-900"
+        aria-label="Jira Project ID"
+      />
+    )
+  }
+
+  const id = (value || '').trim()
+  if (!id) {
+    return (
+      <button
+        type="button"
+        onClick={() => setOn(true)}
+        className="w-full rounded-lg border border-transparent bg-transparent px-2 py-2 text-left hover:border-dashed hover:border-slate-300"
+        title="Click to edit"
+      >
+        <span className="text-slate-400">Jira Project ID</span>
+      </button>
+    )
+  }
+
+  return (
+    <div className="brand-care-jira">
+      {href ? (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-jira-link={id}
+          className="brand-care-jira-link"
+          title="Open Jira project"
+        >
+          {id}
+          <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden />
+        </a>
+      ) : (
+        <span className="px-1.5 py-1 font-medium">{id}</span>
+      )}
+      <button
+        type="button"
+        onClick={() => setOn(true)}
+        className="brand-care-jira-edit"
+        title="Edit Jira Project ID"
+        aria-label="Edit Jira Project ID"
+      >
+        <Pencil className="h-3.5 w-3.5" />
+      </button>
+    </div>
   )
 }
 
@@ -506,7 +613,7 @@ export default function BrandCare({ preview = false }) {
               <th className="brand-care-sticky-gutter sticky left-0 top-0 z-40 w-10 border border-slate-600 bg-slate-800 px-2 py-3" />
               <th className="brand-care-sticky-client sticky top-0 z-40 whitespace-nowrap border border-slate-600 bg-slate-800 px-4 py-3 text-left font-medium shadow-[4px_0_8px_rgba(15,23,42,0.08)]">Client</th>
               <th className={`${HEAD} min-w-[170px]`}>Renewal Date</th>
-              <th className={`${HEAD} min-w-[180px]`}>Hours Used (This Month)</th>
+              <th className={`${HEAD} min-w-[196px]`}>Hours Used (This Month)</th>
               <th className={HEAD}>What we manage</th>
               <th className={HEAD}>Hours by service</th>
               {ROLES.map((role, roleIndex) => (
@@ -546,7 +653,7 @@ export default function BrandCare({ preview = false }) {
                                 title={renewalTitle(row.renewal)}
                               />
                             </td>
-                            <td className={`min-w-[180px] border border-slate-300 px-2 py-2 ${surface}`}>
+                            <td className={`min-w-[196px] border border-slate-300 px-2 py-2 ${surface}`}>
                               <HoursUsedCell hours={hoursForRosterRow(row, profitData)} loading={hoursLoading} />
                             </td>
                             <td className={`min-w-[220px] border border-slate-300 px-2 py-2 ${surface}`}>
@@ -565,13 +672,21 @@ export default function BrandCare({ preview = false }) {
                             </td>
                             {BILLING.map((column, columnIndex) => (
                               <td key={column.key} className={`${column.width} border border-slate-300 px-2 py-2 ${surface} ${columnIndex === 0 ? GROUP : ''}`}>
-                                <Cell
-                                  value={row[column.key]}
-                                  onSave={(value) => update(row.id, { [column.key]: value })}
-                                  placeholder={column.placeholder}
-                                  renderValue={column.key === 'renewal' ? (value) => <RenewalValue value={value} /> : undefined}
-                                  title={column.key === 'renewal' ? renewalTitle(row.renewal) : 'Click to edit'}
-                                />
+                                {column.key === 'jira' ? (
+                                  <JiraProjectCell
+                                    value={row.jira}
+                                    href={jiraLinkForRosterRow(row, profitData)?.href || ''}
+                                    onSave={(value) => update(row.id, { jira: value })}
+                                  />
+                                ) : (
+                                  <Cell
+                                    value={row[column.key]}
+                                    onSave={(value) => update(row.id, { [column.key]: value })}
+                                    placeholder={column.placeholder}
+                                    renderValue={column.key === 'renewal' ? (value) => <RenewalValue value={value} /> : undefined}
+                                    title={column.key === 'renewal' ? renewalTitle(row.renewal) : 'Click to edit'}
+                                  />
+                                )}
                               </td>
                             ))}
                             <td className={`border border-slate-300 px-2 py-2 text-center ${surface}`}>
