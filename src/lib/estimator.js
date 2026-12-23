@@ -159,7 +159,7 @@ export function mergeLiveTeam(rows) {
   const live = []
   for (const row of rows) {
     const name = String(row?.name || '').trim()
-    if (!name) continue
+    if (!name || name.toLowerCase() === 'unassigned') continue
     const hourly = Number(row.hourly)
     const type = row.worker_type === 'contractor' || row.workerType === 'contractor' ? 'contractor' : 'employee'
     const exact = TEAM_RATES.find((p) => p.id !== 'unassigned' && normalizeName(p.name) === normalizeName(name))
@@ -181,7 +181,12 @@ export function mergeLiveTeam(rows) {
     }
   }
 
-  live.push({ ...unassigned })
+  const liveUnassigned = rows.find((row) => String(row?.name || '').trim().toLowerCase() === 'unassigned')
+  const liveRate = Number(liveUnassigned?.hourly)
+  live.push({
+    ...unassigned,
+    rate: Number.isFinite(liveRate) && liveRate > 0 ? liveRate : unassigned.rate,
+  })
   return live
 }
 

@@ -6,6 +6,7 @@ import { Button } from '../components/ui/button'
 import { Input } from '../components/ui/input'
 import { cn } from '../lib/utils'
 import { useLaborRateRows } from '../lib/laborRates'
+import { isUnassignedRate } from '../lib/unassignedRate'
 import { useClientRetainers } from '../lib/clientRetainers'
 import { deleteScenario, listScenarios, loadScenario, saveScenario, saveScenarioAs, setCurrentScenario } from '../lib/scenarioStore'
 
@@ -280,7 +281,7 @@ export default function Scenarios() {
     return () => { cancel = true }
   }, [])
 
-  const people = rows || []
+  const people = (rows || []).filter((row) => !isUnassignedRate(row.name))
   const clients = (retainers.rows || []).filter((row) => !row.internal)
 
   const projection = useMemo(() => {

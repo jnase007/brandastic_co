@@ -5,6 +5,7 @@ import PageHeader from '../components/PageHeader'
 import { Button } from '../components/ui/button'
 import { Input } from '../components/ui/input'
 import { saveLaborRates, useLaborRateRows } from '../lib/laborRates'
+import { isUnassignedRate, weeklyCapacityForSave } from '../lib/unassignedRate'
 import { deactivateClient, saveClientRetainers, useClientRetainers } from '../lib/clientRetainers'
 
 function workerTypeOf(row) {
@@ -34,10 +35,10 @@ function toSaveRow(row) {
     name: row.name,
     hourly,
     workerType: type,
-    weeklyCapacity: Number(row.weekly_capacity || row.weeklyCapacity) > 0 ? Number(row.weekly_capacity || row.weeklyCapacity) : 40,
+    weeklyCapacity: weeklyCapacityForSave(row),
     birthday: row.birthday || '',
     startDate: row.start_date || row.startDate || '',
-    showOnAnnouncements: row.show_on_announcements !== false,
+    showOnAnnouncements: isUnassignedRate(row.name) ? false : row.show_on_announcements !== false,
   }
 }
 
@@ -63,8 +64,8 @@ export default function NewAdmin() {
   const clients = clientDraft || (retainers.rows || []).filter((row) => !row.internal)
   const [draft, setDraft] = useState(null)
   const people = draft || fromPeople(rows)
-  const employees = people.filter((row) => workerTypeOf(row) === 'employee')
-  const contractors = people.filter((row) => workerTypeOf(row) === 'contractor')
+  const employees = people.filter((row) => workerTypeOf(row) === 'employee' && !isUnassignedRate(row.name))
+  const contractors = people.filter((row) => workerTypeOf(row) === 'contractor' && !isUnassignedRate(row.name))
   const [name, setName] = useState('')
   const [hourly, setHourly] = useState('')
   const [annual, setAnnual] = useState('')

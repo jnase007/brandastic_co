@@ -79,6 +79,13 @@ where left(name, 7) = '__tp__:';
 
 update public.labor_rates
 set weekly_capacity = 40
-where worker_type = 'employee' and weekly_capacity is null;
+where worker_type = 'employee'
+  and weekly_capacity is null
+  and lower(name) <> 'unassigned';
+
+update public.labor_rates
+set weekly_capacity = 0
+where lower(name) = 'unassigned'
+  and (weekly_capacity is null or weekly_capacity = 40);
 
 drop function if exists public.labor_rates_url_decode(text);
