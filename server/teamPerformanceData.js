@@ -1,9 +1,8 @@
+import { createClient } from "@supabase/supabase-js";
 import { clampSpan, isMonthKey, trailingMonths } from "../src/lib/teamMonths.js";
 import { collapseWorklogs, isTempoAppName } from "./worklogCollapse.js";
 
 const TEMPO_BASE = "https://api.tempo.io";
-const RETAINER_SHEET_CSV =
-  "https://docs.google.com/spreadsheets/d/1boM2Noiiwyrxby2li49DoHxY_Jbkim0FsTKnjRX1GUI/export?format=csv";
 const COST_SHEET_CSV =
   "https://docs.google.com/spreadsheets/d/15tea60E_4d04GauxU7Sb4RYYnCIAifj0GWNAx3hmEQM/export?format=csv";
 const OTHER_TRACKED_SLUG = "other-tracked";
@@ -28,18 +27,18 @@ function historyStartFor(asOf, fromMonth) {
   return requested < trailing.start ? `${requested}-01` : `${trailing.start}-01`;
 }
 
-export async function getTeamPerformance(env, fromMonth) {
+export async function getTeamPerformance(env, fromMonth, token) {
   const asOf = losAngelesDate();
   const historyStart = historyStartFor(asOf, fromMonth);
   const key = `${historyStart}|${asOf}`;
   const hit = cache.get(key);
   if (hit && Date.now() - hit.at < CACHE_MS) return hit.data;
-  const data = await loadTeamPerformance(env, asOf, historyStart);
+  const data = await loadTeamPerformance(env, asOf, historyStart, token);
   cache.set(key, { at: Date.now(), data });
   return data;
 }
 
-async function loadTeamPerformance(env, asOf, historyStart) {
+async function loadTeamPerformance(env, asOf, historyStart, token) {
   const bounds = {
     asOf,
     quarterStart: quarterStartDate(asOf),
@@ -47,7 +46,7 @@ async function loadTeamPerformance(env, asOf, historyStart) {
   };
   const [teams, allocations, costSheet, worklogs] = await Promise.all([
     tempoOffset(env, "/4/teams"),
-    loadAllocations(),
+    loadAllocations(env, token),
     loadCostSheet(),
     tempoOffset(env, `/4/worklogs?from=${historyStart}&to=${asOf}`),
   ]);
@@ -260,39 +259,55 @@ export function payingAllocatedHours(allocations) {
   return total;
 }
 
-export async function loadAllocations() {
+/** Map Brand Care roster rows onto the allocation shape Profitability already uses. */
+export function allocationsFromRoster(rows) {
   const allocations = new Map();
-  try {
-    const response = await fetch(RETAINER_SHEET_CSV, { redirect: "follow" });
-    if (!response.ok) return allocations;
-    const text = await response.text();
-    if (!text.includes("Jira Project ID")) return allocations;
-    for (const row of parseCsv(text).slice(2)) {
-      const name = (row[0] || "").trim();
-      const projectId = (row[11] || "").trim();
-      const parsedHours = Number.parseFloat(row[12] || "");
-      const hours = Number.isFinite(parsedHours) && parsedHours > 0 ? parsedHours : null;
-      const rate = parseMoney(row[13] || "");
-      const renewal = parseRenewal(row[2] || "");
-      if (!projectId) continue;
-      const existing = allocations.get(projectId);
-      if (!existing) {
-        allocations.set(projectId, { name: name || projectId, hours, renewal, billableRate: rate });
-        continue;
-      }
-      const names = [existing.name, name].filter(Boolean);
-      const combined = (existing.hours || 0) + (hours || 0);
-      allocations.set(projectId, {
-        name: [...new Set(names)].join(" / "),
-        hours: combined > 0 ? combined : null,
-        renewal: existing.renewal.kind === "unknown" ? renewal : existing.renewal,
-        billableRate: existing.billableRate ?? rate,
-      });
+  for (const row of rows || []) {
+    const name = String(row?.client || "").trim();
+    const projectId = String(row?.jira || "").trim();
+    const parsedHours = Number.parseFloat(row?.allocated || "");
+    const hours = Number.isFinite(parsedHours) && parsedHours > 0 ? parsedHours : null;
+    const rate = parseMoney(row?.rate || "");
+    const renewal = parseRenewal(String(row?.renewal || ""));
+    if (!projectId) continue;
+    const existing = allocations.get(projectId);
+    if (!existing) {
+      allocations.set(projectId, { name: name || projectId, hours, renewal, billableRate: rate });
+      continue;
     }
-  } catch {
-    return allocations;
+    const names = [existing.name, name].filter(Boolean);
+    const combined = (existing.hours || 0) + (hours || 0);
+    allocations.set(projectId, {
+      name: [...new Set(names)].join(" / "),
+      hours: combined > 0 ? combined : null,
+      renewal: existing.renewal.kind === "unknown" ? renewal : existing.renewal,
+      billableRate: existing.billableRate ?? rate,
+    });
   }
   return allocations;
+}
+
+export async function loadBrandCareRosterRows(env, token) {
+  if (!token) throw new Error("Sign in required");
+  const url = env.VITE_SUPABASE_URL || env.SUPABASE_URL;
+  const anon = env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_ANON_KEY;
+  if (!url || !anon) throw new Error("Brand Care roster is not configured");
+  const supabase = createClient(url, anon, {
+    auth: { persistSession: false, autoRefreshToken: false },
+    global: { headers: { Authorization: `Bearer ${token}` } },
+  });
+  const { data, error } = await supabase
+    .from("brand_care_roster")
+    .select("client, jira, allocated, rate, renewal, sort_order, created_at")
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+  if (error) throw new Error(error.message || "Could not load the Brand Care roster");
+  return data || [];
+}
+
+export async function loadAllocations(env, token, loadRows = loadBrandCareRosterRows) {
+  const rows = await loadRows(env, token);
+  return allocationsFromRoster(rows);
 }
 
 export async function loadCostSheet() {

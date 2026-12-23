@@ -279,7 +279,7 @@ function teamPerformancePlugin(env) {
           return
         }
         try {
-          const data = await getTeamPerformance(env, url.searchParams.get('from') || '')
+          const data = await getTeamPerformance(env, url.searchParams.get('from') || '', token)
           res.statusCode = 200
           res.setHeader('Content-Type', 'application/json')
           res.setHeader('Cache-Control', 'private, no-store')
@@ -323,7 +323,7 @@ function profitabilityPlugin(env) {
         }
         try {
           const slug = (url.searchParams.get('slug') || '').trim()
-          const data = slug ? await getProfitabilityForSlug(env, slug) : await getProfitability(env)
+          const data = slug ? await getProfitabilityForSlug(env, slug, token) : await getProfitability(env, token)
           res.statusCode = 200
           res.setHeader('Content-Type', 'application/json')
           res.setHeader('Cache-Control', 'private, no-store')

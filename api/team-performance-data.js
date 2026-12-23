@@ -25,7 +25,7 @@ export default async function handler(req, res) {
   }
   try {
     const from = typeof req.query?.from === "string" ? req.query.from : "";
-    const data = await getTeamPerformance(process.env, from);
+    const data = await getTeamPerformance(process.env, from, bearer(req));
     res.setHeader("Cache-Control", "private, no-store");
     res.setHeader("Vary", "Authorization");
     res.status(200).json(data);

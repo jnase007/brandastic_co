@@ -31,7 +31,8 @@ export default async function handler(req, res) {
   }
   try {
     const slug = slugFrom(req);
-    const data = slug ? await getProfitabilityForSlug(process.env, slug) : await getProfitability(process.env);
+    const token = bearer(req);
+    const data = slug ? await getProfitabilityForSlug(process.env, slug, token) : await getProfitability(process.env, token);
     res.setHeader("Cache-Control", "private, no-store");
     res.setHeader("Vary", "Authorization");
     res.status(200).json(data);
