@@ -950,7 +950,10 @@ export default function Rfps() {
                     <h3 className="text-sm font-semibold text-slate-800">{rfp.agency}</h3>
                     <p className="text-sm text-slate-600">{rfp.title}</p>
                   </div>
-                  <DaysBadge rfp={rfp} />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <StatusPill status={rfp.status} />
+                    <DaysBadge rfp={rfp} />
+                  </div>
                 </div>
                 <div className="mt-3">
                   <ValueBlock value={rfp.value} />

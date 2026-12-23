@@ -48,18 +48,48 @@ describe('education RFP tracker', () => {
     assert.equal(pacificClock(byId['usc-gs-rfp-270086-01'].dueAt), '8:00 AM PST')
   })
 
-  it('keeps the known buyers and the two decks already in progress', () => {
+  it('keeps the known buyers and the recorded workflow statuses', () => {
     const byId = Object.fromEntries(educationRfps.map((rfp) => [rfp.id, rfp]))
     assert.deepEqual(byId['longwood-lu214-27-008'].contact, {
       name: 'Crystal Havens',
       email: 'havenscl@longwood.edu',
       phone: '434-395-2316',
     })
-    assert.equal(byId['longwood-lu214-27-008'].status, 'In progress')
+    assert.equal(byId['longwood-lu214-27-008'].status, 'Submitted')
+    assert.match(byId['longwood-lu214-27-008'].notes, /Submitted in eVA on December 11, 2026/)
     assert.equal(byId['tamusa-rfp-27-4013'].contact.email, 'ctoler@tamu.edu')
     assert.equal(byId['tamusa-rfp-27-4013'].contact.phone, '(979) 845-5887')
     assert.match(byId['tamusa-rfp-27-4013'].notes, /VSM\/XLEagle/)
-    assert.equal(byId['tamusa-rfp-27-4013'].status, 'In progress')
+    assert.equal(byId['tamusa-rfp-27-4013'].status, 'Reviewing')
+    assert.equal(byId['katy-rfp-2606ab'].status, 'In progress')
+    assert.equal(byId['garrison-rfp-2026-111601'].status, 'In progress')
+    assert.deepEqual(
+      educationRfps.map((rfp) => [rfp.shortName, rfp.solicitationNumber, rfp.status]),
+      [
+        ['Longwood', 'LU214-27-008', 'Submitted'],
+        ['Rio Hondo', 'RFP No. 2125', 'New'],
+        ['UT Pharmacy', 'BID1000359', 'New'],
+        ['Texas A&M–San Antonio', 'TAMUSA-RFP-27-4013', 'Reviewing'],
+        ['SUNY Albany', 'CR# 2140160', 'New'],
+        ['Dakota State', 'DSU-27001-Marketing', 'New'],
+        ['UMD', 'BPM059967', 'New'],
+        ['Michigan Ross', 'RFP-0012471-PPS-2026', 'New'],
+        ['Poudre', '27-62F-001', 'New'],
+        ['UIC', 'EWM198', 'New'],
+        ['Katy ISD', 'RFP #2606AB', 'In progress'],
+        ['USC', 'GS-RFP-270086-01', 'New'],
+        ['Garrison', 'GUFSD-RFP-2026-111601', 'In progress'],
+        ['NC State', '63-KGS1208619', 'New'],
+        ['Central Piedmont', '88-270002-PH', 'New'],
+        ['Arizona', 'RFX0000043', 'New'],
+        ['Dallas ISD', 'SW-250461 (Bonfire event 263250)', 'New'],
+        ['Eastpointe', 'Not shown on listing', 'New'],
+        ['WKU', 'WKU-10478', 'New'],
+        ['ENMU', 'RFP-388', 'New'],
+        ['UW–Madison', '2027-UWMSN-01537-RFP', 'New'],
+        ['Edwin O. Smith', 'Not shown (login-gated on GovCB)', 'New'],
+      ],
+    )
     assert.equal(byId['suny-albany-2140160'].contact.email, 'kurure-cruz@albany.edu')
     assert.equal(byId['dsu-27001-marketing'].contact.email, 'Andrew.Sogn@dsu.edu')
     assert.equal(byId['umich-ross-rfp-0012471'].contact.email, 'pricejff@umich.edu')
@@ -78,7 +108,7 @@ describe('education RFP tracker', () => {
     assert.equal(summary.open.length, 22)
     assert.equal(summary.closed.length, 0)
     assert.deepEqual(summary.dueSoon.map((rfp) => rfp.shortName), ['Longwood', 'Rio Hondo'])
-    assert.deepEqual(summary.inProgress.map((rfp) => rfp.shortName), ['Longwood', 'Texas A&M–San Antonio'])
+    assert.deepEqual(summary.inProgress.map((rfp) => rfp.shortName), ['Katy ISD', 'Garrison'])
     assert.equal(summary.next.shortName, 'Longwood')
     const days = Object.fromEntries(summary.open.map((rfp) => [rfp.id, rfp.daysLeft]))
     assert.equal(days['longwood-lu214-27-008'], 8)

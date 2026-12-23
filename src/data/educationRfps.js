@@ -40,8 +40,8 @@ export const educationRfps = [
     url: 'https://tkts.longwood.edu/ListRFP.aspx',
     scope: 'Enrollment marketing and communications (Category A) plus university marketing and advertising (Category B): strategy, creative, media planning and buying, research, and data integration. One-year term with up to seven renewals. Multiple awards possible. No guaranteed volume.',
     fit: 5,
-    status: 'In progress',
-    notes: 'Proposal deck in progress. Submit through eVA. Every offeror must include a SWaM Utilization Plan and a Small Business Subcontracting Plan.',
+    status: 'Submitted',
+    notes: 'Proposal deck in progress. Submit through eVA. Every offeror must include a SWaM Utilization Plan and a Small Business Subcontracting Plan. Submitted in eVA on December 11, 2026.',
     contact: {
       name: 'Crystal Havens',
       email: 'havenscl@longwood.edu',
@@ -161,8 +161,8 @@ export const educationRfps = [
     url: 'https://bids.sciquest.com/apps/Router/PublicEvent?CustomerOrg=TAMU',
     scope: 'Integrated enrollment marketing partner for undergraduate, transfer, graduate, adult, returning, military-affiliated, online, and other priority students. Build on the Find Your Place campaign with Enrollment Management and University Marketing and Communications.',
     fit: 5,
-    status: 'In progress',
-    notes: 'Proposal deck in progress. Submit via AggieBid. Ignore third-party quote requests from VSM/XLEagle. Do not send pricing to those firms. Bid directly to the university.',
+    status: 'Reviewing',
+    notes: 'Proposal deck in progress. Submit via AggieBid. Ignore third-party quote requests from VSM/XLEagle. Do not send pricing to those firms. Bid directly to the university. In the final fill-in and review stage.',
     contact: {
       name: 'Cherise Toler',
       email: 'ctoler@tamu.edu',
@@ -385,8 +385,8 @@ export const educationRfps = [
     url: 'https://procurement.opengov.com/portal/katyisd/projects/320743',
     scope: 'Multiple-award consultant pool. Advertising, marketing, and CRM is one of eight categories, along with enrollment analytics, community engagement, public affairs, editorial, crisis support, and events. As-needed, with no minimum volume. Initial term about Jan 2027–Jan 2028, with up to four annual renewals.',
     fit: 3,
-    status: 'New',
-    notes: 'Texas Form 1295 (Disclosure of Interested Parties) and other vendor certifications are required. Insurance is required. Confirm any HUB preference in the full RFP. Preferred submission method is the OpenGov portal.',
+    status: 'In progress',
+    notes: 'Texas Form 1295 (Disclosure of Interested Parties) and other vendor certifications are required. Insurance is required. Confirm any HUB preference in the full RFP. Preferred submission method is the OpenGov portal. A draft response exists and has not been submitted.',
     contact: {
       name: 'Angelica Blanco',
       email: 'angelicablanco@katyisd.org',
@@ -530,8 +530,8 @@ export const educationRfps = [
     url: 'https://www.gufs.org/31462_3',
     scope: 'Communications, public relations, branding, storytelling, and creative design for a small K-12 district. Brand strategy, messaging, media outreach, social, creative assets, and a reusable communications playbook. Anticipated one-year term, renewable annually.',
     fit: 3,
-    status: 'New',
-    notes: 'District PR and storytelling, not enrollment advertising. The public Business Affairs page does not state a proposal due time. Confirm it in the RFP PDF and Addendum 1. Issued Nov 16, 2026.',
+    status: 'In progress',
+    notes: 'District PR and storytelling, not enrollment advertising. The public Business Affairs page does not state a proposal due time. Confirm it in the RFP PDF and Addendum 1. Issued Nov 16, 2026. A proposal draft exists and has not been submitted.',
     contact: {
       name: 'Business Affairs',
       phone: '845-424-3689',
