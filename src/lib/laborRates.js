@@ -1,5 +1,20 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
+import {
+  UNASSIGNED_HOURLY,
+  UNASSIGNED_RATE_NAME,
+  isUnassignedRate,
+  weeklyCapacityForSave,
+  withUnassignedRate,
+} from './unassignedRate'
+
+export {
+  UNASSIGNED_HOURLY,
+  UNASSIGNED_RATE_NAME,
+  isUnassignedRate,
+  weeklyCapacityForSave,
+  withUnassignedRate,
+}
 
 const RATE_COLUMNS = 'id, name, hourly, position, worker_type, weekly_capacity, birthday, start_date, show_on_announcements'
 const WORKER_COLUMNS = 'id, name, hourly, position, worker_type, weekly_capacity'
@@ -44,7 +59,7 @@ function profileRecord(row) {
   return {
     name: row.name.trim(),
     workerType,
-    weeklyCapacity: Number(row.weeklyCapacity) || 40,
+    weeklyCapacity: weeklyCapacityForSave(row),
     birthday: dateOrBlank(row.birthday),
     startDate: dateOrBlank(row.startDate),
     showOnAnnouncements: row.showOnAnnouncements !== false,
@@ -112,20 +127,20 @@ export async function fetchAnnouncementPeople() {
     throw error
   }
   const all = data || []
-  return { rows: applyAnnounceProfiles(all.filter((row) => !isProfileRow(row)), all.filter(isProfileRow)) }
+  return { rows: applyAnnounceProfiles(all.filter((row) => !isProfileRow(row)), all.filter(isProfileRow)).filter((row) => !isUnassignedRate(row.name)) }
 }
 
 export async function fetchLaborRates() {
   const full = await supabase.from('labor_rates').select(RATE_COLUMNS).order('position').order('name')
   if (!full.error) {
     const all = full.data || []
-    return { rows: applyAnnounceProfiles(all.filter((row) => !isProfileRow(row)), all.filter(isProfileRow)), profileReady: true }
+    return { rows: withUnassignedRate(applyAnnounceProfiles(all.filter((row) => !isProfileRow(row)), all.filter(isProfileRow))), profileReady: true }
   }
   if (isMissingAnnounceColumn(full.error) && !isMissingWorkerColumn(full.error)) {
     const worker = await supabase.from('labor_rates').select(WORKER_COLUMNS).order('position').order('name')
     if (worker.error) throw worker.error
     const all = worker.data || []
-    return { rows: applyAnnounceProfiles(all.filter((row) => !isProfileRow(row)), all.filter(isProfileRow)), profileReady: true }
+    return { rows: withUnassignedRate(applyAnnounceProfiles(all.filter((row) => !isProfileRow(row)), all.filter(isProfileRow))), profileReady: true }
   }
   if (isMissingProfileColumn(full.error)) {
     const basic = await supabase.from('labor_rates').select(BASIC_COLUMNS).order('position').order('name')
@@ -134,7 +149,7 @@ export async function fetchLaborRates() {
       throw basic.error
     }
     const all = basic.data || []
-    const people = applyProfileRows(all.filter((row) => !isProfileRow(row)), all.filter(isProfileRow))
+    const people = withUnassignedRate(applyProfileRows(all.filter((row) => !isProfileRow(row)), all.filter(isProfileRow)))
     return { rows: people, profileReady: true }
   }
   if (isMissingTable(full.error, 'labor_rates')) return null
@@ -172,28 +187,39 @@ export function applyProfitInputs(data, rows, overhead) {
 }
 
 export async function saveLaborRates(rows) {
-  const { data: existing, error: readError } = await supabase.from('labor_rates').select('id, name')
+  const { data: existing, error: readError } = await supabase.from('labor_rates').select('id, name, hourly')
   if (readError) throw readError
   const storedProfiles = (existing || []).filter(isProfileRow)
   const kept = new Set(rows.filter((row) => row.id).map((row) => row.id))
   const removed = (existing || [])
-    .filter((row) => !isProfileRow(row) && !kept.has(row.id))
+    .filter((row) => !isProfileRow(row) && !kept.has(row.id) && !isUnassignedRate(row.name))
     .map((row) => row.id)
   if (removed.length) {
     const { error } = await supabase.from('labor_rates').delete().in('id', removed)
     if (error) throw error
   }
-  const payload = rows.map((row, position) => {
+  const storedUnassigned = (existing || []).find((row) => isUnassignedRate(row.name))
+  const saveRows = rows.some((row) => isUnassignedRate(row.name))
+    ? rows
+    : [...rows, {
+      id: storedUnassigned?.id,
+      name: UNASSIGNED_RATE_NAME,
+      hourly: storedUnassigned?.hourly ?? UNASSIGNED_HOURLY,
+      workerType: 'contractor',
+      weeklyCapacity: 0,
+      showOnAnnouncements: false,
+    }]
+  const payload = saveRows.map((row, position) => {
     const next = {
       ...(row.id ? { id: row.id } : {}),
       name: row.name.trim(),
       hourly: Number(row.hourly),
       position,
       worker_type: row.workerType === 'contractor' ? 'contractor' : 'employee',
-      weekly_capacity: Number(row.weeklyCapacity) || 40,
+      weekly_capacity: weeklyCapacityForSave(row),
       birthday: dateOrBlank(row.birthday) || null,
       start_date: dateOrBlank(row.startDate) || null,
-      show_on_announcements: row.showOnAnnouncements !== false,
+      show_on_announcements: isUnassignedRate(row.name) ? false : row.showOnAnnouncements !== false,
       updated_at: new Date().toISOString(),
     }
     if (next.id == null || next.id === '') delete next.id
@@ -204,21 +230,21 @@ export async function saveLaborRates(rows) {
     if (storedProfiles.length) {
       await supabase.from('labor_rates').delete().in('id', storedProfiles.map((row) => row.id))
     }
-    return { rows: (full.data || []).filter((row) => !isProfileRow(row)), profileSaved: true, announceSaved: true }
+    return { rows: withUnassignedRate((full.data || []).filter((row) => !isProfileRow(row))), profileSaved: true, announceSaved: true }
   }
   if (isMissingAnnounceColumn(full.error) && !isMissingWorkerColumn(full.error)) {
     const workerPayload = payload.map(({ birthday, start_date, show_on_announcements, ...row }) => row)
     const worker = await writeLaborRates(workerPayload, WORKER_COLUMNS)
     if (worker.error) throw worker.error
-    const stored = await replaceProfileRows(storedProfiles, rows)
-    return { rows: applyAnnounceProfiles(worker.data || [], stored), profileSaved: true, announceSaved: true }
+    const stored = await replaceProfileRows(storedProfiles, saveRows)
+    return { rows: withUnassignedRate(applyAnnounceProfiles(worker.data || [], stored)), profileSaved: true, announceSaved: true }
   }
   if (!isMissingProfileColumn(full.error)) throw full.error
   const basicPayload = payload.map(({ worker_type, weekly_capacity, birthday, start_date, show_on_announcements, ...row }) => row)
   const basic = await writeLaborRates(basicPayload, BASIC_COLUMNS)
   if (basic.error) throw basic.error
-  const stored = await replaceProfileRows(storedProfiles, rows)
-  return { rows: applyProfileRows(basic.data || [], stored), profileSaved: true, announceSaved: true }
+  const stored = await replaceProfileRows(storedProfiles, saveRows)
+  return { rows: withUnassignedRate(applyProfileRows(basic.data || [], stored)), profileSaved: true, announceSaved: true }
 }
 
 async function writeLaborRates(payload, columns) {

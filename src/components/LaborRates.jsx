@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Loader2, Plus, Trash2 } from 'lucide-react'
 import { saveLaborRates, saveMonthlyOverhead } from '../lib/laborRates'
+import { isUnassignedRate } from '../lib/unassignedRate'
 import PageHeader from './PageHeader'
 import { Button } from './ui/button'
 import { Input } from './ui/input'
@@ -37,12 +38,30 @@ function hourlyNumber(row) {
 }
 
 function plannedMonthly(row) {
+  if (isUnassignedRate(row.name)) return 0
   const hourly = hourlyNumber(row)
   if (!(hourly > 0)) return 0
   if (row.workerType === 'employee') return hourly * 160
   const weekly = Number(row.weeklyCapacity) || 0
   if (!(weekly > 0)) return 0
   return hourly * weekly * WEEKS_PER_MONTH
+}
+
+function weeklyHoursDraft(row) {
+  if (row.weekly_capacity == null || row.weekly_capacity === '') {
+    return isUnassignedRate(row.name) ? '0' : '40'
+  }
+  return String(row.weekly_capacity)
+}
+
+function weeklyHoursAllowed(row) {
+  const raw = String(row.weeklyCapacity ?? '').trim()
+  if (isUnassignedRate(row.name)) {
+    if (!raw) return true
+    const weekly = Number(raw)
+    return Number.isFinite(weekly) && weekly >= 0
+  }
+  return Number(row.weeklyCapacity) > 0
 }
 
 function plannedAnnual(row) {
@@ -55,10 +74,10 @@ function draftFrom(rows) {
     name: row.name,
     hourly: row.hourly == null ? '' : commaNumber(row.hourly),
     workerType: row.worker_type === 'contractor' ? 'contractor' : 'employee',
-    weeklyCapacity: row.weekly_capacity == null || row.weekly_capacity === '' ? '40' : String(row.weekly_capacity),
+    weeklyCapacity: weeklyHoursDraft(row),
     birthday: dateInput(row.birthday),
     startDate: dateInput(row.start_date),
-    showOnAnnouncements: row.show_on_announcements !== false,
+    showOnAnnouncements: isUnassignedRate(row.name) ? false : row.show_on_announcements !== false,
   }))
 }
 
@@ -167,7 +186,7 @@ export default function LaborRates({ rows, fallback, overhead, fallbackOverhead,
       name: row.name.trim(),
       hourly: String(row.hourly).replace(/[$,]/g, ''),
       workerType: row.workerType === 'contractor' ? 'contractor' : 'employee',
-      weeklyCapacity: row.weeklyCapacity,
+      weeklyCapacity: isUnassignedRate(row.name) && String(row.weeklyCapacity ?? '').trim() === '' ? '0' : row.weeklyCapacity,
       birthday: row.birthday,
       startDate: row.startDate,
       showOnAnnouncements: row.showOnAnnouncements,
@@ -180,7 +199,7 @@ export default function LaborRates({ rows, fallback, overhead, fallbackOverhead,
       setError('Every hourly cost has to be greater than 0.')
       return
     }
-    if (cleaned.some((row) => !(Number(row.weeklyCapacity) > 0))) {
+    if (cleaned.some((row) => !weeklyHoursAllowed(row))) {
       setError('Weekly hours have to be greater than 0.')
       return
     }
@@ -381,6 +400,7 @@ export default function LaborRates({ rows, fallback, overhead, fallbackOverhead,
               {draft.map((row, index) => {
                 if (typeFilter !== 'all' && row.workerType !== typeFilter) return null
                 const contractor = row.workerType === 'contractor'
+                const unassigned = isUnassignedRate(row.name)
                 return (
                 <div
                   key={row.id || row.clientKey || `new-${index}`}
@@ -396,7 +416,7 @@ export default function LaborRates({ rows, fallback, overhead, fallbackOverhead,
                         className={cn(fieldClass, 'mt-1')}
                         aria-label="Name"
                         value={row.name}
-                        disabled={!editable || saving}
+                        disabled={!editable || saving || unassigned}
                         onChange={(event) => update(index, 'name', event.target.value)}
                       />
                     </label>
@@ -424,7 +444,7 @@ export default function LaborRates({ rows, fallback, overhead, fallbackOverhead,
                         aria-label={`Weekly hours for ${row.name || 'person'}`}
                         inputMode="decimal"
                         value={row.weeklyCapacity}
-                        placeholder={row.workerType === 'contractor' ? 'typical' : '40'}
+                        placeholder={unassigned ? '0' : row.workerType === 'contractor' ? 'typical' : '40'}
                         disabled={!editable || saving}
                         onChange={(event) => update(index, 'weeklyCapacity', event.target.value)}
                       />
@@ -458,7 +478,7 @@ export default function LaborRates({ rows, fallback, overhead, fallbackOverhead,
                         {money(row.workerType === 'contractor' ? plannedAnnual(row) : plannedAnnual(row) * (1 + employerTaxRate(useCaRates)))}
                       </p>
                     </div>
-                    {editable ? (
+                    {editable && !unassigned ? (
                       <Button
                         type="button"
                         variant="ghost"
@@ -504,7 +524,7 @@ export default function LaborRates({ rows, fallback, overhead, fallbackOverhead,
                         type="checkbox"
                         aria-label={`Announce ${row.name || 'person'}`}
                         checked={row.showOnAnnouncements !== false}
-                        disabled={!editable || saving}
+                        disabled={!editable || saving || unassigned}
                         onChange={(event) => update(index, 'showOnAnnouncements', event.target.checked)}
                       />
                       Announce

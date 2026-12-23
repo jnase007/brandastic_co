@@ -230,6 +230,12 @@ The page at `/announcements` lists birthdays, work anniversaries, and company ho
 
 Run `supabase/announcements.sql` once in the Supabase SQL editor. It adds birthday, start date, and an announce flag to `labor_rates`, and creates `company_holidays`.
 
+## Unassigned labor cost
+
+Profitability costs Tempo time as Unassigned when the author is not on Tempo's Employees team. That rate lives on the People page as an Unassigned row at $50/hr with 0 weekly hours, so it does not add team capacity or monthly payroll cost.
+
+If the live `labor_rates` table does not already have Unassigned, run `supabase/labor-rates-unassigned.sql` once in the Supabase SQL editor. The script is safe to run more than once. It inserts Unassigned at $50 when missing and does not change other people's rates or monthly overhead.
+
 Run `supabase/holidays-recurring.sql` once after that. It lets each company holiday repeat every year. Safe to run again.
 
 ## License
