@@ -1,6 +1,6 @@
 -- Hourly cost rates and monthly overhead for Profitability and Team.
 -- Run once in the Supabase SQL editor.
--- Brand Care clients stay on their sheet.
+-- Brand Care clients come from public.brand_care_roster.
 
 create table if not exists public.labor_rates (
   id uuid primary key default gen_random_uuid(),

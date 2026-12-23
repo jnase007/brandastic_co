@@ -37,18 +37,18 @@ export async function assertProfitabilityAccess(env, token) {
   return { ok: true };
 }
 
-export async function getProfitability(env) {
+export async function getProfitability(env, token) {
   const asOf = losAngelesDate();
   const key = `all|${asOf}`;
   const hit = cache.get(key);
   if (hit && Date.now() - hit.at < CACHE_MS) return hit.data;
-  const data = await loadProfitability(env, asOf);
+  const data = await loadProfitability(env, asOf, "", token);
   cache.set(key, { at: Date.now(), data });
   return data;
 }
 
 /** Client pages can ask for one slug. A warm full report is filtered instead of re-fetched. */
-export async function getProfitabilityForSlug(env, slug) {
+export async function getProfitabilityForSlug(env, slug, token) {
   const wanted = String(slug || "").trim();
   const asOf = losAngelesDate();
   const full = cache.get(`all|${asOf}`);
@@ -60,26 +60,26 @@ export async function getProfitabilityForSlug(env, slug) {
   const hit = cache.get(key);
   if (hit && Date.now() - hit.at < CACHE_MS) return hit.data;
   try {
-    const data = await loadProfitability(env, asOf, wanted);
+    const data = await loadProfitability(env, asOf, wanted, token);
     cache.set(key, { at: Date.now(), data });
     return data;
   } catch {
-    const data = await getProfitability(env);
+    const data = await getProfitability(env, token);
     return filterProfitData(data, wanted);
   }
 }
 
-async function loadProfitability(env, asOf, slug = "") {
+async function loadProfitability(env, asOf, slug = "", token) {
   const bounds = profitBounds(asOf);
   const [projects, teams, allocations, costSheet] = await Promise.all([
     tempoOffset(env, "/4/projects"),
     tempoOffset(env, "/4/teams"),
-    loadAllocations(),
+    loadAllocations(env, token),
     loadCostSheet(),
   ]);
   const { memberNames, roster } = await loadEmployeeRoster(env, teams);
   if (allocations.size === 0) {
-    throw new Error("The Brand Care Clients sheet did not return any Jira project ids.");
+    throw new Error("The Brand Care roster did not return any Jira project ids.");
   }
   let jiraIds = [...allocations.keys()];
   if (slug) {
