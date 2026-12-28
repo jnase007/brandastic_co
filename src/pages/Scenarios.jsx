@@ -25,15 +25,18 @@ import ScenarioCollapse from '../components/ScenarioCollapse'
 import ScenarioExpenseAllocation from '../components/ScenarioExpenseAllocation'
 import ScenarioGapBreakdown from '../components/ScenarioGapBreakdown'
 import ScenarioGapCashChart from '../components/ScenarioGapCashChart'
+import ScenarioBreakEven from '../components/ScenarioBreakEven'
 import ScenarioTopSummary from '../components/ScenarioTopSummary'
 import { ScenarioQboCashStrip, ScenarioQboCushionDebt, ScenarioQboInvoicingCompare } from '../components/ScenarioQboSnapshot'
 import {
+  QBO_DEBTS,
   QBO_NET_LOC_STARTING_CASH,
   QBO_OTHER_MONTHLY,
   QBO_STARTING_CASH,
   otherMonthlyOrQboDefault,
   startingCashOrQboDefault,
 } from '../lib/qboSnapshot'
+import { allocationRentMonthly } from '../lib/scenarioBreakEven'
 import {
   DEFAULT_EXTRA_MONTHLY_COSTS,
   QBO_SBA_MONTHLY_PAYMENT,
@@ -292,17 +295,34 @@ export default function Scenarios() {
       setRosterError('')
       return undefined
     }
-    fetchBrandCareRoster(supabase)
-      .then((data) => {
-        if (cancel) return
-        setRosterRows(Array.isArray(data) ? data : [])
-        setRosterError('')
-      })
-      .catch((err) => {
-        if (cancel) return
-        setRosterRows([])
-        setRosterError(err.message || 'Could not load the Brand Care roster')
-      })
+    const applyRoster = (data, fallbackNote) => {
+      if (cancel) return
+      if (Array.isArray(data) && data.length) {
+        setRosterRows(data)
+        setRosterError(fallbackNote || '')
+        return
+      }
+      setRosterRows(seedRosterRows())
+      setRosterError(fallbackNote || 'Brand Care roster came back empty, so the forecast is using December QuickBooks billing of $143,474.')
+    }
+    const loadRoster = async () => {
+      const { data: sessionData } = await supabase.auth.getSession()
+      if (!sessionData?.session) {
+        await new Promise((resolve) => setTimeout(resolve, 400))
+      }
+      try {
+        const data = await fetchBrandCareRoster(supabase)
+        if (Array.isArray(data) && data.length) {
+          applyRoster(data, '')
+          return
+        }
+        const retry = await fetchBrandCareRoster(supabase)
+        applyRoster(retry, '')
+      } catch (err) {
+        applyRoster([], err.message || 'Could not load the Brand Care roster')
+      }
+    }
+    loadRoster()
     return () => { cancel = true }
   }, [])
 
@@ -420,6 +440,13 @@ export default function Scenarios() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+      <ScenarioBreakEven
+        revenue={projection.avgRevenue}
+        costs={projection.avgCost}
+        rent={allocationRentMonthly(projection.allocation)}
+        parents={QBO_DEBTS.parentsMonthly}
+      />
+      <div className="mt-6">
       <PageHeader
         title="Scenarios"
         description="Monthly revenue, costs, gap, and cash cushion first. Open a section below to change the plan."
@@ -515,7 +542,7 @@ export default function Scenarios() {
         </p>
         <p className="mt-3 text-2xl font-semibold tabular-nums">That is {pct(projection.avgMargin)} of money in</p>
         <p className="mt-2 text-sm text-slate-600">
-          Monthly costs start from the QuickBooks allocation of $142,515. Extra costs default to $0. The SBA payment is counted once, at $9,904.
+          Monthly costs start from the QuickBooks allocation of $134,880, after removing the paid-off Intuit Financing payment. Extra costs default to $0. The SBA payment is counted once, at $9,904.
         </p>
         <div className="mt-4 flex flex-wrap gap-4">
         <label className="block max-w-sm text-sm font-semibold text-slate-700">
@@ -527,7 +554,7 @@ export default function Scenarios() {
           <Input className="mt-1 h-12 text-lg tabular-nums" value={withCommas(offBooks)} onChange={(event) => setOffBooks(withCommas(event.target.value))} placeholder="9,904" />
         </label>
         </div>
-        <p className="mt-2 text-sm text-slate-500">The allocation already includes payroll, contractors, rent, interest, and software. Extra costs are only for one-off items that are not in that $142,515. The SBA payment is separate because it is not in the allocation. The parents’ loan is personal and is not included.</p>
+        <p className="mt-2 text-sm text-slate-500">The allocation already includes payroll, contractors, rent, remaining interest, and software. Extra costs are only for one-off items that are not in that $134,880. The SBA payment is separate because it is not in the allocation. The parents’ loan is personal and is not included.</p>
       </div>
 
       <ScenarioCollapse title="Cash forecast details">
@@ -655,7 +682,7 @@ export default function Scenarios() {
           <Input className="mt-1 h-10" value={otherMonthly} placeholder={QBO_OTHER_MONTHLY} onChange={(event) => setOtherMonthly(withCommas(event.target.value))} />
         </label>
         <p className="mt-2 text-sm text-slate-500">
-          QBO Sep–Nov avg above Brand Care roster: {QBO_OTHER_MONTHLY}/mo. Jul–Nov avg was +$20,076/mo. Sep–Nov avg total sales were $130,254/mo.
+          Forecast revenue uses December 2026 QuickBooks invoices excluding late fees, $143,474/mo. That billing already includes Brand Care, other recurring work, and one-off invoices. This other-income field is not added again.
         </p>
         <div className="mt-3 flex flex-wrap gap-3">
           <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">
@@ -713,6 +740,7 @@ export default function Scenarios() {
         </table>
       </div>
       </ScenarioCollapse>
+      </div>
     </div>
   )
 }

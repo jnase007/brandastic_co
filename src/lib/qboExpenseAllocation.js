@@ -28,7 +28,8 @@ export const QBO_EXPENSE_ALLOCATION = [
   {
     id: 'interest',
     name: 'Interest expense',
-    amount: 7890,
+    amount: 255,
+    detail: 'Amex $226 + line of credit $29. Intuit Financing $7,635 is paid off and excluded.',
   },
   {
     id: 'supplies',
@@ -52,13 +53,9 @@ export const QBO_EXPENSE_ALLOCATION = [
   },
 ]
 
+export const QBO_INTUIT_FINANCING_PAID_OFF = 7635
+
 export const QBO_INTEREST_LINES = [
-  {
-    id: 'operating-interest',
-    name: 'Intuit Financing QBC payment from Operating Checking 3475',
-    amount: 7635,
-    detail: 'Bank debit “Intuit Financing Qbc_Pmts”, 7th–9th of month. QuickBooks labeled it interest. This is not the SBA EIDL payment. Per month, 90-day avg',
-  },
   {
     id: 'amex-interest',
     name: 'Amex interest',
