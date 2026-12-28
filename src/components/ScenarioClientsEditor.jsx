@@ -6,8 +6,8 @@ import {
   SALVIN_YS_PRESET,
   applySalvinYsPreset,
   changeStartMonth,
-  cutAmount,
   defaultStartMonth,
+  excludedCashSummary,
   isSalvinOrYs,
   lastMonthAtCurrent,
   makePlan,
@@ -20,6 +20,7 @@ import {
   previousMonth,
   resolvedPlan,
   salvinYsPresetIsOn,
+  splitCashForecastClients,
   summarizePlan,
   withCommas,
 } from '../lib/scenarioClients'
@@ -48,12 +49,25 @@ function ActionButton({ active, children, onClick }) {
       onClick={onClick}
       className={cn(
         'h-10 rounded-full px-3 text-sm font-semibold',
-        active ? 'bg-orange-500 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200',
+        active ? 'bg-orange-500 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700',
       )}
     >
       {children}
     </button>
   )
+}
+
+function rateLabel(client) {
+  const rate = Number(client?.rate)
+  if (Number.isFinite(rate) && rate > 0) return `${money(rate)}/hr`
+  if (client?.rateLabel) return client.rateLabel
+  return '—'
+}
+
+function hoursLabel(client) {
+  const hours = Number(client?.hours)
+  if (Number.isFinite(hours) && hours > 0) return `${hours} hrs`
+  return '—'
 }
 
 export default function ScenarioClientsEditor({
@@ -63,21 +77,27 @@ export default function ScenarioClientsEditor({
   setClientPlans,
   setClientEnds,
   horizon,
+  cashExclusions,
+  onExcludeClient,
+  onIncludeClient,
 }) {
   const [draftStarts, setDraftStarts] = useState({})
   const [gapOpen, setGapOpen] = useState({})
+  const [excludedOpen, setExcludedOpen] = useState(true)
+  const { included, excluded } = splitCashForecastClients(clients, cashExclusions)
+  const excludedSummary = excludedCashSummary(clients, cashExclusions)
   const fallbackStart = defaultStartMonth(horizon)
   const options = useMemo(() => {
     const extra = [SALVIN_YS_PRESET.startMonth, SALVIN_YS_PRESET.lastMonth]
-    for (const client of clients) {
+    for (const client of included) {
       const plan = resolvedPlan(client.id, clientPlans, clientEnds)
       extra.push(plan.end, plan.nextFrom, draftStarts[client.id])
     }
     return monthOptions(horizon, extra)
-  }, [clients, clientPlans, clientEnds, draftStarts, horizon])
+  }, [included, clientPlans, clientEnds, draftStarts, horizon])
 
-  const impact = presetImpact(clients)
-  const presetOn = salvinYsPresetIsOn(clients, clientPlans, clientEnds)
+  const impact = presetImpact(included)
+  const presetOn = salvinYsPresetIsOn(included, clientPlans, clientEnds)
   const missingPresetClients = impact.rows.length < 2
 
   function commit(nextPlans, nextEnds) {
@@ -122,7 +142,7 @@ export default function ScenarioClientsEditor({
     if (presetOn) {
       const nextPlans = { ...clientPlans }
       const nextEnds = { ...clientEnds }
-      for (const client of clients) {
+      for (const client of included) {
         if (!isSalvinOrYs(client.name)) continue
         delete nextPlans[client.id]
         delete nextEnds[client.id]
@@ -130,7 +150,7 @@ export default function ScenarioClientsEditor({
       commit(nextPlans, nextEnds)
       return
     }
-    const applied = applySalvinYsPreset(clients)
+    const applied = applySalvinYsPreset(included)
     commit(
       { ...clientPlans, ...applied.plans },
       { ...clientEnds, ...applied.ends },
@@ -144,7 +164,7 @@ export default function ScenarioClientsEditor({
           <div>
             <p className="text-sm font-semibold">Clients</p>
             <p className="mt-1 text-sm text-slate-500">
-              Pick one month when a change starts. Last month at the current rate is the month before. Leave a row blank if they stay.
+              Baseline retainers come from the Brand Care roster. Monthly dollars use each client’s allocated hours times that client’s billable rate. Pick one month when a change starts. Last month at the current rate is the month before. Leave a row blank if they stay. Use Exclude to drop a non-paying or internal client from cash totals.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -191,20 +211,20 @@ export default function ScenarioClientsEditor({
         )}
       </div>
 
-      <div className="hidden gap-3 border-b bg-slate-50 px-5 py-2 text-xs font-semibold uppercase tracking-wide text-slate-500 lg:grid lg:grid-cols-[minmax(0,1.3fr)_110px_minmax(0,2fr)]">
+      <div className="hidden gap-3 border-b bg-slate-50 px-5 py-2 text-xs font-semibold uppercase tracking-wide text-slate-500 lg:grid lg:grid-cols-[minmax(0,1.2fr)_90px_90px_110px_minmax(0,2fr)]">
         <p>Client</p>
+        <p>Hours</p>
+        <p>Billable rate</p>
         <p>Now / mo</p>
         <p>Scenario change</p>
       </div>
 
-      {clients.map((client) => {
+      {included.map((client) => {
         const plan = resolvedPlan(client.id, clientPlans, clientEnds)
         const active = planIsActive(plan)
         const startMonth = startMonthFor(client, plan)
         const lastMonth = lastMonthAtCurrent(plan) || previousMonth(startMonth)
         const current = Number(client.monthly) || 0
-        const nextValue = active ? parseMoney(plan.nextAmount) : null
-        const cut = active && current > 0 && nextValue != null ? Math.round((1 - nextValue / current) * 100) : null
         const showGap = Boolean(gapOpen[client.id] || (active && lastMonth && lastMonth !== previousMonth(startMonth)))
         const summary = summarizePlan(current, plan)
 
@@ -216,7 +236,7 @@ export default function ScenarioClientsEditor({
               active && 'border-l-4 border-l-amber-400 bg-amber-50',
             )}
           >
-            <div className="grid gap-3 lg:grid-cols-[minmax(0,1.3fr)_110px_minmax(0,2fr)] lg:items-start">
+            <div className="grid gap-3 lg:grid-cols-[minmax(0,1.2fr)_90px_90px_110px_minmax(0,2fr)] lg:items-start">
               <div>
                 <p className="font-medium text-slate-900">{client.name}</p>
                 {summary ? (
@@ -228,29 +248,21 @@ export default function ScenarioClientsEditor({
                 )}
               </div>
               <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 lg:hidden">Hours</p>
+                <p className="tabular-nums text-slate-700">{hoursLabel(client)}</p>
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 lg:hidden">Billable rate</p>
+                <p className="tabular-nums text-slate-700">{rateLabel(client)}</p>
+              </div>
+              <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 lg:hidden">Now / mo</p>
                 <p className="tabular-nums text-slate-700">{money(current)}</p>
               </div>
               <div className="space-y-3">
                 <div className="flex flex-wrap gap-2">
-                  <ActionButton active={active && nextValue === 0} onClick={() => applyPlan(client, 0, startMonth, showGap ? lastMonth : previousMonth(startMonth))}>
-                    Leaves ($0)
-                  </ActionButton>
-                  <ActionButton active={cut === 50} onClick={() => applyPlan(client, cutAmount(current, 50), startMonth, showGap ? lastMonth : previousMonth(startMonth))}>
-                    −50%
-                  </ActionButton>
-                  <ActionButton active={cut === 70} onClick={() => applyPlan(client, cutAmount(current, 70), startMonth, showGap ? lastMonth : previousMonth(startMonth))}>
-                    −70%
-                  </ActionButton>
-                  <ActionButton
-                    active={active && nextValue !== 0 && cut !== 50 && cut !== 70}
-                    onClick={() => {
-                      const field = document.getElementById(`scenario-amount-${client.id}`)
-                      field?.focus()
-                      field?.select?.()
-                    }}
-                  >
-                    Custom $
+                  <ActionButton active={false} onClick={() => onExcludeClient?.(client.id)}>
+                    Exclude
                   </ActionButton>
                   <ActionButton active={false} onClick={() => resetClient(client.id)}>
                     Reset / Staying
@@ -281,12 +293,12 @@ export default function ScenarioClientsEditor({
                     }}
                   />
                   <label className="block min-w-[12rem] flex-1 text-xs font-semibold uppercase tracking-wide text-slate-500" htmlFor={`scenario-amount-${client.id}`}>
-                    New monthly amount
+                    New Monthly Amount ($)
                     <Input
                       id={`scenario-amount-${client.id}`}
                       className="mt-1 h-11 w-full min-w-[12rem] text-base tabular-nums"
                       inputMode="decimal"
-                      placeholder="Type a dollar amount"
+                      placeholder="Type 1,470 or 0"
                       value={active ? withCommas(plan.nextAmount) : ''}
                       onChange={(event) => {
                         const typed = event.target.value
@@ -336,7 +348,67 @@ export default function ScenarioClientsEditor({
           </div>
         )
       })}
-      {!clients.length ? <p className="px-5 py-4 text-sm text-slate-500">No clients loaded.</p> : null}
+      {!included.length && !excluded.length ? <p className="px-5 py-4 text-sm text-slate-500">No clients loaded.</p> : null}
+      {!included.length && excluded.length ? (
+        <p className="px-5 py-4 text-sm text-slate-500">Every Brand Care client is excluded from the cash forecast.</p>
+      ) : null}
+
+      {excluded.length ? (
+        <div className="border-t bg-slate-50">
+          <button
+            type="button"
+            className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left"
+            aria-expanded={excludedOpen}
+            onClick={() => setExcludedOpen((open) => !open)}
+          >
+            <span>
+              <span className="block text-sm font-semibold text-slate-900">Excluded from cash forecast (non-paying / internal)</span>
+              <span className="mt-1 block text-sm text-slate-600">
+                {excludedSummary.count} client{excludedSummary.count === 1 ? '' : 's'} · {money(excludedSummary.monthly)} / mo · {money(excludedSummary.annual)} / year kept out of projected revenue and ending cash
+              </span>
+            </span>
+            <span className="text-sm font-semibold text-[#1644ED]">{excludedOpen ? 'Hide' : 'Show'}</span>
+          </button>
+          {excludedOpen ? (
+            <div>
+              <div className="hidden gap-3 border-t bg-slate-100 px-5 py-2 text-xs font-semibold uppercase tracking-wide text-slate-500 lg:grid lg:grid-cols-[minmax(0,1.4fr)_90px_110px_120px_120px]">
+                <p>Client</p>
+                <p>Hours</p>
+                <p>Billable rate</p>
+                <p>Now / mo</p>
+                <p>Cash forecast</p>
+              </div>
+              {excluded.map((client) => (
+                <div key={client.id} className="border-t px-5 py-4">
+                  <div className="grid gap-3 lg:grid-cols-[minmax(0,1.4fr)_90px_110px_120px_120px] lg:items-center">
+                    <div>
+                      <p className="font-medium text-slate-700">{client.name}</p>
+                      <p className="mt-1 text-xs text-slate-500">Not counted in monthly revenue, net cash flow, or ending cash</p>
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 lg:hidden">Hours</p>
+                      <p className="tabular-nums text-slate-600">{hoursLabel(client)}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 lg:hidden">Billable rate</p>
+                      <p className="tabular-nums text-slate-600">{rateLabel(client)}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 lg:hidden">Now / mo</p>
+                      <p className="tabular-nums text-slate-600">{money(Number(client.monthly) || 0)}</p>
+                    </div>
+                    <div>
+                      <ActionButton active={false} onClick={() => onIncludeClient?.(client.id)}>
+                        Include
+                      </ActionButton>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
     </div>
   )
 }

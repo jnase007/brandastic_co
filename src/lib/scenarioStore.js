@@ -1,5 +1,6 @@
 const STORE = 'brd-scenario-list-v1'
 const LEGACY = 'brd-scenarios-v1'
+const EXCLUSIONS = 'brd-scenario-cash-exclusions-v1'
 
 function readJson(key) {
   try {
@@ -22,15 +23,29 @@ function snapshot(payload) {
     hireAmount: payload.hireAmount || '',
     hireFrom: payload.hireFrom || '',
     trendYear: payload.trendYear || '',
-    otherMonthly: payload.otherMonthly || '',
+    otherMonthly: payload.otherMonthly || '11,531',
     offBooks: payload.offBooks || '10,000',
-    overhead: payload.overhead || '40000',
-    startingCash: payload.startingCash || '75,000',
+    overhead: payload.overhead || '50000',
+    startingCash: payload.startingCash || '143,908',
     cashSafety: payload.cashSafety || '50,000',
     clientEnds: payload.clientEnds || {},
     clientPlans: payload.clientPlans || {},
     futureClients: payload.futureClients || [],
+    cashExclusions: payload.cashExclusions || { byId: {} },
   }
+}
+
+export function loadCashExclusions() {
+  const data = readJson(EXCLUSIONS)
+  if (!data || typeof data !== 'object') return { byId: {} }
+  const byId = data.byId && typeof data.byId === 'object' ? data.byId : {}
+  return { byId: { ...byId } }
+}
+
+export function saveCashExclusions(exclusions) {
+  const byId = exclusions?.byId && typeof exclusions.byId === 'object' ? exclusions.byId : {}
+  localStorage.setItem(EXCLUSIONS, JSON.stringify({ byId }))
+  return { byId: { ...byId } }
 }
 
 export function listScenarios() {

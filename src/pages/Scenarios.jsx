@@ -5,13 +5,31 @@ import PageHeader from '../components/PageHeader'
 import { Button } from '../components/ui/button'
 import { Input } from '../components/ui/input'
 import { cn } from '../lib/utils'
-import { useLaborRateRows } from '../lib/laborRates'
+import { fetchMonthlyOverhead, useLaborRateRows } from '../lib/laborRates'
 import { isUnassignedRate } from '../lib/unassignedRate'
-import { useClientRetainers } from '../lib/clientRetainers'
-import { deleteScenario, listScenarios, loadScenario, saveScenario, saveScenarioAs, setCurrentScenario } from '../lib/scenarioStore'
-import { DEFAULT_CASH_SAFETY, DEFAULT_STARTING_CASH, amountInMonth } from '../lib/scenarioClients'
+import { supabase } from '../lib/supabase'
+import { fetchBrandCareRoster, isSupabaseConfigured, seedRosterRows } from '../lib/brandCareRoster'
+import { deleteScenario, listScenarios, loadCashExclusions, loadScenario, saveCashExclusions, saveScenario, saveScenarioAs, setCurrentScenario } from '../lib/scenarioStore'
+import {
+  DEFAULT_CASH_SAFETY,
+  DEFAULT_STARTING_CASH,
+  amountInMonth,
+  clientIsExcludedFromCash,
+  emptyCashExclusions,
+  normalizeCashExclusions,
+  scenarioClientsFromRoster,
+  setCashExclusion,
+} from '../lib/scenarioClients'
 import ScenarioClientsEditor from '../components/ScenarioClientsEditor'
 import ScenarioCashForecast from '../components/ScenarioCashForecast'
+import { ScenarioQboCashStrip, ScenarioQboCushionDebt, ScenarioQboInvoicingCompare } from '../components/ScenarioQboSnapshot'
+import {
+  DEFAULT_OVERHEAD,
+  QBO_OTHER_MONTHLY,
+  otherMonthlyOrQboDefault,
+  overheadOrSettingsDefault,
+  startingCashOrQboDefault,
+} from '../lib/qboSnapshot'
 
 const WEEKS = 52 / 12
 const TAX = 0.062 + 0.0145 + 0.006 + 0.034 + 0.001
@@ -87,6 +105,7 @@ function payloadOf(state) {
     clientEnds: state.clientEnds,
     clientPlans: state.clientPlans,
     futureClients: state.futureClients,
+    cashExclusions: state.cashExclusions,
     currentId: state.scenarioId,
     currentName: state.scenarioName,
   }
@@ -230,21 +249,23 @@ function LeftChart({ months }) {
 
 export default function Scenarios() {
   const { rows, ready, error } = useLaborRateRows()
-  const retainers = useClientRetainers()
+  const [rosterRows, setRosterRows] = useState(undefined)
+  const [rosterError, setRosterError] = useState('')
   const [raiseFrom, setRaiseFrom] = useState('2027-02')
   const [raiseUntil, setRaiseUntil] = useState('')
   const [raises, setRaises] = useState({})
   const [extraClient, setExtraClient] = useState('')
   const [hireAmount, setHireAmount] = useState('')
   const [hireFrom, setHireFrom] = useState('2027-01')
-  const [otherMonthly, setOtherMonthly] = useState('')
+  const [otherMonthly, setOtherMonthly] = useState(QBO_OTHER_MONTHLY)
   const [offBooks, setOffBooks] = useState('10,000')
-  const [overhead, setOverhead] = useState('40,000')
+  const [overhead, setOverhead] = useState(DEFAULT_OVERHEAD)
   const [startingCash, setStartingCash] = useState(DEFAULT_STARTING_CASH)
   const [cashSafety, setCashSafety] = useState(DEFAULT_CASH_SAFETY)
   const [clientEnds, setClientEnds] = useState({})
   const [clientPlans, setClientPlans] = useState({})
   const [futureClients, setFutureClients] = useState([])
+  const [cashExclusions, setCashExclusions] = useState(() => normalizeCashExclusions(loadCashExclusions()))
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState('')
   const [scenarioName, setScenarioName] = useState('This year')
@@ -256,6 +277,12 @@ export default function Scenarios() {
     loadScenario().then((loaded) => {
       if (cancel || !loaded) {
         setScenarioList(listScenarios())
+        fetchMonthlyOverhead()
+          .then((result) => {
+            if (cancel) return
+            setOverhead(withCommas(overheadOrSettingsDefault('', result?.monthlyOverhead)) || DEFAULT_OVERHEAD)
+          })
+          .catch(() => {})
         return
       }
       if (loaded.raiseFrom) setRaiseFrom(loaded.raiseFrom)
@@ -264,14 +291,15 @@ export default function Scenarios() {
       if (loaded.extraClient != null) setExtraClient(loaded.extraClient)
       if (loaded.hireAmount != null) setHireAmount(loaded.hireAmount)
       if (loaded.hireFrom != null) setHireFrom(loaded.hireFrom)
-      if (loaded.otherMonthly != null) setOtherMonthly(loaded.otherMonthly)
+      if (loaded.otherMonthly != null) setOtherMonthly(otherMonthlyOrQboDefault(loaded.otherMonthly))
       if (loaded.offBooks != null) setOffBooks(loaded.offBooks)
-      if (loaded.overhead != null) setOverhead(withCommas(loaded.overhead))
-      if (loaded.startingCash != null) setStartingCash(withCommas(loaded.startingCash) || DEFAULT_STARTING_CASH)
+      if (loaded.overhead != null) setOverhead(withCommas(loaded.overhead) || DEFAULT_OVERHEAD)
+      if (loaded.startingCash != null) setStartingCash(startingCashOrQboDefault(withCommas(loaded.startingCash) || DEFAULT_STARTING_CASH))
       if (loaded.cashSafety != null) setCashSafety(withCommas(loaded.cashSafety) || DEFAULT_CASH_SAFETY)
       if (loaded.clientEnds) setClientEnds(loaded.clientEnds)
       if (loaded.clientPlans) setClientPlans(loaded.clientPlans)
       if (loaded.futureClients) setFutureClients(loaded.futureClients)
+      if (loaded.cashExclusions) setCashExclusions(normalizeCashExclusions(loaded.cashExclusions))
       if (loaded.currentName) setScenarioName(loaded.currentName)
       if (loaded.currentId) setScenarioId(loaded.currentId)
       setScenarioList(loaded.list || listScenarios())
@@ -279,12 +307,37 @@ export default function Scenarios() {
     return () => { cancel = true }
   }, [])
 
+  useEffect(() => {
+    let cancel = false
+    if (!isSupabaseConfigured()) {
+      setRosterRows(seedRosterRows())
+      setRosterError('')
+      return undefined
+    }
+    fetchBrandCareRoster(supabase)
+      .then((data) => {
+        if (cancel) return
+        setRosterRows(Array.isArray(data) ? data : [])
+        setRosterError('')
+      })
+      .catch((err) => {
+        if (cancel) return
+        setRosterRows([])
+        setRosterError(err.message || 'Could not load the Brand Care roster')
+      })
+    return () => { cancel = true }
+  }, [])
+
   const people = (rows || []).filter((row) => !isUnassignedRate(row.name))
-  const clients = (retainers.rows || []).filter((row) => !row.internal)
+  const clients = useMemo(() => scenarioClientsFromRoster(rosterRows || []), [rosterRows])
+  const cashClients = useMemo(
+    () => clients.filter((client) => !clientIsExcludedFromCash(client, cashExclusions)),
+    [clients, cashExclusions],
+  )
 
   const projection = useMemo(() => {
     const extra = num(extraClient)
-    const other = otherMonthly === '' ? BOOKS.otherAvg : num(otherMonthly)
+    const other = otherMonthly === '' ? Number(String(QBO_OTHER_MONTHLY).replace(/,/g, '')) : num(otherMonthly)
     const hasRaises = Object.values(raises).some((value) => Number(value) > 0)
     const now = new Date()
     const months = []
@@ -302,8 +355,8 @@ export default function Scenarios() {
       const raiseExtra = Math.max(0, peopleRaised - peopleNow)
       const hireCost = hire * (1 + raisePctOn / 100)
       const staff = BOOKS.cogsAvg + raiseExtra + hireCost
-      const opex = num(overhead) || 40000
-      const retainersMo = clients.reduce((sum, client) => {
+      const opex = num(overhead) || 50000
+      const retainersMo = cashClients.reduce((sum, client) => {
         const plan = {
           end: clientPlans[client.id]?.end || clientEnds[client.id] || '',
           nextFrom: clientPlans[client.id]?.nextFrom || '',
@@ -335,7 +388,7 @@ export default function Scenarios() {
     const avgMargin = avgRevenue > 0 ? avgProfit / avgRevenue : null
     const minProfit = Math.min(...months.map((row) => row.profit))
     return { months, avgProfit, avgMargin, minProfit, other }
-  }, [people, clients, clientEnds, clientPlans, futureClients, extraClient, hireAmount, hireFrom, otherMonthly, offBooks, overhead, raiseFrom, raiseUntil, raises])
+  }, [people, cashClients, clientEnds, clientPlans, futureClients, extraClient, hireAmount, hireFrom, otherMonthly, offBooks, overhead, raiseFrom, raiseUntil, raises])
 
   function applyLoaded(row) {
     const data = row.data || {}
@@ -348,22 +401,35 @@ export default function Scenarios() {
     setExtraClient(data.extraClient || '')
     setHireAmount(data.hireAmount || '')
     setHireFrom(data.hireFrom || '2027-01')
-    if (data.otherMonthly != null) setOtherMonthly(data.otherMonthly)
+    setOtherMonthly(otherMonthlyOrQboDefault(data.otherMonthly))
     if (data.offBooks != null) setOffBooks(data.offBooks)
-    if (data.overhead != null) setOverhead(withCommas(data.overhead))
-    setStartingCash(withCommas(data.startingCash) || DEFAULT_STARTING_CASH)
+    setOverhead(withCommas(data.overhead) || DEFAULT_OVERHEAD)
+    setStartingCash(startingCashOrQboDefault(withCommas(data.startingCash) || DEFAULT_STARTING_CASH))
     setCashSafety(withCommas(data.cashSafety) || DEFAULT_CASH_SAFETY)
     setClientEnds(data.clientEnds || {})
     setClientPlans(data.clientPlans || {})
     setFutureClients(data.futureClients || [])
+    const nextExclusions = data.cashExclusions
+      ? normalizeCashExclusions(data.cashExclusions)
+      : emptyCashExclusions()
+    setCashExclusions(nextExclusions)
+    saveCashExclusions(nextExclusions)
     setSaved(`Opened “${row.name}”.`)
+  }
+
+  function updateCashExclusion(clientId, excluded) {
+    setCashExclusions((current) => {
+      const next = setCashExclusion(current, clientId, excluded)
+      saveCashExclusions(next)
+      return next
+    })
   }
 
   function loadThisPlan() {
     const drop = ['jb white', 'white dds', 'crummack', 'criummack', 'paragon']
     const plans = { ...clientPlans }
     const ends = { ...clientEnds }
-    for (const client of clients) {
+    for (const client of cashClients) {
       const name = String(client.name || '').toLowerCase()
       if (drop.some((bit) => name.includes(bit))) {
         plans[client.id] = { ...plans[client.id], end: '2026-11' }
@@ -408,9 +474,9 @@ export default function Scenarios() {
     return vals.every((value) => value === vals[0]) ? vals[0] : null
   })()
 
-  const state = { raiseFrom, raiseUntil, raises, extraClient, hireAmount, hireFrom, otherMonthly, offBooks, overhead, startingCash, cashSafety, clientEnds, clientPlans, futureClients, scenarioId, scenarioName }
+  const state = { raiseFrom, raiseUntil, raises, extraClient, hireAmount, hireFrom, otherMonthly, offBooks, overhead, startingCash, cashSafety, clientEnds, clientPlans, futureClients, cashExclusions, scenarioId, scenarioName }
 
-  if (!ready) return <div className="p-8 text-sm text-slate-500">Loading…</div>
+  if (!ready || rosterRows === undefined) return <div className="p-8 text-sm text-slate-500">Loading…</div>
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
@@ -442,10 +508,13 @@ export default function Scenarios() {
       <p className="mt-2 text-sm text-slate-500">
         <Link className="font-medium text-[#1644ED]" to="/people">People</Link>
         {' · '}
-        <Link className="font-medium text-[#1644ED]" to="/accounts">Clients</Link>
+        <Link className="font-medium text-[#1644ED]" to="/brand-care">Brand Care</Link>
       </p>
       {error ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
+      {rosterError ? <p className="mt-3 text-sm text-red-600">{rosterError}</p> : null}
       {saved ? <p className="mt-3 text-sm text-emerald-700">{saved}</p> : null}
+
+      <ScenarioQboCashStrip />
 
       <ScenarioCashForecast
         months={projection.months}
@@ -454,6 +523,12 @@ export default function Scenarios() {
         onStartingCash={setStartingCash}
         onCashSafety={setCashSafety}
       />
+
+      <ScenarioQboInvoicingCompare
+        rosterMonthly={cashClients.reduce((sum, client) => sum + (Number(client.monthly) || 0), 0)}
+        payingClients={cashClients.length}
+      />
+      <ScenarioQboCushionDebt />
 
       <div className="mt-6 rounded-2xl border-2 border-[#1644ED] bg-white p-6 shadow-sm">
         <p className="text-xs font-semibold uppercase tracking-wide text-[#1644ED]">Money left this month (average)</p>
@@ -468,7 +543,7 @@ export default function Scenarios() {
         <div className="mt-4 flex flex-wrap gap-4">
         <label className="block max-w-sm text-sm font-semibold text-slate-700">
           Overhead / mo
-          <Input className="mt-1 h-12 text-lg tabular-nums" value={withCommas(overhead)} onChange={(event) => setOverhead(withCommas(event.target.value))} placeholder="40,000" />
+          <Input className="mt-1 h-12 text-lg tabular-nums" value={withCommas(overhead)} onChange={(event) => setOverhead(withCommas(event.target.value))} placeholder="50,000" />
         </label>
         <label className="block max-w-sm text-sm font-semibold text-slate-700">
           SBA loan / mo
@@ -563,11 +638,16 @@ export default function Scenarios() {
 
       <div className="mt-6 rounded-2xl border bg-white p-5 shadow-sm">
         <p className="text-sm font-semibold">Money in</p>
-        <p className="mt-1 text-sm text-slate-500">Retainers {money(BOOKS.recurringAug)} + other projects {money(BOOKS.otherAvg)} = {money(BOOKS.incomeAvg)} / mo.</p>
-        <label className="mt-3 block max-w-xs text-xs font-semibold uppercase tracking-wide text-slate-500">
-          Other projects / mo
-          <Input className="mt-1 h-10" value={otherMonthly} placeholder={withCommas(Math.round(BOOKS.otherAvg))} onChange={(event) => setOtherMonthly(withCommas(event.target.value))} />
+        <p className="mt-1 text-sm text-slate-500">
+          Brand Care roster retainers plus other / non-retainer monthly income. Default other income is the QBO Sep–Nov avg above Brand Care roster.
+        </p>
+        <label className="mt-3 block max-w-md text-xs font-semibold uppercase tracking-wide text-slate-500">
+          Other / non-retainer monthly income
+          <Input className="mt-1 h-10" value={otherMonthly} placeholder={QBO_OTHER_MONTHLY} onChange={(event) => setOtherMonthly(withCommas(event.target.value))} />
         </label>
+        <p className="mt-2 text-sm text-slate-500">
+          QBO Sep–Nov avg above Brand Care roster: {QBO_OTHER_MONTHLY}/mo. Jul–Nov avg was +$20,076/mo. Sep–Nov avg total sales were $130,254/mo.
+        </p>
         <div className="mt-3 flex flex-wrap gap-3">
           <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">
             New person / mo
@@ -587,6 +667,9 @@ export default function Scenarios() {
         setClientPlans={setClientPlans}
         setClientEnds={setClientEnds}
         horizon={projection.months}
+        cashExclusions={cashExclusions}
+        onExcludeClient={(clientId) => updateCashExclusion(clientId, true)}
+        onIncludeClient={(clientId) => updateCashExclusion(clientId, false)}
       />
 
       <div className="mt-6 overflow-auto rounded-2xl border bg-white shadow-sm">
