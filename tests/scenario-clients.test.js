@@ -348,8 +348,10 @@ test('QBO starting cash defaults replace the old $75,000 placeholder', async () 
   const { otherMonthlyOrQboDefault, overheadOrSettingsDefault, QBO_OTHER_MONTHLY } = await import('../src/lib/qboSnapshot.js')
   assert.equal(otherMonthlyOrQboDefault(''), QBO_OTHER_MONTHLY)
   assert.equal(otherMonthlyOrQboDefault('9,000'), '9,000')
-  assert.equal(overheadOrSettingsDefault('', 50000), '50000')
-  assert.equal(overheadOrSettingsDefault('42,000', 50000), '42,000')
+  assert.equal(overheadOrSettingsDefault(''), '0')
+  assert.equal(overheadOrSettingsDefault('50,000'), '0')
+  assert.equal(overheadOrSettingsDefault('40,000'), '0')
+  assert.equal(overheadOrSettingsDefault('42,000'), '42,000')
 })
 
 test('QBO snapshot panels show labeled cash, invoicing, burn, and debt figures', { timeout: 60000 }, async () => {

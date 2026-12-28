@@ -7,6 +7,7 @@ import {
   shortMonthLabel,
 } from '../lib/scenarioClients'
 import { QBO_NET_LOC_STARTING_CASH, QBO_STARTING_CASH } from '../lib/qboSnapshot'
+import { COST_SOURCE_FOOTNOTE } from '../lib/companyCosts'
 
 function niceTicks(min, max, count = 4) {
   const span = max - min || 1
@@ -477,6 +478,7 @@ export default function ScenarioGapCashChart({
         <GapBarChart rows={summary.forecast.rows} />
         <CashCushionChart forecast={summary.forecast} />
       </div>
+      <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{COST_SOURCE_FOOTNOTE}</p>
     </section>
   )
 }

@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import React from 'react'
+import { renderToString } from 'react-dom/server'
+import { createServer } from 'vite'
+import {
+  COMPANY_MONTHLY_COST_BASE,
+  COST_SOURCE_FOOTNOTE,
+  QBO_ALLOCATION_TOTAL,
+  QBO_SBA_MONTHLY_PAYMENT,
+  companyMonthCost,
+  rosterChangeCost,
+} from '../src/lib/companyCosts.js'
+import { buildScenarioProjection, extraCostsOrZero, gapBreakdownLines } from '../src/lib/scenarioProjection.js'
+import { QBO_DEBTS } from '../src/lib/qboSnapshot.js'
+
+test('company costs use the QuickBooks allocation plus one SBA payment', () => {
+  assert.equal(QBO_ALLOCATION_TOTAL, 142515)
+  assert.equal(QBO_SBA_MONTHLY_PAYMENT, 9904)
+  assert.equal(COMPANY_MONTHLY_COST_BASE, 152419)
+  assert.equal(QBO_DEBTS.sbaMonthlyPayment, 9904)
+  const costs = companyMonthCost({ month: '2026-12' })
+  assert.equal(costs.allocation, 142515)
+  assert.equal(costs.sba, 9904)
+  assert.equal(costs.total, 152419)
+  assert.match(COST_SOURCE_FOOTNOTE, /QuickBooks Aug–Oct 2026 allocation \$142,515/)
+  assert.match(COST_SOURCE_FOOTNOTE, /SBA EIDL payment \$9,904/)
+})
+
+test('roster wages already in the QuickBooks average are not added again', () => {
+  const people = [
+    { name: 'Justin Nassie', hourly: 83.9, worker_type: 'employee', start_date: '2018-01-01' },
+    { name: 'New Hire', hourly: 40, worker_type: 'employee', start_date: '2026-11-15' },
+    { name: 'Leaver', hourly: 30, worker_type: 'employee', start_date: '2024-01-01', end_date: '2026-11' },
+  ]
+  assert.equal(rosterChangeCost(people, '2026-10'), 0)
+  const november = rosterChangeCost(people, '2026-11')
+  assert.ok(november > 0)
+  const december = rosterChangeCost(people, '2026-12')
+  assert.ok(december < november)
+  const costs = companyMonthCost({ people, month: '2026-12' })
+  assert.equal(costs.total, 142515 + 9904 + december)
+})
+
+test('scenario gap uses allocation costs and ignores old overhead defaults', () => {
+  assert.equal(extraCostsOrZero('50,000', ''), '0')
+  const projection = buildScenarioProjection({
+    cashClients: [{ id: 'calops', monthly: 18000 }],
+    otherMonthly: '11,531',
+    extraCosts: '0',
+    sbaPayment: '9904',
+    now: new Date(2026, 11, 28),
+  })
+  assert.equal(Math.round(projection.avgCost), 152419)
+  assert.equal(Math.round(projection.avgRevenue), 29531)
+  assert.equal(Math.round(projection.avgProfit), 29531 - 152419)
+  const lines = gapBreakdownLines({ revenue: 130254, sba: 9904, gap: 130254 - 152419 })
+  assert.equal(lines.find((line) => line.id === 'interest').amount, 7890)
+  assert.equal(lines.find((line) => line.id === 'sba').amount, 9904)
+  assert.equal(lines.some((line) => /parent/i.test(line.label)), false)
+  assert.equal(lines.at(-1).amount, 130254 - 152419)
+})
+
+test('gap breakdown and cost footnotes render the shared cost source', { timeout: 60000 }, async () => {
+  const server = await createServer({
+    server: { middlewareMode: true },
+    appType: 'custom',
+  })
+  try {
+    const { default: ScenarioGapBreakdown } = await server.ssrLoadModule('/src/components/ScenarioGapBreakdown.jsx')
+    const html = renderToString(React.createElement(ScenarioGapBreakdown, {
+      lines: gapBreakdownLines({ revenue: 130254, sba: 9904 }),
+    }))
+    assert.match(html, /What’s in this gap/)
+    assert.match(html, /Monthly revenue/)
+    assert.match(html, /W-2 employees \+ payroll tax \+ Gusto/)
+    assert.match(html, /SBA EIDL payment/)
+    assert.match(html, /Intuit Financing/)
+    assert.match(html, /Monthly gap/)
+    assert.equal(html.includes('●'), false)
+  } finally {
+    await server.close()
+  }
+})

@@ -5,7 +5,7 @@ import PageHeader from '../components/PageHeader'
 import { Button } from '../components/ui/button'
 import { Input } from '../components/ui/input'
 import { cn } from '../lib/utils'
-import { fetchMonthlyOverhead, useLaborRateRows } from '../lib/laborRates'
+import { useLaborRateRows } from '../lib/laborRates'
 import { isUnassignedRate } from '../lib/unassignedRate'
 import { supabase } from '../lib/supabase'
 import { fetchBrandCareRoster, isSupabaseConfigured, seedRosterRows } from '../lib/brandCareRoster'
@@ -13,7 +13,6 @@ import { deleteScenario, listScenarios, loadCashExclusions, loadScenario, saveCa
 import {
   DEFAULT_CASH_SAFETY,
   DEFAULT_STARTING_CASH,
-  amountInMonth,
   clientIsExcludedFromCash,
   emptyCashExclusions,
   normalizeCashExclusions,
@@ -24,31 +23,26 @@ import ScenarioClientsEditor from '../components/ScenarioClientsEditor'
 import ScenarioCashForecast from '../components/ScenarioCashForecast'
 import ScenarioCollapse from '../components/ScenarioCollapse'
 import ScenarioExpenseAllocation from '../components/ScenarioExpenseAllocation'
+import ScenarioGapBreakdown from '../components/ScenarioGapBreakdown'
 import ScenarioGapCashChart from '../components/ScenarioGapCashChart'
 import ScenarioTopSummary from '../components/ScenarioTopSummary'
 import { ScenarioQboCashStrip, ScenarioQboCushionDebt, ScenarioQboInvoicingCompare } from '../components/ScenarioQboSnapshot'
 import {
-  DEFAULT_OVERHEAD,
   QBO_NET_LOC_STARTING_CASH,
   QBO_OTHER_MONTHLY,
   QBO_STARTING_CASH,
   otherMonthlyOrQboDefault,
-  overheadOrSettingsDefault,
   startingCashOrQboDefault,
 } from '../lib/qboSnapshot'
-
-const WEEKS = 52 / 12
-const TAX = 0.062 + 0.0145 + 0.006 + 0.034 + 0.001
-
-const BOOKS = {
-  months: 10,
-  incomeAvg: 171635.83,
-  cogsAvg: 80067.55,
-  opexAvg: 71056.55,
-  noiAvg: 20508.72,
-  recurringAug: 126585.33,
-  otherAvg: 45050.50,
-}
+import {
+  DEFAULT_EXTRA_MONTHLY_COSTS,
+  QBO_SBA_MONTHLY_PAYMENT,
+  SCENARIO_COST_MODEL,
+  COST_SOURCE_FOOTNOTE,
+  buildScenarioProjection,
+  extraCostsOrZero,
+  sbaPaymentOrDefault,
+} from '../lib/scenarioProjection'
 
 function money(value) {
   if (value == null || Number.isNaN(value)) return '—'
@@ -76,25 +70,6 @@ function withCommas(value) {
   return negative ? '-' + body : body
 }
 
-function wages(row) {
-  const hourly = Number(row.hourly) || 0
-  if (String(row.worker_type || '').toLowerCase() !== 'contractor') return hourly * 160
-  const weekly = Number(row.weekly_capacity) > 0 ? Number(row.weekly_capacity) : 40
-  return hourly * weekly * WEEKS
-}
-
-function trueMonthly(row, raisePct = 0) {
-  const pay = wages(row) * (1 + raisePct / 100)
-  if (String(row.worker_type || '').toLowerCase() === 'contractor') return pay
-  return pay * (1 + TAX)
-}
-
-function futureInMonth(row, key) {
-  if (row.from && key < row.from) return 0
-  if (row.end && key > row.end) return 0
-  return num(row.monthly)
-}
-
 function payloadOf(state) {
   return {
     raiseFrom: state.raiseFrom,
@@ -106,6 +81,7 @@ function payloadOf(state) {
     otherMonthly: state.otherMonthly,
     offBooks: state.offBooks,
     overhead: state.overhead,
+    costModel: SCENARIO_COST_MODEL,
     startingCash: state.startingCash,
     cashSafety: state.cashSafety,
     clientEnds: state.clientEnds,
@@ -144,6 +120,7 @@ function BreakEvenChart({ months }) {
         </div>
         <p className="text-xs font-medium text-slate-600">Break-even at {money(avgCost)} / mo</p>
       </div>
+      <p className="mt-2 text-xs text-slate-500">{COST_SOURCE_FOOTNOTE}</p>
       <div className="relative mt-3">
         <svg viewBox={`0 0 ${width} ${height}`} className="h-64 w-full" preserveAspectRatio="none">
           {[0.25, 0.5, 0.75].map((tick) => (
@@ -220,6 +197,7 @@ function LeftChart({ months }) {
     <div className="mt-4 rounded-2xl border bg-white p-5 shadow-sm">
       <p className="text-sm font-semibold text-slate-900">What’s left (zoomed in)</p>
       <p className="text-xs text-slate-500">Same months. This scale is dollars left, not the $160k in/out lines. $0 is the red dotted line.</p>
+      <p className="mt-1 text-xs text-slate-500">{COST_SOURCE_FOOTNOTE}</p>
       <div className="relative mt-3">
         <svg viewBox={`0 0 ${width} ${height}`} className="h-48 w-full" preserveAspectRatio="none">
           <line x1={0} x2={width} y1={zero} y2={zero} stroke="#ef4444" strokeDasharray="4 4" strokeWidth="1.5" />
@@ -264,8 +242,8 @@ export default function Scenarios() {
   const [hireAmount, setHireAmount] = useState('')
   const [hireFrom, setHireFrom] = useState('2027-01')
   const [otherMonthly, setOtherMonthly] = useState(QBO_OTHER_MONTHLY)
-  const [offBooks, setOffBooks] = useState('10,000')
-  const [overhead, setOverhead] = useState(DEFAULT_OVERHEAD)
+  const [offBooks, setOffBooks] = useState(String(QBO_SBA_MONTHLY_PAYMENT))
+  const [overhead, setOverhead] = useState(DEFAULT_EXTRA_MONTHLY_COSTS)
   const [startingCash, setStartingCash] = useState(DEFAULT_STARTING_CASH)
   const [cashSafety, setCashSafety] = useState(DEFAULT_CASH_SAFETY)
   const [clientEnds, setClientEnds] = useState({})
@@ -283,12 +261,6 @@ export default function Scenarios() {
     loadScenario().then((loaded) => {
       if (cancel || !loaded) {
         setScenarioList(listScenarios())
-        fetchMonthlyOverhead()
-          .then((result) => {
-            if (cancel) return
-            setOverhead(withCommas(overheadOrSettingsDefault('', result?.monthlyOverhead)) || DEFAULT_OVERHEAD)
-          })
-          .catch(() => {})
         return
       }
       if (loaded.raiseFrom) setRaiseFrom(loaded.raiseFrom)
@@ -298,8 +270,8 @@ export default function Scenarios() {
       if (loaded.hireAmount != null) setHireAmount(loaded.hireAmount)
       if (loaded.hireFrom != null) setHireFrom(loaded.hireFrom)
       if (loaded.otherMonthly != null) setOtherMonthly(otherMonthlyOrQboDefault(loaded.otherMonthly))
-      if (loaded.offBooks != null) setOffBooks(loaded.offBooks)
-      if (loaded.overhead != null) setOverhead(withCommas(loaded.overhead) || DEFAULT_OVERHEAD)
+      if (loaded.offBooks != null) setOffBooks(sbaPaymentOrDefault(loaded.offBooks))
+      setOverhead(withCommas(extraCostsOrZero(loaded.overhead, loaded.costModel)) || DEFAULT_EXTRA_MONTHLY_COSTS)
       if (loaded.startingCash != null) setStartingCash(startingCashOrQboDefault(withCommas(loaded.startingCash) || DEFAULT_STARTING_CASH))
       if (loaded.cashSafety != null) setCashSafety(withCommas(loaded.cashSafety) || DEFAULT_CASH_SAFETY)
       if (loaded.clientEnds) setClientEnds(loaded.clientEnds)
@@ -341,61 +313,22 @@ export default function Scenarios() {
     [clients, cashExclusions],
   )
 
-  const projection = useMemo(() => {
-    const extra = num(extraClient)
-    const other = otherMonthly === '' ? Number(String(QBO_OTHER_MONTHLY).replace(/,/g, '')) : num(otherMonthly)
-    const hasRaises = Object.values(raises).some((value) => Number(value) > 0)
-    const now = new Date()
-    const months = []
-    const peopleNow = people.reduce((sum, row) => sum + trueMonthly(row, 0), 0)
-    for (let i = 0; i < 12; i++) {
-      const date = new Date(now.getFullYear(), now.getMonth() + i, 1)
-      const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
-      const raised = hasRaises && Boolean(raiseFrom) && key >= raiseFrom && (!raiseUntil || key <= raiseUntil)
-      const peopleRaised = people.reduce((sum, row) => {
-        const raisePct = raised && String(row.worker_type || '').toLowerCase() !== 'contractor' ? Number(raises[row.id || row.name] || 0) : 0
-        return sum + trueMonthly(row, raisePct)
-      }, 0)
-      const hire = (!hireFrom || key >= hireFrom) ? num(hireAmount) : 0
-      const raisePctOn = raised ? Number(Object.values(raises).find((v) => Number(v) > 0) || 0) : 0
-      const raiseExtra = Math.max(0, peopleRaised - peopleNow)
-      const hireCost = hire * (1 + raisePctOn / 100)
-      const staff = BOOKS.cogsAvg + raiseExtra + hireCost
-      const opex = num(overhead) || 50000
-      const retainersMo = cashClients.reduce((sum, client) => {
-        const plan = {
-          end: clientPlans[client.id]?.end || clientEnds[client.id] || '',
-          nextFrom: clientPlans[client.id]?.nextFrom || '',
-          nextAmount: clientPlans[client.id]?.nextAmount || '',
-        }
-        return sum + amountInMonth(client.monthly, key, plan)
-      }, 0)
-      const later = futureClients.reduce((sum, row) => sum + futureInMonth(row, key), 0)
-      const revenue = retainersMo + later + extra + other
-      const sba = num(offBooks)
-      const profit = BOOKS.noiAvg + (revenue - BOOKS.incomeAvg) - raiseExtra - hireCost - (opex - 40000) - sba
-      const cost = revenue - profit
-      months.push({
-        key,
-        label: date.toLocaleString('en-US', { month: 'short', year: '2-digit' }),
-        staff,
-        overhead: opex,
-        retainers: retainersMo,
-        other,
-        cost,
-        revenue,
-        profit,
-        margin: revenue > 0 ? profit / revenue : null,
-        raised,
-      })
-    }
-    const avgProfit = months.reduce((sum, row) => sum + row.profit, 0) / months.length
-    const avgRevenue = months.reduce((sum, row) => sum + row.revenue, 0) / months.length
-    const avgCost = months.reduce((sum, row) => sum + row.cost, 0) / months.length
-    const avgMargin = avgRevenue > 0 ? avgProfit / avgRevenue : null
-    const minProfit = Math.min(...months.map((row) => row.profit))
-    return { months, avgProfit, avgRevenue, avgCost, avgMargin, minProfit, other }
-  }, [people, cashClients, clientEnds, clientPlans, futureClients, extraClient, hireAmount, hireFrom, otherMonthly, offBooks, overhead, raiseFrom, raiseUntil, raises])
+  const projection = useMemo(() => buildScenarioProjection({
+    people,
+    cashClients,
+    clientEnds,
+    clientPlans,
+    futureClients,
+    extraClient,
+    hireAmount,
+    hireFrom,
+    otherMonthly,
+    extraCosts: overhead,
+    sbaPayment: offBooks,
+    raiseFrom,
+    raiseUntil,
+    raises,
+  }), [people, cashClients, clientEnds, clientPlans, futureClients, extraClient, hireAmount, hireFrom, otherMonthly, offBooks, overhead, raiseFrom, raiseUntil, raises])
 
   function applyLoaded(row) {
     const data = row.data || {}
@@ -409,8 +342,8 @@ export default function Scenarios() {
     setHireAmount(data.hireAmount || '')
     setHireFrom(data.hireFrom || '2027-01')
     setOtherMonthly(otherMonthlyOrQboDefault(data.otherMonthly))
-    if (data.offBooks != null) setOffBooks(data.offBooks)
-    setOverhead(withCommas(data.overhead) || DEFAULT_OVERHEAD)
+    if (data.offBooks != null) setOffBooks(sbaPaymentOrDefault(data.offBooks))
+    setOverhead(withCommas(extraCostsOrZero(data.overhead, data.costModel)) || DEFAULT_EXTRA_MONTHLY_COSTS)
     setStartingCash(startingCashOrQboDefault(withCommas(data.startingCash) || DEFAULT_STARTING_CASH))
     setCashSafety(withCommas(data.cashSafety) || DEFAULT_CASH_SAFETY)
     setClientEnds(data.clientEnds || {})
@@ -449,7 +382,7 @@ export default function Scenarios() {
     setHireFrom('2027-01')
     setRaiseFrom('2027-02')
     setRaiseUntil('')
-    setOverhead('40,000')
+    setOverhead(DEFAULT_EXTRA_MONTHLY_COSTS)
     const next = {}
     for (const row of people) {
       if (String(row.worker_type || '').toLowerCase() !== 'contractor') next[row.id || row.name] = 4
@@ -532,6 +465,8 @@ export default function Scenarios() {
         cashCushion={startingCash}
       />
 
+      <ScenarioGapBreakdown lines={projection.gapLines} />
+
       <ScenarioExpenseAllocation />
 
       <ScenarioGapCashChart
@@ -580,19 +515,19 @@ export default function Scenarios() {
         </p>
         <p className="mt-3 text-2xl font-semibold tabular-nums">That is {pct(projection.avgMargin)} of money in</p>
         <p className="mt-2 text-sm text-slate-600">
-          This year left about $20,500 a month on the P&L. SBA loan starts at $10,000.
+          Monthly costs start from the QuickBooks allocation of $142,515. Extra costs default to $0. The SBA payment is counted once, at $9,904.
         </p>
         <div className="mt-4 flex flex-wrap gap-4">
         <label className="block max-w-sm text-sm font-semibold text-slate-700">
-          Overhead / mo
-          <Input className="mt-1 h-12 text-lg tabular-nums" value={withCommas(overhead)} onChange={(event) => setOverhead(withCommas(event.target.value))} placeholder="50,000" />
+          Extra monthly costs not in QuickBooks (optional)
+          <Input className="mt-1 h-12 text-lg tabular-nums" value={withCommas(overhead)} onChange={(event) => setOverhead(withCommas(event.target.value))} placeholder="0" />
         </label>
         <label className="block max-w-sm text-sm font-semibold text-slate-700">
-          SBA loan / mo
-          <Input className="mt-1 h-12 text-lg tabular-nums" value={withCommas(offBooks)} onChange={(event) => setOffBooks(withCommas(event.target.value))} placeholder="10,000" />
+          SBA EIDL payment / mo
+          <Input className="mt-1 h-12 text-lg tabular-nums" value={withCommas(offBooks)} onChange={(event) => setOffBooks(withCommas(event.target.value))} placeholder="9,904" />
         </label>
         </div>
-        <p className="mt-2 text-sm text-slate-500">Overhead and the SBA loan both come out. They lower what’s left.</p>
+        <p className="mt-2 text-sm text-slate-500">The allocation already includes payroll, contractors, rent, interest, and software. Extra costs are only for one-off items that are not in that $142,515. The SBA payment is separate because it is not in the allocation. The parents’ loan is personal and is not included.</p>
       </div>
 
       <ScenarioCollapse title="Cash forecast details">

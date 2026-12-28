@@ -55,9 +55,9 @@ export const QBO_EXPENSE_ALLOCATION = [
 export const QBO_INTEREST_LINES = [
   {
     id: 'operating-interest',
-    name: 'Flat interest debit from Operating Checking 3475',
+    name: 'Intuit Financing QBC payment from Operating Checking 3475',
     amount: 7635,
-    detail: 'QuickBooks-labeled, 7th–9th of month · per month, 90-day avg',
+    detail: 'Bank debit “Intuit Financing Qbc_Pmts”, 7th–9th of month. QuickBooks labeled it interest. This is not the SBA EIDL payment. Per month, 90-day avg',
   },
   {
     id: 'amex-interest',
