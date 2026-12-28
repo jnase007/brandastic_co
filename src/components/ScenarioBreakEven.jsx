@@ -44,7 +44,7 @@ export default function ScenarioBreakEven({
 
       <h2 className="mt-6 text-xl font-bold text-slate-900 dark:text-slate-50">Monthly snapshot</h2>
       <div className="mt-3 overflow-x-auto">
-        <table className="w-full min-w-[36rem] text-left">
+        <table className="w-full text-left">
           <thead>
             <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:border-slate-700 dark:text-slate-400">
               <th className="py-2 pr-4">Scenario</th>
@@ -57,9 +57,9 @@ export default function ScenarioBreakEven({
               const profit = row.amount > 0
               return (
                 <tr key={row.id} className="border-b border-slate-100 dark:border-slate-800">
-                  <td className="py-3 pr-4 text-sm font-medium text-slate-800 dark:text-slate-100">{row.label}</td>
+                  <td className="py-3 pr-3 text-sm font-medium text-slate-800 dark:text-slate-100">{row.label}</td>
                   <td
-                    className={`py-3 text-right text-xl font-bold tabular-nums ${
+                    className={`whitespace-nowrap py-3 text-right text-lg font-bold tabular-nums sm:text-xl ${
                       gap ? 'text-red-600 dark:text-red-400' : profit ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-900 dark:text-slate-50'
                     }`}
                   >
