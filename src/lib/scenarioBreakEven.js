@@ -10,14 +10,6 @@ function moneyNumber(value) {
   return Number.isFinite(amount) ? amount : 0
 }
 
-function wholeDollars(value) {
-  return Math.round(moneyNumber(value)).toLocaleString('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  })
-}
-
 export function allocationRentMonthly(allocation = expenseAllocationSummary()) {
   const rent = (allocation?.rows || []).find((row) => row.id === 'rent')
   return moneyNumber(rent?.amount)
@@ -58,20 +50,9 @@ export function buildBreakEvenSnapshot({
   const today = monthlyRevenue - monthlyCosts
   const shortfall = monthlyCosts - monthlyRevenue
 
-  const scenarioEverythingPaid = today
-  const scenarioPlusParents = today - parentsMonthly
-  const rows = [
-    {
-      id: 'leased-parents',
-      label: `Office leased out (no ${wholeDollars(rentMonthly)} rent), still paying parents`,
-      amount: scenarioPlusParents + rentMonthly,
-    },
-    {
-      id: 'leased-paid-off',
-      label: 'Office leased out, no parents',
-      amount: scenarioEverythingPaid + rentMonthly,
-    },
-  ]
+  const todayEverythingPaid = today
+  const leasedWithoutRent = today + rentMonthly
+  const officeLeasedOut = leasedWithoutRent - parentsMonthly
 
   return {
     revenue: monthlyRevenue,
@@ -79,9 +60,9 @@ export function buildBreakEvenSnapshot({
     shortfall,
     rent: rentMonthly,
     parents: parentsMonthly,
-    scenarioEverythingPaid,
-    scenarioPlusParents,
+    todayEverythingPaid,
+    leasedWithoutRent,
+    officeLeasedOut,
     raiseCost: moneyNumber(raiseCost),
-    rows,
   }
 }
