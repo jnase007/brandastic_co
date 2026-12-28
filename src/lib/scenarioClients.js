@@ -1,0 +1,281 @@
+export const SALVIN_YS_PRESET = {
+  startMonth: '2027-04',
+  lastMonth: '2027-03',
+  keepRatio: 0.3,
+  cutPct: 70,
+}
+
+export const DEFAULT_STARTING_CASH = '75,000'
+export const DEFAULT_CASH_SAFETY = '50,000'
+export const STARTING_CASH_NOTE = 'Editable starting cash. QuickBooks cash is not wired on this page, so this starts at $75,000 until you type the real bank balance.'
+
+export function parseMoney(value) {
+  return Number(String(value || '').replace(/[$,]/g, '')) || 0
+}
+
+export function withCommas(value) {
+  const text = String(value ?? '')
+  const negative = text.trim().startsWith('-')
+  const raw = text.replace(/[^0-9.]/g, '')
+  if (!raw) return ''
+  const parts = raw.split('.')
+  const whole = parts[0]
+  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+  const body = parts.length > 1 ? grouped + '.' + parts.slice(1).join('').slice(0, 2) : grouped
+  return negative ? '-' + body : body
+}
+
+export function money(value) {
+  if (value == null || Number.isNaN(value)) return '—'
+  return Number(value).toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+}
+
+export function monthKeyFromDate(date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
+}
+
+export function parseMonthKey(key) {
+  const match = String(key || '').match(/^(\d{4})-(\d{2})$/)
+  if (!match) return null
+  const year = Number(match[1])
+  const month = Number(match[2])
+  if (month < 1 || month > 12) return null
+  return { year, month }
+}
+
+export function addMonths(key, delta) {
+  const parsed = parseMonthKey(key)
+  if (!parsed) return ''
+  const date = new Date(parsed.year, parsed.month - 1 + delta, 1)
+  return monthKeyFromDate(date)
+}
+
+export function previousMonth(key) {
+  return addMonths(key, -1)
+}
+
+export function nextMonth(key) {
+  return addMonths(key, 1)
+}
+
+export function monthLabel(key) {
+  const parsed = parseMonthKey(key)
+  if (!parsed) return ''
+  return new Date(parsed.year, parsed.month - 1, 1).toLocaleString('en-US', { month: 'short', year: 'numeric' })
+}
+
+export function scenarioHorizon(now = new Date(), count = 12) {
+  const months = []
+  for (let i = 0; i < count; i++) {
+    const date = new Date(now.getFullYear(), now.getMonth() + i, 1)
+    const key = monthKeyFromDate(date)
+    months.push({ key, label: monthLabel(key) })
+  }
+  return months
+}
+
+export function monthOptions(horizon, extraKeys = []) {
+  const keys = new Set((horizon || []).map((row) => row.key).filter(Boolean))
+  if (horizon?.[0]?.key) keys.add(previousMonth(horizon[0].key))
+  for (const key of extraKeys) {
+    if (parseMonthKey(key)) keys.add(key)
+  }
+  keys.add(SALVIN_YS_PRESET.startMonth)
+  keys.add(SALVIN_YS_PRESET.lastMonth)
+  return [...keys].filter(Boolean).sort().map((key) => ({ key, label: monthLabel(key) }))
+}
+
+export function amountInMonth(current, key, plan) {
+  const nextFrom = plan?.nextFrom || ''
+  const nextAmount = parseMoney(plan?.nextAmount)
+  const end = plan?.end || ''
+  if (nextFrom && key >= nextFrom) return nextAmount
+  if (end && key > end) return 0
+  return Number(current) || 0
+}
+
+export function resolvedPlan(clientId, clientPlans, clientEnds) {
+  const plan = clientPlans?.[clientId] || {}
+  return {
+    end: plan.end || clientEnds?.[clientId] || '',
+    nextFrom: plan.nextFrom || '',
+    nextAmount: plan.nextAmount == null ? '' : String(plan.nextAmount),
+  }
+}
+
+export function planIsActive(plan) {
+  return Boolean(plan?.end || plan?.nextFrom)
+}
+
+export function changeStartMonth(plan) {
+  if (plan?.nextFrom) return plan.nextFrom
+  if (plan?.end) return nextMonth(plan.end)
+  return ''
+}
+
+export function lastMonthAtCurrent(plan) {
+  if (plan?.end) return plan.end
+  if (plan?.nextFrom) return previousMonth(plan.nextFrom)
+  return ''
+}
+
+export function retainedAmount(current, keepRatio) {
+  return Math.round((Number(current) || 0) * keepRatio)
+}
+
+export function cutAmount(current, cutPct) {
+  return retainedAmount(current, 1 - Number(cutPct) / 100)
+}
+
+export function makePlan({ startMonth, nextAmount, lastMonth }) {
+  const start = startMonth || ''
+  const end = lastMonth || (start ? previousMonth(start) : '')
+  return {
+    end,
+    nextFrom: start,
+    nextAmount: nextAmount == null || nextAmount === '' ? '' : String(nextAmount),
+  }
+}
+
+export function defaultStartMonth(horizon, now = new Date()) {
+  const current = monthKeyFromDate(now)
+  const upcoming = nextMonth(current)
+  if ((horizon || []).some((row) => row.key === upcoming)) return upcoming
+  if ((horizon || []).some((row) => row.key === current)) return current
+  return horizon?.[0]?.key || upcoming
+}
+
+export function summarizePlan(current, plan) {
+  if (!planIsActive(plan)) return ''
+  const start = changeStartMonth(plan)
+  const last = lastMonthAtCurrent(plan)
+  const from = Number(current) || 0
+  const next = plan.nextFrom ? parseMoney(plan.nextAmount) : 0
+  const startLabel = monthLabel(start) || start
+  const gap = last && start && last !== previousMonth(start)
+  const gapBit = gap ? `, last full month ${monthLabel(last)}` : ''
+  if (next === 0) return `Leaves starting ${startLabel}${gapBit} (${money(from)} → $0/mo)`
+  const pctChange = from > 0 ? Math.round(((next - from) / from) * 100) : null
+  const pctLabel = pctChange == null || pctChange === 0
+    ? ''
+    : `${pctChange > 0 ? '+' : '−'}${Math.abs(pctChange)}% `
+  return `${pctLabel}starting ${startLabel}${gapBit} (${money(from)} → ${money(next)}/mo)`
+}
+
+export function isSalvinClient(name) {
+  return /\bsalvin\b/i.test(String(name || ''))
+}
+
+export function isYsClient(name) {
+  const value = String(name || '').trim().toLowerCase()
+  return value.includes('young surgical') || value === 'ys' || value.startsWith('ys ')
+}
+
+export function isSalvinOrYs(name) {
+  return isSalvinClient(name) || isYsClient(name)
+}
+
+export function applySalvinYsPreset(clients) {
+  const plans = {}
+  const ends = {}
+  for (const client of clients || []) {
+    if (!isSalvinOrYs(client.name)) continue
+    const nextAmount = retainedAmount(client.monthly, SALVIN_YS_PRESET.keepRatio)
+    plans[client.id] = {
+      end: SALVIN_YS_PRESET.lastMonth,
+      nextFrom: SALVIN_YS_PRESET.startMonth,
+      nextAmount: String(nextAmount),
+    }
+    ends[client.id] = SALVIN_YS_PRESET.lastMonth
+  }
+  return { plans, ends }
+}
+
+export function salvinYsPresetIsOn(clients, clientPlans, clientEnds) {
+  const targets = (clients || []).filter((client) => isSalvinOrYs(client.name))
+  if (!targets.length) return false
+  return targets.every((client) => {
+    const plan = resolvedPlan(client.id, clientPlans, clientEnds)
+    const expected = retainedAmount(client.monthly, SALVIN_YS_PRESET.keepRatio)
+    return (
+      plan.nextFrom === SALVIN_YS_PRESET.startMonth &&
+      plan.end === SALVIN_YS_PRESET.lastMonth &&
+      parseMoney(plan.nextAmount) === expected
+    )
+  })
+}
+
+export function presetImpact(clients) {
+  const rows = (clients || [])
+    .filter((client) => isSalvinOrYs(client.name))
+    .map((client) => {
+      const current = Number(client.monthly) || 0
+      const next = retainedAmount(current, SALVIN_YS_PRESET.keepRatio)
+      return {
+        id: client.id,
+        name: client.name,
+        current,
+        next,
+        drop: current - next,
+      }
+    })
+  const current = rows.reduce((sum, row) => sum + row.current, 0)
+  const next = rows.reduce((sum, row) => sum + row.next, 0)
+  return {
+    rows,
+    current,
+    next,
+    monthlyDrop: current - next,
+    annualDrop: (current - next) * 12,
+    currentAnnual: current * 12,
+    nextAnnual: next * 12,
+  }
+}
+
+export function clearClientPlan(clientId, clientPlans, clientEnds) {
+  const nextPlans = { ...(clientPlans || {}) }
+  const nextEnds = { ...(clientEnds || {}) }
+  delete nextPlans[clientId]
+  delete nextEnds[clientId]
+  return { clientPlans: nextPlans, clientEnds: nextEnds }
+}
+
+export function writeClientPlan(clientId, plan, clientPlans, clientEnds) {
+  return {
+    clientPlans: { ...(clientPlans || {}), [clientId]: plan },
+    clientEnds: { ...(clientEnds || {}), [clientId]: plan?.end || '' },
+  }
+}
+
+export function cashForecast(months, startingCash, safetyThreshold) {
+  const start = parseMoney(startingCash)
+  const safety = parseMoney(safetyThreshold)
+  let cash = start
+  const rows = (months || []).map((row) => {
+    const projectedRevenue = Number(row.revenue) || 0
+    const projectedExpenses = Number(row.cost) || 0
+    const netCashFlow = projectedRevenue - projectedExpenses
+    cash += netCashFlow
+    const endingCash = cash
+    return {
+      key: row.key,
+      label: monthLabel(row.key) || row.label,
+      projectedRevenue,
+      projectedExpenses,
+      netCashFlow,
+      endingCash,
+      belowSafety: endingCash < safety,
+      negative: endingCash < 0,
+    }
+  })
+  const lowest = rows.reduce((min, row) => (!min || row.endingCash < min.endingCash ? row : min), null)
+  return {
+    startingCash: start,
+    safetyThreshold: safety,
+    rows,
+    lowest,
+    endingCash: rows.length ? rows[rows.length - 1].endingCash : start,
+    lowestIsBelowSafety: Boolean(lowest && lowest.endingCash < safety),
+    anyNegative: rows.some((row) => row.negative),
+  }
+}
