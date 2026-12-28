@@ -44,30 +44,17 @@ test('break-even headline and snapshot render the corrected monthly figures', { 
       revenue: 143474,
       costs: 144784,
       rent: 21928,
-      parents: 7500,
-      parentsInput: '7,500',
-      tenantRent: 10000,
-      tenantRentInput: '10,000',
     }))
-    assert.match(html, /Break-even \$144,784\/mo/)
-    assert.match(html, /Billing \$143,474\/mo/)
-    assert.match(html, /Today, everything paid \(SBA loan, rent to OC Tech Studio, all salaries; parents covered from Justin(?:'|&#x27;)s pay\/rent\): -\$1,310 per month/)
-    assert.match(html, /Office leased out \(overall, you \+ building\): -\$1,310 \+ tenant rent = \+\$8,690 per month/)
-    assert.match(html, /Brandastic alone: \+\$20,618 \(no rent\), but your building stops receiving \$21,928, so overall you gain only the tenant(?:'|&#x27;)s rent\. The Suite 235 mortgage is paid from building rent either way\./)
-    assert.match(html, /Tenant rent/)
-    assert.match(html, /10,000/)
-    assert.match(html, /Parents’ payment/)
-    assert.match(html, /7,500/)
-    assert.match(html, /informational only/)
+    assert.match(html, /Break-even \$144,784\/mo · Billing \$143,474\/mo/)
+    assert.match(html, /Today: -\$1,310 per month/)
+    assert.match(html, /Office leased out \(\$10,000 tenant\): \+\$8,690 per month/)
+    assert.match(html, /Includes SBA loan, rent, and all salaries\. Parents(?:'|&#x27;) \$7,500 is paid from Justin(?:'|&#x27;)s pay, not a company cost\./)
+    assert.equal(html.includes('<input'), false)
     assert.equal(html.includes('+$13,118'), false)
     assert.equal(html.includes('-$8,810'), false)
-    assert.match(html, /per month/)
-    assert.match(html, /Feb 4% raises cost -\$1,436/)
-    assert.match(html, /parents’ payment is Justin’s personal obligation/)
-    assert.match(html, /Intuit loan paid off, final payment Dec 2026\./)
+    assert.equal(html.includes('Feb 4%'), false)
     assert.equal(html.includes('●'), false)
     assert.equal(html.includes('-$140'), false)
-    assert.equal(/Enclave pending/i.test(html), false)
   } finally {
     await server.close()
   }

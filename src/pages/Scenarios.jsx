@@ -248,8 +248,6 @@ export default function Scenarios() {
   const [offBooks, setOffBooks] = useState(String(QBO_SBA_MONTHLY_PAYMENT))
   const [overhead, setOverhead] = useState(DEFAULT_EXTRA_MONTHLY_COSTS)
   const [startingCash, setStartingCash] = useState(DEFAULT_STARTING_CASH)
-  const [parentsMonthly, setParentsMonthly] = useState('7,500')
-  const [tenantRent, setTenantRent] = useState('10,000')
   const [cashSafety, setCashSafety] = useState(DEFAULT_CASH_SAFETY)
   const [clientEnds, setClientEnds] = useState({})
   const [clientPlans, setClientPlans] = useState({})
@@ -446,10 +444,6 @@ export default function Scenarios() {
         revenue={projection.forwardRevenue}
         costs={projection.forwardCost}
         rent={allocationRentMonthly(projection.allocation)}
-        parentsInput={parentsMonthly}
-        onParentsInput={setParentsMonthly}
-        tenantRentInput={tenantRent}
-        onTenantRentInput={setTenantRent}
       />
       <div className="mt-6">
       <PageHeader
