@@ -23,10 +23,13 @@ test('monthly snapshot rows are computed from billing, costs, rent, and parents'
   assert.equal(snapshot.parents, 7500)
   assert.equal(snapshot.todayEverythingPaid, -1310)
   assert.equal(snapshot.leasedWithoutRent, 20618)
-  assert.equal(snapshot.officeLeasedOut, 13118)
-  const edited = buildBreakEvenSnapshot({ parents: 13000 })
-  assert.equal(edited.todayEverythingPaid, -1310)
-  assert.equal(edited.officeLeasedOut, 7618)
+  assert.equal(snapshot.tenantRent, 10000)
+  assert.equal(snapshot.officeLeasedOut, 8690)
+  const editedParents = buildBreakEvenSnapshot({ parents: 13000 })
+  assert.equal(editedParents.todayEverythingPaid, -1310)
+  assert.equal(editedParents.officeLeasedOut, 8690)
+  const editedRent = buildBreakEvenSnapshot({ tenantRent: 12000 })
+  assert.equal(editedRent.officeLeasedOut, 10690)
   assert.equal(snapshot.raiseCost, 1436)
 })
 
@@ -41,26 +44,17 @@ test('break-even headline and snapshot render the corrected monthly figures', { 
       revenue: 143474,
       costs: 144784,
       rent: 21928,
-      parents: 7500,
-      parentsInput: '7,500',
     }))
-    assert.match(html, /Break-even \$144,784\/mo/)
-    assert.match(html, /Billing \$143,474\/mo/)
-    assert.match(html, /Today, everything paid \(SBA loan, rent to OC Tech Studio, all salaries; parents covered from Justin(?:'|&#x27;)s pay\/rent\): -\$1,310 per month/)
-    assert.match(html, /Office leased out: \+\$13,118 per month/)
-    assert.match(html, /Brandastic \+\$20,618 without the \$21,928 rent, minus \$7,500 extra owner pay for parents; tenant rent covers the Suite 235 mortgage\./)
-    assert.match(html, /Parents’ payment/)
-    assert.match(html, /7,500/)
-    assert.match(html, /Used only in the office leased out scenario/)
+    assert.match(html, /Break-even \$144,784\/mo · Billing \$143,474\/mo/)
+    assert.match(html, /Today: -\$1,310 per month/)
+    assert.match(html, /Office leased out \(\$10,000 tenant\): \+\$8,690 per month/)
+    assert.match(html, /Includes SBA loan, rent, and all salaries\. Parents(?:'|&#x27;) \$7,500 is paid from Justin(?:'|&#x27;)s pay, not a company cost\./)
+    assert.equal(html.includes('<input'), false)
+    assert.equal(html.includes('+$13,118'), false)
     assert.equal(html.includes('-$8,810'), false)
-    assert.equal(html.includes('plus parents'), false)
-    assert.match(html, /per month/)
-    assert.match(html, /Feb 4% raises cost -\$1,436/)
-    assert.match(html, /parents’ payment is Justin’s personal obligation/)
-    assert.match(html, /Intuit loan paid off, final payment Dec 2026\./)
+    assert.equal(html.includes('Feb 4%'), false)
     assert.equal(html.includes('●'), false)
     assert.equal(html.includes('-$140'), false)
-    assert.equal(/Enclave pending/i.test(html), false)
   } finally {
     await server.close()
   }

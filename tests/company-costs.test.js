@@ -61,6 +61,8 @@ test('scenario gap uses allocation costs and ignores old overhead defaults', () 
   assert.equal(projection.months[1].key, '2027-01')
   assert.equal(Math.round(projection.months[1].cost), 144784)
   assert.equal(Math.round(projection.forwardCost), 144784)
+  assert.equal(Math.round(projection.forwardRevenue), 143474)
+  assert.equal(Math.round(projection.forwardProfit), 143474 - 144784)
   assert.equal(Math.round(projection.avgRevenue), 143474)
   const empty = buildScenarioProjection({
     cashClients: [],
