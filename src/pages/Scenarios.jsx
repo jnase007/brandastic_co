@@ -9,6 +9,9 @@ import { useLaborRateRows } from '../lib/laborRates'
 import { isUnassignedRate } from '../lib/unassignedRate'
 import { useClientRetainers } from '../lib/clientRetainers'
 import { deleteScenario, listScenarios, loadScenario, saveScenario, saveScenarioAs, setCurrentScenario } from '../lib/scenarioStore'
+import { DEFAULT_CASH_SAFETY, DEFAULT_STARTING_CASH, amountInMonth } from '../lib/scenarioClients'
+import ScenarioClientsEditor from '../components/ScenarioClientsEditor'
+import ScenarioCashForecast from '../components/ScenarioCashForecast'
 
 const WEEKS = 52 / 12
 const TAX = 0.062 + 0.0145 + 0.006 + 0.034 + 0.001
@@ -62,15 +65,6 @@ function trueMonthly(row, raisePct = 0) {
   return pay * (1 + TAX)
 }
 
-function amountInMonth(current, key, plan) {
-  const nextFrom = plan?.nextFrom || ''
-  const nextAmount = num(plan?.nextAmount)
-  const end = plan?.end || ''
-  if (nextFrom && key >= nextFrom) return nextAmount
-  if (end && key > end) return 0
-  return Number(current) || 0
-}
-
 function futureInMonth(row, key) {
   if (row.from && key < row.from) return 0
   if (row.end && key > row.end) return 0
@@ -85,11 +79,11 @@ function payloadOf(state) {
     extraClient: state.extraClient,
     hireAmount: state.hireAmount,
     hireFrom: state.hireFrom,
-    hireAmount: state.hireAmount,
-    hireFrom: state.hireFrom,
     otherMonthly: state.otherMonthly,
     offBooks: state.offBooks,
     overhead: state.overhead,
+    startingCash: state.startingCash,
+    cashSafety: state.cashSafety,
     clientEnds: state.clientEnds,
     clientPlans: state.clientPlans,
     futureClients: state.futureClients,
@@ -246,6 +240,8 @@ export default function Scenarios() {
   const [otherMonthly, setOtherMonthly] = useState('')
   const [offBooks, setOffBooks] = useState('10,000')
   const [overhead, setOverhead] = useState('40,000')
+  const [startingCash, setStartingCash] = useState(DEFAULT_STARTING_CASH)
+  const [cashSafety, setCashSafety] = useState(DEFAULT_CASH_SAFETY)
   const [clientEnds, setClientEnds] = useState({})
   const [clientPlans, setClientPlans] = useState({})
   const [futureClients, setFutureClients] = useState([])
@@ -271,6 +267,8 @@ export default function Scenarios() {
       if (loaded.otherMonthly != null) setOtherMonthly(loaded.otherMonthly)
       if (loaded.offBooks != null) setOffBooks(loaded.offBooks)
       if (loaded.overhead != null) setOverhead(withCommas(loaded.overhead))
+      if (loaded.startingCash != null) setStartingCash(withCommas(loaded.startingCash) || DEFAULT_STARTING_CASH)
+      if (loaded.cashSafety != null) setCashSafety(withCommas(loaded.cashSafety) || DEFAULT_CASH_SAFETY)
       if (loaded.clientEnds) setClientEnds(loaded.clientEnds)
       if (loaded.clientPlans) setClientPlans(loaded.clientPlans)
       if (loaded.futureClients) setFutureClients(loaded.futureClients)
@@ -353,6 +351,8 @@ export default function Scenarios() {
     if (data.otherMonthly != null) setOtherMonthly(data.otherMonthly)
     if (data.offBooks != null) setOffBooks(data.offBooks)
     if (data.overhead != null) setOverhead(withCommas(data.overhead))
+    setStartingCash(withCommas(data.startingCash) || DEFAULT_STARTING_CASH)
+    setCashSafety(withCommas(data.cashSafety) || DEFAULT_CASH_SAFETY)
     setClientEnds(data.clientEnds || {})
     setClientPlans(data.clientPlans || {})
     setFutureClients(data.futureClients || [])
@@ -408,15 +408,15 @@ export default function Scenarios() {
     return vals.every((value) => value === vals[0]) ? vals[0] : null
   })()
 
-  const state = { raiseFrom, raiseUntil, raises, extraClient, hireAmount, hireFrom, otherMonthly, offBooks, overhead, clientEnds, clientPlans, futureClients, scenarioId, scenarioName }
+  const state = { raiseFrom, raiseUntil, raises, extraClient, hireAmount, hireFrom, otherMonthly, offBooks, overhead, startingCash, cashSafety, clientEnds, clientPlans, futureClients, scenarioId, scenarioName }
 
   if (!ready) return <div className="p-8 text-sm text-slate-500">Loading…</div>
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
       <PageHeader
         title="Scenarios"
-        description="This year’s books first. Then change one thing."
+        description="Forecasted ending cash each month, then change one thing."
         actions={
           <Button
             type="button"
@@ -446,6 +446,14 @@ export default function Scenarios() {
       </p>
       {error ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
       {saved ? <p className="mt-3 text-sm text-emerald-700">{saved}</p> : null}
+
+      <ScenarioCashForecast
+        months={projection.months}
+        startingCash={startingCash}
+        cashSafety={cashSafety}
+        onStartingCash={setStartingCash}
+        onCashSafety={setCashSafety}
+      />
 
       <div className="mt-6 rounded-2xl border-2 border-[#1644ED] bg-white p-6 shadow-sm">
         <p className="text-xs font-semibold uppercase tracking-wide text-[#1644ED]">Money left this month (average)</p>
@@ -572,44 +580,14 @@ export default function Scenarios() {
         </div>
       </div>
 
-      <div className="mt-6 overflow-hidden rounded-2xl border bg-white shadow-sm">
-        <div className="border-b px-5 py-4">
-          <p className="text-sm font-semibold">Clients</p>
-          <p className="text-sm text-slate-500">Last month they pay the current amount. Leave blank if they stay.</p>
-        </div>
-        <div className="hidden gap-2 border-t bg-slate-50 px-5 py-2 text-xs font-semibold uppercase tracking-wide text-slate-500 sm:grid sm:grid-cols-[1fr_90px_150px_110px_150px]">
-          <p>Client</p>
-          <p>Now / mo</p>
-          <p>Last month</p>
-          <p>New amount</p>
-          <p>New amount starts</p>
-        </div>
-        {clients.map((client) => {
-          const plan = clientPlans[client.id] || {}
-          return (
-            <div key={client.id} className="grid gap-2 border-t px-5 py-3 sm:grid-cols-[1fr_90px_150px_110px_150px]">
-              <p className="font-medium">{client.name}</p>
-              <p className="tabular-nums text-slate-600">{money(Number(client.monthly) || 0)}</p>
-              <label className="text-xs text-slate-500 sm:text-[0]">
-                Last month
-                <Input type="month" className="mt-1" value={plan.end || clientEnds[client.id] || ''} onChange={(event) => {
-                  const end = event.target.value
-                  setClientEnds((current) => ({ ...current, [client.id]: end }))
-                  setClientPlans((current) => ({ ...current, [client.id]: { ...current[client.id], end } }))
-                }} />
-              </label>
-              <label className="text-xs text-slate-500 sm:text-[0]">
-                New amount
-                <Input className="mt-1" placeholder="0 if they leave" value={plan.nextAmount || ''} onChange={(event) => setClientPlans((current) => ({ ...current, [client.id]: { ...current[client.id], nextAmount: event.target.value } }))} />
-              </label>
-              <label className="text-xs text-slate-500 sm:text-[0]">
-                New amount starts
-                <Input className="mt-1" type="month" value={plan.nextFrom || ''} onChange={(event) => setClientPlans((current) => ({ ...current, [client.id]: { ...current[client.id], nextFrom: event.target.value } }))} />
-              </label>
-            </div>
-          )
-        })}
-      </div>
+      <ScenarioClientsEditor
+        clients={clients}
+        clientPlans={clientPlans}
+        clientEnds={clientEnds}
+        setClientPlans={setClientPlans}
+        setClientEnds={setClientEnds}
+        horizon={projection.months}
+      />
 
       <div className="mt-6 overflow-auto rounded-2xl border bg-white shadow-sm">
         <div className="border-b px-5 py-4">

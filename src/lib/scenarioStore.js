@@ -25,6 +25,8 @@ function snapshot(payload) {
     otherMonthly: payload.otherMonthly || '',
     offBooks: payload.offBooks || '10,000',
     overhead: payload.overhead || '40000',
+    startingCash: payload.startingCash || '75,000',
+    cashSafety: payload.cashSafety || '50,000',
     clientEnds: payload.clientEnds || {},
     clientPlans: payload.clientPlans || {},
     futureClients: payload.futureClients || [],
