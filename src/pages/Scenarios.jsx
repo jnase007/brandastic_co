@@ -7,9 +7,19 @@ import { Input } from '../components/ui/input'
 import { cn } from '../lib/utils'
 import { useLaborRateRows } from '../lib/laborRates'
 import { isUnassignedRate } from '../lib/unassignedRate'
-import { useClientRetainers } from '../lib/clientRetainers'
-import { deleteScenario, listScenarios, loadScenario, saveScenario, saveScenarioAs, setCurrentScenario } from '../lib/scenarioStore'
-import { DEFAULT_CASH_SAFETY, DEFAULT_STARTING_CASH, amountInMonth } from '../lib/scenarioClients'
+import { supabase } from '../lib/supabase'
+import { fetchBrandCareRoster, isSupabaseConfigured, seedRosterRows } from '../lib/brandCareRoster'
+import { deleteScenario, listScenarios, loadCashExclusions, loadScenario, saveCashExclusions, saveScenario, saveScenarioAs, setCurrentScenario } from '../lib/scenarioStore'
+import {
+  DEFAULT_CASH_SAFETY,
+  DEFAULT_STARTING_CASH,
+  amountInMonth,
+  clientIsExcludedFromCash,
+  emptyCashExclusions,
+  normalizeCashExclusions,
+  scenarioClientsFromRoster,
+  setCashExclusion,
+} from '../lib/scenarioClients'
 import ScenarioClientsEditor from '../components/ScenarioClientsEditor'
 import ScenarioCashForecast from '../components/ScenarioCashForecast'
 
@@ -87,6 +97,7 @@ function payloadOf(state) {
     clientEnds: state.clientEnds,
     clientPlans: state.clientPlans,
     futureClients: state.futureClients,
+    cashExclusions: state.cashExclusions,
     currentId: state.scenarioId,
     currentName: state.scenarioName,
   }
@@ -230,7 +241,8 @@ function LeftChart({ months }) {
 
 export default function Scenarios() {
   const { rows, ready, error } = useLaborRateRows()
-  const retainers = useClientRetainers()
+  const [rosterRows, setRosterRows] = useState(undefined)
+  const [rosterError, setRosterError] = useState('')
   const [raiseFrom, setRaiseFrom] = useState('2027-02')
   const [raiseUntil, setRaiseUntil] = useState('')
   const [raises, setRaises] = useState({})
@@ -245,6 +257,7 @@ export default function Scenarios() {
   const [clientEnds, setClientEnds] = useState({})
   const [clientPlans, setClientPlans] = useState({})
   const [futureClients, setFutureClients] = useState([])
+  const [cashExclusions, setCashExclusions] = useState(() => normalizeCashExclusions(loadCashExclusions()))
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState('')
   const [scenarioName, setScenarioName] = useState('This year')
@@ -272,6 +285,7 @@ export default function Scenarios() {
       if (loaded.clientEnds) setClientEnds(loaded.clientEnds)
       if (loaded.clientPlans) setClientPlans(loaded.clientPlans)
       if (loaded.futureClients) setFutureClients(loaded.futureClients)
+      if (loaded.cashExclusions) setCashExclusions(normalizeCashExclusions(loaded.cashExclusions))
       if (loaded.currentName) setScenarioName(loaded.currentName)
       if (loaded.currentId) setScenarioId(loaded.currentId)
       setScenarioList(loaded.list || listScenarios())
@@ -279,8 +293,33 @@ export default function Scenarios() {
     return () => { cancel = true }
   }, [])
 
+  useEffect(() => {
+    let cancel = false
+    if (!isSupabaseConfigured()) {
+      setRosterRows(seedRosterRows())
+      setRosterError('')
+      return undefined
+    }
+    fetchBrandCareRoster(supabase)
+      .then((data) => {
+        if (cancel) return
+        setRosterRows(Array.isArray(data) ? data : [])
+        setRosterError('')
+      })
+      .catch((err) => {
+        if (cancel) return
+        setRosterRows([])
+        setRosterError(err.message || 'Could not load the Brand Care roster')
+      })
+    return () => { cancel = true }
+  }, [])
+
   const people = (rows || []).filter((row) => !isUnassignedRate(row.name))
-  const clients = (retainers.rows || []).filter((row) => !row.internal)
+  const clients = useMemo(() => scenarioClientsFromRoster(rosterRows || []), [rosterRows])
+  const cashClients = useMemo(
+    () => clients.filter((client) => !clientIsExcludedFromCash(client, cashExclusions)),
+    [clients, cashExclusions],
+  )
 
   const projection = useMemo(() => {
     const extra = num(extraClient)
@@ -303,7 +342,7 @@ export default function Scenarios() {
       const hireCost = hire * (1 + raisePctOn / 100)
       const staff = BOOKS.cogsAvg + raiseExtra + hireCost
       const opex = num(overhead) || 40000
-      const retainersMo = clients.reduce((sum, client) => {
+      const retainersMo = cashClients.reduce((sum, client) => {
         const plan = {
           end: clientPlans[client.id]?.end || clientEnds[client.id] || '',
           nextFrom: clientPlans[client.id]?.nextFrom || '',
@@ -335,7 +374,7 @@ export default function Scenarios() {
     const avgMargin = avgRevenue > 0 ? avgProfit / avgRevenue : null
     const minProfit = Math.min(...months.map((row) => row.profit))
     return { months, avgProfit, avgMargin, minProfit, other }
-  }, [people, clients, clientEnds, clientPlans, futureClients, extraClient, hireAmount, hireFrom, otherMonthly, offBooks, overhead, raiseFrom, raiseUntil, raises])
+  }, [people, cashClients, clientEnds, clientPlans, futureClients, extraClient, hireAmount, hireFrom, otherMonthly, offBooks, overhead, raiseFrom, raiseUntil, raises])
 
   function applyLoaded(row) {
     const data = row.data || {}
@@ -356,14 +395,27 @@ export default function Scenarios() {
     setClientEnds(data.clientEnds || {})
     setClientPlans(data.clientPlans || {})
     setFutureClients(data.futureClients || [])
+    const nextExclusions = data.cashExclusions
+      ? normalizeCashExclusions(data.cashExclusions)
+      : emptyCashExclusions()
+    setCashExclusions(nextExclusions)
+    saveCashExclusions(nextExclusions)
     setSaved(`Opened “${row.name}”.`)
+  }
+
+  function updateCashExclusion(clientId, excluded) {
+    setCashExclusions((current) => {
+      const next = setCashExclusion(current, clientId, excluded)
+      saveCashExclusions(next)
+      return next
+    })
   }
 
   function loadThisPlan() {
     const drop = ['jb white', 'white dds', 'crummack', 'criummack', 'paragon']
     const plans = { ...clientPlans }
     const ends = { ...clientEnds }
-    for (const client of clients) {
+    for (const client of cashClients) {
       const name = String(client.name || '').toLowerCase()
       if (drop.some((bit) => name.includes(bit))) {
         plans[client.id] = { ...plans[client.id], end: '2026-11' }
@@ -408,9 +460,9 @@ export default function Scenarios() {
     return vals.every((value) => value === vals[0]) ? vals[0] : null
   })()
 
-  const state = { raiseFrom, raiseUntil, raises, extraClient, hireAmount, hireFrom, otherMonthly, offBooks, overhead, startingCash, cashSafety, clientEnds, clientPlans, futureClients, scenarioId, scenarioName }
+  const state = { raiseFrom, raiseUntil, raises, extraClient, hireAmount, hireFrom, otherMonthly, offBooks, overhead, startingCash, cashSafety, clientEnds, clientPlans, futureClients, cashExclusions, scenarioId, scenarioName }
 
-  if (!ready) return <div className="p-8 text-sm text-slate-500">Loading…</div>
+  if (!ready || rosterRows === undefined) return <div className="p-8 text-sm text-slate-500">Loading…</div>
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
@@ -442,9 +494,10 @@ export default function Scenarios() {
       <p className="mt-2 text-sm text-slate-500">
         <Link className="font-medium text-[#1644ED]" to="/people">People</Link>
         {' · '}
-        <Link className="font-medium text-[#1644ED]" to="/accounts">Clients</Link>
+        <Link className="font-medium text-[#1644ED]" to="/brand-care">Brand Care</Link>
       </p>
       {error ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
+      {rosterError ? <p className="mt-3 text-sm text-red-600">{rosterError}</p> : null}
       {saved ? <p className="mt-3 text-sm text-emerald-700">{saved}</p> : null}
 
       <ScenarioCashForecast
@@ -587,6 +640,9 @@ export default function Scenarios() {
         setClientPlans={setClientPlans}
         setClientEnds={setClientEnds}
         horizon={projection.months}
+        cashExclusions={cashExclusions}
+        onExcludeClient={(clientId) => updateCashExclusion(clientId, true)}
+        onIncludeClient={(clientId) => updateCashExclusion(clientId, false)}
       />
 
       <div className="mt-6 overflow-auto rounded-2xl border bg-white shadow-sm">

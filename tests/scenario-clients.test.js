@@ -8,14 +8,22 @@ import {
   amountInMonth,
   applySalvinYsPreset,
   cashForecast,
+  clientIsExcludedFromCash,
   cutAmount,
+  defaultCashExcluded,
+  excludedCashSummary,
   makePlan,
   monthLabel,
   monthOptions,
+  parseRosterRate,
   presetImpact,
   previousMonth,
+  rosterMonthlyAmount,
   salvinYsPresetIsOn,
+  scenarioClientsFromRoster,
   scenarioHorizon,
+  setCashExclusion,
+  splitCashForecastClients,
   summarizePlan,
 } from '../src/lib/scenarioClients.js'
 
@@ -100,6 +108,9 @@ test('Clients editor renders month dropdowns, quick cuts, and the Salvin YS pres
     assert.match(html, /−70%/)
     assert.match(html, /Custom \$/)
     assert.match(html, /Reset \/ Staying/)
+    assert.match(html, /Exclude/)
+    assert.match(html, /Hours/)
+    assert.match(html, /Billable rate/)
     assert.match(html, /Change starts/)
     assert.match(html, /New monthly amount/)
     assert.match(html, /Apr 2027/)
@@ -184,6 +195,117 @@ test('Cash forecast panel shows starting cash, required columns, and safety labe
     assert.match(html, /Lowest cash month/)
     assert.match(html, /Dec 2026/)
     assert.match(html, /Apr 2027/)
+    assert.equal(html.includes('●'), false)
+  } finally {
+    await server.close()
+  }
+})
+
+const liveRoster = [
+  { id: 'adopt', client: 'Adopt-A-Hwy', allocated: '33', rate: '$175' },
+  { id: 'tristar', client: 'American Tri-Star Insurance', allocated: '25', rate: '$180' },
+  { id: 'brandastic', client: 'Brandastic', allocated: '170', rate: '' },
+  { id: 'calops', client: 'CalOps', allocated: '120', rate: '$150' },
+  { id: 'crummack', client: 'Crummack Huseby', allocated: '20', rate: '$175' },
+  { id: 'dhar', client: 'Dhar Mann', allocated: '34', rate: '$174' },
+  { id: 'dental', client: 'Dental Smart Solutions', allocated: '60', rate: '$130' },
+  { id: 'defy', client: 'DEFY (Strategic Retail Partners)', allocated: '50', rate: '$175' },
+  { id: 'friar', client: 'Friar Tux', allocated: '55', rate: '$153' },
+  { id: 'grandslam', client: 'Grand Slam Tennis', allocated: '10', rate: '$175' },
+  { id: 'heart', client: 'Heart Christian Academy', allocated: '30', rate: '$175' },
+  { id: 'ipa', client: 'IPA 1031', allocated: '9', rate: '$289' },
+  { id: 'jbwhite', client: 'JB White DDS', allocated: '20', rate: '$175' },
+  { id: 'labtech', client: 'LabTech Supply', allocated: '35', rate: '$175' },
+  { id: 'monob', client: 'Mono B Clothing', allocated: '28', rate: '$179' },
+  { id: 'morehouse', client: 'Morehouse Foods', allocated: '35', rate: '$179' },
+  { id: 'nordic-paid', client: 'Nordic Sauna Paid Social', allocated: '10', rate: '$175' },
+  { id: 'nordic-seo', client: 'Nordic Sauna SEO', allocated: '10', rate: '$175' },
+  { id: 'revel', client: 'Revel Private Wealth', allocated: '28', rate: '$161' },
+  { id: 'rogers', client: 'Rogers | Beltran', allocated: '15', rate: '$175' },
+  { id: 'salvin', client: 'Salvin', allocated: '28', rate: '$175' },
+  { id: 'top', client: 'Top Greener', allocated: '14', rate: '$179' },
+  { id: 'ys', client: 'Young Surgical', allocated: '28', rate: '$175' },
+  { id: 'wearparts', client: 'Wearparts', allocated: '15', rate: '$175' },
+]
+
+test('Brand Care roster monthly dollars use each client billable rate, not a flat $175', () => {
+  assert.equal(parseRosterRate('$150'), 150)
+  assert.equal(parseRosterRate(''), 0)
+  assert.equal(rosterMonthlyAmount(120, 150), 18000)
+  assert.equal(rosterMonthlyAmount(60, 130), 7800)
+  assert.equal(rosterMonthlyAmount(34, 174), 5916)
+  assert.equal(rosterMonthlyAmount(9, 289), 2601)
+  assert.equal(rosterMonthlyAmount(170, 0), 0)
+
+  const clients = scenarioClientsFromRoster(liveRoster)
+  assert.equal(clients.length, 24)
+  assert.equal(clients.find((row) => row.name === 'CalOps').monthly, 18000)
+  assert.equal(clients.find((row) => row.name === 'Brandastic').monthly, 0)
+  const baseline = clients.reduce((sum, row) => sum + row.monthly, 0)
+  assert.equal(baseline, 118723)
+})
+
+test('default cash exclusions cover Brandastic, Focus Formula, Comply, Project Hunter, and $0 rates', () => {
+  assert.equal(defaultCashExcluded({ name: 'Brandastic', rate: 0, monthly: 0 }), true)
+  assert.equal(defaultCashExcluded({ name: 'Focusformlua.co', rate: 175, monthly: 5250 }), true)
+  assert.equal(defaultCashExcluded({ name: 'Focus Formula', rate: 175, monthly: 5250 }), true)
+  assert.equal(defaultCashExcluded({ name: 'Comply Capital', rate: 175, monthly: 5250 }), true)
+  assert.equal(defaultCashExcluded({ name: 'Comply', rate: 175, monthly: 5250 }), true)
+  assert.equal(defaultCashExcluded({ name: 'Projecthunter.ai', rate: 175, monthly: 5250 }), true)
+  assert.equal(defaultCashExcluded({ name: 'Project Hunter', rate: 175, monthly: 5250 }), true)
+  assert.equal(defaultCashExcluded({ name: 'CalOps', rate: 150, monthly: 18000 }), false)
+  assert.equal(defaultCashExcluded({ name: 'Zero Rate Co', rate: 0, monthly: 0 }), true)
+
+  const clients = scenarioClientsFromRoster(liveRoster)
+  const split = splitCashForecastClients(clients, { byId: {} })
+  assert.deepEqual(split.excluded.map((row) => row.name), ['Brandastic'])
+  assert.equal(split.included.length, 23)
+  assert.equal(split.included.reduce((sum, row) => sum + row.monthly, 0), 118723)
+
+  const summary = excludedCashSummary(clients, { byId: {} })
+  assert.equal(summary.count, 1)
+  assert.equal(summary.monthly, 0)
+
+  const reincluded = setCashExclusion({ byId: {} }, 'brandastic', false)
+  assert.equal(clientIsExcludedFromCash(clients.find((row) => row.id === 'brandastic'), reincluded), false)
+  const extraExcluded = setCashExclusion({ byId: {} }, 'calops', true)
+  assert.equal(clientIsExcludedFromCash(clients.find((row) => row.id === 'calops'), extraExcluded), true)
+  assert.equal(excludedCashSummary(clients, extraExcluded).monthly, 18000)
+})
+
+test('Clients editor lists Brand Care hours and rates and parks default exclusions', { timeout: 60000 }, async () => {
+  const server = await createServer({
+    server: { middlewareMode: true },
+    appType: 'custom',
+  })
+  try {
+    const { default: ScenarioClientsEditor } = await server.ssrLoadModule('/src/components/ScenarioClientsEditor.jsx')
+    const html = renderToString(
+      React.createElement(ScenarioClientsEditor, {
+        clients: scenarioClientsFromRoster(liveRoster),
+        clientPlans: {},
+        clientEnds: {},
+        setClientPlans() {},
+        setClientEnds() {},
+        horizon: scenarioHorizon(new Date(2026, 11, 28), 12),
+        cashExclusions: { byId: {} },
+        onExcludeClient() {},
+        onIncludeClient() {},
+      }),
+    )
+    assert.match(html, /Brand Care roster/)
+    assert.match(html, /CalOps/)
+    assert.match(html, /120 hrs/)
+    assert.match(html, /\$150\/hr/)
+    assert.match(html, /\$18,000/)
+    assert.match(html, /\$130\/hr/)
+    assert.match(html, /Exclude/)
+    assert.match(html, /Excluded from cash forecast \(non-paying \/ internal\)/)
+    assert.match(html, /Brandastic/)
+    assert.match(html, /Include/)
+    assert.equal(html.includes('Focusformlua.co'), false)
+    assert.equal(html.includes('Comply Capital'), false)
+    assert.equal(html.includes('Projecthunter.ai'), false)
     assert.equal(html.includes('●'), false)
   } finally {
     await server.close()

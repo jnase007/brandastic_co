@@ -1,5 +1,6 @@
 const STORE = 'brd-scenario-list-v1'
 const LEGACY = 'brd-scenarios-v1'
+const EXCLUSIONS = 'brd-scenario-cash-exclusions-v1'
 
 function readJson(key) {
   try {
@@ -30,7 +31,21 @@ function snapshot(payload) {
     clientEnds: payload.clientEnds || {},
     clientPlans: payload.clientPlans || {},
     futureClients: payload.futureClients || [],
+    cashExclusions: payload.cashExclusions || { byId: {} },
   }
+}
+
+export function loadCashExclusions() {
+  const data = readJson(EXCLUSIONS)
+  if (!data || typeof data !== 'object') return { byId: {} }
+  const byId = data.byId && typeof data.byId === 'object' ? data.byId : {}
+  return { byId: { ...byId } }
+}
+
+export function saveCashExclusions(exclusions) {
+  const byId = exclusions?.byId && typeof exclusions.byId === 'object' ? exclusions.byId : {}
+  localStorage.setItem(EXCLUSIONS, JSON.stringify({ byId }))
+  return { byId: { ...byId } }
 }
 
 export function listScenarios() {

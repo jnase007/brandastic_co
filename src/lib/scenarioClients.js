@@ -247,6 +247,137 @@ export function writeClientPlan(clientId, plan, clientPlans, clientEnds) {
   }
 }
 
+export function parseRosterHours(value) {
+  const match = String(value || '').replace(/,/g, '').match(/(\d+(?:\.\d+)?)/)
+  if (!match) return 0
+  const amount = Number(match[1])
+  return Number.isFinite(amount) && amount > 0 ? amount : 0
+}
+
+export function parseRosterRate(value) {
+  const amount = Number.parseFloat(String(value || '').replace(/[$,]/g, ''))
+  return Number.isFinite(amount) && amount > 0 ? amount : 0
+}
+
+export function rosterMonthlyAmount(hours, rate) {
+  const monthlyHours = Number(hours) || 0
+  const billableRate = Number(rate) || 0
+  if (monthlyHours <= 0 || billableRate <= 0) return 0
+  return Math.round(monthlyHours * billableRate)
+}
+
+export function compactClientName(name) {
+  return String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '')
+}
+
+export function isNamedDefaultCashExclusion(name) {
+  const raw = String(name || '').trim().toLowerCase()
+  const compact = compactClientName(name)
+  if (!compact) return false
+  if (compact === 'brandastic' || compact.startsWith('brandastic')) return true
+  if (compact.includes('focusformula') || compact.includes('focusformlua') || raw.includes('focus formula')) return true
+  if (compact.includes('projecthunter') || raw.includes('project hunter')) return true
+  if (compact.includes('complycapital') || /\bcomply\b/.test(raw)) return true
+  return false
+}
+
+export function isInternalOrNonBillableClient(client) {
+  if (client?.internal) return true
+  const hasRate = client?.rate != null && client.rate !== ''
+  const hasRateLabel = client?.rateLabel != null
+  if (!hasRate && !hasRateLabel) return false
+  const rate = hasRate ? Number(client.rate) : parseRosterRate(client.rateLabel)
+  return !Number.isFinite(rate) || rate <= 0
+}
+
+export function defaultCashExcluded(client) {
+  return isNamedDefaultCashExclusion(client?.name) || isInternalOrNonBillableClient(client)
+}
+
+export function emptyCashExclusions() {
+  return { byId: {} }
+}
+
+export function normalizeCashExclusions(value) {
+  const byId = {}
+  const source = value?.byId && typeof value.byId === 'object' ? value.byId : value
+  if (source && typeof source === 'object' && !Array.isArray(source)) {
+    for (const [id, excluded] of Object.entries(source)) {
+      if (!id) continue
+      if (excluded === true || excluded === false) byId[id] = excluded
+    }
+  }
+  if (Array.isArray(value?.excludedIds)) {
+    for (const id of value.excludedIds) {
+      if (id) byId[id] = true
+    }
+  }
+  if (Array.isArray(value?.includedIds)) {
+    for (const id of value.includedIds) {
+      if (id) byId[id] = false
+    }
+  }
+  return { byId }
+}
+
+export function clientIsExcludedFromCash(client, exclusions) {
+  const override = exclusions?.byId?.[client?.id]
+  if (override === true || override === false) return override
+  return defaultCashExcluded(client)
+}
+
+export function setCashExclusion(exclusions, clientId, excluded) {
+  if (!clientId) return normalizeCashExclusions(exclusions)
+  return {
+    byId: {
+      ...(normalizeCashExclusions(exclusions).byId),
+      [clientId]: Boolean(excluded),
+    },
+  }
+}
+
+export function scenarioClientFromRosterRow(row) {
+  const name = String(row?.client || row?.name || '').trim()
+  const hours = parseRosterHours(row?.allocated) || parseRosterHours(row?.hours)
+  const rate = parseRosterRate(row?.rate)
+  return {
+    id: row?.id,
+    name,
+    hours,
+    rate,
+    rateLabel: String(row?.rate || '').trim(),
+    monthly: rosterMonthlyAmount(hours, rate),
+    internal: isNamedDefaultCashExclusion(name) && compactClientName(name).startsWith('brandastic'),
+  }
+}
+
+export function scenarioClientsFromRoster(rows) {
+  return (rows || [])
+    .map(scenarioClientFromRosterRow)
+    .filter((client) => client.id && client.name)
+}
+
+export function splitCashForecastClients(clients, exclusions) {
+  const included = []
+  const excluded = []
+  for (const client of clients || []) {
+    if (clientIsExcludedFromCash(client, exclusions)) excluded.push(client)
+    else included.push(client)
+  }
+  return { included, excluded }
+}
+
+export function excludedCashSummary(clients, exclusions) {
+  const { excluded } = splitCashForecastClients(clients, exclusions)
+  const monthly = excluded.reduce((sum, client) => sum + (Number(client.monthly) || 0), 0)
+  return {
+    count: excluded.length,
+    monthly,
+    annual: monthly * 12,
+    rows: excluded,
+  }
+}
+
 export function cashForecast(months, startingCash, safetyThreshold) {
   const start = parseMoney(startingCash)
   const safety = parseMoney(safetyThreshold)
