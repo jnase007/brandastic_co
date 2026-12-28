@@ -1,9 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import PageHeader from '../components/PageHeader'
 import { money } from '../lib/scenarioClients'
 import { useLaborRateRows } from '../lib/laborRates'
-import { fetchBilling } from '../lib/billingApi'
 import { allocationBreakdown } from '../lib/qboExpenseBreakdown'
 import { QBO_EXPENSE_ALLOCATION_LABEL } from '../lib/qboExpenseAllocation'
 
@@ -12,40 +11,23 @@ function pctLabel(value) {
   return `${(value * 100).toFixed(1)}%`
 }
 
-function Amount({ value, credit = false }) {
+function Amount({ value, credit = false, planned = false }) {
   return (
     <p className={`text-2xl font-bold tabular-nums ${credit || value < 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-900 dark:text-slate-50'}`}>
       {money(value)}
-      <span className="ml-2 text-sm font-semibold text-slate-500 dark:text-slate-400">/mo · 90-day avg</span>
+      <span className="ml-2 text-sm font-semibold text-slate-500 dark:text-slate-400">
+        {planned ? 'planned /mo from labor sheet' : '/mo · 90-day avg'}
+      </span>
     </p>
   )
 }
 
 export default function ScenarioAllocation() {
   const { rows, ready, error } = useLaborRateRows()
-  const [subscriptions, setSubscriptions] = useState([])
-  const [billingNote, setBillingNote] = useState('')
-
-  useEffect(() => {
-    let cancel = false
-    fetchBilling()
-      .then((result) => {
-        if (cancel) return
-        const list = result?.report?.subscriptions?.items || []
-        setSubscriptions(Array.isArray(list) ? list : [])
-        if (!Array.isArray(list) || !list.length) {
-          setBillingNote('Software vendor lines from the billing subscriptions feed are not available in this session.')
-        }
-      })
-      .catch(() => {
-        if (!cancel) setBillingNote('Software vendor lines from the billing subscriptions feed are not available in this session.')
-      })
-    return () => { cancel = true }
-  }, [])
 
   const breakdown = useMemo(
-    () => allocationBreakdown({ laborRows: rows || [], subscriptions }),
-    [rows, subscriptions],
+    () => allocationBreakdown({ laborRows: rows || [] }),
+    [rows],
   )
 
   if (!ready) return <div className="p-8 text-sm text-slate-500">Loading…</div>
@@ -89,10 +71,6 @@ export default function ScenarioAllocation() {
             </div>
             {block.category.detail ? <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{block.category.detail}</p> : null}
             {block.note ? <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{block.note}</p> : null}
-            {block.category.id === 'software' && billingNote ? (
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{billingNote}</p>
-            ) : null}
-
             {block.category.id === 'contractors' ? (
               <div className="mt-5 space-y-4">
                 <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
@@ -112,7 +90,7 @@ export default function ScenarioAllocation() {
                     Named contractors on the labor-rates roster
                   </p>
                   <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                    Planned monthly cost uses hourly rate × weekly hours × 52/12. This is roster math, not the QuickBooks payee total.
+                    Planned rate from labor sheet. These people are part of the Gusto $17,780/mo, not extra cost on top of that QuickBooks line.
                   </p>
                   <div className="mt-3 space-y-3">
                     {block.extra.gustoPeople.map((person) => (
@@ -125,7 +103,7 @@ export default function ScenarioAllocation() {
                         </div>
                         <p className="text-xl font-bold tabular-nums text-slate-900 dark:text-slate-50">
                           {money(person.plannedMonthly)}
-                          <span className="ml-2 text-sm font-semibold text-slate-500">planned /mo</span>
+                          <span className="ml-2 text-sm font-semibold text-slate-500">planned rate from labor sheet</span>
                         </p>
                       </div>
                     ))}
@@ -137,13 +115,13 @@ export default function ScenarioAllocation() {
               </div>
             ) : (
               <div className="mt-5 space-y-3">
-                {block.items.map((item) => (
+                {block.items.filter((item) => item.amount !== 0 || item.planned).map((item) => (
                   <div key={item.id} className="flex flex-wrap items-baseline justify-between gap-2 rounded-2xl border border-slate-200 px-4 py-4 dark:border-slate-700">
                     <div>
                       <p className="text-lg font-semibold text-slate-900 dark:text-slate-50">{item.name}</p>
                       {item.detail ? <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{item.detail}</p> : null}
                     </div>
-                    <Amount value={item.amount} />
+                    {item.amount !== 0 ? <Amount value={item.amount} planned={Boolean(item.planned)} /> : null}
                   </div>
                 ))}
                 {!block.items.length ? (

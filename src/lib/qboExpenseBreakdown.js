@@ -1,6 +1,14 @@
 import { isUnassignedRate } from './unassignedRate.js'
-import { QBO_DEBTS, QBO_PNL_BLOCKED_NOTE } from './qboSnapshot.js'
-import { expenseAllocationSummary } from './qboExpenseAllocation.js'
+import { QBO_PNL_BLOCKED_NOTE } from './qboSnapshot.js'
+import {
+  QBO_INSURANCE_LINES,
+  QBO_INTEREST_LINES,
+  QBO_SOFTWARE_LINES,
+  QBO_SUPPLIES_LINES,
+  QBO_W2_SEED,
+  expenseAllocationSummary,
+  withRemainder,
+} from './qboExpenseAllocation.js'
 
 const WEEKS = 52 / 12
 
@@ -53,9 +61,28 @@ export function contractorPlannedMonthly(row) {
   return Math.round(hourly * weekly * WEEKS)
 }
 
+const KNOWN_CONTRACTORS = new Set([
+  'carlos cerda',
+  'cj williams',
+  'clara',
+  'cory',
+  'jonathan',
+  'megan hahn',
+  'quentin dietz',
+  'melissa',
+  'brad zangwill',
+])
+
+function isContractorRow(row) {
+  const type = String(row?.worker_type || row?.workerType || '').toLowerCase()
+  if (type === 'contractor') return true
+  if (type === 'employee') return false
+  return KNOWN_CONTRACTORS.has(compactName(row?.name))
+}
+
 export function rosterContractors(rows) {
   return (rows || [])
-    .filter((row) => String(row.worker_type || row.workerType || '').toLowerCase() === 'contractor')
+    .filter((row) => isContractorRow(row))
     .filter((row) => !isUnassignedRate(row.name))
     .map((row) => ({
       id: row.id || row.name,
@@ -101,33 +128,13 @@ export function contractorBreakdown(laborRows = []) {
     gustoUnnamed: {
       name: 'Gusto contractor (unnamed in QuickBooks)',
       amount: gustoPayee?.amount || 0,
-      detail: 'QuickBooks GUSTO CND lines have no contractor names. Named people below come from the labor-rates roster.',
+      detail: 'QuickBooks GUSTO CND lines have no contractor names. Named planned rows below are part of this $17,780, not extra cost.',
     },
     gustoNamedMonthly,
   }
 }
 
-function softwareItemsFromSubscriptions(subscriptions) {
-  const rows = Array.isArray(subscriptions) ? subscriptions : []
-  return rows
-    .filter((row) => {
-      const group = String(row.group || '')
-      const status = String(row.status || 'active')
-      return (group === 'software_saas' || group === 'hosting_domains' || /software|saas|hosting/i.test(row.category_or_account || ''))
-        && status !== 'stopped'
-    })
-    .map((row) => ({
-      id: row.vendor || row.name,
-      name: row.vendor || row.name || 'Software vendor',
-      amount: Number(row.typical_monthly_amount ?? row.average_monthly_amount ?? row.latest_charge) || 0,
-      detail: row.notes || row.category_or_account || 'Billing subscriptions feed',
-      source: 'billing-subscriptions',
-    }))
-    .filter((row) => row.amount !== 0)
-    .sort((a, b) => b.amount - a.amount)
-}
-
-export function categoryBreakdown(categoryId, { laborRows = [], subscriptions = [] } = {}) {
+export function categoryBreakdown(categoryId, { laborRows = [] } = {}) {
   const summary = expenseAllocationSummary()
   const category = summary.rows.find((row) => row.id === categoryId)
   if (!category) return null
@@ -152,52 +159,83 @@ export function categoryBreakdown(categoryId, { laborRows = [], subscriptions = 
   }
 
   if (categoryId === 'software') {
-    const items = softwareItemsFromSubscriptions(subscriptions)
     return {
       category,
-      items,
-      note: items.length
-        ? 'Vendor lines come from the QuickBooks billing subscriptions feed already wired into the app. Those run-rates can differ from the $8,564 Aug–Oct software average after cuts.'
-        : 'Vendor-level software lines are not in the current QuickBooks snapshot. The billing subscriptions feed can fill this list when it is available.',
+      items: withRemainder(QBO_SOFTWARE_LINES, category.amount, 'Other software (remainder)'),
+      note: 'Vendor lines are QuickBooks Aug–Oct 90-day averages, biggest first.',
     }
   }
 
   if (categoryId === 'interest') {
     return {
       category,
-      items: [
-        {
-          id: 'sba-payment',
-          name: 'SBA loan payment',
-          amount: QBO_DEBTS.sbaMonthlyPayment,
-          detail: 'Monthly SBA payment from the QuickBooks snapshot. This is the full payment, not interest alone.',
-        },
-        {
-          id: 'parents-payment',
-          name: 'Parents’ loan payment',
-          amount: QBO_DEBTS.parentsMonthly,
-          detail: `Personal parents’ loan. Balance as of ${QBO_DEBTS.parentsAsOf}.`,
-        },
-      ].sort((a, b) => b.amount - a.amount),
-      note: 'Interest expense on the allocation chart is the Aug–Oct QuickBooks average. The loan payments below are related obligations from the same snapshot.',
+      items: QBO_INTEREST_LINES,
+      note: 'These are the QuickBooks interest components. SBA principal and the personal parents’ loan are not interest.',
+    }
+  }
+
+  if (categoryId === 'supplies') {
+    return {
+      category,
+      items: withRemainder(QBO_SUPPLIES_LINES, category.amount, 'Other supplies, auto & QB fees (remainder)'),
+    }
+  }
+
+  if (categoryId === 'insurance') {
+    return {
+      category,
+      items: withRemainder(QBO_INSURANCE_LINES, category.amount, 'Other insurance & officer health (remainder)'),
+    }
+  }
+
+  if (categoryId === 'other-pro') {
+    return {
+      category,
+      items: [{
+        id: 'other-pro-qbo',
+        name: 'Details in QuickBooks',
+        amount: category.amount,
+        detail: 'CPA/legal, website, travel, charity, IT, phone, and ads. Itemized vendor lines are not in the current app snapshot.',
+      }],
     }
   }
 
   if (categoryId === 'w2') {
-    const employees = (laborRows || [])
-      .filter((row) => String(row.worker_type || row.workerType || '').toLowerCase() !== 'contractor')
+    const source = (laborRows || []).length ? laborRows : QBO_W2_SEED
+    const employees = source
+      .filter((row) => !isContractorRow(row))
       .filter((row) => !isUnassignedRate(row.name))
       .map((row) => ({
         id: row.id || row.name,
         name: row.name,
         amount: Math.round((Number(row.hourly) || 0) * 160),
-        detail: `${row.role || 'W-2 employee'} · $${Number(row.hourly) || 0}/hr · planned wages before payroll tax and Gusto`,
+        detail: `${row.role || 'W-2 employee'} · $${Number(row.hourly) || 0}/hr · planned wages from labor sheet`,
+        planned: true,
       }))
       .sort((a, b) => b.amount - a.amount)
+    const plannedTotal = employees.reduce((sum, row) => sum + row.amount, 0)
+    const items = [...employees]
+    if (plannedTotal <= category.amount) {
+      items.push({
+        id: 'payroll-tax-gusto',
+        name: employees.length <= 2 ? 'Other W-2 staff + payroll tax + Gusto' : 'Payroll tax + Gusto',
+        amount: category.amount - plannedTotal,
+        detail: 'Remainder so the W-2 bucket totals $58,396/mo · per month, 90-day avg',
+      })
+    } else {
+      items.push({
+        id: 'payroll-tax-gusto',
+        name: 'Payroll tax + Gusto',
+        amount: 0,
+        detail: 'Included in the $58,396 bucket. Planned wages above are labor-sheet math and are not added on top of the bucket.',
+        planned: true,
+      })
+    }
     return {
       category,
-      items: employees,
-      note: 'Named W-2 wages come from labor rates. The $58,396 chart amount also includes payroll tax and Gusto.',
+      items,
+      note: 'Every W-2 person on the labor-rates roster is listed. Planned wages come from the labor sheet. The bucket total stays $58,396/mo.',
+      plannedExceedsBucket: plannedTotal > category.amount,
     }
   }
 
@@ -232,10 +270,16 @@ export function categoryBreakdown(categoryId, { laborRows = [], subscriptions = 
   }
 }
 
-export function allocationBreakdown({ laborRows = [], subscriptions = [] } = {}) {
+export function allocationBreakdown({ laborRows = [] } = {}) {
   const summary = expenseAllocationSummary()
   return {
     summary,
-    categories: summary.rows.map((row) => categoryBreakdown(row.id, { laborRows, subscriptions })),
+    categories: summary.rows.map((row) => categoryBreakdown(row.id, { laborRows })),
   }
+}
+
+export function bucketLineTotal(items) {
+  return (items || [])
+    .filter((row) => !row.planned)
+    .reduce((sum, row) => sum + (Number(row.amount) || 0), 0)
 }

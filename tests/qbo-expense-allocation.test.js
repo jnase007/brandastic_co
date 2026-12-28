@@ -12,6 +12,8 @@ import {
 import {
   QBO_CONTRACTOR_GROSS,
   QBO_CONTRACTOR_NET,
+  allocationBreakdown,
+  bucketLineTotal,
   contractorBreakdown,
 } from '../src/lib/qboExpenseBreakdown.js'
 
@@ -92,6 +94,50 @@ test('Contractor allocation nets the Higlobe credit and keeps Gusto unnamed when
   assert.equal(breakdown.gustoUnnamed.name, 'Gusto contractor (unnamed in QuickBooks)')
   assert.equal(breakdown.gustoPeople.some((row) => row.name === 'Carlos Cerda'), true)
   assert.equal(breakdown.gustoPeople.some((row) => row.name === 'Clara'), false)
+})
+
+test('Allocation sub-lines stay inside each bucket and use the corrected interest, software, and W-2 rows', () => {
+  const breakdown = allocationBreakdown({
+    laborRows: [
+      { name: 'Justin Nassie', hourly: 83.9, worker_type: 'employee' },
+      { name: 'Sandy Ortiz', hourly: 63.7, worker_type: 'employee' },
+      { name: 'Aimee McAfee', hourly: 40.64, worker_type: 'employee' },
+      { name: 'Chloe Uyehara', hourly: 30.96, worker_type: 'employee' },
+      { name: 'Maxwell Gilbert', hourly: 42.12, worker_type: 'employee' },
+      { name: "Samantha O'Leary", hourly: 57.46, worker_type: 'employee' },
+      { name: 'Stacy Williams', hourly: 45.19, worker_type: 'employee' },
+      { name: 'Carlos Cerda', hourly: 100, worker_type: 'contractor', weekly_capacity: 20 },
+    ],
+  })
+
+  const interest = breakdown.categories.find((row) => row.category.id === 'interest')
+  assert.deepEqual(interest.items.map((row) => row.amount), [7635, 226, 29])
+  assert.equal(interest.items.some((row) => /SBA|Parents/.test(row.name)), false)
+  assert.equal(bucketLineTotal(interest.items), 7890)
+
+  const software = breakdown.categories.find((row) => row.category.id === 'software')
+  assert.equal(software.items[0].name, 'Edit Crew')
+  assert.equal(software.items.at(-1).name, 'Other software (remainder)')
+  assert.equal(bucketLineTotal(software.items), 8564)
+
+  const supplies = breakdown.categories.find((row) => row.category.id === 'supplies')
+  assert.equal(bucketLineTotal(supplies.items), 7825)
+  const insurance = breakdown.categories.find((row) => row.category.id === 'insurance')
+  assert.equal(bucketLineTotal(insurance.items), 4783)
+  const other = breakdown.categories.find((row) => row.category.id === 'other-pro')
+  assert.equal(other.items[0].name, 'Details in QuickBooks')
+  assert.equal(bucketLineTotal(other.items), 8847)
+
+  const w2 = breakdown.categories.find((row) => row.category.id === 'w2')
+  assert.equal(w2.items.filter((row) => row.planned).length, 7)
+  assert.equal(w2.items.some((row) => row.name === 'Aimee McAfee'), true)
+  assert.equal(w2.items.some((row) => row.name === 'Stacy Williams'), true)
+  assert.ok(bucketLineTotal(w2.items) <= 58396)
+
+  for (const block of breakdown.categories) {
+    if (block.category.id === 'contractors' || block.category.id === 'w2') continue
+    assert.ok(bucketLineTotal(block.items) <= block.category.amount)
+  }
 })
 
 test('Monthly snapshot labels revenue, costs, gap, and cash cushion', { timeout: 60000 }, async () => {
