@@ -17,18 +17,19 @@ import {
   contractorBreakdown,
 } from '../src/lib/qboExpenseBreakdown.js'
 
-test('Where the money goes uses the Aug-Oct 90-day monthly actuals and totals $142,515', () => {
+test('Where the money goes uses forward costs and totals $134,880 after Intuit payoff', () => {
   const summary = expenseAllocationSummary()
   assert.equal(QBO_EXPENSE_ALLOCATION.length, 9)
-  assert.equal(summary.total, 142515)
+  assert.equal(summary.total, 134880)
   assert.equal(summary.rows[0].name, 'W-2 employees + payroll tax + Gusto')
   assert.equal(summary.rows[0].amount, 58396)
   assert.equal(summary.rows.find((row) => row.id === 'contractors').amount, 21736)
-  assert.equal(summary.rows.at(-1).name, 'Erin Clancy (professional fees)')
-  assert.equal(summary.rows.at(-1).amount, 2546)
+  assert.equal(summary.rows.find((row) => row.id === 'interest').amount, 255)
+  assert.equal(summary.rows.at(-1).name, 'Interest expense')
+  assert.equal(summary.rows.at(-1).amount, 255)
   assert.deepEqual(
     summary.rows.map((row) => row.amount),
-    [58396, 21928, 21736, 8847, 8564, 7890, 7825, 4783, 2546],
+    [58396, 21928, 21736, 8847, 8564, 7825, 4783, 2546, 255],
   )
   assert.equal(summary.rows.reduce((sum, row) => sum + row.amount, 0), summary.total)
   assert.ok(summary.rows.every((row, index, rows) => index === 0 || rows[index - 1].amount >= row.amount))
@@ -62,7 +63,8 @@ test('Where the money goes chart labels every category, monthly amount, percent,
     assert.match(html, /\$8,564/)
     assert.match(html, /After cuts; was \$13,432\/mo/)
     assert.match(html, /Interest expense/)
-    assert.match(html, /\$7,890/)
+    assert.match(html, /\$255/)
+    assert.match(html, /Intuit Financing \$7,635 is paid off/)
     assert.match(html, /Supplies, auto &amp; QB fees/)
     assert.match(html, /\$7,825/)
     assert.match(html, /Insurance &amp; officer health/)
@@ -73,7 +75,7 @@ test('Where the money goes chart labels every category, monthly amount, percent,
     assert.match(html, /\$8,847/)
     assert.match(html, /of total/)
     assert.match(html, /Total monthly expenses/)
-    assert.match(html, /\$142,515/)
+    assert.match(html, /\$134,880/)
     assert.match(html, /\/mo · 90-day avg/)
     assert.equal(html.includes('●'), false)
   } finally {
@@ -111,9 +113,9 @@ test('Allocation sub-lines stay inside each bucket and use the corrected interes
   })
 
   const interest = breakdown.categories.find((row) => row.category.id === 'interest')
-  assert.deepEqual(interest.items.map((row) => row.amount), [7635, 226, 29])
-  assert.equal(interest.items.some((row) => /SBA|Parents/.test(row.name)), false)
-  assert.equal(bucketLineTotal(interest.items), 7890)
+  assert.deepEqual(interest.items.map((row) => row.amount), [226, 29])
+  assert.equal(interest.items.some((row) => /SBA|Parents|Intuit Financing/.test(row.name)), false)
+  assert.equal(bucketLineTotal(interest.items), 255)
 
   const software = breakdown.categories.find((row) => row.category.id === 'software')
   assert.equal(software.items[0].name, 'Edit Crew')

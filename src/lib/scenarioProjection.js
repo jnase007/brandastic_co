@@ -1,6 +1,7 @@
 import { amountInMonth } from './scenarioClients.js'
 import { expenseAllocationSummary } from './qboExpenseAllocation.js'
-import { QBO_OTHER_MONTHLY } from './qboSnapshot.js'
+import { QBO_DEC_BILLING } from './qboSnapshot.js'
+import { forecastMonthlyRevenue } from './scenarioBreakEven.js'
 import {
   COST_SOURCE_FOOTNOTE,
   QBO_SBA_MONTHLY_PAYMENT,
@@ -48,7 +49,6 @@ export function buildScenarioProjection({
   extraClient = '',
   hireAmount = '',
   hireFrom = '',
-  otherMonthly = QBO_OTHER_MONTHLY,
   extraCosts = DEFAULT_EXTRA_MONTHLY_COSTS,
   sbaPayment = String(QBO_SBA_MONTHLY_PAYMENT),
   raiseFrom = '',
@@ -57,7 +57,6 @@ export function buildScenarioProjection({
   now = new Date(),
 } = {}) {
   const extra = num(extraClient)
-  const other = otherMonthly === '' ? Number(String(QBO_OTHER_MONTHLY).replace(/,/g, '')) : num(otherMonthly)
   const extraMonthlyCosts = num(extraCosts)
   const sba = num(sbaPayment)
   const allocation = expenseAllocationSummary()
@@ -86,7 +85,14 @@ export function buildScenarioProjection({
       return sum + amountInMonth(client.monthly, key, plan)
     }, 0)
     const later = futureClients.reduce((sum, row) => sum + futureInMonth(row, key), 0)
-    const revenue = retainersMo + later + extra + other
+    const baselineRetainers = cashClients.reduce((sum, client) => sum + (Number(client.monthly) || 0), 0)
+    const revenue = forecastMonthlyRevenue({
+      retainerMonthly: retainersMo,
+      baselineRetainerMonthly: baselineRetainers,
+      laterMonthly: later,
+      extraMonthly: extra,
+      billing: QBO_DEC_BILLING,
+    })
     const costs = companyMonthCost({
       people,
       month: key,
@@ -104,7 +110,7 @@ export function buildScenarioProjection({
       overhead: extraMonthlyCosts,
       rosterDelta: costs.rosterDelta,
       retainers: retainersMo,
-      other,
+      other: 0,
       allocation: allocation.total,
       extraCosts: extraMonthlyCosts,
       sba,
@@ -132,7 +138,7 @@ export function buildScenarioProjection({
     avgCost,
     avgMargin,
     minProfit,
-    other,
+    other: 0,
     allocation,
     gapLines: gapBreakdownLines({
       revenue: avgRevenue,
@@ -203,7 +209,7 @@ export function gapBreakdownLines({
     label: `SBA EIDL payment · loan #${QBO_SBA_LOAN_NUMBER}`,
     amount: sba,
     kind: 'out',
-    detail: 'Not in the $142,515 allocation. The $7,635 Operating Checking debit is Intuit Financing, not this SBA payment.',
+    detail: 'Not in the allocation. Intuit Financing is paid off and is not this SBA payment.',
   })
   const computedGap = revenue
     - lines.filter((line) => line.kind === 'out').reduce((sum, line) => sum + line.amount, 0)

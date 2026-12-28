@@ -9,7 +9,7 @@ export const QBO_ALLOCATION_TOTAL = expenseAllocationSummary().total
 export const QBO_SBA_MONTHLY_PAYMENT = QBO_DEBTS.sbaMonthlyPaydown
 export const COMPANY_MONTHLY_COST_BASE = QBO_ALLOCATION_TOTAL + QBO_SBA_MONTHLY_PAYMENT
 export const COST_SOURCE_FOOTNOTE =
-  'Cost source: QuickBooks Aug–Oct 2026 allocation $142,515/mo plus the SBA EIDL payment $9,904. Staff already in that allocation is not added again. Hires or departures after Oct 2026 adjust the base. Parents’ loan is excluded.'
+  'Cost source: QuickBooks Aug–Oct 2026 allocation $134,880/mo after removing the paid-off Intuit Financing payment of $7,635, plus the SBA EIDL payment $9,904. Break-even is $144,784/mo. Staff already in that allocation is not added again. Hires or departures after Oct 2026 adjust the base. Parents’ loan is excluded.'
 
 function monthKey(value) {
   const text = String(value || '').slice(0, 7)
