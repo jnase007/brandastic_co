@@ -25,6 +25,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '../components/ui/avatar'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs'
 import { useToast } from '../hooks/useToast'
 import AnimatedCounter from '../components/AnimatedCounter'
+import { COST_SOURCE_FOOTNOTE, companyMonthCost } from '../lib/companyCosts'
+import { fetchLaborRates } from '../lib/laborRates'
 
 // Animation variants
 const containerVariants = {
@@ -62,6 +64,7 @@ export default function Financials() {
   const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth())
   const [clients, setClients] = useState([])
   const [teamMembers, setTeamMembers] = useState([])
+  const [laborRows, setLaborRows] = useState([])
   const [timeEntries, setTimeEntries] = useState([])
   const [settings, setSettings] = useState(DEFAULT_SETTINGS)
   const [showCosts, setShowCosts] = useState(true)
@@ -176,6 +179,12 @@ export default function Financials() {
       setClients(clientsData || [])
       setTeamMembers(teamData || [])
       setTimeEntries(timeData || [])
+      try {
+        const rates = await fetchLaborRates()
+        setLaborRows(rates?.rows || [])
+      } catch {
+        setLaborRows([])
+      }
     } catch (error) {
       console.error('Error fetching financial data:', error)
     }
@@ -206,8 +215,8 @@ export default function Financials() {
     // Total monthly revenue
     const totalMonthlyRevenue = monthlyRetainerRevenue + alaCarteRevenue + prospectRevenue
     
-    // Annual projections
-    const annualRevenue = totalMonthlyRevenue * 12
+    // Annual projections are filled after the month-by-month rows so start dates can change revenue.
+    let annualRevenue = totalMonthlyRevenue * 12
     
     // Team costs calculation (only active team members)
     // Note: Contractors (1099) don't have employer taxes, only W-2 employees do
@@ -253,35 +262,60 @@ export default function Financials() {
     const totalAnnualFullyLoaded = teamCosts.reduce((sum, t) => sum + t.fullyLoadedCost, 0)
     const totalMonthlyPayroll = totalAnnualPayroll / 12
     
-    // Overhead
+    const startByName = new Map(
+      (laborRows || []).map((row) => [String(row.name || '').trim().toLowerCase(), row]),
+    )
+    const rosterPeople = activeTeamMembers.map((member) => {
+      const match = startByName.get(String(member.full_name || '').trim().toLowerCase())
+      return {
+        name: member.full_name,
+        hourly: member.hourly_cost || match?.hourly || 50,
+        worker_type: member.role === 'contractor' ? 'contractor' : (match?.worker_type || 'employee'),
+        weekly_capacity: match?.weekly_capacity,
+        start_date: match?.start_date || member.start_date || '',
+        end_date: match?.end_date || member.end_date || '',
+      }
+    })
+
+    // Company costs come from the QuickBooks allocation plus SBA, not roster wages + a guessed overhead.
     const monthlyOverhead = settings.monthlyOverhead
-    const annualOverhead = monthlyOverhead * 12 + totalAnnualFullyLoaded
-    
-    // Profit
-    const annualProfit = annualRevenue - annualOverhead
-    const monthlyProfit = annualProfit / 12
-    const profitMargin = annualRevenue > 0 ? (annualProfit / annualRevenue) * 100 : 0
-    
-    // Revenue Per Employee
-    const revenuePerEmployee = annualRevenue / numEmployees
-    const rpeProgress = (revenuePerEmployee / settings.targetRPE) * 100
-    
+
     // Month-by-month breakdown
     const monthlyBreakdown = MONTHS.map((month, idx) => {
-      const monthRevenue = totalMonthlyRevenue
-      const monthCosts = totalMonthlyPayroll + monthlyOverhead
+      const monthKey = `${selectedYear}-${String(idx + 1).padStart(2, '0')}`
+      const monthEnd = new Date(selectedYear, idx + 1, 0)
+      const monthRevenue = activeClients.reduce((sum, client) => {
+        if (client.created_at && new Date(client.created_at) > monthEnd) return sum
+        return sum + ((client.monthly_hours || 0) * hourlyRate)
+      }, 0) + alaCarteRevenue + prospectRevenue
+      const costs = companyMonthCost({ people: rosterPeople, month: monthKey })
+      const monthCosts = costs.total
       const monthProfit = monthRevenue - monthCosts
       
       return {
         month,
+        monthKey,
         revenue: monthRevenue,
-        payroll: totalMonthlyPayroll,
-        overhead: monthlyOverhead,
+        payroll: costs.staff,
+        overhead: costs.allocation - costs.staff + costs.sba + costs.rosterDelta,
         totalCosts: monthCosts,
         profit: monthProfit,
-        cumulative: (idx + 1) * monthProfit,
+        cumulative: 0,
+        rosterDelta: costs.rosterDelta,
+        sba: costs.sba,
+        allocation: costs.allocation,
       }
     })
+    monthlyBreakdown.forEach((row, idx) => {
+      row.cumulative = monthlyBreakdown.slice(0, idx + 1).reduce((sum, item) => sum + item.profit, 0)
+    })
+    annualRevenue = monthlyBreakdown.reduce((sum, row) => sum + row.revenue, 0)
+    const annualOverhead = monthlyBreakdown.reduce((sum, row) => sum + row.totalCosts, 0)
+    const annualProfit = annualRevenue - annualOverhead
+    const monthlyProfit = annualProfit / 12
+    const profitMargin = annualRevenue > 0 ? (annualProfit / annualRevenue) * 100 : 0
+    const revenuePerEmployee = annualRevenue / numEmployees
+    const rpeProgress = (revenuePerEmployee / settings.targetRPE) * 100
     
     // California employment taxes calculation (only for W-2 employees, not contractors)
     const w2Employees = teamCosts.filter(t => !t.isContractor)
@@ -330,7 +364,7 @@ export default function Financials() {
       baseMonthlyRevenue: monthlyRetainerRevenue + alaCarteRevenue, // without prospects
       baseAnnualRevenue: (monthlyRetainerRevenue + alaCarteRevenue) * 12,
     }
-  }, [clients, teamMembers, settings, prospects, includeProspects])
+  }, [clients, teamMembers, laborRows, settings, prospects, includeProspects, selectedYear])
 
   const formatCurrency = (value, compact = false) => {
     if (compact) {
@@ -695,6 +729,7 @@ export default function Financials() {
                   <TrendingUp className="h-5 w-5 text-brand-orange" />
                 </div>
                 <CardTitle className="text-slate-900 dark:text-white">{selectedYear} Annual Trend</CardTitle>
+                <p className="text-slate-500 dark:text-white/40 text-xs mt-1">{COST_SOURCE_FOOTNOTE}</p>
               </div>
             </CardHeader>
             <CardContent>
@@ -714,7 +749,7 @@ export default function Financials() {
                 <div className="p-6 rounded-xl bg-white dark:bg-[#0d1d35] border border-slate-200 dark:border-white/10">
                   <p className="text-slate-500 dark:text-white/50 text-sm mb-2">Projected Overhead</p>
                   <p className="text-4xl font-bold text-purple-600 dark:text-purple-400">{formatCurrency(financials.annualOverhead, true)}</p>
-                  <p className="text-slate-400 dark:text-white/40 text-xs mt-1">payroll + operating costs</p>
+                  <p className="text-slate-400 dark:text-white/40 text-xs mt-1">QuickBooks allocation + SBA, not roster wages plus guessed overhead</p>
                 </div>
               </div>
               
@@ -806,7 +841,7 @@ export default function Financials() {
                   )}
                 </div>
               </div>
-              <p className="text-slate-400 dark:text-white/40 text-xs">Rent, utilities, software, insurance</p>
+              <p className="text-slate-400 dark:text-white/40 text-xs">Saved setting only. Company projections use the QuickBooks allocation, not this overhead guess.</p>
             </CardContent>
           </Card>
           
@@ -1001,6 +1036,7 @@ export default function Financials() {
                   <div>
                     <CardTitle className="text-slate-900 dark:text-white">Revenue & Costs Projection (12 Months)</CardTitle>
                     <p className="text-slate-500 dark:text-white/40 text-sm">Estimated gross revenue versus total operating costs</p>
+                  <p className="text-slate-500 dark:text-white/40 text-xs mt-1">{COST_SOURCE_FOOTNOTE}</p>
                   </div>
                 </div>
               </div>
@@ -1090,6 +1126,7 @@ export default function Financials() {
                 <div>
                   <CardTitle className="text-slate-900 dark:text-white">Cumulative Profit/Loss (Running Balance)</CardTitle>
                   <p className="text-slate-500 dark:text-white/40 text-sm">Running total of monthly profits throughout the year</p>
+                  <p className="text-slate-500 dark:text-white/40 text-xs mt-1">{COST_SOURCE_FOOTNOTE}</p>
                 </div>
               </div>
             </CardHeader>
@@ -1131,6 +1168,7 @@ export default function Financials() {
           <Card className="bg-white dark:bg-[#0d1d35] border-slate-200 dark:border-white/10 shadow-sm">
             <CardHeader>
               <CardTitle className="text-slate-900 dark:text-white">Month-by-Month Breakdown</CardTitle>
+              <p className="text-slate-500 dark:text-white/40 text-xs mt-1">{COST_SOURCE_FOOTNOTE}</p>
             </CardHeader>
             <CardContent className="p-0">
               <div className="overflow-x-auto">
@@ -1283,7 +1321,10 @@ export default function Financials() {
                 <div className="w-10 h-10 rounded-xl bg-pink-500/20 flex items-center justify-center">
                   <PieChart className="h-5 w-5 text-pink-500 dark:text-pink-400" />
                 </div>
-                <CardTitle className="text-slate-900 dark:text-white">Current Cost Distribution</CardTitle>
+                <div>
+                  <CardTitle className="text-slate-900 dark:text-white">Current Cost Distribution</CardTitle>
+                  <p className="text-slate-500 dark:text-white/40 text-xs mt-1">{COST_SOURCE_FOOTNOTE}</p>
+                </div>
               </div>
             </CardHeader>
             <CardContent>
@@ -1298,7 +1339,7 @@ export default function Financials() {
                       fill="none"
                       stroke="#22c55e"
                       strokeWidth="20"
-                      strokeDasharray={`${(financials.totalAnnualPayroll / financials.annualOverhead) * 251.2} 251.2`}
+                      strokeDasharray={`${((financials.monthlyBreakdown.reduce((sum, row) => sum + row.payroll, 0)) / financials.annualOverhead) * 251.2} 251.2`}
                     />
                     {/* Overhead */}
                     <circle
@@ -1308,8 +1349,8 @@ export default function Financials() {
                       fill="none"
                       stroke="#a855f7"
                       strokeWidth="20"
-                      strokeDasharray={`${((settings.monthlyOverhead * 12) / financials.annualOverhead) * 251.2} 251.2`}
-                      strokeDashoffset={`-${(financials.totalAnnualPayroll / financials.annualOverhead) * 251.2}`}
+                      strokeDasharray={`${(((financials.annualOverhead - financials.monthlyBreakdown.reduce((sum, row) => sum + row.payroll, 0)) / financials.annualOverhead) * 251.2)} 251.2`}
+                      strokeDashoffset={`-${((financials.monthlyBreakdown.reduce((sum, row) => sum + row.payroll, 0)) / financials.annualOverhead) * 251.2}`}
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -1322,15 +1363,15 @@ export default function Financials() {
                 <div className="flex items-center gap-2">
                   <div className="w-4 h-4 bg-green-500 rounded" />
                   <div>
-                    <p className="text-slate-900 dark:text-white text-sm">Staff: {((financials.totalAnnualPayroll / financials.annualOverhead) * 100).toFixed(0)}%</p>
-                    <p className="text-slate-500 dark:text-white/50 text-xs">{formatCurrency(financials.totalAnnualPayroll, true)}</p>
+                    <p className="text-slate-900 dark:text-white text-sm">Staff: {((financials.monthlyBreakdown.reduce((sum, row) => sum + row.payroll, 0) / financials.annualOverhead) * 100).toFixed(0)}%</p>
+                    <p className="text-slate-500 dark:text-white/50 text-xs">{formatCurrency(financials.monthlyBreakdown.reduce((sum, row) => sum + row.payroll, 0), true)}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-4 h-4 bg-purple-500 rounded" />
                   <div>
-                    <p className="text-slate-900 dark:text-white text-sm">Overhead: {(((settings.monthlyOverhead * 12) / financials.annualOverhead) * 100).toFixed(0)}%</p>
-                    <p className="text-slate-500 dark:text-white/50 text-xs">{formatCurrency(settings.monthlyOverhead * 12, true)}</p>
+                    <p className="text-slate-900 dark:text-white text-sm">Other costs + SBA: {(((financials.annualOverhead - financials.monthlyBreakdown.reduce((sum, row) => sum + row.payroll, 0)) / financials.annualOverhead) * 100).toFixed(0)}%</p>
+                    <p className="text-slate-500 dark:text-white/50 text-xs">{formatCurrency(financials.annualOverhead - financials.monthlyBreakdown.reduce((sum, row) => sum + row.payroll, 0), true)}</p>
                   </div>
                 </div>
               </div>

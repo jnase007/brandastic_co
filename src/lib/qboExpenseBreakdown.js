@@ -170,7 +170,7 @@ export function categoryBreakdown(categoryId, { laborRows = [] } = {}) {
     return {
       category,
       items: QBO_INTEREST_LINES,
-      note: 'These are the QuickBooks interest components. SBA principal and the personal parents’ loan are not interest.',
+      note: 'These are the QuickBooks interest components. The $7,635 Operating Checking debit is Intuit Financing, not the SBA EIDL payment. SBA principal and the personal parents’ loan are not in this bucket.',
     }
   }
 

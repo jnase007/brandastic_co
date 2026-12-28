@@ -21,8 +21,9 @@ export const QBO_OTHER_MONTHLY = '11,531'
 export const QBO_OTHER_MONTHLY_EXACT = 11531.23
 export const QBO_SEP_NOV_TOTAL_SALES = 130254
 export const QBO_JUL_NOV_OTHER_MONTHLY = 20076
-export const DEFAULT_OVERHEAD = '50,000'
+export const DEFAULT_OVERHEAD = '0'
 export const OLD_DEFAULT_OVERHEAD = '40,000'
+export const OLD_DEFAULT_OVERHEAD_ALL_IN = '50,000'
 
 export const QBO_BANK_ACCOUNTS = [
   { name: 'Operating Checking', amount: 99634 },
@@ -51,7 +52,7 @@ export const QBO_BURN = {
 export const QBO_DEBTS = {
   sbaBalance: 1641947,
   sbaMonthlyPaydown: 9904,
-  sbaMonthlyPayment: 9800,
+  sbaMonthlyPayment: 9904,
   parentsBalance: 195374,
   parentsAsOf: 'Dec 9, 2026',
   parentsMonthly: 7500,
@@ -86,11 +87,10 @@ export function otherMonthlyOrQboDefault(value) {
   return text ? text : QBO_OTHER_MONTHLY
 }
 
-export function overheadOrSettingsDefault(value, settingsOverhead) {
+export function overheadOrSettingsDefault(value) {
   const text = String(value ?? '').trim()
-  if (text) return text
-  if (settingsOverhead != null && Number(settingsOverhead) > 0) {
-    return String(Math.round(Number(settingsOverhead)))
+  if (!text || text === OLD_DEFAULT_OVERHEAD || text === OLD_DEFAULT_OVERHEAD_ALL_IN || text === '40000' || text === '50000') {
+    return DEFAULT_OVERHEAD
   }
-  return DEFAULT_OVERHEAD
+  return text
 }
