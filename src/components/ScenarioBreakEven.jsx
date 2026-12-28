@@ -32,11 +32,14 @@ export default function ScenarioBreakEven({
       <p className="mt-2 text-lg font-semibold text-slate-700 dark:text-slate-200">
         {`Break-even ${money(snapshot.breakEven)}/mo. Billing ${money(snapshot.revenue)}/mo.`}
       </p>
-      <p className={`mt-4 text-2xl font-bold leading-snug tracking-tight sm:text-3xl ${toneClass(snapshot.scenarioEverythingPaid)}`}>
-        {`Scenario 1, everything paid (SBA loan, rent to OC Tech Studio, all salaries incl. Justin's): ${signedMoney(snapshot.scenarioEverythingPaid)} per month`}
+      <p className={`mt-4 text-2xl font-bold leading-snug tracking-tight sm:text-3xl ${toneClass(snapshot.todayEverythingPaid)}`}>
+        {`Today, everything paid (SBA loan, rent to OC Tech Studio, all salaries; parents covered from Justin's pay/rent): ${signedMoney(snapshot.todayEverythingPaid)} per month`}
       </p>
-      <p className={`mt-3 text-2xl font-bold leading-snug tracking-tight sm:text-3xl ${toneClass(snapshot.scenarioPlusParents)}`}>
-        {`Scenario 2, plus parents' ${money(snapshot.parents)}: ${signedMoney(snapshot.scenarioPlusParents)} per month`}
+      <p className={`mt-4 text-2xl font-bold leading-snug tracking-tight sm:text-3xl ${toneClass(snapshot.officeLeasedOut)}`}>
+        {`Office leased out: ${signedMoney(snapshot.officeLeasedOut)} per month`}
+      </p>
+      <p className="mt-2 text-sm font-medium text-slate-600 dark:text-slate-300">
+        {`Brandastic ${signedMoney(snapshot.leasedWithoutRent)} without the ${money(snapshot.rent)} rent, minus ${money(snapshot.parents)} extra owner pay for parents; tenant rent covers the Suite 235 mortgage.`}
       </p>
 
       <label className="mt-4 block max-w-xs text-sm font-semibold text-slate-700 dark:text-slate-200">
@@ -48,29 +51,8 @@ export default function ScenarioBreakEven({
           onChange={(event) => onParentsInput?.(withCommas(event.target.value))}
         />
       </label>
+      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Used only in the office leased out scenario.</p>
 
-      <h2 className="mt-6 text-xl font-bold text-slate-900 dark:text-slate-50">Monthly snapshot</h2>
-      <div className="mt-3 overflow-x-auto">
-        <table className="w-full text-left">
-          <thead>
-            <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:border-slate-700 dark:text-slate-400">
-              <th className="py-2 pr-4">Scenario</th>
-              <th className="py-2 text-right">Per month</th>
-            </tr>
-          </thead>
-          <tbody>
-            {snapshot.rows.map((row) => (
-              <tr key={row.id} className="border-b border-slate-100 dark:border-slate-800">
-                <td className="py-3 pr-3 text-sm font-medium text-slate-800 dark:text-slate-100">{row.label}</td>
-                <td className={`whitespace-nowrap py-3 text-right text-lg font-bold tabular-nums sm:text-xl ${toneClass(row.amount)}`}>
-                  {signedMoney(row.amount)}
-                  <span className="ml-2 text-sm font-semibold text-slate-500">per month</span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
       <p className="mt-4 text-sm font-medium text-slate-700 dark:text-slate-200">
         {`Feb 4% raises cost -${money(snapshot.raiseCost)} per month, subtracted from any line.`}
       </p>
