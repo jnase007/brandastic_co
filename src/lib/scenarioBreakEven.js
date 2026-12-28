@@ -4,6 +4,7 @@ import { QBO_DEC_BILLING } from './qboSnapshot.js'
 
 export const FEB_RAISE_MONTHLY_COST = 1436
 export const DEFAULT_PARENTS_MONTHLY = 7500
+export const DEFAULT_TENANT_RENT_MONTHLY = 10000
 
 function moneyNumber(value) {
   const amount = Number(value)
@@ -41,18 +42,20 @@ export function buildBreakEvenSnapshot({
   costs = companyBreakEvenMonthly(),
   rent = allocationRentMonthly(),
   parents = DEFAULT_PARENTS_MONTHLY,
+  tenantRent = DEFAULT_TENANT_RENT_MONTHLY,
   raiseCost = FEB_RAISE_MONTHLY_COST,
 } = {}) {
   const monthlyRevenue = moneyNumber(revenue)
   const monthlyCosts = moneyNumber(costs)
   const rentMonthly = moneyNumber(rent)
   const parentsMonthly = moneyNumber(parents)
+  const tenantRentMonthly = moneyNumber(tenantRent)
   const today = monthlyRevenue - monthlyCosts
   const shortfall = monthlyCosts - monthlyRevenue
 
   const todayEverythingPaid = today
   const leasedWithoutRent = today + rentMonthly
-  const officeLeasedOut = leasedWithoutRent - parentsMonthly
+  const officeLeasedOut = todayEverythingPaid + tenantRentMonthly
 
   return {
     revenue: monthlyRevenue,
@@ -60,6 +63,7 @@ export function buildBreakEvenSnapshot({
     shortfall,
     rent: rentMonthly,
     parents: parentsMonthly,
+    tenantRent: tenantRentMonthly,
     todayEverythingPaid,
     leasedWithoutRent,
     officeLeasedOut,

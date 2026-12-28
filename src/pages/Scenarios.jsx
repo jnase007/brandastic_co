@@ -249,6 +249,7 @@ export default function Scenarios() {
   const [overhead, setOverhead] = useState(DEFAULT_EXTRA_MONTHLY_COSTS)
   const [startingCash, setStartingCash] = useState(DEFAULT_STARTING_CASH)
   const [parentsMonthly, setParentsMonthly] = useState('7,500')
+  const [tenantRent, setTenantRent] = useState('10,000')
   const [cashSafety, setCashSafety] = useState(DEFAULT_CASH_SAFETY)
   const [clientEnds, setClientEnds] = useState({})
   const [clientPlans, setClientPlans] = useState({})
@@ -447,6 +448,8 @@ export default function Scenarios() {
         rent={allocationRentMonthly(projection.allocation)}
         parentsInput={parentsMonthly}
         onParentsInput={setParentsMonthly}
+        tenantRentInput={tenantRent}
+        onTenantRentInput={setTenantRent}
       />
       <div className="mt-6">
       <PageHeader
@@ -488,9 +491,9 @@ export default function Scenarios() {
       {saved ? <p className="mt-3 text-sm text-emerald-700">{saved}</p> : null}
 
       <ScenarioTopSummary
-        monthlyRevenue={projection.avgRevenue}
-        monthlyCosts={projection.avgCost}
-        monthlyGap={projection.avgProfit}
+        monthlyRevenue={projection.forwardRevenue}
+        monthlyCosts={projection.forwardCost}
+        monthlyGap={projection.forwardRevenue - projection.forwardCost}
         cashCushion={startingCash}
       />
 
@@ -537,9 +540,9 @@ export default function Scenarios() {
       </div>
 
       <div className="mt-6 rounded-2xl border-2 border-[#1644ED] bg-white p-6 shadow-sm">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[#1644ED]">Money left this month (average)</p>
-        <p className={cn('mt-2 text-5xl font-bold tabular-nums', projection.avgProfit < 0 ? 'text-red-600' : 'text-slate-900')}>
-          {money(projection.avgProfit)}
+        <p className="text-xs font-semibold uppercase tracking-wide text-[#1644ED]">Money left from Jan 2027</p>
+        <p className={cn('mt-2 text-5xl font-bold tabular-nums', projection.forwardProfit < 0 ? 'text-red-600' : 'text-slate-900')}>
+          {money(projection.forwardProfit)}
           <span className="ml-2 text-2xl font-semibold text-slate-500">/ mo</span>
         </p>
         <p className="mt-3 text-2xl font-semibold tabular-nums">That is {pct(projection.avgMargin)} of money in</p>
