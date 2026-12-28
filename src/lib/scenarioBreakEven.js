@@ -1,8 +1,9 @@
 import { expenseAllocationSummary } from './qboExpenseAllocation.js'
 import { QBO_SBA_MONTHLY_PAYMENT } from './companyCosts.js'
-import { QBO_DEBTS, QBO_DEC_BILLING } from './qboSnapshot.js'
+import { QBO_DEC_BILLING } from './qboSnapshot.js'
 
 export const FEB_RAISE_MONTHLY_COST = 1436
+export const DEFAULT_PARENTS_MONTHLY = 7500
 
 function moneyNumber(value) {
   const amount = Number(value)
@@ -47,7 +48,7 @@ export function buildBreakEvenSnapshot({
   revenue = QBO_DEC_BILLING,
   costs = companyBreakEvenMonthly(),
   rent = allocationRentMonthly(),
-  parents = QBO_DEBTS.parentsMonthly,
+  parents = DEFAULT_PARENTS_MONTHLY,
   raiseCost = FEB_RAISE_MONTHLY_COST,
 } = {}) {
   const monthlyRevenue = moneyNumber(revenue)
@@ -57,26 +58,18 @@ export function buildBreakEvenSnapshot({
   const today = monthlyRevenue - monthlyCosts
   const shortfall = monthlyCosts - monthlyRevenue
 
+  const scenarioEverythingPaid = today
+  const scenarioPlusParents = today - parentsMonthly
   const rows = [
-    {
-      id: 'today-parents',
-      label: `Today with rent + parents`,
-      amount: today - parentsMonthly,
-    },
-    {
-      id: 'today-no-parents',
-      label: 'Today with rent, no parents',
-      amount: today,
-    },
     {
       id: 'leased-parents',
       label: `Office leased out (no ${wholeDollars(rentMonthly)} rent), still paying parents`,
-      amount: today - parentsMonthly + rentMonthly,
+      amount: scenarioPlusParents + rentMonthly,
     },
     {
       id: 'leased-paid-off',
-      label: 'Office leased out, parents paid off',
-      amount: today + rentMonthly,
+      label: 'Office leased out, no parents',
+      amount: scenarioEverythingPaid + rentMonthly,
     },
   ]
 
@@ -86,6 +79,8 @@ export function buildBreakEvenSnapshot({
     shortfall,
     rent: rentMonthly,
     parents: parentsMonthly,
+    scenarioEverythingPaid,
+    scenarioPlusParents,
     raiseCost: moneyNumber(raiseCost),
     rows,
   }

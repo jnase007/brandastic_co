@@ -8,8 +8,15 @@ export const QBO_ALLOCATION_BASELINE_MONTH = '2026-10'
 export const QBO_ALLOCATION_TOTAL = expenseAllocationSummary().total
 export const QBO_SBA_MONTHLY_PAYMENT = QBO_DEBTS.sbaMonthlyPaydown
 export const COMPANY_MONTHLY_COST_BASE = QBO_ALLOCATION_TOTAL + QBO_SBA_MONTHLY_PAYMENT
+export const QBO_INTUIT_FINAL_PAYMENT = 7635
+export const QBO_INTUIT_FINAL_PAYMENT_MONTH = '2026-12'
+export const INTUIT_PAYOFF_NOTE = 'Intuit loan paid off, final payment Dec 2026.'
 export const COST_SOURCE_FOOTNOTE =
-  'Cost source: QuickBooks Aug–Oct 2026 allocation $134,880/mo after removing the paid-off Intuit Financing payment of $7,635, plus the SBA EIDL payment $9,904. Break-even is $144,784/mo. Staff already in that allocation is not added again. Hires or departures after Oct 2026 adjust the base. Parents’ loan is excluded.'
+  'Cost source: QuickBooks Aug–Oct 2026 allocation $134,880/mo plus the SBA EIDL payment $9,904. Break-even from Jan 2027 is $144,784/mo. Intuit loan paid off, final payment Dec 2026. Staff already in that allocation is not added again. Hires or departures after Oct 2026 adjust the base. Parents’ loan is excluded.'
+
+export function intuitPaymentForMonth(month) {
+  return monthKey(month) === QBO_INTUIT_FINAL_PAYMENT_MONTH ? QBO_INTUIT_FINAL_PAYMENT : 0
+}
 
 function monthKey(value) {
   const text = String(value || '').slice(0, 7)
@@ -56,6 +63,7 @@ export function companyMonthCost({
   const extra = Number(extraCosts) || 0
   const raises = Number(raiseExtra) || 0
   const hire = Number(hireCost) || 0
+  const intuit = intuitPaymentForMonth(month)
   return {
     allocation,
     sba,
@@ -63,11 +71,12 @@ export function companyMonthCost({
     rosterDelta,
     raiseExtra: raises,
     hireCost: hire,
+    intuit,
     staff: (expenseAllocationSummary().rows.find((row) => row.id === 'w2')?.amount || 0)
       + (expenseAllocationSummary().rows.find((row) => row.id === 'contractors')?.amount || 0)
       + rosterDelta
       + raises
       + hire,
-    total: allocation + sba + extra + rosterDelta + raises + hire,
+    total: allocation + sba + extra + rosterDelta + raises + hire + intuit,
   }
 }

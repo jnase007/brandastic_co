@@ -114,6 +114,7 @@ export function buildScenarioProjection({
       allocation: allocation.total,
       extraCosts: extraMonthlyCosts,
       sba,
+      intuit: costs.intuit,
       raiseExtra,
       hireCost,
       cost,
@@ -130,6 +131,7 @@ export function buildScenarioProjection({
   const avgCost = avg('cost')
   const avgMargin = avgRevenue > 0 ? avgProfit / avgRevenue : null
   const minProfit = Math.min(...months.map((row) => row.profit))
+  const forward = months.find((row) => row.key >= '2027-01') || months[0]
 
   return {
     months,
@@ -138,6 +140,8 @@ export function buildScenarioProjection({
     avgCost,
     avgMargin,
     minProfit,
+    forwardCost: forward?.cost ?? 0,
+    forwardRevenue: forward?.revenue ?? 0,
     other: 0,
     allocation,
     gapLines: gapBreakdownLines({

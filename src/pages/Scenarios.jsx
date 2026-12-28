@@ -29,7 +29,6 @@ import ScenarioBreakEven from '../components/ScenarioBreakEven'
 import ScenarioTopSummary from '../components/ScenarioTopSummary'
 import { ScenarioQboCashStrip, ScenarioQboCushionDebt, ScenarioQboInvoicingCompare } from '../components/ScenarioQboSnapshot'
 import {
-  QBO_DEBTS,
   QBO_NET_LOC_STARTING_CASH,
   QBO_OTHER_MONTHLY,
   QBO_STARTING_CASH,
@@ -111,7 +110,8 @@ function BreakEvenChart({ months }) {
   const x = (i) => pad.l + (months.length === 1 ? innerW / 2 : (i / (months.length - 1)) * innerW)
   const y = (value) => pad.t + innerH - ((value - minY) / span) * innerH
   const line = (key) => months.map((row, i) => `${i ? 'L' : 'M'} ${x(i)} ${y(row[key])}`).join(' ')
-  const avgCost = months.reduce((sum, row) => sum + row.cost, 0) / months.length
+  const forward = months.find((row) => row.key >= '2027-01') || months[0]
+  const forwardCost = forward?.cost || 0
   const zero = y(0)
   const active = hover || null
   return (
@@ -121,7 +121,7 @@ function BreakEvenChart({ months }) {
           <p className="text-sm font-semibold text-slate-900">Revenue and costs</p>
           <p className="text-xs text-slate-500">Purple on yellow means you’re even. That’s real when leftover is near $0. Hover for the dollars.</p>
         </div>
-        <p className="text-xs font-medium text-slate-600">Break-even at {money(avgCost)} / mo</p>
+        <p className="text-xs font-medium text-slate-600">Break-even at {money(forwardCost)} / mo from Jan 2027</p>
       </div>
       <p className="mt-2 text-xs text-slate-500">{COST_SOURCE_FOOTNOTE}</p>
       <div className="relative mt-3">
@@ -248,6 +248,7 @@ export default function Scenarios() {
   const [offBooks, setOffBooks] = useState(String(QBO_SBA_MONTHLY_PAYMENT))
   const [overhead, setOverhead] = useState(DEFAULT_EXTRA_MONTHLY_COSTS)
   const [startingCash, setStartingCash] = useState(DEFAULT_STARTING_CASH)
+  const [parentsMonthly, setParentsMonthly] = useState('7,500')
   const [cashSafety, setCashSafety] = useState(DEFAULT_CASH_SAFETY)
   const [clientEnds, setClientEnds] = useState({})
   const [clientPlans, setClientPlans] = useState({})
@@ -441,10 +442,11 @@ export default function Scenarios() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
       <ScenarioBreakEven
-        revenue={projection.avgRevenue}
-        costs={projection.avgCost}
+        revenue={projection.forwardRevenue}
+        costs={projection.forwardCost}
         rent={allocationRentMonthly(projection.allocation)}
-        parents={QBO_DEBTS.parentsMonthly}
+        parentsInput={parentsMonthly}
+        onParentsInput={setParentsMonthly}
       />
       <div className="mt-6">
       <PageHeader
@@ -542,7 +544,7 @@ export default function Scenarios() {
         </p>
         <p className="mt-3 text-2xl font-semibold tabular-nums">That is {pct(projection.avgMargin)} of money in</p>
         <p className="mt-2 text-sm text-slate-600">
-          Monthly costs start from the QuickBooks allocation of $134,880, after removing the paid-off Intuit Financing payment. Extra costs default to $0. The SBA payment is counted once, at $9,904.
+          Monthly costs start from the QuickBooks allocation of $134,880. Extra costs default to $0. The SBA payment is counted once, at $9,904. Intuit loan paid off, final payment Dec 2026.
         </p>
         <div className="mt-4 flex flex-wrap gap-4">
         <label className="block max-w-sm text-sm font-semibold text-slate-700">
