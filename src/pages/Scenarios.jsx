@@ -22,10 +22,16 @@ import {
 } from '../lib/scenarioClients'
 import ScenarioClientsEditor from '../components/ScenarioClientsEditor'
 import ScenarioCashForecast from '../components/ScenarioCashForecast'
+import ScenarioCollapse from '../components/ScenarioCollapse'
+import ScenarioExpenseAllocation from '../components/ScenarioExpenseAllocation'
+import ScenarioGapCashChart from '../components/ScenarioGapCashChart'
+import ScenarioTopSummary from '../components/ScenarioTopSummary'
 import { ScenarioQboCashStrip, ScenarioQboCushionDebt, ScenarioQboInvoicingCompare } from '../components/ScenarioQboSnapshot'
 import {
   DEFAULT_OVERHEAD,
+  QBO_NET_LOC_STARTING_CASH,
   QBO_OTHER_MONTHLY,
+  QBO_STARTING_CASH,
   otherMonthlyOrQboDefault,
   overheadOrSettingsDefault,
   startingCashOrQboDefault,
@@ -385,9 +391,10 @@ export default function Scenarios() {
     }
     const avgProfit = months.reduce((sum, row) => sum + row.profit, 0) / months.length
     const avgRevenue = months.reduce((sum, row) => sum + row.revenue, 0) / months.length
+    const avgCost = months.reduce((sum, row) => sum + row.cost, 0) / months.length
     const avgMargin = avgRevenue > 0 ? avgProfit / avgRevenue : null
     const minProfit = Math.min(...months.map((row) => row.profit))
-    return { months, avgProfit, avgMargin, minProfit, other }
+    return { months, avgProfit, avgRevenue, avgCost, avgMargin, minProfit, other }
   }, [people, cashClients, clientEnds, clientPlans, futureClients, extraClient, hireAmount, hireFrom, otherMonthly, offBooks, overhead, raiseFrom, raiseUntil, raises])
 
   function applyLoaded(row) {
@@ -482,7 +489,7 @@ export default function Scenarios() {
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
       <PageHeader
         title="Scenarios"
-        description="Forecasted ending cash each month, then change one thing."
+        description="Monthly revenue, costs, gap, and cash cushion first. Open a section below to change the plan."
         actions={
           <Button
             type="button"
@@ -505,6 +512,10 @@ export default function Scenarios() {
           </Button>
         }
       />
+      <div className="mt-2 flex flex-wrap gap-2">
+        <Link className="rounded-full bg-[#1644ED] px-4 py-2 text-sm font-semibold text-white" to="/scenarios">Overview</Link>
+        <Link className="rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100" to="/scenarios/allocation">Allocation</Link>
+      </div>
       <p className="mt-2 text-sm text-slate-500">
         <Link className="font-medium text-[#1644ED]" to="/people">People</Link>
         {' · '}
@@ -514,21 +525,52 @@ export default function Scenarios() {
       {rosterError ? <p className="mt-3 text-sm text-red-600">{rosterError}</p> : null}
       {saved ? <p className="mt-3 text-sm text-emerald-700">{saved}</p> : null}
 
-      <ScenarioQboCashStrip />
+      <ScenarioTopSummary
+        monthlyRevenue={projection.avgRevenue}
+        monthlyCosts={projection.avgCost}
+        monthlyGap={projection.avgProfit}
+        cashCushion={startingCash}
+      />
 
-      <ScenarioCashForecast
+      <ScenarioExpenseAllocation />
+
+      <ScenarioGapCashChart
         months={projection.months}
         startingCash={startingCash}
         cashSafety={cashSafety}
         onStartingCash={setStartingCash}
-        onCashSafety={setCashSafety}
       />
 
-      <ScenarioQboInvoicingCompare
-        rosterMonthly={cashClients.reduce((sum, client) => sum + (Number(client.monthly) || 0), 0)}
-        payingClients={cashClients.length}
-      />
-      <ScenarioQboCushionDebt />
+      <div className="mt-8 rounded-2xl border-2 border-[#1644ED] bg-white p-6 shadow-sm dark:border-sky-500 dark:bg-slate-900">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[#1644ED] dark:text-sky-400">Scenarios</p>
+        <p className="mt-1 text-lg font-semibold text-slate-900 dark:text-slate-50">Change one thing</p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <label className="block text-sm font-semibold text-slate-700 dark:text-slate-200">
+            Starting Cash Balance
+            <Input className="mt-1 h-12 text-lg tabular-nums" value={withCommas(startingCash)} onChange={(event) => setStartingCash(withCommas(event.target.value))} placeholder="143,908" />
+          </label>
+          <label className="block text-sm font-semibold text-slate-700 dark:text-slate-200">
+            Cash safety threshold
+            <Input className="mt-1 h-12 text-lg tabular-nums" value={withCommas(cashSafety)} onChange={(event) => setCashSafety(withCommas(event.target.value))} placeholder="50,000" />
+          </label>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button
+            type="button"
+            className="h-10 rounded-full bg-slate-100 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+            onClick={() => setStartingCash(QBO_STARTING_CASH)}
+          >
+            QBO Bank Cash ($143,908)
+          </button>
+          <button
+            type="button"
+            className="h-10 rounded-full bg-slate-100 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+            onClick={() => setStartingCash(QBO_NET_LOC_STARTING_CASH)}
+          >
+            Net of LOC ($69,115)
+          </button>
+        </div>
+      </div>
 
       <div className="mt-6 rounded-2xl border-2 border-[#1644ED] bg-white p-6 shadow-sm">
         <p className="text-xs font-semibold uppercase tracking-wide text-[#1644ED]">Money left this month (average)</p>
@@ -553,10 +595,38 @@ export default function Scenarios() {
         <p className="mt-2 text-sm text-slate-500">Overhead and the SBA loan both come out. They lower what’s left.</p>
       </div>
 
-      <BreakEvenChart months={projection.months} />
-      <LeftChart months={projection.months} />
+      <ScenarioCollapse title="Cash forecast details">
+        <ScenarioCashForecast
+          months={projection.months}
+          startingCash={startingCash}
+          cashSafety={cashSafety}
+          onStartingCash={setStartingCash}
+          onCashSafety={setCashSafety}
+        />
+      </ScenarioCollapse>
 
-      <div className="mt-6 rounded-2xl border bg-white p-5 shadow-sm">
+      <ScenarioCollapse title="QuickBooks cash and bank accounts">
+        <ScenarioQboCashStrip />
+      </ScenarioCollapse>
+
+      <ScenarioCollapse title="QuickBooks invoicing vs Brand Care roster">
+        <ScenarioQboInvoicingCompare
+          rosterMonthly={cashClients.reduce((sum, client) => sum + (Number(client.monthly) || 0), 0)}
+          payingClients={cashClients.length}
+        />
+      </ScenarioCollapse>
+
+      <ScenarioCollapse title="Cash cushion, burn, and debt">
+        <ScenarioQboCushionDebt />
+      </ScenarioCollapse>
+
+      <ScenarioCollapse title="Revenue and cost charts">
+        <BreakEvenChart months={projection.months} />
+        <LeftChart months={projection.months} />
+      </ScenarioCollapse>
+
+      <ScenarioCollapse title="Saved plans">
+      <div className="rounded-2xl border bg-white p-5 shadow-sm">
         <p className="text-sm font-semibold">Plans</p>
         <Button type="button" className="mt-3 bg-[#1644ED] text-white hover:bg-[#1236c4]" onClick={loadThisPlan}>Load this plan: 3 leave Dec, hire Jan, 4% Feb</Button>
         <div className="mt-3 flex flex-wrap items-end gap-2">
@@ -607,8 +677,10 @@ export default function Scenarios() {
           {!scenarioList.length ? <p className="text-sm text-slate-500">No saved plans yet.</p> : null}
         </div>
       </div>
+      </ScenarioCollapse>
 
-      <div className="mt-6 rounded-2xl border bg-white p-5 shadow-sm">
+      <ScenarioCollapse title="Raises">
+      <div className="rounded-2xl border bg-white p-5 shadow-sm">
         <p className="text-sm font-semibold">Raises</p>
         <p className="text-sm text-slate-500">Click the same % to turn it off.</p>
         <div className="mt-3 flex flex-wrap items-end gap-3">
@@ -635,8 +707,10 @@ export default function Scenarios() {
           </button>
         </div>
       </div>
+      </ScenarioCollapse>
 
-      <div className="mt-6 rounded-2xl border bg-white p-5 shadow-sm">
+      <ScenarioCollapse title="Money in and hiring">
+      <div className="rounded-2xl border bg-white p-5 shadow-sm">
         <p className="text-sm font-semibold">Money in</p>
         <p className="mt-1 text-sm text-slate-500">
           Brand Care roster retainers plus other / non-retainer monthly income. Default other income is the QBO Sep–Nov avg above Brand Care roster.
@@ -659,7 +733,9 @@ export default function Scenarios() {
           </label>
         </div>
       </div>
+      </ScenarioCollapse>
 
+      <ScenarioCollapse title="Client retainers and exclusions">
       <ScenarioClientsEditor
         clients={clients}
         clientPlans={clientPlans}
@@ -671,8 +747,10 @@ export default function Scenarios() {
         onExcludeClient={(clientId) => updateCashExclusion(clientId, true)}
         onIncludeClient={(clientId) => updateCashExclusion(clientId, false)}
       />
+      </ScenarioCollapse>
 
-      <div className="mt-6 overflow-auto rounded-2xl border bg-white shadow-sm">
+      <ScenarioCollapse title="12-month revenue table">
+      <div className="overflow-auto rounded-2xl border bg-white shadow-sm">
         <div className="border-b px-5 py-4">
           <p className="text-sm font-semibold">12 months</p>
         </div>
@@ -699,6 +777,7 @@ export default function Scenarios() {
           </tbody>
         </table>
       </div>
+      </ScenarioCollapse>
     </div>
   )
 }

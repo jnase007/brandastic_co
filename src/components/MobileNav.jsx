@@ -135,7 +135,7 @@ const MOBILE_MENU = [
         children: [{ path: '/billing/subscriptions', label: 'Subscriptions' }],
       },
       { path: '/people', icon: Users, label: 'People' },
-      { path: '/scenarios', icon: BarChart3, label: 'Scenarios' },
+      { path: '/scenarios', icon: BarChart3, label: 'Scenarios', children: [{ path: '/scenarios/allocation', label: 'Allocation' }] },
       { path: '/working', icon: CheckCircle, label: 'Working/Not' },
       { path: '/org-structure', icon: Building2, label: 'Org structure' },
     ],
@@ -160,6 +160,7 @@ function pathActive(path, pathname) {
   if (path === '/profitability') return pathname === '/profitability'
   if (path === '/profitability/team') return pathname.startsWith('/profitability/team')
   if (path === '/profitability/websites') return pathname.startsWith('/profitability/websites')
+  if (path === '/scenarios') return pathname === '/scenarios' || pathname.startsWith('/scenarios/')
   return pathname === path
 }
 
@@ -171,7 +172,7 @@ export function MobileTabBar({ onOpenTimer, onOpenActivity, billingAllowedOverri
   const billingAllowed = billingAllowedOverride || billingFromHook
   const canSeePath = (path) => {
     if (path === '/billing' || path === '/team/billing' || path === '/billing/subscriptions' || path === '/team/billing/subscriptions') return canSeeTeamSection && billingAllowed
-    if (['/people', '/new_admin', '/admin', '/profitability/team', '/scenarios', '/working', '/org-structure'].includes(path)) return canSeeTeamSection
+    if (['/people', '/new_admin', '/admin', '/profitability/team', '/scenarios', '/scenarios/allocation', '/working', '/org-structure'].includes(path)) return canSeeTeamSection
     if (path === '/score-card') return canSeeScoreCard
     if (path === '/financials') return canSeeCompanyFinancials
     if (path === '/profitability') return canSeeProfitability

@@ -378,6 +378,105 @@ export function excludedCashSummary(clients, exclusions) {
   }
 }
 
+export function compactMoney(value) {
+  const amount = Number(value)
+  if (!Number.isFinite(amount)) return '—'
+  const sign = amount > 0 ? '+' : amount < 0 ? '-' : ''
+  const abs = Math.abs(amount)
+  if (abs >= 1000) {
+    const thousands = abs / 1000
+    const text = thousands >= 100 ? thousands.toFixed(0) : thousands.toFixed(1)
+    return `${sign}$${text}K`
+  }
+  const rounded = Math.round(abs)
+  return `${sign}$${rounded.toLocaleString('en-US')}`
+}
+
+export function shortMonthLabel(value) {
+  const parsed = parseMonthKey(value)
+  if (parsed) {
+    return new Date(parsed.year, parsed.month - 1, 1).toLocaleString('en-US', { month: 'short', year: '2-digit' })
+  }
+  const text = String(value || '').trim()
+  const named = text.match(/^([A-Za-z]{3})\s+(\d{4})$/)
+  if (named) return `${named[1]} ${named[2].slice(-2)}`
+  return text
+}
+
+export function cashRunwayStatus(forecast) {
+  const start = Number(forecast?.startingCash) || 0
+  const rows = forecast?.rows || []
+  const safety = Number(forecast?.safetyThreshold) || 0
+  if (start <= 0) {
+    return {
+      kind: 'depleted',
+      months: 0,
+      label: '0 months',
+      detail: 'Starting cash is already at or below $0',
+    }
+  }
+
+  let previous = start
+  for (let i = 0; i < rows.length; i++) {
+    const ending = Number(rows[i].endingCash) || 0
+    if (ending <= 0) {
+      const drop = previous - ending
+      const fraction = drop > 0 ? Math.min(1, Math.max(0, previous / drop)) : 0
+      const months = i + fraction
+      return {
+        kind: 'burning',
+        months,
+        label: `${months.toFixed(1)} months`,
+        detail: `Cash hits $0 during ${shortMonthLabel(rows[i].key) || rows[i].label}`,
+      }
+    }
+    previous = ending
+  }
+
+  const flows = rows.map((row) => Number(row.netCashFlow) || 0)
+  const avg = flows.length ? flows.reduce((sum, value) => sum + value, 0) / flows.length : 0
+  if (avg < 0) {
+    const last = rows.length ? Number(rows[rows.length - 1].endingCash) || 0 : start
+    const extra = last > 0 ? last / Math.abs(avg) : 0
+    const months = rows.length + extra
+    return {
+      kind: 'burning',
+      months,
+      label: `${months.toFixed(1)} months`,
+      detail: 'Still above $0 in this 12-month window; remaining months use the average burn',
+    }
+  }
+
+  const lowest = forecast?.lowest ? Number(forecast.lowest.endingCash) : start
+  if (lowest >= safety) {
+    return {
+      kind: 'safe',
+      months: null,
+      label: 'Above safety',
+      detail: `Lowest ending cash stays at or above ${money(safety)}`,
+    }
+  }
+  return {
+    kind: 'positive',
+    months: null,
+    label: 'Self-sustaining',
+    detail: 'Ending cash stays above $0 through the 12-month window',
+  }
+}
+
+export function gapCashSummary(months, startingCash, safetyThreshold) {
+  const forecast = cashForecast(months, startingCash, safetyThreshold)
+  const flows = forecast.rows.map((row) => Number(row.netCashFlow) || 0)
+  const avgMonthly = flows.length ? flows.reduce((sum, value) => sum + value, 0) / flows.length : 0
+  return {
+    forecast,
+    avgMonthly,
+    netChange: forecast.endingCash - forecast.startingCash,
+    lowest: forecast.lowest,
+    runway: cashRunwayStatus(forecast),
+  }
+}
+
 export function cashForecast(months, startingCash, safetyThreshold) {
   const start = parseMoney(startingCash)
   const safety = parseMoney(safetyThreshold)
