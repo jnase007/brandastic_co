@@ -8,7 +8,10 @@ import {
   amountInMonth,
   applySalvinYsPreset,
   cashForecast,
+  cashRunwayStatus,
   clientIsExcludedFromCash,
+  compactMoney,
+  gapCashSummary,
   cutAmount,
   defaultCashExcluded,
   excludedCashSummary,
@@ -23,6 +26,7 @@ import {
   scenarioClientsFromRoster,
   scenarioHorizon,
   setCashExclusion,
+  shortMonthLabel,
   splitCashForecastClients,
   summarizePlan,
 } from '../src/lib/scenarioClients.js'
@@ -410,6 +414,92 @@ test('QBO snapshot panels show labeled cash, invoicing, burn, and debt figures',
     assert.equal(cashHtml.includes('●'), false)
     assert.equal(invoiceHtml.includes('●'), false)
     assert.equal(debtHtml.includes('●'), false)
+  } finally {
+    await server.close()
+  }
+})
+
+test('gap and cash summary reports average surplus, net change, lowest month, and runway', () => {
+  assert.equal(compactMoney(5400), '+$5.4K')
+  assert.equal(compactMoney(-11200), '-$11.2K')
+  assert.equal(shortMonthLabel('2026-12'), 'Dec 26')
+  assert.equal(shortMonthLabel('Jan 2027'), 'Jan 27')
+
+  const surplus = gapCashSummary(
+    [
+      { key: '2026-12', revenue: 100000, cost: 90000 },
+      { key: '2027-01', revenue: 110000, cost: 90000 },
+      { key: '2027-02', revenue: 105000, cost: 90000 },
+    ],
+    '143,908',
+    '50,000',
+  )
+  assert.equal(surplus.avgMonthly, 15000)
+  assert.equal(surplus.netChange, 45000)
+  assert.equal(surplus.lowest.key, '2026-12')
+  assert.equal(surplus.lowest.endingCash, 153908)
+  assert.equal(surplus.runway.label, 'Above safety')
+
+  const belowSafety = gapCashSummary(
+    [
+      { key: '2027-04', revenue: 50000, cost: 80000 },
+      { key: '2027-05', revenue: 90000, cost: 80000 },
+    ],
+    75000,
+    50000,
+  )
+  assert.equal(belowSafety.avgMonthly, -10000)
+  assert.equal(belowSafety.lowest.endingCash, 45000)
+  assert.equal(belowSafety.runway.kind, 'burning')
+  assert.ok(belowSafety.runway.months > 2)
+
+  const broke = cashRunwayStatus(cashForecast(
+    [{ key: '2027-06', revenue: 10000, cost: 90000 }],
+    75000,
+    50000,
+  ))
+  assert.equal(broke.kind, 'burning')
+  assert.equal(broke.months.toFixed(1), '0.9')
+  assert.match(broke.label, /months/)
+})
+
+test('Gap and cash chart panel shows KPI labels, both charts, and QBO cash buttons', { timeout: 60000 }, async () => {
+  const server = await createServer({
+    server: { middlewareMode: true },
+    appType: 'custom',
+  })
+  try {
+    const { default: ScenarioGapCashChart } = await server.ssrLoadModule('/src/components/ScenarioGapCashChart.jsx')
+    const html = renderToString(
+      React.createElement(ScenarioGapCashChart, {
+        months: [
+          { key: '2026-12', label: 'Dec 26', revenue: 171636, cost: 151127 },
+          { key: '2027-01', label: 'Jan 27', revenue: 140000, cost: 160000 },
+          { key: '2027-04', label: 'Apr 27', revenue: 157916, cost: 151127 },
+        ],
+        startingCash: '143,908',
+        cashSafety: '50,000',
+        onStartingCash() {},
+      }),
+    )
+    assert.match(html, /Visual Monthly Gap &amp; Cash Cushion Chart/)
+    assert.match(html, /Avg Monthly Gap \/ Surplus/)
+    assert.match(html, /\$\/mo/)
+    assert.match(html, /12-Month Net Cash Change/)
+    assert.match(html, /Lowest Ending Cash Month/)
+    assert.match(html, /Cash Runway \/ Status/)
+    assert.match(html, /Monthly Cash Gap \/ Surplus/)
+    assert.match(html, /Forecasted Ending Cash Cushion/)
+    assert.match(html, /\$0 break-even/)
+    assert.match(html, /Cash safety threshold/)
+    assert.match(html, /QBO Bank Cash \(\$143,908\)/)
+    assert.match(html, /Net of LOC \(\$69,115\)/)
+    assert.match(html, /Dec 26/)
+    assert.match(html, /Jan 27/)
+    assert.match(html, /Apr 27/)
+    assert.match(html, /\+\$20\.5K/)
+    assert.match(html, /-\$20\.0K/)
+    assert.equal(html.includes('●'), false)
   } finally {
     await server.close()
   }

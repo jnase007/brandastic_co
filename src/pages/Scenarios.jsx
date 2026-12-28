@@ -22,6 +22,7 @@ import {
 } from '../lib/scenarioClients'
 import ScenarioClientsEditor from '../components/ScenarioClientsEditor'
 import ScenarioCashForecast from '../components/ScenarioCashForecast'
+import ScenarioGapCashChart from '../components/ScenarioGapCashChart'
 import { ScenarioQboCashStrip, ScenarioQboCushionDebt, ScenarioQboInvoicingCompare } from '../components/ScenarioQboSnapshot'
 import {
   DEFAULT_OVERHEAD,
@@ -513,6 +514,13 @@ export default function Scenarios() {
       {error ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
       {rosterError ? <p className="mt-3 text-sm text-red-600">{rosterError}</p> : null}
       {saved ? <p className="mt-3 text-sm text-emerald-700">{saved}</p> : null}
+
+      <ScenarioGapCashChart
+        months={projection.months}
+        startingCash={startingCash}
+        cashSafety={cashSafety}
+        onStartingCash={setStartingCash}
+      />
 
       <ScenarioQboCashStrip />
 
