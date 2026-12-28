@@ -248,7 +248,7 @@ export default function Scenarios() {
   const [offBooks, setOffBooks] = useState(String(QBO_SBA_MONTHLY_PAYMENT))
   const [overhead, setOverhead] = useState(DEFAULT_EXTRA_MONTHLY_COSTS)
   const [startingCash, setStartingCash] = useState(DEFAULT_STARTING_CASH)
-  const [parentsMonthly, setParentsMonthly] = useState('13,000')
+  const [parentsMonthly, setParentsMonthly] = useState('7,500')
   const [cashSafety, setCashSafety] = useState(DEFAULT_CASH_SAFETY)
   const [clientEnds, setClientEnds] = useState({})
   const [clientPlans, setClientPlans] = useState({})

@@ -20,10 +20,13 @@ test('monthly snapshot rows are computed from billing, costs, rent, and parents'
   assert.equal(snapshot.breakEven, 144784)
   assert.equal(snapshot.revenue, 143474)
   assert.equal(snapshot.shortfall, 1310)
-  assert.equal(snapshot.parents, 13000)
-  assert.deepEqual(snapshot.rows.map((row) => row.amount), [-14310, -1310, 7618, 20618])
-  const edited = buildBreakEvenSnapshot({ parents: 7500 })
-  assert.deepEqual(edited.rows.map((row) => row.amount), [-8810, -1310, 13118, 20618])
+  assert.equal(snapshot.parents, 7500)
+  assert.equal(snapshot.scenarioEverythingPaid, -1310)
+  assert.equal(snapshot.scenarioPlusParents, -8810)
+  assert.deepEqual(snapshot.rows.map((row) => row.amount), [13118, 20618])
+  const edited = buildBreakEvenSnapshot({ parents: 13000 })
+  assert.equal(edited.scenarioPlusParents, -14310)
+  assert.deepEqual(edited.rows.map((row) => row.amount), [7618, 20618])
   assert.equal(snapshot.raiseCost, 1436)
   assert.equal(snapshot.rows.some((row) => /enclave/i.test(row.label)), false)
 })
@@ -39,17 +42,16 @@ test('break-even headline and snapshot render the corrected monthly figures', { 
       revenue: 143474,
       costs: 144784,
       rent: 21928,
-      parents: 13000,
-      parentsInput: '13,000',
+      parents: 7500,
+      parentsInput: '7,500',
     }))
-    assert.match(html, /Break-even: \$144,784\/mo/)
-    assert.match(html, /Billing: \$143,474\/mo/)
-    assert.match(html, /Short: \$1,310\/mo/)
+    assert.match(html, /Break-even \$144,784\/mo/)
+    assert.match(html, /Billing \$143,474\/mo/)
+    assert.match(html, /Scenario 1, everything paid \(SBA loan, rent to OC Tech Studio, all salaries incl\. Justin(?:'|&#x27;)s\): -\$1,310 per month/)
+    assert.match(html, /Scenario 2, plus parents(?:'|&#x27;) \$7,500: -\$8,810 per month/)
     assert.match(html, /Parents’ payment/)
-    assert.match(html, /13,000/)
-    assert.match(html, /-\$14,310/)
-    assert.match(html, /-\$1,310/)
-    assert.match(html, /\+\$7,618/)
+    assert.match(html, /7,500/)
+    assert.match(html, /\+\$13,118/)
     assert.match(html, /\+\$20,618/)
     assert.match(html, /per month/)
     assert.match(html, /Feb 4% raises cost -\$1,436/)

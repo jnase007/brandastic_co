@@ -9,6 +9,12 @@ function signedMoney(value) {
   return formatted
 }
 
+function toneClass(value) {
+  if (value < 0) return 'text-red-600 dark:text-red-400'
+  if (value > 0) return 'text-emerald-700 dark:text-emerald-400'
+  return 'text-slate-900 dark:text-slate-50'
+}
+
 export default function ScenarioBreakEven({
   revenue,
   costs,
@@ -19,17 +25,18 @@ export default function ScenarioBreakEven({
 }) {
   const parentsMonthly = parentsInput == null ? parents : parseMoney(parentsInput)
   const snapshot = buildBreakEvenSnapshot({ revenue, costs, rent, parents: parentsMonthly })
-  const short = snapshot.shortfall > 0
-  const ahead = snapshot.shortfall < 0
 
   return (
     <section className="rounded-2xl border-2 border-[#1644ED] bg-white p-5 shadow-sm dark:border-sky-500 dark:bg-slate-900 sm:p-6">
       <p className="text-xs font-semibold uppercase tracking-wide text-[#1644ED] dark:text-sky-400">Break-even</p>
-      <p className="mt-2 text-2xl font-bold leading-snug tracking-tight text-slate-900 dark:text-slate-50 sm:text-3xl">
-        {`Break-even: ${money(snapshot.breakEven)}/mo. Billing: ${money(snapshot.revenue)}/mo. `}
-        <span className={short ? 'text-red-600 dark:text-red-400' : ahead ? 'text-emerald-700 dark:text-emerald-400' : ''}>
-          {`${short ? 'Short' : ahead ? 'Ahead' : 'Even'}: ${money(Math.abs(snapshot.shortfall))}/mo.`}
-        </span>
+      <p className="mt-2 text-lg font-semibold text-slate-700 dark:text-slate-200">
+        {`Break-even ${money(snapshot.breakEven)}/mo. Billing ${money(snapshot.revenue)}/mo.`}
+      </p>
+      <p className={`mt-4 text-2xl font-bold leading-snug tracking-tight sm:text-3xl ${toneClass(snapshot.scenarioEverythingPaid)}`}>
+        {`Scenario 1, everything paid (SBA loan, rent to OC Tech Studio, all salaries incl. Justin's): ${signedMoney(snapshot.scenarioEverythingPaid)} per month`}
+      </p>
+      <p className={`mt-3 text-2xl font-bold leading-snug tracking-tight sm:text-3xl ${toneClass(snapshot.scenarioPlusParents)}`}>
+        {`Scenario 2, plus parents' ${money(snapshot.parents)}: ${signedMoney(snapshot.scenarioPlusParents)} per month`}
       </p>
 
       <label className="mt-4 block max-w-xs text-sm font-semibold text-slate-700 dark:text-slate-200">
@@ -52,23 +59,15 @@ export default function ScenarioBreakEven({
             </tr>
           </thead>
           <tbody>
-            {snapshot.rows.map((row) => {
-              const gap = row.amount < 0
-              const profit = row.amount > 0
-              return (
-                <tr key={row.id} className="border-b border-slate-100 dark:border-slate-800">
-                  <td className="py-3 pr-3 text-sm font-medium text-slate-800 dark:text-slate-100">{row.label}</td>
-                  <td
-                    className={`whitespace-nowrap py-3 text-right text-lg font-bold tabular-nums sm:text-xl ${
-                      gap ? 'text-red-600 dark:text-red-400' : profit ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-900 dark:text-slate-50'
-                    }`}
-                  >
-                    {signedMoney(row.amount)}
-                    <span className="ml-2 text-sm font-semibold text-slate-500">per month</span>
-                  </td>
-                </tr>
-              )
-            })}
+            {snapshot.rows.map((row) => (
+              <tr key={row.id} className="border-b border-slate-100 dark:border-slate-800">
+                <td className="py-3 pr-3 text-sm font-medium text-slate-800 dark:text-slate-100">{row.label}</td>
+                <td className={`whitespace-nowrap py-3 text-right text-lg font-bold tabular-nums sm:text-xl ${toneClass(row.amount)}`}>
+                  {signedMoney(row.amount)}
+                  <span className="ml-2 text-sm font-semibold text-slate-500">per month</span>
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
