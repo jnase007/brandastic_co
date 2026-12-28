@@ -79,6 +79,7 @@ const Hosting = lazy(() => import('./pages/Hosting'))
 const Profitability = lazy(() => import('./pages/Profitability'))
 const ProfitabilityCosts = lazy(() => import('./pages/ProfitabilityCosts'))
 const Scenarios = lazy(() => import('./pages/Scenarios'))
+const ScenarioAllocation = lazy(() => import('./pages/ScenarioAllocation'))
 const ProfitabilityTeam = lazy(() => import('./pages/ProfitabilityTeam'))
 const ProfitabilityWebsites = lazy(() => import('./pages/ProfitabilityWebsites'))
 const WorkingNotWorking = lazy(() => import('./pages/WorkingNotWorking'))
@@ -1487,6 +1488,14 @@ function App() {
                 element={
                   <JustinSandyRoute>
                     <Scenarios />
+                  </JustinSandyRoute>
+                }
+              />
+              <Route
+                path="/scenarios/allocation"
+                element={
+                  <JustinSandyRoute>
+                    <ScenarioAllocation />
                   </JustinSandyRoute>
                 }
               />

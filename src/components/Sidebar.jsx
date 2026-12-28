@@ -399,7 +399,9 @@ export default function Sidebar({
                     ? location.pathname === '/billing' || location.pathname.startsWith('/billing/')
                     : item.path === '/deals'
                       ? location.pathname === '/deals' || location.pathname.startsWith('/deals/')
-                      : location.pathname === item.path
+                      : item.path === '/scenarios'
+                        ? location.pathname === '/scenarios' || location.pathname.startsWith('/scenarios/')
+                        : location.pathname === item.path
           const sections = item.path === '/feature-list' && location.pathname === '/feature-list' && !collapsed ? featureNav?.sections : null
           const hiddenItem = showFullNav && !simplePaths.has(item.path)
           const linkClass = cn(
@@ -443,6 +445,21 @@ export default function Sidebar({
               ) : (
                 <Link to={item.path} onMouseEnter={() => prefetchRoute(item.path)} className={linkClass}>{inner}</Link>
               )}
+              {item.path === '/scenarios' && isActive && !collapsed ? (
+                <div className="mb-2 ml-3 mt-1 border-l border-border pl-2">
+                  <Link
+                    to="/scenarios/allocation"
+                    className={cn(
+                      'block rounded-lg px-3 py-2 text-sm font-medium',
+                      location.pathname === '/scenarios/allocation'
+                        ? 'bg-brand-orange/10 text-brand-orange'
+                        : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                    )}
+                  >
+                    Allocation
+                  </Link>
+                </div>
+              ) : null}
               {item.path === '/billing' && isActive && !collapsed ? (
                 <div className="mb-2 ml-3 mt-1 border-l border-border pl-2">
                   <Link
