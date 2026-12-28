@@ -58,7 +58,7 @@ export const QBO_DEBTS = {
   sbaMonthlyPayment: 9904,
   parentsBalance: 195374,
   parentsAsOf: 'Dec 9, 2026',
-  parentsMonthly: 7500,
+  parentsMonthly: 13000,
   parentsPaymentsLeft: 27,
   parentsPayoff: 'Mar 31, 2029',
 }

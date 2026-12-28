@@ -19,12 +19,16 @@ test('company costs use the QuickBooks allocation plus one SBA payment', () => {
   assert.equal(QBO_SBA_MONTHLY_PAYMENT, 9904)
   assert.equal(COMPANY_MONTHLY_COST_BASE, 144784)
   assert.equal(QBO_DEBTS.sbaMonthlyPayment, 9904)
-  const costs = companyMonthCost({ month: '2026-12' })
-  assert.equal(costs.allocation, 134880)
-  assert.equal(costs.sba, 9904)
-  assert.equal(costs.total, 144784)
+  const december = companyMonthCost({ month: '2026-12' })
+  const january = companyMonthCost({ month: '2027-01' })
+  assert.equal(december.allocation, 134880)
+  assert.equal(december.sba, 9904)
+  assert.equal(december.intuit, 7635)
+  assert.equal(december.total, 152419)
+  assert.equal(january.intuit, 0)
+  assert.equal(january.total, 144784)
   assert.match(COST_SOURCE_FOOTNOTE, /allocation \$134,880/)
-  assert.match(COST_SOURCE_FOOTNOTE, /Intuit Financing payment of \$7,635/)
+  assert.match(COST_SOURCE_FOOTNOTE, /Intuit loan paid off, final payment Dec 2026/)
   assert.match(COST_SOURCE_FOOTNOTE, /SBA EIDL payment \$9,904/)
 })
 
@@ -40,7 +44,7 @@ test('roster wages already in the QuickBooks average are not added again', () =>
   const december = rosterChangeCost(people, '2026-12')
   assert.ok(december < november)
   const costs = companyMonthCost({ people, month: '2026-12' })
-  assert.equal(costs.total, 134880 + 9904 + december)
+  assert.equal(costs.total, 134880 + 9904 + 7635 + december)
 })
 
 test('scenario gap uses allocation costs and ignores old overhead defaults', () => {
@@ -52,9 +56,12 @@ test('scenario gap uses allocation costs and ignores old overhead defaults', () 
     sbaPayment: '9904',
     now: new Date(2026, 11, 28),
   })
-  assert.equal(Math.round(projection.avgCost), 144784)
+  assert.equal(projection.months[0].key, '2026-12')
+  assert.equal(Math.round(projection.months[0].cost), 152419)
+  assert.equal(projection.months[1].key, '2027-01')
+  assert.equal(Math.round(projection.months[1].cost), 144784)
+  assert.equal(Math.round(projection.forwardCost), 144784)
   assert.equal(Math.round(projection.avgRevenue), 143474)
-  assert.equal(Math.round(projection.avgProfit), 143474 - 144784)
   const empty = buildScenarioProjection({
     cashClients: [],
     otherMonthly: '11,531',
@@ -63,7 +70,8 @@ test('scenario gap uses allocation costs and ignores old overhead defaults', () 
     now: new Date(2026, 11, 28),
   })
   assert.equal(Math.round(empty.avgRevenue), 143474)
-  assert.equal(Math.round(empty.avgProfit), 143474 - 144784)
+  assert.equal(Math.round(empty.forwardCost), 144784)
+  assert.equal(Math.round(empty.months[0].cost), 152419)
   const lines = gapBreakdownLines({ revenue: 143474, sba: 9904, gap: 143474 - 144784 })
   assert.equal(lines.find((line) => line.id === 'interest').amount, 255)
   assert.equal(lines.find((line) => line.id === 'sba').amount, 9904)

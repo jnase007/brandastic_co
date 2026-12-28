@@ -1,5 +1,5 @@
-import { money } from '../lib/scenarioClients'
-import { buildBreakEvenSnapshot } from '../lib/scenarioBreakEven'
+import { money, parseMoney, withCommas } from '../lib/scenarioClients'
+import { buildBreakEvenSnapshot, DEFAULT_PARENTS_MONTHLY } from '../lib/scenarioBreakEven'
 
 function signedMoney(value) {
   const amount = Math.round(Number(value) || 0)
@@ -9,8 +9,16 @@ function signedMoney(value) {
   return formatted
 }
 
-export default function ScenarioBreakEven({ revenue, costs, rent, parents }) {
-  const snapshot = buildBreakEvenSnapshot({ revenue, costs, rent, parents })
+export default function ScenarioBreakEven({
+  revenue,
+  costs,
+  rent,
+  parents = DEFAULT_PARENTS_MONTHLY,
+  parentsInput,
+  onParentsInput,
+}) {
+  const parentsMonthly = parentsInput == null ? parents : parseMoney(parentsInput)
+  const snapshot = buildBreakEvenSnapshot({ revenue, costs, rent, parents: parentsMonthly })
   const short = snapshot.shortfall > 0
   const ahead = snapshot.shortfall < 0
 
@@ -23,6 +31,16 @@ export default function ScenarioBreakEven({ revenue, costs, rent, parents }) {
           {`${short ? 'Short' : ahead ? 'Ahead' : 'Even'}: ${money(Math.abs(snapshot.shortfall))}/mo.`}
         </span>
       </p>
+
+      <label className="mt-4 block max-w-xs text-sm font-semibold text-slate-700 dark:text-slate-200">
+        Parents’ payment / mo
+        <input
+          className="mt-1 h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-lg tabular-nums dark:border-slate-600 dark:bg-slate-950"
+          inputMode="decimal"
+          value={parentsInput ?? withCommas(String(parentsMonthly || DEFAULT_PARENTS_MONTHLY))}
+          onChange={(event) => onParentsInput?.(withCommas(event.target.value))}
+        />
+      </label>
 
       <h2 className="mt-6 text-xl font-bold text-slate-900 dark:text-slate-50">Monthly snapshot</h2>
       <div className="mt-3 overflow-x-auto">
@@ -58,7 +76,7 @@ export default function ScenarioBreakEven({ revenue, costs, rent, parents }) {
         {`Feb 4% raises cost -${money(snapshot.raiseCost)} per month, subtracted from any line.`}
       </p>
       <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-        Billing is December 2026 QuickBooks invoices excluding late fees. Enclave is already in that billing. The parents’ payment is Justin’s personal obligation, shown for planning and not a company expense. Intuit Financing is paid off and is not in the break-even cost.
+        Intuit loan paid off, final payment Dec 2026. The snapshot is forward-looking from Jan 2027. Billing is December 2026 QuickBooks invoices excluding late fees. Enclave is already in that billing. The parents’ payment is Justin’s personal obligation, shown for planning and not a company expense.
       </p>
     </section>
   )
