@@ -5,9 +5,9 @@ export const SALVIN_YS_PRESET = {
   cutPct: 70,
 }
 
-export const DEFAULT_STARTING_CASH = '75,000'
+export const DEFAULT_STARTING_CASH = '143,908'
 export const DEFAULT_CASH_SAFETY = '50,000'
-export const STARTING_CASH_NOTE = 'Editable starting cash. QuickBooks cash is not wired on this page, so this starts at $75,000 until you type the real bank balance.'
+export const STARTING_CASH_NOTE = 'Editable starting cash. Defaults to QuickBooks Online Positive Bank Cash of $143,908 from the Dec 28, 2026 snapshot until you type a different balance.'
 
 export function parseMoney(value) {
   return Number(String(value || '').replace(/[$,]/g, '')) || 0

@@ -6,7 +6,6 @@ import {
   SALVIN_YS_PRESET,
   applySalvinYsPreset,
   changeStartMonth,
-  cutAmount,
   defaultStartMonth,
   excludedCashSummary,
   isSalvinOrYs,
@@ -226,8 +225,6 @@ export default function ScenarioClientsEditor({
         const startMonth = startMonthFor(client, plan)
         const lastMonth = lastMonthAtCurrent(plan) || previousMonth(startMonth)
         const current = Number(client.monthly) || 0
-        const nextValue = active ? parseMoney(plan.nextAmount) : null
-        const cut = active && current > 0 && nextValue != null ? Math.round((1 - nextValue / current) * 100) : null
         const showGap = Boolean(gapOpen[client.id] || (active && lastMonth && lastMonth !== previousMonth(startMonth)))
         const summary = summarizePlan(current, plan)
 
@@ -267,25 +264,6 @@ export default function ScenarioClientsEditor({
                   <ActionButton active={false} onClick={() => onExcludeClient?.(client.id)}>
                     Exclude
                   </ActionButton>
-                  <ActionButton active={active && nextValue === 0} onClick={() => applyPlan(client, 0, startMonth, showGap ? lastMonth : previousMonth(startMonth))}>
-                    Leaves ($0)
-                  </ActionButton>
-                  <ActionButton active={cut === 50} onClick={() => applyPlan(client, cutAmount(current, 50), startMonth, showGap ? lastMonth : previousMonth(startMonth))}>
-                    −50%
-                  </ActionButton>
-                  <ActionButton active={cut === 70} onClick={() => applyPlan(client, cutAmount(current, 70), startMonth, showGap ? lastMonth : previousMonth(startMonth))}>
-                    −70%
-                  </ActionButton>
-                  <ActionButton
-                    active={active && nextValue !== 0 && cut !== 50 && cut !== 70}
-                    onClick={() => {
-                      const field = document.getElementById(`scenario-amount-${client.id}`)
-                      field?.focus()
-                      field?.select?.()
-                    }}
-                  >
-                    Custom $
-                  </ActionButton>
                   <ActionButton active={false} onClick={() => resetClient(client.id)}>
                     Reset / Staying
                   </ActionButton>
@@ -315,12 +293,12 @@ export default function ScenarioClientsEditor({
                     }}
                   />
                   <label className="block min-w-[12rem] flex-1 text-xs font-semibold uppercase tracking-wide text-slate-500" htmlFor={`scenario-amount-${client.id}`}>
-                    New monthly amount
+                    New Monthly Amount ($)
                     <Input
                       id={`scenario-amount-${client.id}`}
                       className="mt-1 h-11 w-full min-w-[12rem] text-base tabular-nums"
                       inputMode="decimal"
-                      placeholder="Type a dollar amount"
+                      placeholder="Type 1,470 or 0"
                       value={active ? withCommas(plan.nextAmount) : ''}
                       onChange={(event) => {
                         const typed = event.target.value

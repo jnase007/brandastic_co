@@ -1,6 +1,7 @@
 import { Input } from './ui/input'
 import { cn } from '../lib/utils'
 import { DEFAULT_CASH_SAFETY, DEFAULT_STARTING_CASH, STARTING_CASH_NOTE, cashForecast, money, withCommas } from '../lib/scenarioClients'
+import { QBO_NET_LOC_STARTING_CASH, QBO_SNAPSHOT_LABEL, QBO_STARTING_CASH } from '../lib/qboSnapshot'
 
 function flagLabel(row, lowestKey) {
   const labels = []
@@ -34,16 +35,35 @@ export default function ScenarioCashForecast({
       </p>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        <label className="block text-sm font-semibold text-slate-700">
-          Starting Cash Balance
-          <Input
-            className="mt-1 h-12 text-lg tabular-nums"
-            value={startLabel}
-            onChange={(event) => onStartingCash(withCommas(event.target.value))}
-            placeholder={DEFAULT_STARTING_CASH}
-            inputMode="decimal"
-          />
-        </label>
+        <div>
+          <label className="block text-sm font-semibold text-slate-700">
+            Starting Cash Balance
+            <Input
+              className="mt-1 h-12 text-lg tabular-nums"
+              value={startLabel}
+              onChange={(event) => onStartingCash(withCommas(event.target.value))}
+              placeholder={DEFAULT_STARTING_CASH}
+              inputMode="decimal"
+            />
+          </label>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button
+              type="button"
+              className="h-10 rounded-full bg-slate-100 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-200"
+              onClick={() => onStartingCash(QBO_STARTING_CASH)}
+            >
+              QBO Bank Cash ($143,908)
+            </button>
+            <button
+              type="button"
+              className="h-10 rounded-full bg-slate-100 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-200"
+              onClick={() => onStartingCash(QBO_NET_LOC_STARTING_CASH)}
+            >
+              Net of LOC ($69,115)
+            </button>
+          </div>
+          <p className="mt-2 text-xs text-slate-500">{QBO_SNAPSHOT_LABEL}</p>
+        </div>
         <label className="block text-sm font-semibold text-slate-700">
           Cash safety threshold
           <Input
