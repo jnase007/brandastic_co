@@ -12,7 +12,6 @@ import {
   blankMember,
   blankWorkflow,
   errorMessage,
-  hoursLabel,
   insertWorkflow,
   membersInGroup,
   nextSortOrder,
@@ -558,11 +557,6 @@ export default function TeamWorkflows({ preview = false }) {
                             placeholder="Blank until known"
                             onSave={(value) => updateWorkflow(workflow.id, { hoursPerMonth: value })}
                           />
-                          {!workflow.hoursPerMonth ? (
-                            <p className="px-2 pb-2 text-xs text-slate-500">{hoursLabel(workflow.hoursPerMonth)}</p>
-                          ) : (
-                            <p className="px-2 pb-2 text-xs text-slate-500">Hours / month</p>
-                          )}
                         </td>
                         <td className="min-w-[240px] border border-slate-200">
                           <Cell
