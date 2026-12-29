@@ -150,6 +150,18 @@ export default function Strategy() {
           <span className="inline-flex shrink-0 rounded-full bg-brand-orange px-4 py-2 text-sm font-semibold text-white">Open the research</span>
         </Link>
       </section>
+      <section id="direct-mail-schools" className="mt-8" aria-labelledby="direct-mail-schools-heading">
+        <h2 id="direct-mail-schools-heading" className="font-semibold">School direct-mail letter</h2>
+        <p className="mt-2 text-sm text-muted-foreground">Approved Dec 28, 2026. Test copy mailed to Justin the same day. No school send yet.</p>
+        <Link to="/strategy/direct-mail-schools" className="mt-4 flex flex-col gap-3 rounded-xl border bg-card p-5 hover:border-brand-orange/40 sm:flex-row sm:items-center sm:justify-between">
+          <span>
+            <span className="text-[11px] font-bold uppercase tracking-wide text-brand-orange">Direct mail</span>
+            <span className="mt-1 block font-semibold">School direct-mail letter</span>
+            <span className="mt-1 block text-sm text-muted-foreground">Cover A, the letter, costs, message scores, and the split-test plan.</span>
+          </span>
+          <span className="inline-flex shrink-0 rounded-full bg-brand-orange px-4 py-2 text-sm font-semibold text-white">Open the letter</span>
+        </Link>
+      </section>
       <Link to="/company/2027-goals" className="mt-8 inline-block text-sm font-medium text-brand-orange hover:underline">
         Brandastic top goals 2027
       </Link>
