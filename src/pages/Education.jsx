@@ -96,6 +96,14 @@ const NAV = [
           { slug: 'video-08-annual-planning', label: 'Video title' },
         ],
       },
+      {
+        kicker: 'Video 09',
+        title: 'How to Move Your Agency Up Market',
+        tone: 'v9',
+        items: [
+          { slug: 'video-09-move-up-market', label: 'Video title' },
+        ],
+      },
     ],
   },
   {
