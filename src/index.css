@@ -111,6 +111,38 @@
 }
 
 @layer components {
+  /* Section accents: one color per nav group, inherited by pages in that section */
+  .nav-section-heading {
+    position: relative;
+    padding-left: 0.7rem;
+    border-left: 3px solid var(--section-accent, currentColor);
+    color: var(--section-accent, inherit);
+  }
+
+  html.dark .nav-section-heading {
+    border-left-color: var(--section-accent-dark, var(--section-accent, currentColor));
+    color: var(--section-accent-dark, var(--section-accent, inherit));
+  }
+
+  .nav-section-item-accent {
+    box-shadow: inset 3px 0 0 var(--section-accent, transparent);
+  }
+
+  html.dark .nav-section-item-accent {
+    box-shadow: inset 3px 0 0 var(--section-accent-dark, var(--section-accent, transparent));
+  }
+
+  .section-page-accent {
+    height: 3px;
+    width: 100%;
+    flex-shrink: 0;
+    background: var(--section-accent, transparent);
+  }
+
+  html.dark .section-page-accent {
+    background: var(--section-accent-dark, var(--section-accent, transparent));
+  }
+
   /* Glass morphism effect */
   .glass {
     @apply bg-white/80 dark:bg-card/80 backdrop-blur-xl border border-white/20;

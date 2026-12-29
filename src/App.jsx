@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useAuth } from './contexts/AuthContext'
 import { GamificationProvider } from './contexts/GamificationContext'
 import PageLoadingBar from './components/PageLoadingBar'
+import { SectionPageAccent } from './components/NavSectionAccent'
 import { prefetchCommonRoutes } from './lib/routePrefetch'
 import { applyTheme, DEFAULT_THEME, isTheme, readStoredTheme, toggleTheme } from './lib/theme'
 
@@ -565,6 +566,7 @@ function MainLayout({ children }) {
             transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
             className="hidden min-h-screen min-w-0 lg:block"
           >
+            <SectionPageAccent />
             <div className="sticky top-0 z-40 h-14 px-4 sm:px-6 lg:px-8 flex items-center justify-end bg-background/95 backdrop-blur-md border-b">
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -602,6 +604,7 @@ function MainLayout({ children }) {
           </motion.div>
           {/* Mobile layout - no sidebar margin */}
           <div className="lg:hidden">
+            <SectionPageAccent />
             {children}
           </div>
         </main>
