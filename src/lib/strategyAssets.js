@@ -94,6 +94,13 @@ export const STRATEGY_ASSETS = [
     tag: 'Direct mail',
     description: 'Approved 2-page school letter, Cover A, costs, message scores, and the split-test plan. Test copy mailed Dec 28, 2026.',
   },
+  {
+    title: 'Education Ads',
+    href: '/strategy/education-ads',
+    internal: true,
+    tag: 'Paid social',
+    description: 'Ready 7.5-second Meta ads for school decision-makers: E1, E2, and the CalOPS testimonial, in Feed and Stories.',
+  },
 ]
 
 // Clickable sections. The left nav stays put; the right panel loads the page.
@@ -108,4 +115,5 @@ export const STRATEGY_SECTIONS = [
   { title: 'Senior Living 2027', href: '/strategy/senior-living-2027' },
   { title: 'School Verticals', href: '/strategy/school-verticals' },
   { title: 'School Direct-Mail Letter', href: '/strategy/direct-mail-schools' },
+  { title: 'Education Ads', href: '/strategy/education-ads' },
 ]

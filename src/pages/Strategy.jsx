@@ -162,6 +162,18 @@ export default function Strategy() {
           <span className="inline-flex shrink-0 rounded-full bg-brand-orange px-4 py-2 text-sm font-semibold text-white">Open the letter</span>
         </Link>
       </section>
+      <section id="education-ads" className="mt-8" aria-labelledby="education-ads-heading">
+        <h2 id="education-ads-heading" className="font-semibold">Education Ads</h2>
+        <p className="mt-2 text-sm text-muted-foreground">Ready, not yet running. Brandastic’s Meta ad account still needs connecting.</p>
+        <Link to="/strategy/education-ads" className="mt-4 flex flex-col gap-3 rounded-xl border bg-card p-5 hover:border-brand-orange/40 sm:flex-row sm:items-center sm:justify-between">
+          <span>
+            <span className="text-[11px] font-bold uppercase tracking-wide text-brand-orange">Paid social</span>
+            <span className="mt-1 block font-semibold">Education Ads</span>
+            <span className="mt-1 block text-sm text-muted-foreground">E1, E2, and the CalOPS testimonial, each in Feed and Stories.</span>
+          </span>
+          <span className="inline-flex shrink-0 rounded-full bg-brand-orange px-4 py-2 text-sm font-semibold text-white">Open the ads</span>
+        </Link>
+      </section>
       <Link to="/company/2027-goals" className="mt-8 inline-block text-sm font-medium text-brand-orange hover:underline">
         Brandastic top goals 2027
       </Link>
