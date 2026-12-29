@@ -1,0 +1,12 @@
+.team-workflows-table {
+  min-width: 1180px;
+}
+
+.team-workflows-table th,
+.team-workflows-table td {
+  vertical-align: top;
+}
+
+.team-workflows-placeholder {
+  background: #fff7ed;
+}

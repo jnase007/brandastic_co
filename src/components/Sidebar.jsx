@@ -50,6 +50,7 @@ import {
   Radar,
   FileText,
   Calculator,
+  Workflow,
 } from 'lucide-react'
 import { cn } from '../lib/utils'
 import { prefetchRoute } from '../lib/routePrefetch'
@@ -116,6 +117,7 @@ const simpleNavItems = [
   { path: '/scenarios', icon: BarChart3, label: 'Scenarios', group: 'Team' },
   { path: '/working', icon: CheckCircle, label: 'Working/Not', group: 'Team' },
   { path: '/org-structure', icon: Building2, label: 'Org structure', group: 'Team' },
+  { path: '/team/workflows', icon: Workflow, label: 'Team Workflows', group: 'Team' },
 ]
 
 const adminNavItems = [
