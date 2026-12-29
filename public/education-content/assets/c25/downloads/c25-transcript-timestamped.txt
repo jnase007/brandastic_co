@@ -1,0 +1,843 @@
+[00:00 - 00:03] Onboarding is one of the most critical parts of every organization.
+[00:03 - 00:06] Hiring people is great, but retaining people is even better.
+[00:06 - 00:10] In this video, we're going to look at how you can set your team members up for success
+[00:10 - 00:13] every time when they join your firm. Let's dive in.
+[00:14 - 00:21] Onboarding new team members to your agency is one of the most formative, let's say,
+[00:21 - 00:25] moments of your organization, right? You go through the recruiting process,
+[00:25 - 00:31] You're excited about this company, this agency, you're ready to join.
+[00:31 - 00:38] And then you start on your first day, the laptop's not there, you can't log in, you
+[00:38 - 00:43] never meet your new manager or your leader, you're fully remotes, you're sitting there
+[00:43 - 00:46] in your room wondering what to do.
+[00:46 - 00:52] This is what we don't ever want to have happen as agency owners and leaders, but it happens
+[00:52 - 00:53] frankly a lot.
+[00:53 - 00:55] I know it can happen in directive,
+[00:55 - 00:56] I'm sure it can happen at your firm.
+[00:56 - 00:59] If we don't have some type of proactive,
+[00:59 - 01:03] pre-designed, adhered to, structured onboarding,
+[01:03 - 01:06] where we're able to integrate people into our culture
+[01:06 - 01:09] in a fully remote world, introduce them to our values,
+[01:09 - 01:12] align on that, what we expect, how we operate,
+[01:13 - 01:16] log in access to all the technology, tools,
+[01:16 - 01:18] teams, introductions, all these different elements.
+[01:18 - 01:20] So what we're gonna talk about today
+[01:20 - 01:22] is kind of the onboarding process
+[01:22 - 01:25] We follow that directive and walk you
+[01:25 - 01:28] through some of the things that we organize, structure, and do
+[01:28 - 01:31] to try to create a seamless onboarding
+[01:31 - 01:33] experience for our teammates.
+[01:33 - 01:35] So list seven, what you're going to find
+[01:35 - 01:36] is kind of a high level.
+[01:36 - 01:39] This document intends to compile all new employee onboarding
+[01:39 - 01:42] initiatives and updates, including plans, schedules,
+[01:42 - 01:45] resources, materials, supporting links, et cetera.
+[01:45 - 01:47] So we also have a new hire onboarding.
+[01:47 - 01:49] We'll click on that in a bit.
+[01:49 - 01:52] Training resource grid, so it shows what people
+[01:52 - 01:55] have done, where they're going, what else they need to do.
+[01:55 - 01:59] Training calendar tracker, so managed by the L&D team.
+[01:59 - 02:01] Project management, essentially, for each of the training
+[02:01 - 02:04] sessions and what people have done or haven't done.
+[02:04 - 02:06] We can track these in our LMS software as well.
+[02:06 - 02:08] And then facilitator slide decks,
+[02:08 - 02:09] just for people joining.
+[02:09 - 02:13] Now, week one, kind of looks like this, so you can see it.
+[02:13 - 02:15] So welcome to directive session.
+[02:15 - 02:17] You have an onboarding agenda.
+[02:17 - 02:21] We go over, lessonally, how to use it, our time off program
+[02:21 - 02:25] here at the organization, how to understand our values.
+[02:25 - 02:27] Customer generation are kind of our core methodology,
+[02:27 - 02:31] what it is, how to apply it, why it's important to you,
+[02:31 - 02:33] or at least should be.
+[02:33 - 02:35] Welcome back, support and recap.
+[02:35 - 02:38] Consulting skills, achieving perfect client alignment,
+[02:38 - 02:42] time management and productivity.
+[02:42 - 02:47] Support and recap consulting skills, introductions to SAS,
+[02:47 - 02:50] and then consulting skills again.
+[02:50 - 02:51] And that's a presentation.
+[02:51 - 02:54] So at the end of onboarding, you make a presentation
+[02:54 - 02:56] that's essentially a mock assignment
+[02:56 - 03:00] for what it'd be like to do a real customer directive.
+[03:00 - 03:04] If you pass that, you can get essentially
+[03:04 - 03:05] sent over to operations to start getting
+[03:05 - 03:08] your first customers and truly ramp up.
+[03:08 - 03:11] If you don't pass it, that feedback also gets sent back
+[03:11 - 03:15] to hiring, your hiring manager, the recruiters,
+[03:15 - 03:16] and we gotta kinda figure out why did we think
+[03:16 - 03:18] you could pass it through the interview process,
+[03:18 - 03:19] but now you're not a good fit,
+[03:19 - 03:23] that's not good for directive, that's not good for the person who might have left their job
+[03:23 - 03:29] and joined us, and now they aren't good enough or not ready. So we got to make sure we're really,
+[03:29 - 03:34] really good about this and have strong feedback loops so that we're honoring people, but also
+[03:34 - 03:41] honoring our customers and making sure that anyone on their account is truly fit to service them and
+[03:41 - 03:46] have a big impact on driver's results. We do do a shared calendar, so this will let everyone kind of
+[03:46 - 03:48] kind of see new employee onboarding, what time everything's
+[03:48 - 03:52] at, what to expect so it's organized,
+[03:52 - 03:56] and you can get that going on the Google Calendar.
+[03:56 - 03:58] And then we have the e-learning modules.
+[03:58 - 04:01] So within this, we have our Lessonly set up.
+[04:01 - 04:04] So we're using Lessonly as our LMS for the people
+[04:04 - 04:07] ops in HR department here at directive.
+[04:07 - 04:09] But you're going to get your employee tech introduction.
+[04:09 - 04:13] So you're going to see LastPass, Gmail, Notion, GCal, Slack,
+[04:13 - 04:17] Mousecat, Zenefits, Mavenly, Notion, Asana.
+[04:17 - 04:19] And then once again, like we talked about earlier,
+[04:19 - 04:22] you've got the customer generation overview,
+[04:22 - 04:25] you've got benefits and PTO, you have representing directive,
+[04:25 - 04:29] essentially how to behave, directive approach to service,
+[04:29 - 04:31] introduction to revenue operations,
+[04:31 - 04:32] introduction to organic marketing,
+[04:32 - 04:35] introduction to creative services, communication
+[04:35 - 04:37] overview, introduction to paid, SAS 201,
+[04:37 - 04:39] and then how to be a consultant.
+[04:39 - 04:41] So these are just some of our different courses
+[04:41 - 04:43] that we've developed over the years
+[04:43 - 04:46] to help get people to speed, understand our values,
+[04:46 - 04:48] educate them on our approach,
+[04:48 - 04:51] but also our expectations and just get them aligned.
+[04:51 - 04:53] So if you don't have this type of content,
+[04:53 - 04:57] think through what you would want to experience
+[04:57 - 05:01] if you joined your agency and you were just brand new,
+[05:01 - 05:05] bright-eyed, bushy-tailed, confused, a little lost.
+[05:05 - 05:07] How would you wanna be honored, onboarded,
+[05:07 - 05:11] and kind of taught the ways of your culture
+[05:11 - 05:13] organization. That's what we're trying to do here. If you're not able to join the
+[05:13 - 05:18] live stuff, we have these actually also kind of saved. And so you could go once
+[05:18 - 05:21] again back if you can't do a live session with the team, with the kind of
+[05:21 - 05:25] administrator, the facilitator of the content, you can watch the recording. We
+[05:25 - 05:30] give them access to Easy Alumna. So this is the harassment prevention training. So
+[05:30 - 05:34] if any of the states or countries that we're operating in have laws around just
+[05:34 - 05:39] basic sexual harassment training and things like that, then we got to make sure
+[05:39 - 05:40] Everybody takes that.
+[05:40 - 05:41] Easy Alarm has been great, too, by the way,
+[05:41 - 05:45] just so it's obviously not the most fun test or assessment
+[05:45 - 05:48] or whatever you want to call it or training.
+[05:48 - 05:51] But you can still find a provider who does a good job
+[05:51 - 05:52] with it.
+[05:52 - 05:54] I would say Easy Alarm does a really good job with it.
+[05:54 - 05:55] I take all the trainings as well.
+[05:55 - 05:57] And I was really impressed with their experience.
+[05:57 - 06:00] Then Secure Frame is just, once again,
+[06:00 - 06:02] part of our security awareness stack.
+[06:02 - 06:04] We want to be SOC 2 compliant here at directive.
+[06:04 - 06:06] That really helps us with our enterprise engagements.
+[06:06 - 06:08] When we're working with larger accounts,
+[06:08 - 06:10] especially in the tech industry,
+[06:10 - 06:11] and especially because we have so many clients
+[06:11 - 06:13] in cybersecurity, DevOps,
+[06:13 - 06:16] and kind of some of these other data-centric industries.
+[06:16 - 06:20] We just wanna be really, really careful with our security
+[06:20 - 06:22] and very compliant, so we use SecureFrame,
+[06:22 - 06:26] and then we also use Minecraft, and Mindcast,
+[06:26 - 06:29] I think actually Mindcast, not Minecraft.
+[06:29 - 06:31] Mindcast to predict us as well,
+[06:31 - 06:33] so just a couple things in that tech stack.
+[06:33 - 06:35] And then we got stuff in Notion,
+[06:35 - 06:37] so getting everything organized in Notion.
+[06:37 - 06:38] How we do comms, right?
+[06:38 - 06:41] So we send two beats of comms to our new hires, new hire
+[06:41 - 06:44] onboarding email so you can kind of get your welcome email.
+[06:44 - 06:47] First day email, two-factor authentication tools,
+[06:47 - 06:50] Maven link, and then follow-up email once everybody's
+[06:50 - 06:51] done with onboarding.
+[06:51 - 06:55] And then we also then announce all new hires
+[06:55 - 06:58] in the following office hours and introduce them
+[06:58 - 07:00] to the whole organization, which you'll
+[07:00 - 07:04] see in one of our all hands videos here in the course.
+[07:04 - 07:07] And then Slack, get them into Slack, new hire groups,
+[07:07 - 07:10] FTEs, insurance contractors, what you do with each.
+[07:10 - 07:12] And so that's kind of like the high level
+[07:12 - 07:14] how we're onboarding everyone.
+[07:14 - 07:15] Is this perfect?
+[07:15 - 07:16] No, it could definitely be better,
+[07:16 - 07:17] but it's something we've been working on
+[07:17 - 07:19] for over two years now.
+[07:19 - 07:20] And we're just trying to keep getting better at
+[07:20 - 07:23] this more organized, more articulate,
+[07:23 - 07:25] better at educating and training our team
+[07:25 - 07:28] so that they are confident and empowered
+[07:28 - 07:31] to service our customers to the best of their ability,
+[07:31 - 07:32] but also to our expectations.
+[07:32 - 07:34] I think that's really, really important.
+[07:34 - 07:36] Let's jump over and take a look at the Asana.
+[07:36 - 07:40] So here you can kind of see the different groups involved,
+[07:40 - 07:42] the roles and responsibilities,
+[07:42 - 07:45] and then kind of how we're tracking
+[07:45 - 07:46] the onboarding process, right?
+[07:46 - 07:49] People do what you inspect, not what you expect.
+[07:49 - 07:52] So if you roll out new hire onboarding,
+[07:52 - 07:55] make sure you have some type of visibility infrastructure
+[07:55 - 07:57] for whoever's leading that initiative
+[07:57 - 08:00] so that if they're working with lots of teams
+[08:00 - 08:01] across a lot of departments,
+[08:01 - 08:04] you can make sure adherence to the onboarding
+[08:04 - 08:05] is actually occurring
+[08:05 - 08:07] because you don't wanna put all this effort, right,
+[08:07 - 08:09] into thinking through how are we onboarding people
+[08:09 - 08:11] at our organization, but then you don't have any way
+[08:11 - 08:15] to reference or verify that it's actually occurring.
+[08:15 - 08:20] So, you start here, and so we get start date
+[08:20 - 08:24] from onboarding, offer approved, add people,
+[08:24 - 08:27] extend verbal offer, create profile, send offer letter,
+[08:27 - 08:29] add the strategic sheet, candidate accepted offer.
+[08:29 - 08:31] So, this is kind of on the recruiting side.
+[08:31 - 08:33] Did we do all these things properly?
+[08:33 - 08:36] here is they were hired in lever,
+[08:36 - 08:39] sent a congratulatory email via lever.
+[08:39 - 08:42] And then let's kind of get them going, if that makes sense.
+[08:42 - 08:43] So now it goes over to onboarding,
+[08:43 - 08:45] where we're going to add them to electric.
+[08:45 - 08:46] That's our laptop program.
+[08:46 - 08:47] And you hire a tracker sheet.
+[08:47 - 08:48] So see where they're at.
+[08:48 - 08:49] Are they following at all?
+[08:49 - 08:51] Make sure we get them that computer.
+[08:51 - 08:52] When's that do by?
+[08:52 - 08:53] Who's doing it?
+[08:53 - 08:56] And then email computer delivery information,
+[08:56 - 08:58] sending that, making sure people receive it.
+[08:58 - 09:00] They feel confident that they can track where the computer's at
+[09:00 - 09:03] and are empowered to know when it will be arriving.
+[09:03 - 09:06] Ideally, it should be there before their first day of work,
+[09:06 - 09:08] just as a cross reference for everyone, in my opinion.
+[09:08 - 09:10] Welcome an onboarding overview.
+[09:10 - 09:11] Schedule the first week of calls, right?
+[09:11 - 09:13] So you gotta get them on a schedule.
+[09:13 - 09:14] Here's all the things you're gonna be doing
+[09:14 - 09:15] this week in onboarding.
+[09:15 - 09:17] Assign lessonally content.
+[09:17 - 09:18] Schedule the foundations of directive.
+[09:18 - 09:21] This is kind of like our course.
+[09:21 - 09:23] Identify participants in their local time zones, right?
+[09:23 - 09:24] Time zones are important,
+[09:24 - 09:27] especially if you have buddy programs,
+[09:27 - 09:28] people that you're partnering with,
+[09:28 - 09:30] making sure they're in different time zones,
+[09:30 - 09:33] especially if you're doing lots of cross-global,
+[09:33 - 09:36] cross-state, cross-country training.
+[09:36 - 09:37] Getting time zones right is important
+[09:37 - 09:40] because you might not have a full eight hours of time
+[09:40 - 09:42] to do training if someone's in the UK
+[09:42 - 09:45] and your L&D facilitator's on the West Coast.
+[09:45 - 09:46] You're gonna have time windows,
+[09:46 - 09:47] so you're gonna schedule different meetings
+[09:47 - 09:49] at different times with different cohorts
+[09:49 - 09:52] or different locations of your talent, right?
+[09:52 - 09:53] Invite everybody to the training calls,
+[09:53 - 09:57] you know, first training, HR, Adam Poise and Mavenly.
+[09:57 - 09:58] Something crazy, right?
+[09:58 - 10:01] but it gives us some level of visibility
+[10:01 - 10:03] and continuity and consistency
+[10:03 - 10:06] with how we're making sure new people join our agency
+[10:06 - 10:06] and what we're doing about it.
+[10:06 - 10:08] So if you haven't ever thought about this,
+[10:08 - 10:10] haven't got to it,
+[10:10 - 10:12] I wouldn't say it needs to be a top priority for you
+[10:12 - 10:15] right now, but what I would ask yourself is,
+[10:15 - 10:19] once you're kind of hiring a couple people a month,
+[10:20 - 10:22] maybe even a couple people a week,
+[10:22 - 10:23] you're definitely gonna need someone
+[10:23 - 10:25] to manage your onboarding
+[10:25 - 10:27] and make sure that your employees and teammates
+[10:27 - 10:30] have really a seamless, amazing experience
+[10:30 - 10:31] getting introduced to your firm.
+[10:31 - 10:32] It's a nervous time for them.
+[10:32 - 10:33] It's a scary time for them.
+[10:33 - 10:36] They changed their whole life to do this job.
+[10:36 - 10:39] So we wanna make sure we show up ready to empower them,
+[10:39 - 10:42] support them, encourage them, and accelerate them, right?
+[10:42 - 10:44] So that we can get that time to value.
+[10:44 - 10:47] As agency owners, if we have people stuck in onboarding
+[10:47 - 10:49] for a long time, it's just increasing
+[10:49 - 10:51] in our cost of goods sold, not a ton of margin there.
+[10:51 - 10:53] We need to actually make money on our talent.
+[10:53 - 10:55] We need to get them to be billable, right?
+[10:55 - 10:58] At the same time, if we rush them through this whole process,
+[10:58 - 10:59] there's no checks and balances.
+[10:59 - 11:03] There's no actual approval process of the talent.
+[11:03 - 11:04] What, you send them to your customers,
+[11:04 - 11:07] and your customers are pissed, frustrated, angry,
+[11:07 - 11:09] send you emails, cancel contracts.
+[11:09 - 11:12] And now that person not only is costing you money,
+[11:12 - 11:14] they're also costing your customers,
+[11:14 - 11:16] which is ending up in even more revenue loss.
+[11:16 - 11:18] So getting L&D right, getting onboarding right
+[11:18 - 11:20] is critically important, something you definitely
+[11:20 - 11:21] want to focus on.
+[11:21 - 11:23] And I think this is a good, hopefully,
+[11:23 - 11:25] starting point for you to imagine and think,
+[11:25 - 11:27] what does it look like for your agency
+[11:27 - 11:30] and what experience do you wanna create for your team?
+[11:30 - 11:31] So thanks.
+[11:32 - 11:33] Hi, I'm Tiffany Patel,
+[11:33 - 11:36] the Director of Employee Experience here at Directiv.
+[11:36 - 11:38] And I'm super excited today to talk about onboarding
+[11:38 - 11:40] a topic I'm very passionate about
+[11:40 - 11:42] and I believe has a lot of opportunity
+[11:42 - 11:45] when you're bringing people into your organization.
+[11:45 - 11:48] With that, it's important to know that onboarding
+[11:48 - 11:50] is that it's an opportunity to set the tone
+[11:50 - 11:51] with your new hire
+[11:51 - 11:54] and create a seamless onboarding experience
+[11:54 - 11:56] to make sure that the pace of the onboarding
+[11:56 - 11:59] aligns with the actual pace of your organization.
+[11:59 - 12:02] If you have a super slow onboarding where it's super spacious
+[12:02 - 12:04] and you have all this free time to complete tasks,
+[12:04 - 12:07] but that's not the reality of what your day-to-day looks like,
+[12:07 - 12:09] that's gonna be jarring for the employee.
+[12:09 - 12:12] Onboarding is an opportunity to continue to deliver
+[12:12 - 12:15] on the experience that was discussed
+[12:15 - 12:17] during the interview process,
+[12:17 - 12:20] which I'm sure came up as part of the questions of like,
+[12:20 - 12:21] How do you get onboarded?
+[12:21 - 12:22] What does success look like?
+[12:22 - 12:23] These are all things that I'm sure
+[12:23 - 12:25] or should come up in interview processes.
+[12:25 - 12:27] And at that point, you should be communicating
+[12:27 - 12:29] to the employee what the onboarding looks like,
+[12:29 - 12:30] how it's structured,
+[12:30 - 12:34] and kind of what the expectations are around it.
+[12:34 - 12:35] So this is the opportunity
+[12:35 - 12:37] to deliver on what you spoke about during that
+[12:37 - 12:40] and say, our week one, we do these things,
+[12:40 - 12:43] and then you kind of jump in to on the job learning
+[12:43 - 12:45] or whatever your process may be.
+[12:45 - 12:46] But giving that clear picture
+[12:46 - 12:48] so employees can know what to expect
+[12:48 - 12:49] when they accept the job offer,
+[12:49 - 12:51] and then deliver on that when they show up
+[12:51 - 12:52] on their first day.
+[12:53 - 12:54] You can also think about onboarding
+[12:54 - 12:56] in terms of breaking it into two categories.
+[12:56 - 12:59] So you can think about onboarding to the organization,
+[12:59 - 13:01] a company-wide level.
+[13:01 - 13:02] So what are our processes, policies?
+[13:02 - 13:04] How do I find things?
+[13:04 - 13:06] Who to reach out to for questions?
+[13:06 - 13:08] What are paid holidays off?
+[13:08 - 13:12] Like those kind of company-wide, like general level ones.
+[13:12 - 13:13] And then from there you'd move in
+[13:13 - 13:16] to the kind of like team and expectations of their job.
+[13:16 - 13:18] Here at Directive, as Garrett mentioned,
+[13:18 - 13:20] we have, you know, our kind of like one week
+[13:20 - 13:21] of directive foundations,
+[13:21 - 13:24] which is where we're doing that company level onboarding
+[13:24 - 13:26] and taking them through, you know,
+[13:26 - 13:29] what this document here shows in terms of
+[13:29 - 13:31] everyone gets the same one week.
+[13:31 - 13:32] And then from there, we move into kind of
+[13:32 - 13:35] job specific onboarding,
+[13:35 - 13:38] which is an important part to think about.
+[13:38 - 13:39] The other part when you're thinking about
+[13:39 - 13:43] structuring your onboarding or revamping your onboarding
+[13:43 - 13:45] is just use common sense.
+[13:45 - 13:47] I know that sounds pretty basic,
+[13:47 - 13:50] But I think sometimes when these processes come,
+[13:50 - 13:52] we can get really in the weeds of creating like,
+[13:52 - 13:54] oh, it's this beautiful experience,
+[13:54 - 13:57] but maybe we left out something that was common sense.
+[13:57 - 13:59] I know here at directive, as Garrett mentioned,
+[13:59 - 14:01] things happen and maybe people aren't even meeting
+[14:01 - 14:03] their manager on their first day.
+[14:03 - 14:06] And you're just setting, especially in a remote world,
+[14:06 - 14:09] you're setting your teammates up to be completely lost.
+[14:09 - 14:12] And we don't have the visual cues that we do in an office
+[14:12 - 14:14] to be able to be like, oh, you're lost.
+[14:14 - 14:15] You don't know where to go next.
+[14:15 - 14:17] Come with me.
+[14:17 - 14:20] So be explicit, especially that first week,
+[14:20 - 14:22] even beyond that, I would say the first month
+[14:22 - 14:25] have schedules for them, invite them to calendar thing,
+[14:25 - 14:27] calendar invite so they know where they need to be when.
+[14:27 - 14:29] You can be really clear about that.
+[14:29 - 14:31] In previous roles and other agencies I've worked at,
+[14:31 - 14:34] I've gone as far as sending them a schedule,
+[14:34 - 14:36] their first week prior,
+[14:38 - 14:40] and saying like, here's your schedule for your first week.
+[14:40 - 14:43] Here's check, I had schedules check in,
+[14:43 - 14:45] or check in schedule with their managers,
+[14:45 - 14:49] Um, team meetings, all those things on there so that they could show up on their first
+[14:49 - 14:53] day, like, okay, I know what to expect and kind of reduce some of that, like day one
+[14:53 - 14:54] anxiety.
+[14:54 - 14:58] Um, have them meet with their manager, make sure they have access to the tools and technology,
+[14:58 - 15:02] make sure they have a laptop, make sure they have an email set up and think about put yourself
+[15:02 - 15:03] in their shoes.
+[15:03 - 15:07] What would you want on your first day or your first week of a new job?
+[15:07 - 15:08] What are those basics?
+[15:08 - 15:12] And make sure that you're covering those that employees can be more receptive to the information
+[15:12 - 15:15] that you're looping them in on.
+[15:15 - 15:18] Other things I've seen companies fail at
+[15:18 - 15:22] or you realize too late when it comes to onboarding
+[15:22 - 15:26] is when we talk about that job level experience of onboarding,
+[15:26 - 15:30] as soon as possible, have your employees document
+[15:30 - 15:31] what they're doing.
+[15:31 - 15:33] Even if it's video tutorials, I think
+[15:33 - 15:36] there was a time when there was step-by-step how-to
+[15:36 - 15:37] documents.
+[15:37 - 15:38] That can take a lot of time because you're
+[15:38 - 15:42] taking screen grabs and you're highlighting things.
+[15:42 - 15:49] I think today using tools like Loom or Zoom recording or whatever it is, recording that
+[15:49 - 15:54] task and then saving this in a centralized place that is not the Google Drive.
+[15:54 - 15:59] I have also seen that get terribly messy and fall apart when it comes to just like document
+[15:59 - 16:01] version, things don't get deleted.
+[16:01 - 16:04] So I would say have your employees as soon as possible.
+[16:04 - 16:09] Have them record your process, the expectation.
+[16:09 - 16:10] This is how we do keyword research.
+[16:10 - 16:16] This is how we build a TAM, whatever it may be, and have that stored.
+[16:16 - 16:21] Because that's something I think we've struggled with at directive, and I've seen several other
+[16:21 - 16:24] small agencies that have worked at struggle with that same thing, is when you onboard
+[16:24 - 16:28] someone to your team and you're like, oh, go do XYZ tasks, then they do it the way they
+[16:28 - 16:30] were trained.
+[16:30 - 16:33] And then you have to like, untrain that, you find out later, it can create performance
+[16:33 - 16:35] issues down the road.
+[16:35 - 16:37] So get ahead of yourself.
+[16:37 - 16:40] Look out for future you and your future teammates.
+[16:40 - 16:42] And have your people record that.
+[16:42 - 16:47] Put it in a centralized place like Notion or Confluence, whatever your system is.
+[16:47 - 16:53] And you can then use that as onboarding and job training experience.
+[16:53 - 17:00] Lastly, I would say the reminder is that data shows that onboarding can last up to nine
+[17:00 - 17:01] months.
+[17:01 - 17:05] So please think about onboarding in a much bigger way than just, oh, their first day,
+[17:05 - 17:07] their first week, their first month.
+[17:07 - 17:12] an employee to 100% integration within your organization from a culture and from just
+[17:12 - 17:18] like a process and kind of policy standpoint, data does show that it can take up to nine
+[17:18 - 17:23] months time. So look at your current process and figure out where can you integrate check-ins,
+[17:23 - 17:28] learnings for your new hires, and really creating those feedback loops. Another thing I've seen
+[17:28 - 17:34] be really successful is using 30, 60, 90 day check-ins. And at those moments, you need
+[17:34 - 17:37] to have feedback you know those are critical moments to say like you know
+[17:37 - 17:41] did you have the information you need to do your job like what information do you
+[17:41 - 17:44] wish you knew sooner those kinds of questions so that you can collect that
+[17:44 - 17:48] information and then go take action on it and continue to optimize your
+[17:48 - 17:52] onboarding experience the other part is that is you can use technology there's
+[17:52 - 17:56] tons of templates out there or even things like lattice which we use here to
+[17:56 - 17:59] send onboarding surveys and you can do them at different points as well so you
+[17:59 - 18:05] You can do some 30, 60, 90, 45 days, whatever makes sense for your organization.
+[18:05 - 18:10] And then that can give you insight and information to where there's breakdowns in terms of getting
+[18:10 - 18:18] that employee up to 100% speed and capacity utilization at your organization.
+[18:18 - 18:22] In addition to all those facts, obviously, Garrett kind of went through this document
+[18:22 - 18:28] here, but using a tool like Asana that can help you kind of organize your tasks.
+[18:28 - 18:33] You need something that's repeatable that you're not going to miss critical steps and
+[18:33 - 18:37] having that remain in someone's head or even in a Google sheet, I would say is not best
+[18:37 - 18:38] practice.
+[18:38 - 18:42] Utilize a project management tool, have it make created a template and then have it be,
+[18:42 - 18:45] you know, you can just duplicate that so you make sure every single detail is remembered
+[18:45 - 18:47] every single time.
+[18:47 - 18:52] Have someone that's, you know, have people that are dedicated to, so if it's like, you
+[18:52 - 18:56] know, we do onboarding every other week and this is the schedule for it, having something
+[18:56 - 19:02] that's repeatable, predictable for your team and have owners of topics so that those people
+[19:02 - 19:06] know who's going to show up and they can show up in a prepared way so that it isn't scrambled
+[19:06 - 19:10] and we're making sure this consistent messaging when it comes to onboarding everyone's communicated
+[19:10 - 19:12] the same information.
+[19:12 - 19:18] Also as we mentioned here we have some of this stuff is recorded which I would also
+[19:18 - 19:22] say is a key point is that they're going to be coming in there, they have a lot going
+[19:22 - 19:27] on. It's their first, you know, week, month, and a new job. And so where are things that you can
+[19:27 - 19:31] record so employees can go back and watch those in case that's something else running through
+[19:31 - 19:34] their mind in that moment. It's going to be more likely that that information will stick,
+[19:34 - 19:38] the retention will be there, and the outcome that you'll be looking for is achieved.
+[19:40 - 19:46] Lessonly is what we use to do that. So we like them, they work well, they can integrate with
+[19:46 - 19:52] HRIS Zenefits or you know whatever several HRIS technologies I know can
+[19:52 - 19:55] integrate with that which is really helpful and you can go in and make
+[19:55 - 20:00] updates to them there's data and analytics around it so that could be a
+[20:00 - 20:04] really awesome tool for if you're looking for something to start kind of
+[20:04 - 20:09] logging these these onboarding things lessonly has been great for us and for
+[20:09 - 20:13] simple things like how to request time off or you know how to use XYZ thing
+[20:13 - 20:15] you can just make a video on there
+[20:15 - 20:17] and then have that be like a required task
+[20:17 - 20:21] or item for employees to complete during their onboarding.
+[20:21 - 20:24] I also would say using this, you know,
+[20:24 - 20:27] using a combination of in-person
+[20:27 - 20:30] or virtual and videos is good,
+[20:30 - 20:32] finding like a blended learning model
+[20:32 - 20:35] to make sure that employees can go back and watch stuff,
+[20:35 - 20:36] but also that you can have discussion
+[20:36 - 20:38] and everything isn't self-led,
+[20:38 - 20:40] because sometimes, you know,
+[20:40 - 20:42] if a topic has more importance or more emphasis,
+[20:42 - 20:43] then I would say making sure that you're doing
+[20:43 - 20:48] some sort of like Zoom training or in-person,
+[20:48 - 20:50] if that's like an option.
+[20:52 - 20:55] In terms of other training, yeah, so easy llama,
+[20:55 - 20:57] it's important also to kind of knock out
+[20:57 - 20:59] those required items at the beginning.
+[20:59 - 21:00] So, hey, you know, you have to complete
+[21:00 - 21:03] harassment training within the first 30 days of starting,
+[21:03 - 21:05] then you can reuse easy llama as Garrett mentioned,
+[21:05 - 21:06] it's really great.
+[21:07 - 21:09] I've also done it, love to hear that, you know,
+[21:09 - 21:11] other people here, everyone's doing it
+[21:11 - 21:16] enjoying that experience with easy llama. I would say that's also, you know, once
+[21:16 - 21:19] again, you can just have like a checklist item, you can have them in a
+[21:19 - 21:22] sauna board and say, like, okay, here's your items you have to complete by your
+[21:22 - 21:26] first week, put the due dates, and then, you know, manager can check in, HR can
+[21:26 - 21:33] check in, kind of whoever makes sense to check in on those. Utilizing the new
+[21:33 - 21:38] higher templates, these 30, 60, 90 days is important, and then sending the, you know,
+[21:38 - 21:43] communication as I mentioned earlier if that's you know however many days before
+[21:43 - 21:46] or during like hey here's what you can expect here's how to complete your
+[21:46 - 21:53] onboarding stuff and then having like a Slack channel which we do here is to have
+[21:53 - 21:57] a group so I think cohorts are also really awesome if you can if you can I
+[21:57 - 22:01] would say it's better to stick to cohort hiring instead of one-off because then
+[22:01 - 22:04] that person has another buddy that they can kind of go through the experience
+[22:04 - 22:07] with ask questions to oh what was that thing we're supposed to do how did I
+[22:07 - 22:11] find XYZ thing so they don't feel embarrassed if they don't want to go ask the instructor
+[22:11 - 22:15] or their manager something that they feel like they should know. They have a buddy that they
+[22:15 - 22:21] can be like, help me remember where to find that. And then access management workflow,
+[22:21 - 22:27] making sure that you have the kind of onboarding and offboarding guides. So in case someone needs
+[22:27 - 22:33] to step in, it'll be important for you to have all of that documented. I hope this was helpful.
+[22:33 - 22:39] And as I mentioned at the beginning, it's important to think about common sense, have your materials
+[22:39 - 22:43] organized, and remember that it takes more than one week, one month to onboard someone.
+[22:43 - 22:47] But how are you creating checkpoints, feedback loops to make sure the employee is getting the
+[22:47 - 22:51] information they need. And also you as the employer are getting the outcomes that you're
+[22:51 - 22:56] looking for from this employee as they progress during their onboarding experience. Thank you.
+[22:57 - 22:59] So, Tiffany, thanks for joining me today.
+[22:59 - 23:03] I'm excited to be here, Garrett.
+[23:03 - 23:04] Yeah, no, this is great.
+[23:04 - 23:10] So onboarding, we, for the last, what has it been,
+[23:10 - 23:11] two or three years, probably almost three years,
+[23:11 - 23:15] we've been trying to do learning and development.
+[23:15 - 23:19] I think we found that L&D is awesome, great, needed,
+[23:19 - 23:24] but it's hard for L&D to be more than initial training
+[23:24 - 23:26] and onboarding, if that makes sense.
+[23:26 - 23:27] Correct.
+[23:27 - 23:29] Unless you have a really big L&D team,
+[23:29 - 23:31] but then you probably don't have a lot of profit.
+[23:31 - 23:33] So you kind of have to choose, right?
+[23:33 - 23:36] So it's like one of those things where it's like
+[23:36 - 23:37] to have really good L and D,
+[23:37 - 23:39] you need a lot of subject matter expertise,
+[23:39 - 23:41] but you also need like people
+[23:41 - 23:43] who can develop course curriculum
+[23:43 - 23:45] and that gets to be a little tricky.
+[23:45 - 23:47] So what we at directive have really focused on more
+[23:47 - 23:51] is like onboarding and then graduation
+[23:51 - 23:53] and then department level ongoing training
+[23:53 - 23:58] instead of centralized ongoing department of training.
+[23:59 - 24:01] We're just having a look at that scale as much.
+[24:01 - 24:04] So when it comes to onboarding, what
+[24:04 - 24:12] do CEOs not know about what it's like to join their agencies?
+[24:12 - 24:14] There's a lot.
+[24:14 - 24:18] The main things, though, I would say are making, really honestly,
+[24:18 - 24:20] Garrett, I know you mentioned this in your video.
+[24:20 - 24:22] It's about the, it's a common sense.
+[24:22 - 24:24] And I know this sounds so silly, but it's like,
+[24:24 - 24:26] make sure they meet with their manager on their first day.
+[24:26 - 24:31] Like make sure that you go through what your team is doing
+[24:32 - 24:35] and that the things that seem like common sense
+[24:35 - 24:38] are actually talked about and like put into the structure
+[24:38 - 24:41] so that you don't have Sally or whoever
+[24:41 - 24:44] just sitting out there randomly at her home
+[24:44 - 24:46] when she, you know, everyone assumed
+[24:46 - 24:48] that the manager meeting was happening
+[24:48 - 24:50] and no one explicitly talked about it.
+[24:50 - 24:51] I think that's like the key point,
+[24:51 - 24:53] especially in this remote world.
+[24:53 - 24:56] Well, we even have a process and do talk about it
+[24:56 - 24:58] and still can miss that, right?
+[24:58 - 25:02] I mean, someone's out of office, we forget,
+[25:02 - 25:04] whatever happens, like we have lots of checks and balances,
+[25:04 - 25:06] but I would say that's a good non-negotiable.
+[25:06 - 25:08] Another one's like that their laptop is there.
+[25:08 - 25:11] Their laptop is there, they're set up in their systems
+[25:11 - 25:15] and can log in, like they're already created as a user.
+[25:15 - 25:19] Even as far as like sending them all their password emails,
+[25:19 - 25:22] like so that they have their access to their email login
+[25:22 - 25:24] and then in their email, they can click through
+[25:24 - 25:28] different you know like just send them things prior set up their email first and then you can
+[25:28 - 25:32] send them all their like passwords and then they have everything in their email inbox and they
+[25:32 - 25:36] don't have to like wait to get into their email and then you send them the links because some
+[25:36 - 25:44] people will work faster than others um I think like a week before okay that's nice so people
+[25:44 - 25:50] have a week to like still be like in transition enjoying kind of their you know peace before the
+[25:50 - 25:54] new storm of their life with a new job, but they can kind of slowly onboard themselves,
+[25:54 - 26:01] play around with the systems, get comfortable. And then on day one, they're not like in meetings
+[26:01 - 26:07] all day, but without access to Slack, no laptop, haven't met their manager and it's chaos. And I
+[26:07 - 26:11] know that none of us want that, but I'd argue a lot of us if you're watching this right now,
+[26:11 - 26:14] that could be what it's like for someone joining your organization.
+[26:14 - 26:26] especially if you don't have it explicitly assigned like like we do here where it's like this person is in charge of setting up their accounts this person is in charge of procuring their laptop X number of days prior to start date.
+[26:27 - 26:35] I think where it goes wrong is when there's assumptions if you assume it's probably not getting done and your new hire is they have no idea where to be one.
+[26:36 - 26:40] Yeah, the other thing we do I think that's clever is we integrate it to the hiring of them.
+[26:40 - 26:46] of them. So that I think if you have onboarding not directly integrated to hiring and offer
+[26:46 - 26:52] acceptance and they're kind of on separate islands, you might not even know Joey starts
+[26:52 - 26:57] today because no one told you, right? And I think that's also the part is like someone
+[26:57 - 27:02] hired somebody, you didn't know about it. They started and then they're someone's DMing
+[27:02 - 27:06] you like, Hey, how can I get a laptop? And you're like, Oh my God. Right. That can happen
+[27:06 - 27:11] too. And that brings up a good point that that is the transition here at directive is in the
+[27:11 - 27:16] talent acquisition team's hand. So it goes through their like at the end of their onboarding of like
+[27:16 - 27:21] offer acceptance, it kicks it over to to the HR team, which is yeah, what you said is like you
+[27:21 - 27:25] have to have that link if otherwise if you don't then the talent acquisition team or the recruiter
+[27:25 - 27:29] didn't communicate to HR and then they don't know to start their process. So that's actually where
+[27:29 - 27:35] our process starts is within the onboarding like checklist that's owned by talent acquisition.
+[27:35 - 27:42] So who triggers that? What's that initial? Do they send you a message? Is it automated?
+[27:42 - 27:47] How does it go from offer sign to you knowing that you got to do a bunch of stuff to like
+[27:47 - 27:48] get them set up?
+[27:48 - 27:52] We have an Asana board. And at the end of the Asana board that the talent acquisition
+[27:52 - 28:01] team uses, it has, you know, like HR onboarding, and then they it's set up their email.
+[28:01 - 28:04] that talent acquisition is creating a son of board
+[28:04 - 28:06] for every single hire they make.
+[28:06 - 28:08] Yeah, the other check and balance we have
+[28:08 - 28:10] is we have an employee onboarding Slack channel
+[28:10 - 28:12] that it's talent acquisition
+[28:12 - 28:14] and like anyone that would be involved in onboarding.
+[28:14 - 28:16] And so in that Slack channel, as part of their process,
+[28:16 - 28:20] they message, hey, Garrett starting on X day,
+[28:20 - 28:21] here's the state he's in, here's like,
+[28:21 - 28:22] you know, his information.
+[28:22 - 28:25] So then if you've missed that other like alert,
+[28:25 - 28:27] you can just use the employee onboarding Slack
+[28:27 - 28:29] as like another check and balance to say,
+[28:29 - 28:32] Oh yeah, I got to go get, you know, whatever he's doing.
+[28:33 - 28:36] We could do a Zapier from like offer acceptance and if it's to send a message
+[28:36 - 28:38] and slack to the employee experience channel, that's what I'm saying.
+[28:38 - 28:39] Like stuff like that.
+[28:39 - 28:42] I know it sounds basic, but the more you can automate,
+[28:42 - 28:46] this creative reminders, we hire a lot of people.
+[28:46 - 28:48] I think we hire 90 people in 2022.
+[28:49 - 28:50] Yeah, we did.
+[28:50 - 28:54] So if you hire that many people, it's easy to miss some laptops.
+[28:54 - 28:57] It's easy to not have manager meetings scheduled.
+[28:57 - 29:00] It's easy to have that onboarding is kind of like,
+[29:00 - 29:01] it's really easy.
+[29:01 - 29:04] Now, what's some other non-negotiables in your mind?
+[29:07 - 29:11] I mean, to what degree you can send any communication prior
+[29:11 - 29:13] because people are wondering like, what do I do?
+[29:13 - 29:15] Okay, so cool, I accepted this job, what do I do?
+[29:15 - 29:18] So I think as much information as you're willing to share
+[29:18 - 29:21] prior to their start date, I get some of that might be like,
+[29:21 - 29:23] you know, intellectual property that you're like,
+[29:23 - 29:25] oh, I'm hesitant until they actually show up.
+[29:25 - 29:27] So totally understand if that's like the case
+[29:27 - 29:28] for someone watching this,
+[29:28 - 29:30] but to what degree you feel comfortable,
+[29:30 - 29:32] share them whatever you can.
+[29:32 - 29:33] So they can kind of understand
+[29:33 - 29:36] like the culture they're about to join, the company.
+[29:36 - 29:38] I've seen, you know, other places where they'll sound like
+[29:38 - 29:42] a welcome gift or like box or different things
+[29:42 - 29:45] to just help them feel like integrated.
+[29:45 - 29:48] Don't wanna swag box or do we not do that anymore?
+[29:48 - 29:50] We were, it gets a little bit difficult
+[29:50 - 29:52] when you entered to global markets.
+[29:52 - 29:58] Um, but yeah, if you're, if you're in a, you know, location, that's easily that you can
+[29:58 - 30:00] do that, then yeah, I would, I would recommend doing that.
+[30:00 - 30:05] Um, also just like the basic HR stuff that's like really boring and sucks, which is like
+[30:05 - 30:13] filling out your paperwork and like submitting your, you know, that's a whole separate as
+[30:13 - 30:24] whole separate video. I mean, there is so much to it. Um, we
+[30:24 - 30:27] don't know as CEOs that we just kind of like, Oh, you know,
+[30:27 - 30:29] whatever someone's starting to show up and we'll just like get
+[30:29 - 30:33] to work. Yeah, it worked out like it is all happens right now.
+[30:33 - 30:36] Like Tiffany's like, I'm killing myself. And so I think that
+[30:36 - 30:41] that's a good call out. I would also say with onboarding buddy
+[30:41 - 30:47] system. I really do like the buddy system. How have you seen that work for us and kind of, you know,
+[30:47 - 30:51] we did it a lot before you ever got here. I don't feel like we did it for the most
+[30:51 - 30:54] time when you did start looks like we're starting it back up again now. What's your kind of take on
+[30:54 - 31:00] the buddy system? I love a body system. Thank you for bringing that up. I think it's integral.
+[31:01 - 31:06] I am fans of it both ways. And by both ways, I mean having someone that's within your team
+[31:06 - 31:10] as your body and also I've seen it work really successfully when you have someone like outside
+[31:10 - 31:16] your team, especially in a remote world, I like the outside your team buddy for like just integrating
+[31:16 - 31:23] like other relationships, personal connection. And then of course, the in team buddy is so
+[31:23 - 31:28] important for like, how do we do this process? Where do I do XYZ thing? How do I find ABC?
+[31:28 - 31:33] Because people are going to be shy and embarrassed to reach out and ask and if they have a safe
+[31:33 - 31:38] person that's like, Hey, how we have it structured here, example is like our HR partners, we have
+[31:38 - 31:45] them serving a specific department. So say I'm an SEO and so are you and I have a question about HR,
+[31:45 - 31:49] we have the same HR partner. So you can just be like, Oh, hey, go talk to Tiffany or go talk to
+[31:49 - 31:53] Sarah about, you know, the topic. So create, I think it's important to think about it from both
+[31:53 - 32:00] perspectives and think like, what is your goal? Is it the on the job training and or like relationship
+[32:00 - 32:06] building and kind of cross team relationships that you want to build? I think you can do both. One can
+[32:06 - 32:08] can be maybe from like a culture perspective of like,
+[32:08 - 32:11] hey, how do you get, what's the just like undercurrent?
+[32:11 - 32:12] Like we have our culture, right?
+[32:12 - 32:14] Every company has their culture that they talk about,
+[32:14 - 32:17] but then there's like the undercurrent of like the things
+[32:17 - 32:18] that you don't really like to describe or talk about
+[32:18 - 32:20] that just are.
+[32:20 - 32:21] And so making sure they have people to talk to
+[32:21 - 32:24] about both of those things, it could be the same person.
+[32:24 - 32:26] And if you could be valuable to also have them be
+[32:26 - 32:29] like in different departments.
+[32:29 - 32:30] I love that.
+[32:30 - 32:34] Now for us, we have onboarding owned by the guy who does IT.
+[32:34 - 32:36] So we kind of did IT and onboarding for us,
+[32:37 - 32:39] which I think, you know, we have a little leverage there
+[32:39 - 32:40] and it's nice to have both.
+[32:42 - 32:43] When it comes though to the onboarding,
+[32:43 - 32:46] what's your take on live group onboarding?
+[32:46 - 32:49] How many live sessions do we, you know,
+[32:49 - 32:51] we plan out there the first week pretty heavy.
+[32:51 - 32:52] Yes.
+[32:52 - 32:56] You know, asynchronous, synchronous, live, not live groups,
+[32:56 - 32:59] one-on-one, like how do you think about structuring
+[32:59 - 33:00] the different onboarding events?
+[33:01 - 33:02] Yeah, we haven't structured
+[33:02 - 33:08] it's heavier in the beginning of the week and then the live kind of trickles down towards the
+[33:08 - 33:13] end of the week and I like that because it's kind of like anything you think about like you need a
+[33:13 - 33:16] lot of structure when you start and then you can kind of start to get into the groove and move
+[33:16 - 33:21] throughout your week and create that space. The other part to think about when you're structuring
+[33:21 - 33:27] that is the type of learner or just like I'll be honest I'm someone that's like you can tell me
+[33:27 - 33:30] something and I get it and like I'm going to be bored out of my mind if you take me like three
+[33:30 - 33:34] hours through something that I'm like you could have told me that in 20 minutes like my mind's
+[33:34 - 33:39] thinking about other things. So also consider that and don't you know have it be like short
+[33:39 - 33:44] and effective but also think about the person that might be like I'm literally bored like
+[33:44 - 33:47] when we move on to the next topic. So I think that's like striking that balance and that's
+[33:47 - 33:53] where the self-guided part comes in is like prioritize your most important topics for those
+[33:53 - 33:58] like instructor-led like I really need to get this point home about our values or about culture or
+[33:58 - 34:02] how we work. And then the other things about like, how you request time off, like you can
+[34:02 - 34:07] probably put that on the lesson and watch it and pause it and like do what they need to do.
+[34:08 - 34:12] Not that that's not important. It's just like, emphasize and to have that like discussion and
+[34:13 - 34:17] intensity, which I think you can bring in an in person session to those things that really
+[34:17 - 34:18] matter to your company.
+[34:19 - 34:22] Yeah, be nuanced, right? And think about when we onboard someone, we got to go with these 20
+[34:22 - 34:28] things. Which of these 20 do we want them to do live and in person, and which can be asynchronous
+[34:28 - 34:31] and on a learning management system, like lesson lead, which is what we use, right?
+[34:31 - 34:32] Exactly.
+[34:32 - 34:33] Now,
+[34:33 - 34:39] It may be something they want to reference back again, also where it's like, it's like, it's like more task oriented.
+[34:39 - 34:39] Yeah.
+[34:39 - 34:43] Then you might want to put that in a video so they can go back and they don't have to keep asking questions.
+[34:43 - 34:44] Oh, how do I request time off?
+[34:45 - 34:46] Yeah, it's like nice to know how I do it.
+[34:46 - 34:49] But now that I'm requesting time off for the first time, I don't remember.
+[34:49 - 34:51] I don't remember how to do the thing.
+[34:51 - 34:53] Yeah, I like that.
+[34:53 - 34:57] Now, the other thing I was thinking about was like, our wiki, right?
+[34:57 - 34:58] Our notion here is pretty cool.
+[34:58 - 35:03] It's really built out very informative tons of detail. We have a lot of handbooks, you know, if you're a manager
+[35:03 - 35:05] Here's what our management handbook is, you know
+[35:05 - 35:09] Each department has a handbook on how to operate or behave if you're a part of it
+[35:09 - 35:12] How early should we give people access to our wiki?
+[35:12 - 35:14] So that theoretically like
+[35:15 - 35:19] Is it smart of us to give it to someone two weeks before they start a week before they start on their start day?
+[35:19 - 35:25] Like because to me you can pretty much learn how to behave at directive by just reading our notion
+[35:25 - 35:32] So what's your take on like when we send the notion versus, you know, from the time they accept their offer to when they start?
+[35:32 - 35:35] I think once you have a signed offer letter, I would say one week prior.
+[35:35 - 35:39] Because if you think about what their experience probably is, they're probably giving their two week notice at their job, right?
+[35:39 - 35:45] If we're talking about the U.S., they work there, they give their two weeks, they have a week, and then let's be honest, their final week,
+[35:45 - 35:48] they're probably not doing a lot of work, and they're probably super excited about where they're going.
+[35:48 - 35:54] And so giving them some of that, like, giving them a little bit to get more excited about and just kind of better understand
+[35:54 - 35:57] understand what they're joining.
+[35:57 - 35:59] I think the other important part about that,
+[35:59 - 36:01] and this is kind of related to what you mentioned,
+[36:01 - 36:02] is making sure that you're onboarding,
+[36:02 - 36:05] and this is something we've been working on here at directive,
+[36:05 - 36:06] make sure your onboarding is on brand
+[36:06 - 36:08] at the pace of your organization.
+[36:08 - 36:10] If you have an onboarding that's like,
+[36:10 - 36:14] oh, cool, we're all roses and butterflies here,
+[36:14 - 36:17] and then they go, they have their one week of onboarding,
+[36:17 - 36:19] then they moved to day six of their workday,
+[36:19 - 36:21] so the Monday of their second week,
+[36:21 - 36:22] and you throw them into their team
+[36:22 - 36:24] and it's completely different,
+[36:24 - 36:27] that's gonna be really jarring for their experience.
+[36:27 - 36:30] And isn't reflective of who you are as a company.
+[36:31 - 36:33] That can create people feeling like,
+[36:33 - 36:34] oh, this was a bait and switch,
+[36:34 - 36:36] or I'm not ready for this.
+[36:36 - 36:37] And so that's something we've worked on
+[36:37 - 36:41] is tying our pace of how we operate on a day-to-day basis
+[36:41 - 36:42] to the onboarding so that the experience
+[36:42 - 36:44] feels more consistent and is more in line
+[36:44 - 36:46] with what their day-to-day is gonna be
+[36:46 - 36:48] when they get into their job.
+[36:48 - 36:51] And so I guess that kind of goes back to the answer
+[36:51 - 36:53] like, send it to him a week before, two weeks before,
+[36:53 - 36:54] like drink from the water hose.
+[36:54 - 36:55] Like this is who we are.
+[36:55 - 36:58] Start to understand what this means to work here
+[36:58 - 37:00] so that you don't come in on your first day
+[37:00 - 37:01] and you're like...
+[37:01 - 37:03] Wait, I have no idea.
+[37:03 - 37:05] This is how y'all work.
+[37:05 - 37:06] Like the HR team said,
+[37:06 - 37:08] well, no, they're kind of like a very small group
+[37:08 - 37:11] that is in the big day and much of the clients
+[37:11 - 37:12] were a little different over here.
+[37:12 - 37:14] It's different, totally.
+[37:14 - 37:16] No, that's a really good point.
+[37:16 - 37:18] Now, the other thing we do in onboarding
+[37:18 - 37:22] because we want someone to be approved for a customer.
+[37:22 - 37:24] Most of our team members are cost of goods,
+[37:24 - 37:27] all operational, involved in servicing our customers.
+[37:27 - 37:31] And so when they get out of onboarding,
+[37:31 - 37:32] they need to get approved.
+[37:32 - 37:34] In other words, we don't want,
+[37:34 - 37:37] if someone graduates onboarding,
+[37:37 - 37:38] they theoretically should be able
+[37:38 - 37:40] to get their first customer.
+[37:40 - 37:42] And so we do a lot of tests,
+[37:42 - 37:44] project presentations, all these things.
+[37:44 - 37:46] Now to your point earlier,
+[37:46 - 37:49] we believe in a theory called Parkinson's law here.
+[37:49 - 37:53] And Parkinson's law states that work expands
+[37:53 - 37:56] so as the time to fit available.
+[37:56 - 38:01] In other words, if we let someone take
+[38:02 - 38:06] four X the time they're gonna get
+[38:06 - 38:08] when we're tracking their time and they're billable
+[38:08 - 38:11] to do a project and we don't like,
+[38:11 - 38:13] so in other words, if you give someone one project,
+[38:13 - 38:17] client, and they use all 40 hours. If you try to give them a second client, they're like,
+[38:17 - 38:23] I have no time for that. Because they learned how to do everything with an unrealistic timestamp.
+[38:23 - 38:27] So I know one of the things we do in onboarding is we control how much time you have to do the
+[38:27 - 38:32] project in reflection of how much time they'd have to do a real project. I think that kind of
+[38:32 - 38:36] stuff is actually really nuanced and important in onboarding. It's like, keep people in that,
+[38:36 - 38:41] as you give them a second client, they don't have 40 hours to do two accounts. They have 20 hours,
+[38:41 - 38:47] right so that it actually scales to what it's like to have a full customer load
+[38:47 - 38:52] here so what's your kind of take on that yeah I think that's you know mission
+[38:52 - 38:56] critical I think that is something that is also part of the interview process
+[38:56 - 39:00] which I know if yeah that's something that we're talking about in this in
+[39:00 - 39:03] this course in general is just how are you aligning all these things like they
+[39:03 - 39:06] aren't separate truncated topics like onboarding doesn't exist in its own
+[39:06 - 39:10] little vacuum outside of hiring outside of any of these things and so how are
+[39:10 - 39:14] you creating that experience consistently from the moment that your recruiter talks to someone
+[39:14 - 39:19] through the onboarding process of communication about how we work, what the expectations are,
+[39:19 - 39:24] and then making sure that you're delivering on that. That's our duty as a company, as an employer,
+[39:24 - 39:29] is to live up to the things we say we're going to do. When it comes to doing that on onboarding,
+[39:30 - 39:35] we have had times where the person didn't pass per se, and those times you always learn the most
+[39:35 - 39:38] from your failures, where you're like, oh, how could we have done something different there?
+[39:38 - 39:44] What does this teach us about our process? Yeah. So, um, I think the importance there is really
+[39:45 - 39:49] sticking to that. Like no, knowing the real realities of like what it means to work in your
+[39:49 - 39:54] like, in your company, and then making sure that you're correctly depicting that and onboarding
+[39:54 - 39:58] with your projects and telling people I'm like, I'm a big fan of just being upfront. I'm not,
+[39:58 - 40:02] it's like, this is what we are. This is who we are. If this isn't your jam, unsubscribe and go
+[40:02 - 40:07] to a different place because we're not everyone's brand and no one is, but I think that's what's
+[40:07 - 40:12] important. Yeah, no, I couldn't align more. I mean, in closing, when it comes to onboarding,
+[40:12 - 40:17] any final things where it's like, look, you know, maybe you don't have a full-time dedicated person,
+[40:17 - 40:22] you're a smaller agency, you're just a CEO trying to do your best and you got, you know,
+[40:22 - 40:26] seven, eight person, 20 person company. What are the non-negotiables for onboarding that they can
+[40:26 - 40:32] at least do at the basic level to just make it a better experience for people joining,
+[40:32 - 40:36] in your opinion? You need to have them set up from a system standpoint. They need to have the
+[40:36 - 40:42] technology required at least a business day before, I mean, ideally longer, but at least
+[40:42 - 40:47] a business day before. And then if you schedule no other meetings on their first day, like
+[40:47 - 40:51] schedule something so that immediately when they arrive, it's either with HR or their manager,
+[40:51 - 40:56] so they have like somewhere to be accountable to at like 9am on their first day. And then from
+[40:56 - 41:00] there, you can be like, okay, here's the plan for your rest of your day. If you don't have the
+[41:00 - 41:03] ability to send out a full agenda before or something like that, like totally get it. I've
+[41:03 - 41:08] them there. I worked in an agency that was 30 people. But I
+[41:08 - 41:10] think those are the things like make sure they can log into the
+[41:10 - 41:12] stuff they have the equipment they need. And they have someone
+[41:12 - 41:16] to meet with when they arrive virtually on their first day so
+[41:16 - 41:19] they can feel like I know what to expect. And I know where to
+[41:19 - 41:20] go from here.
+[41:20 - 41:22] Yeah, it's easy when you're in office. I think everybody forgot
+[41:22 - 41:24] to say you're just like, Oh, grab a grab a laptop from the
+[41:24 - 41:28] kitchen or the storage room. And then like, Jimmy, Jimmy, uh,
+[41:29 - 41:33] Sally's here. Can you go talk to her? Like, we've all done
+[41:33 - 41:36] that I used to do it all the time, like a, oh crap, they
+[41:36 - 41:39] start today, you know, I had a look out my window, they showed
+[41:39 - 41:42] up to your office and you're like, all right, somebody like
+[41:43 - 41:46] started, but when it's remote, you could literally just
+[41:46 - 41:50] completely forget that Susie started today. And then you get
+[41:50 - 41:54] an email from Susie at 430 p.m. being like, Hey, Garrett, so
+[41:54 - 41:57] today was a, you know, great first day. But I was wondering
+[41:57 - 42:00] maybe when I'll get a laptop or get to meet my team. And you're
+[42:00 - 42:05] like, so I think just being organized, detailed, and prepared
+[42:05 - 42:07] it to your point, a couple of business days before ideally a
+[42:07 - 42:10] week before you keep everything secure by connecting it to the
+[42:10 - 42:12] corporate email and you can lock them out if you need to. But
+[42:12 - 42:18] like, doing that and really letting people show up confident
+[42:18 - 42:19] on the first day, like they understand the company, they
+[42:19 - 42:22] know what's expected, they got an agenda, little stuff like
+[42:22 - 42:26] that, I think will go a long way for making them billable faster,
+[42:26 - 42:27] right, getting them on.
+[42:27 - 42:32] want to know where to go and what to do. Answer those questions. Where do I need to be and what
+[42:32 - 42:36] do I need to do? Tell me how to get there. No one wants to be bad at it and especially on their
+[42:36 - 42:40] first day they don't want to show up looking like an idiot. So give them that and they'll
+[42:40 - 42:44] they'll rise to the occasion and they'll be thrilled that you told them who to meet with
+[42:44 - 42:48] and where to log in at 9 a.m. I love that. Well this has been great and thanks to everybody.
+[42:48 - 42:50] this is employee onboarding.

@@ -1,0 +1,1141 @@
+[00:00 - 00:01] One-on-ones, right?
+[00:01 - 00:03] We all got a different view on them.
+[00:03 - 00:05] We all might have different systems for them,
+[00:05 - 00:07] but what almost all of us don't have
+[00:07 - 00:09] is enough structure and discipline
+[00:09 - 00:12] around how we want them done by our entire company.
+[00:12 - 00:14] How often do they occur?
+[00:14 - 00:17] What questions are we consistently asking?
+[00:17 - 00:19] Is there a tool where we submit our responses
+[00:19 - 00:23] for the sake of HR, legal, protection,
+[00:23 - 00:24] holding our team accountable?
+[00:24 - 00:27] And then also, how do we think about compensation?
+[00:27 - 00:29] When do we do raises?
+[00:29 - 00:32] How often do we do performance reviews?
+[00:32 - 00:35] Every six months, once a year, you're about to find out.
+[00:35 - 00:37] So, in this video, we're gonna talk about
+[00:37 - 00:40] the one-on-ones we do, the questions we ask,
+[00:40 - 00:42] the six-month reviews we do, who we do them with,
+[00:42 - 00:44] the questions we ask, how we go about them,
+[00:44 - 00:46] the technology we leverage,
+[00:46 - 00:48] and you're gonna find all of that out,
+[00:48 - 00:50] as well as directly here from the team
+[00:50 - 00:53] that leads employee experience at directive.
+[00:53 - 00:55] So, let's dive into this video.
+[00:56 - 00:57] Let's talk performance reviews.
+[00:57 - 00:59] Some people don't like these,
+[00:59 - 01:00] some of the most fun topic for a lot of people.
+[01:00 - 01:05] I think coaching is the way I like to think of it,
+[01:05 - 01:07] is like the coolest part about being a leader
+[01:07 - 01:10] is developing others and then while trying
+[01:10 - 01:11] to develop others, kind of figuring out
+[01:11 - 01:14] how much you're really developing yourself, right?
+[01:14 - 01:17] Because usually what we do, at least I found I do,
+[01:17 - 01:19] is we kind of portray our own insecurities
+[01:19 - 01:22] or weaknesses onto people as well.
+[01:22 - 01:24] And so when we're trying to fix other people,
+[01:24 - 01:26] a lot of times we're almost actually fixing
+[01:26 - 01:28] pieces of ourselves.
+[01:28 - 01:32] And so while we're coaching these people on our team,
+[01:32 - 01:34] and we're supporting them in their careers
+[01:34 - 01:37] and holding them accountable to their stated commitments
+[01:37 - 01:39] and their objectives, one of the things I found
+[01:39 - 01:43] is we also have to do a good job managing ourselves,
+[01:43 - 01:47] holding ourselves accountable, coaching ourselves up,
+[01:47 - 01:48] and reviewing.
+[01:48 - 01:49] And one of the best ways to do that
+[01:49 - 01:51] is through a standardized feedback program,
+[01:51 - 01:54] so that maybe when you start a company, you're small,
+[01:54 - 01:56] you feel like everyone's connected,
+[01:56 - 02:00] everyone gets our culture, everyone's getting feedback.
+[02:00 - 02:03] But as you get bigger, what'll happen is
+[02:03 - 02:04] you're gonna find a lot of your team members
+[02:04 - 02:06] have never had a career conversation
+[02:06 - 02:08] with their direct report.
+[02:08 - 02:09] You'll find a lot of their team members
+[02:09 - 02:13] were surprised when they got a bad review.
+[02:13 - 02:16] They were surprised that they got let go.
+[02:16 - 02:18] They were surprised that they were underperforming.
+[02:18 - 02:22] Because most of us as humans don't like giving feedback.
+[02:22 - 02:24] We don't like difficult conversations.
+[02:24 - 02:31] So as you grow, what will happen in your agency is I have found that as the volume of employees
+[02:31 - 02:38] goes up, the number of difficult conversations being had can often go down because you essentially
+[02:38 - 02:46] become a group of employees who have very limited communication with maybe the owner
+[02:46 - 02:48] or the CEO or the C-suite.
+[02:48 - 02:52] you might be four, five, six, seven layers away
+[02:52 - 02:55] from where the bulk of your labor resides.
+[02:55 - 02:56] In other words, where you have the most head count.
+[02:56 - 02:59] And so what you need to do, in my opinion,
+[02:59 - 03:04] once you get to three, four, five million in revenue,
+[03:04 - 03:05] is start to standardize,
+[03:05 - 03:09] how do we communicate performance at our organization?
+[03:09 - 03:10] How often do we do it?
+[03:10 - 03:11] What do we discuss?
+[03:11 - 03:12] Why do we discuss it?
+[03:12 - 03:13] Things like that.
+[03:13 - 03:15] So what I'm gonna share with you today
+[03:15 - 03:17] is a deck that can talk you through
+[03:17 - 03:19] one-on-ones annual performance reviews
+[03:19 - 03:20] and how to think about them.
+[03:20 - 03:22] So these are your structured one-on-ones
+[03:22 - 03:24] and these are our standards of what we want
+[03:24 - 03:26] in a one-on-one here at directive.
+[03:26 - 03:29] So all one-on-one notes are taken in Lattice.
+[03:29 - 03:32] So Lattice is our employee management,
+[03:32 - 03:35] performance management system for our team members.
+[03:35 - 03:37] Really like it, a big fan of Lattice.
+[03:37 - 03:39] So I do recommend it for you.
+[03:39 - 03:42] Managers and direct reports meet at least twice a month
+[03:42 - 03:44] for 30 minutes minimum.
+[03:44 - 03:52] I'm not a huge meetings person, to be honest, but I think it's foolish to treat meetings
+[03:52 - 03:53] like they're the devil.
+[03:53 - 04:00] The only meetings that are the devil are underprepared for ones with no agendas and no use case that
+[04:00 - 04:05] you just keep on your calendar because no one really knows, frankly, if they're okay
+[04:05 - 04:06] to cancel it.
+[04:06 - 04:07] That is not what these are.
+[04:07 - 04:11] These are strategic meetings that have a big impact on everyone involved, and if you're
+[04:11 - 04:15] If you're ever in a meeting that's not having an impact and is a waste of time and you are
+[04:15 - 04:18] a leader, just cancel the meeting.
+[04:18 - 04:21] Say we're going to regroup and we're going to reevaluate if we need to keep this meeting
+[04:21 - 04:24] moving forward or what we're going to do to reset this meeting to get more value out of
+[04:24 - 04:25] it.
+[04:25 - 04:29] That is the mature, professional thing to do and you don't want to be wasting people's
+[04:29 - 04:31] times but that is not one-on-ones.
+[04:31 - 04:35] As a leader, do not cancel your one-on-ones.
+[04:35 - 04:37] Do not be the leader who shows up late to your one-on-ones.
+[04:37 - 04:41] I do this a lot because men are all back to back but don't do that.
+[04:41 - 04:43] It's not a good habit of mine either.
+[04:43 - 04:46] Don't cancel them, don't move them, don't change them,
+[04:46 - 04:49] don't be late to them, treat them with respect,
+[04:49 - 04:52] honor the process, and make sure you make time
+[04:52 - 04:53] to make these important.
+[04:53 - 04:55] If you do not respect one-on-ones
+[04:55 - 04:59] as the owner or leader of the company, nobody else will.
+[04:59 - 05:00] Then you wanna update all growth areas.
+[05:00 - 05:03] So this is just a feature in Lattice.
+[05:03 - 05:05] It's a feedback opportunity.
+[05:05 - 05:10] And then we do track usage of Lattice,
+[05:10 - 05:12] our PeopleOps team does that.
+[05:12 - 05:16] So we wanna know also, if you create,
+[05:16 - 05:17] it's very hard to have visibility around
+[05:17 - 05:19] if people are doing one-on-ones or not,
+[05:19 - 05:21] if you don't track one-on-ones.
+[05:21 - 05:23] Very, very simply put.
+[05:23 - 05:26] And what you will find is you will get negative feedback
+[05:26 - 05:29] from your team when they are surprised by things
+[05:29 - 05:32] because your management group has not been meeting
+[05:32 - 05:35] with them regularly and having a structured conversation.
+[05:35 - 05:37] So when we think about a structured conversation,
+[05:37 - 05:39] these are some of the things we're talking about
+[05:39 - 05:40] in these one-on-ones.
+[05:40 - 05:41] So status updates.
+[05:41 - 05:43] So how are you doing on your OKRs?
+[05:43 - 05:45] How are you doing with your clients?
+[05:45 - 05:47] How are the projects coming along?
+[05:47 - 05:50] Roadblocks, you know, what can I help you with?
+[05:50 - 05:52] How can I partner with you?
+[05:52 - 05:54] Is there anything I could do as your manager
+[05:54 - 05:55] to make you more effective?
+[05:55 - 05:58] Anything I can stop doing to get out of your way, right?
+[05:58 - 06:02] So that's the what should I stop, start, continue, keep doing.
+[06:02 - 06:04] I think both people should ask that, right?
+[06:04 - 06:06] As the manager, what should I start, stop,
+[06:06 - 06:08] and keep doing for you?
+[06:08 - 06:10] And then you, as my director, what do you think
+[06:10 - 06:12] you should start, stop, or keep doing, right?
+[06:12 - 06:15] It's a good little moment to get on the same page.
+[06:15 - 06:16] A personal check-in.
+[06:16 - 06:19] I like to do the personal stuff at the end.
+[06:19 - 06:20] I'm an all business kind of guy.
+[06:20 - 06:21] I'm gonna be honest.
+[06:21 - 06:23] I'm not a huge small talker, okay?
+[06:23 - 06:25] I kind of get right into it.
+[06:25 - 06:26] I just do.
+[06:26 - 06:27] I've always been that way.
+[06:27 - 06:28] I'm not trying to change that about me.
+[06:28 - 06:30] I don't think you should change it about you
+[06:30 - 06:32] if you're the opposite or if you're the same.
+[06:32 - 06:36] What I do think you should do is be wise
+[06:36 - 06:40] about when you bring emotionally charged moments
+[06:40 - 06:41] into your one-on-one.
+[06:42 - 06:45] What I would argue is if you have a topic
+[06:45 - 06:46] that you need to discuss with someone
+[06:46 - 06:49] and you should know what you're discussing as the leader
+[06:49 - 06:51] because you've either held them accountable
+[06:51 - 06:53] to sending you agenda
+[06:53 - 06:55] or you have an agenda you've prepared
+[06:55 - 06:56] because it's your kind of meeting
+[06:56 - 06:59] depending on the one-on-one and the time, right?
+[06:59 - 07:03] But someone needs to be prepared and share that preparation.
+[07:03 - 07:05] And I would put the emotionally charged things
+[07:05 - 07:11] one-on-one at the end. If you do it in the beginning, you're going to accidentally bring
+[07:11 - 07:16] leftover emotion into things that you didn't actually emotionally care about and you're going
+[07:16 - 07:24] to confuse the other person. They are going to misappropriate your emotional energy to the wrong
+[07:24 - 07:31] parts of their life and their focus areas and their performance because as a human you weren't able
+[07:31 - 07:36] compartmentalize your emotion throughout the one-on-one because you started with a
+[07:36 - 07:42] high emotional topic. In my opinion you should essentially program the cadence
+[07:42 - 07:48] of your one-on-one agenda from least emotional to most emotional so that when
+[07:48 - 07:53] you finish an emotional conversation you can then essentially debrief that
+[07:53 - 07:58] emotion, make sure both people have reconciled their emotion, and then move
+[07:58 - 08:01] forward. But if you do it at the beginning and then you try to get to
+[08:01 - 08:07] other topics and you run out of time and you don't create that reconciliation, now
+[08:07 - 08:10] I think you could have damaged parts of the relationship and then you don't want
+[08:10 - 08:14] that to fester for weeks and then never discuss it. I'm not a huge fan of that.
+[08:14 - 08:18] I'm a much more fan of direct communication that's strategically
+[08:18 - 08:22] organized so that when you do a one-on-one with someone you have the
+[08:22 - 08:26] highest probability of honoring them and essentially articulating your message in
+[08:26 - 08:29] in such a way that they're able to receive it,
+[08:30 - 08:33] process it, and then turn it back into productivity
+[08:33 - 08:36] for your organization and for you as a manager, okay?
+[08:36 - 08:38] And then we do wanna talk career development
+[08:38 - 08:40] at least twice every four months,
+[08:40 - 08:44] so really like one, like bi-monthly every other month.
+[08:44 - 08:45] Talk about their career.
+[08:45 - 08:47] You know, last month or a couple months ago,
+[08:47 - 08:49] you said you wanted to be a CMO.
+[08:49 - 08:52] I had recommended you do some of these things.
+[08:52 - 08:53] Have you had a chance to do those?
+[08:53 - 08:54] How are they going?
+[08:54 - 08:56] Is that still what you're pursuing?
+[08:56 - 08:59] Find those moments to be a career partner.
+[08:59 - 09:03] The goal, when I talk about loyalty and retention,
+[09:03 - 09:04] which you've heard me talk about in other videos
+[09:04 - 09:06] or will hear me talk about,
+[09:06 - 09:09] the goal is not to hold people captive to your firm.
+[09:09 - 09:14] The goal is to clearly and definitively understand
+[09:16 - 09:18] what this person's goals are in life
+[09:18 - 09:21] and be the best partner you can be to them
+[09:21 - 09:22] in accomplishing those.
+[09:22 - 09:24] And if that has to be at a different firm,
+[09:24 - 09:27] then empower them to leave your organization
+[09:27 - 09:29] and go somewhere else.
+[09:29 - 09:31] Don't be the person who tries to hold its people hostage,
+[09:31 - 09:34] but instead be a partner to your people
+[09:34 - 09:35] in accomplishing their dreams.
+[09:35 - 09:37] And I've found that they've almost always
+[09:37 - 09:40] been great partners to helping me accomplish mine.
+[09:40 - 09:41] Let's talk biannual performance reviews.
+[09:41 - 09:44] So we do performance reviews every six months.
+[09:44 - 09:45] This to me is really important.
+[09:45 - 09:48] I don't think you should do performance reviews
+[09:48 - 09:50] only annually.
+[09:50 - 09:54] I think sometimes that doesn't create enough of a moment
+[09:54 - 09:57] where you have a manager have to actually take the time
+[09:57 - 09:58] to really evaluate someone.
+[09:58 - 10:02] I take these very seriously, and I take my time, right?
+[10:02 - 10:04] I write them out, I might go to a coffee shop
+[10:04 - 10:06] or somewhere where it's just a separate place
+[10:06 - 10:09] for my day-to-day work, I try to disconnect, unplug,
+[10:09 - 10:11] and really, really document, you know,
+[10:11 - 10:13] how is this person done?
+[10:13 - 10:15] How are they progressing to their goals?
+[10:15 - 10:16] How are they progressing to my goals?
+[10:16 - 10:17] How can I partner with them?
+[10:17 - 10:20] And I wanna make sure I'm mentally and emotionally
+[10:20 - 10:22] in the right place to do this review.
+[10:22 - 10:24] A couple things on how we think about them.
+[10:24 - 10:26] Review cycles are based on the employee's start date
+[10:26 - 10:27] and happen biannually.
+[10:27 - 10:28] So we do them on start date.
+[10:28 - 10:32] We do not do universal reviews.
+[10:32 - 10:35] Finance wants that, they always ask me for it.
+[10:35 - 10:38] I say no because it's an all-unconsuming event.
+[10:38 - 10:40] So if you do all your annual reviews
+[10:40 - 10:43] for all employees in the same week,
+[10:43 - 10:45] you will lose a week of client services, guaranteed.
+[10:45 - 10:47] We get sales, we get client services.
+[10:47 - 10:49] You might as well just call off.
+[10:49 - 10:51] Performance reviews are all-encompassing.
+[10:51 - 10:53] And it's probably unlikely you could fit them
+[10:53 - 10:57] in one week. See maybe you lose two full weeks of productivity twice a year. So
+[10:57 - 11:00] you'd have like a middle of the year review for two weeks whereas this
+[11:00 - 11:04] reviews for that two weeks or even a month and then an end of year. I don't
+[11:04 - 11:08] like to do that. I instead like to do them at an individualized level so based
+[11:08 - 11:12] off people's start dates. They're a checkpoint with the standard, right? So
+[11:12 - 11:16] they shouldn't be a surprise because you've been doing those one-on-ones
+[11:16 - 11:22] twice a month and you've been clear and direct and honest in your feedback. So
+[11:22 - 11:23] But people do know how you already feel
+[11:23 - 11:24] and how they're performing
+[11:24 - 11:26] because you've been doing good one-on-ones, right?
+[11:26 - 11:28] And then in this, we have actually revised.
+[11:28 - 11:31] We reduced the number of questions from 14 to five,
+[11:31 - 11:33] but created deeper questions
+[11:33 - 11:34] and then we track it all in Lattice.
+[11:34 - 11:37] So these are the five questions we ask people.
+[11:37 - 11:39] And this is their kind of self-review.
+[11:39 - 11:41] So what went well in the previous six months?
+[11:41 - 11:44] What could have gone better in the previous six months?
+[11:44 - 11:49] To what extent are you meeting your assigned objectives
+[11:49 - 11:49] in Lattice?
+[11:49 - 11:53] Well, are you hitting your OKRs and your KPIs?
+[11:53 - 11:55] What skills and behaviors are you
+[11:55 - 11:58] trying to improve in the next six months?
+[11:58 - 12:03] And then what directive values have you really
+[12:03 - 12:06] been trying to embody and why?
+[12:06 - 12:09] And so those are the questions we ask.
+[12:09 - 12:11] And then it kind of looks like this.
+[12:11 - 12:13] So you can see what it looks like in Lattice,
+[12:13 - 12:15] a little preview of the software and how we use it.
+[12:15 - 12:18] And then this is the manager, so the downward review.
+[12:18 - 12:21] So this is then the manager's opportunity
+[12:21 - 12:22] to react to the self-review.
+[12:22 - 12:25] And remember, you always, as a manager,
+[12:25 - 12:29] write your review after the individual you're reviewing
+[12:29 - 12:32] has written their own so that you can essentially
+[12:32 - 12:34] do an analysis to figure out like,
+[12:34 - 12:37] here's what they think about themselves,
+[12:37 - 12:38] here's what I think.
+[12:38 - 12:40] And what I found is when someone thinks
+[12:40 - 12:41] something wildly different than I do
+[12:41 - 12:45] about their performance, it's not their fault.
+[12:45 - 12:46] It's my fault.
+[12:46 - 12:50] because I have not clearly articulated my opinions
+[12:50 - 12:53] of them and their performance to them in such a way
+[12:53 - 12:55] that they were able to internalize it.
+[12:55 - 12:56] Makes sense?
+[12:56 - 12:59] So always take responsibility for how people perceive
+[12:59 - 13:01] their performance if you're their manager
+[13:01 - 13:04] and learn and figure out how are you gonna build
+[13:04 - 13:06] a relation with this person, rapport with them,
+[13:06 - 13:10] and clearly articulate your feelings, emotions,
+[13:10 - 13:13] and perspective of their work product and their performance.
+[13:13 - 13:15] And so, you know, same thing, well, well, well,
+[13:15 - 13:17] What could have gone better?
+[13:17 - 13:19] How are they doing on their OKRs and KPIs?
+[13:19 - 13:23] And then to what extent did they actually
+[13:23 - 13:25] perform to the expectations?
+[13:25 - 13:27] Then did this person's behaviors consistently
+[13:27 - 13:29] exemplify values?
+[13:29 - 13:31] Would you like to see this person focus on or improve?
+[13:31 - 13:34] What do they need to get better at the next six months?
+[13:34 - 13:36] And then promotion eligibility.
+[13:36 - 13:39] So this is now something where you could actually
+[13:39 - 13:42] state if you think they should be promoted or not,
+[13:42 - 13:45] and that part is anonymous, or not anonymous, hidden, right?
+[13:45 - 13:49] So the person you're saying yes or no to a promotion to
+[13:49 - 13:52] does not know your answer in lives.
+[13:52 - 13:54] Okay, so that's the downward review.
+[13:55 - 13:56] Now this is the upward review.
+[13:56 - 13:59] So my manager supports my professional and personal growth.
+[13:59 - 14:01] My manager's open to feedback.
+[14:01 - 14:03] My manager provides me with clear feedback.
+[14:03 - 14:05] My manager communicates in a clear, concise,
+[14:05 - 14:07] and empathetic way.
+[14:07 - 14:08] What should your manager stop doing?
+[14:08 - 14:09] Start doing, keep doing.
+[14:09 - 14:14] So, before I do a review with one of my direct reports,
+[14:14 - 14:17] they need to first do their own self-review
+[14:17 - 14:20] and all of their direct reports
+[14:20 - 14:22] need to leave an upward review.
+[14:22 - 14:24] So now, before I leave my review,
+[14:24 - 14:26] I get to see what they think of themselves,
+[14:26 - 14:28] what their team thinks of them,
+[14:28 - 14:32] and then I get to react to both of that sets of information
+[14:32 - 14:35] to then figure out, ideally, right,
+[14:35 - 14:40] how do I articulate what I need to tell them
+[14:40 - 14:43] in a way that hasn't either been told to them by their team
+[14:43 - 14:46] or they haven't self-recognized in their own assessment?
+[14:46 - 14:48] So now this, as a leader and a manager,
+[14:48 - 14:50] gives me a very strategic moment
+[14:50 - 14:53] to figure out exactly what I articulate to them and why,
+[14:54 - 14:57] to help them grow as a human and a person.
+[14:57 - 14:58] And then you can see that in here,
+[14:58 - 15:02] kind of a little bit about what it looks like in Lattice
+[15:02 - 15:04] and how people are able to now do it also
+[15:04 - 15:07] with like a strongly agree, agree, neutral,
+[15:07 - 15:09] disagree, strongly disagree, and with notes.
+[15:09 - 15:11] Between all that, you get a lot of feedback
+[15:11 - 15:13] about your management group,
+[15:13 - 15:15] and also a lot to help coach them on
+[15:15 - 15:18] and support them with in their journey with you, right?
+[15:18 - 15:20] We gotta see feedback as a gift.
+[15:20 - 15:24] So this is the review system here at Directiv.
+[15:24 - 15:26] I think it's been really impactful for us.
+[15:26 - 15:29] It's always changing, we're always trying to improve it.
+[15:29 - 15:30] But I think the critical part
+[15:30 - 15:33] is really making sure people do a self-review,
+[15:33 - 15:36] Making sure their direct reports leave upward feedback.
+[15:36 - 15:39] And then you, as their essentially leader,
+[15:39 - 15:41] and being their direct report,
+[15:41 - 15:44] you take the time to leave a very thoughtful review
+[15:44 - 15:46] based on all the information collected
+[15:46 - 15:47] that helps empower that person
+[15:47 - 15:50] to become a better version of themselves, okay?
+[15:50 - 15:54] So to me, reviews, feedback, all those things are a gift.
+[15:54 - 15:56] We should treat them as such.
+[15:56 - 15:57] We need to honor people with them.
+[15:57 - 15:58] We should prepare for them.
+[15:58 - 16:01] And it's a critical moment to really grow your culture,
+[16:01 - 16:04] establish your values and improve the overall productivity
+[16:04 - 16:06] and performance of your group.
+[16:06 - 16:09] So thanks and hopefully this assets of a great impact to you
+[16:09 - 16:12] as you structure this for your organization.
+[16:12 - 16:14] Hi everyone, I'm Tiffany Patel,
+[16:14 - 16:16] the Director of Employee Experience here at directive.
+[16:16 - 16:19] I'm super excited to continue the conversation.
+[16:19 - 16:21] Garrett's already started when it comes to one-on-ones
+[16:21 - 16:24] and performance reviews within your organization.
+[16:24 - 16:26] First, let's get started with structured one-on-ones.
+[16:26 - 16:29] These are a critical time to have outlined agendas
+[16:29 - 16:30] of what you're gonna talk about
+[16:30 - 16:33] and make sure you're having productive use of your time
+[16:33 - 16:35] and your meetings, not only with you,
+[16:35 - 16:37] but also within your organization.
+[16:37 - 16:39] Here we have outlined our standards
+[16:39 - 16:41] of one-on-ones at directive.
+[16:41 - 16:42] All notes are taken in lattice,
+[16:42 - 16:45] as Garrett already alluded to.
+[16:45 - 16:47] This is super important if there ever comes a time
+[16:47 - 16:49] that you need to have a termination conversation
+[16:49 - 16:54] or move someone down the progressive kind of disciplinary
+[16:54 - 16:56] path in terms of moving them to a PIP
+[16:56 - 17:00] or in some other sort of documented coaching conversations.
+[17:00 - 17:02] If you have these in lattice,
+[17:02 - 17:03] you can easily reference them.
+[17:03 - 17:04] That makes your case stronger
+[17:04 - 17:06] and also gives the person an honest opportunity
+[17:06 - 17:08] to turn it around.
+[17:08 - 17:10] We also have that managers and direct reports
+[17:10 - 17:11] will meet at a minimum,
+[17:11 - 17:14] two times a month, 30 minutes each.
+[17:14 - 17:16] This essentially means every other week.
+[17:16 - 17:17] If you have a lot of direct reports
+[17:17 - 17:19] or if your managers have a lot of direct reports,
+[17:19 - 17:20] this is gonna be best practice
+[17:20 - 17:24] to have semi-monthly one-on-ones
+[17:24 - 17:26] versus the weekly one-on-ones
+[17:26 - 17:29] to make best use of time for all parties.
+[17:30 - 17:33] The other part about this is that you review
+[17:33 - 17:35] the discussion points in the company-wide template,
+[17:35 - 17:37] which we'll talk about and Garrett has already alluded to,
+[17:37 - 17:39] but we'll go through those again on the next slide.
+[17:39 - 17:42] And that in Lattice, we have an update,
+[17:42 - 17:45] we have that people can update all growth areas
+[17:45 - 17:46] one time a month.
+[17:46 - 17:48] So this would be identifying areas of opportunity,
+[17:48 - 17:51] what your growth area is, and then updating in there
+[17:51 - 17:53] how frequently you've been taking action on that
+[17:53 - 17:56] and then documenting what those actions have been.
+[17:56 - 17:58] All this information can be tracked in ladders,
+[17:58 - 18:03] breaking down by department, manager, completion percentage.
+[18:03 - 18:04] This is all super important,
+[18:04 - 18:06] so you can make sure that your team
+[18:06 - 18:07] is actually doing those things
+[18:07 - 18:08] and you don't have one-on-ones living
+[18:08 - 18:10] in all kinds of random documents,
+[18:10 - 18:14] either in your drive or some other random place.
+[18:14 - 18:15] As Garrett went over,
+[18:15 - 18:18] these are the bullet points that we have
+[18:18 - 18:20] in our template for our one-on-ones.
+[18:20 - 18:21] We have status updates,
+[18:21 - 18:25] So what's going on with your projects, clients?
+[18:25 - 18:28] How are you trending towards your OKRs?
+[18:28 - 18:29] Roadblocks, what's inhibiting you
+[18:29 - 18:31] from getting things done that you need to get done?
+[18:31 - 18:32] Is it a process?
+[18:32 - 18:33] Is it a client?
+[18:33 - 18:35] Is it, who knows?
+[18:35 - 18:37] Maybe it's something that you just need to brainstorm
+[18:37 - 18:40] with your manager on to get unstuck.
+[18:40 - 18:41] Personal check-in.
+[18:42 - 18:43] I am like Garrett,
+[18:43 - 18:45] and then I like to get straight to business.
+[18:45 - 18:47] However, that is not everyone's take,
+[18:47 - 18:49] and that's not everyone's personality.
+[18:49 - 18:50] So making sure we create space for that
+[18:50 - 18:55] these one-on-one connections these moments and asking you know how they are
+[18:55 - 18:58] making sure that you're connecting with them as a human so they feel more
+[18:58 - 19:04] engaged and intertwined with the culture especially if you're in a remote world
+[19:04 - 19:08] what should I start stop and keep doing as Garrett mentioned this is great for
+[19:08 - 19:13] both people to ask I have learned a ton about people that report to me and also
+[19:13 - 19:17] been able to share with my manager things that I you know would like them
+[19:17 - 19:21] to start, stop, keep doing, to continue to make our working
+[19:21 - 19:22] relationships successful.
+[19:22 - 19:25] And then of course, talking about career development.
+[19:25 - 19:26] These are moments to understand
+[19:26 - 19:29] what it is someone on your team wants to do
+[19:29 - 19:32] and helping them understand how this step in their career
+[19:32 - 19:35] gets them to their larger career goals.
+[19:35 - 19:38] This should be happening every other month, checking in.
+[19:38 - 19:39] This also gives you a great opportunity
+[19:39 - 19:41] if you need to delegate additional work
+[19:41 - 19:43] or bring people into certain projects.
+[19:43 - 19:46] You'll be able to bring people in that will be more bought in
+[19:46 - 19:50] if it's aligned with where they're looking to go professionally that person will be more engaged
+[19:50 - 19:55] and more likely to participate in whatever the ask is. Next up we have performance reviews
+[19:55 - 20:01] which we do on a biannual basis here or every six months and those are based on anniversary date.
+[20:01 - 20:06] That is not very common. That is how we runners here at directive. It honors our people and as
+[20:06 - 20:14] Garrett mentioned it allows us to have uh know that there's no time when our whole team is out
+[20:14 - 20:19] doing reviews because they are all consuming. Reviews are a checkpoint so as mentioned you
+[20:19 - 20:25] should be having your informal coaching feedback then you can be having the one-on-ones the
+[20:25 - 20:29] structured one-on-ones where you're documenting things those are structured points in time and
+[20:29 - 20:34] then all of that would also kind of come to a summation in the bi-annual performance review
+[20:34 - 20:37] and then also the annual performance review we run ours with the same questions here.
+[20:38 - 20:42] But nothing should be a surprise when you show up to that six-month or one-year review
+[20:42 - 20:49] or 18 month review. In June 2022 when we launched this we reduced the number of employee questions
+[20:49 - 20:54] from 14 to 5 and then we also matched those with managers to create consistent topics that both
+[20:54 - 20:59] people are reviewing and create a common language and discussion points when they're at the meeting
+[20:59 - 21:05] actually happens. We also check all this data in lattice. Garrett already went through all of these
+[21:05 - 21:11] specific questions so we have two questions looking back the first two questions. Well in
+[21:11 - 21:12] on the previous six months,
+[21:12 - 21:14] what could have gone better in the previous six months,
+[21:14 - 21:17] moment of reflection, what did I do well?
+[21:17 - 21:19] What could I have done better?
+[21:19 - 21:21] This is a great opportunity if you're noticing
+[21:21 - 21:24] there's inconsistencies in what your direct report's writing
+[21:24 - 21:24] and what you're writing,
+[21:24 - 21:28] maybe we need a level set on where we're at.
+[21:28 - 21:31] Then we move into what are your objectives in OKR?
+[21:31 - 21:33] So kind of those performance-driven metrics,
+[21:33 - 21:36] how are you tracking against those?
+[21:36 - 21:38] And then forward-looking.
+[21:38 - 21:40] So what do we wanna do in the next six months
+[21:40 - 21:42] to get you closer to your career goals,
+[21:42 - 21:43] as Garrett has mentioned,
+[21:43 - 21:45] and this also would ladder up
+[21:45 - 21:48] from those career development discussions you'd be having.
+[21:48 - 21:51] And then consistently embodying the directive values
+[21:51 - 21:52] is so critical.
+[21:52 - 21:57] I found in my time that when you have a behavior issue
+[21:58 - 22:00] with someone and you can't specifically tie it
+[22:00 - 22:05] to something OKR related or job description related,
+[22:05 - 22:08] having a value specific question is super helpful.
+[22:08 - 22:10] An example is, say if you have someone that's,
+[22:10 - 22:13] that you find out that they lied to a client,
+[22:13 - 22:13] and here at directive,
+[22:13 - 22:16] one of our values is transparency is our default.
+[22:16 - 22:18] That is in direct conflict with a value,
+[22:18 - 22:20] which is our culture
+[22:20 - 22:22] and what it means to be successful here at directive.
+[22:22 - 22:23] And now I can have a conversation with you
+[22:23 - 22:25] about why that's important,
+[22:25 - 22:27] because part of being in this organization
+[22:27 - 22:29] means that you follow our values,
+[22:29 - 22:32] and you didn't in that specific instance.
+[22:32 - 22:34] Versus, oh, you shouldn't lie,
+[22:34 - 22:37] is you have less of a lake to stand on
+[22:37 - 22:40] when you can't tie it back to kind of what it means
+[22:40 - 22:42] to be a part of your organization.
+[22:42 - 22:45] So if you don't have values, get on creating those.
+[22:45 - 22:46] And if you do have values,
+[22:46 - 22:48] making sure that you are adding a question
+[22:48 - 22:51] in your performance reviews that ties back to that
+[22:51 - 22:53] and kind of also aligns with,
+[22:53 - 22:55] how are they fitting into your culture?
+[22:55 - 22:57] This is what this looks like in Lattice,
+[22:57 - 22:59] so super quick in terms of like,
+[22:59 - 23:01] there's not a lot of questions.
+[23:01 - 23:03] They do require depth and time and space,
+[23:03 - 23:07] as Garrett alluded to in his part of this conversation.
+[23:07 - 23:09] Then we move to the downward review.
+[23:09 - 23:12] So it's manager reviewing the direct report,
+[23:12 - 23:16] same structure here, previous six months, OKRs.
+[23:16 - 23:19] Number four is the one you'll see is a little different here.
+[23:19 - 23:20] To what extent did this person accomplish
+[23:20 - 23:23] their responsibilities and expectations of their role?
+[23:23 - 23:25] This is kind of more all encompassing
+[23:25 - 23:27] as it relates to the rules and responsibilities section
+[23:27 - 23:30] of a job description or maybe a scorecard
+[23:30 - 23:32] depending on what terminology you use,
+[23:32 - 23:35] but is really saying, okay, we have the OKRs,
+[23:35 - 23:39] what we expect of this job title, of this person,
+[23:39 - 23:41] probably title specific.
+[23:41 - 23:43] And there's all these other elements
+[23:43 - 23:44] that allow them to be successful
+[23:44 - 23:47] in developing, performing, or exceeding.
+[23:47 - 23:49] And this is an opportunity for that manager
+[23:49 - 23:51] to kind of write into those things as well.
+[23:52 - 23:55] You'll also notice here that we use developing,
+[23:55 - 23:57] performing, and exceeding
+[23:57 - 24:00] as our three kind of categories for performance.
+[24:00 - 24:03] So we have them individually, and then also overall,
+[24:03 - 24:05] are they developing, performing, or exceeding
+[24:05 - 24:07] for that review cycle.
+[24:07 - 24:08] In addition to that,
+[24:08 - 24:10] these are the remainder of the downward review questions.
+[24:10 - 24:12] So once again, touching on values.
+[24:12 - 24:14] Forward-looking number six,
+[24:14 - 24:15] what would you like to see this person focus on
+[24:15 - 24:17] in the next six months?
+[24:17 - 24:17] What are we gonna work on?
+[24:17 - 24:18] How are we gonna get there?
+[24:18 - 24:21] How does this help you achieve your goals?
+[24:21 - 24:23] And then number seven, hidden from the reviewee,
+[24:23 - 24:25] is this person eligible if they can continue
+[24:25 - 24:29] on the same path in the next six months to be promoted?
+[24:29 - 24:31] I personally don't believe this means
+[24:31 - 24:33] if this is a no that they should be terminated
+[24:33 - 24:38] that there should be any negative repercussions. I do think it's important to you know kind of
+[24:38 - 24:43] identify what either way and then what action are you going to take to help that person either fully
+[24:43 - 24:47] get to that promotion or help them kind of develop in the ways that they need to over the next six
+[24:47 - 24:53] months preview of that look of what that looks like here in Lattice. And then the upward review
+[24:53 - 25:01] part this is tied to the manager's review cycle. So if I'm reviewing my manager I would have to
+[25:01 - 25:04] to fill out the upward review at their anniversary date.
+[25:04 - 25:06] So there can be a lot of reviews
+[25:06 - 25:09] and a lot of different asks kind of going on.
+[25:09 - 25:10] So it's important that, you know,
+[25:10 - 25:12] you just kind of distinguish between those two.
+[25:12 - 25:14] But this is really important for managers
+[25:14 - 25:16] to be able to understand what is the review,
+[25:16 - 25:18] like the review from their team.
+[25:18 - 25:21] Because if they're asking the stop, start and keep,
+[25:21 - 25:23] this information shouldn't be surprising to them.
+[25:23 - 25:26] And it's visibility into the manager's manager
+[25:26 - 25:29] getting to see what their team says about them.
+[25:29 - 25:32] So this we have being on a one through four Likert scale,
+[25:32 - 25:35] so strongly agree to strongly disagree.
+[25:35 - 25:36] Those are the only parts that are required.
+[25:36 - 25:39] We also have an optional comment section.
+[25:39 - 25:41] Some people get really weird about this
+[25:41 - 25:43] and they're like, oh, they're gonna know by my writing.
+[25:43 - 25:47] So because of that, in order to increase participation,
+[25:47 - 25:49] we created the option to just pick the one,
+[25:49 - 25:51] you know, the whatever, however they're feeling,
+[25:51 - 25:53] strongly agree, et cetera.
+[25:53 - 25:55] And then the comment section is optional.
+[25:55 - 25:58] And we found this to be super helpful.
+[25:58 - 26:02] obviously the stops aren't keep doing are required to fill out because that's
+[26:02 - 26:05] an open text box and you'll see that here.
+[26:06 - 26:09] Thank you so much for learning about one-on-ones performance reviews.
+[26:09 - 26:12] I hope this was helpful and you can take something back to improve your agency.
+[26:12 - 26:13] Welcome everyone.
+[26:13 - 26:17] I am joined today by our director of employee experience,
+[26:17 - 26:19] which is such a nice title, Tiffany.
+[26:19 - 26:24] And, um, she helps kind of orchestrate and organize,
+[26:24 - 26:35] I would say it's not really, it is employee experience, but I would say it's the technical structural part of the employee experience of performance management as well to a certain extent, right?
+[26:35 - 26:36] Yes.
+[26:36 - 26:38] How would you describe it?
+[26:38 - 26:41] How do you explain what a director of employee experience does?
+[26:41 - 26:45] So, you know, an agency CEO is watching this and they're like, do I need this role yet? Like, what do you do?
+[26:45 - 26:49] Yeah, it's overseeing the way that we have it structured here at directive.
+[26:49 - 26:53] It's overseeing any employee once they arrive at the organization.
+[26:53 - 26:59] So we have our talent acquisition team, and then once they show up on their first day, boom, that
+[26:59 - 27:04] starts their experience on campus, essentially. Obviously, they have the experience prior,
+[27:04 - 27:09] which is through the recruiting team, and it's everything regarding that. So a lot of the things
+[27:09 - 27:16] that Garrett mentioned are true. So I specifically oversee HR from a global perspective, the operations
+[27:16 - 27:22] around that, benefits, how are we throwing events, and just overall, what is the experience like when
+[27:22 - 27:25] when you work at directive consulting.
+[27:25 - 27:26] Now, someone watching this, Tiffany,
+[27:26 - 27:28] might think you do all of this alone
+[27:28 - 27:30] and they just need one person to do onboarding,
+[27:30 - 27:33] L&D, events, employee experience.
+[27:33 - 27:34] Is that true?
+[27:34 - 27:35] Do you have a team?
+[27:35 - 27:36] Like what does that org chart look like?
+[27:36 - 27:38] That is very wrong to do it all.
+[27:38 - 27:41] So don't do that or the virtual plan.
+[27:41 - 27:43] You need a lot of help essentially
+[27:43 - 27:46] because we do what, three events a year with FlurryFly,
+[27:46 - 27:48] everyone who's start date out.
+[27:48 - 27:50] We've got a learning and development,
+[27:50 - 27:52] so onboarding for all employees.
+[27:52 - 27:55] We also have like IT and like administrative onboarding,
+[27:55 - 27:57] which is separate than L and D, right?
+[27:57 - 27:58] What else?
+[27:58 - 28:00] We have a leadership development coach.
+[28:00 - 28:02] We have someone that handles the events
+[28:02 - 28:04] that Garrett talked about.
+[28:04 - 28:06] So both client and employee events.
+[28:06 - 28:09] We have two people that are HR generalists
+[28:09 - 28:11] that are specific, like country specific.
+[28:11 - 28:15] So they run HR in their specific countries.
+[28:15 - 28:19] And then I think that covers it.
+[28:19 - 28:21] Yeah, that's Canada and Mexico, correct?
+[28:21 - 28:21] Correct.
+[28:21 - 28:27] direct reports, and then we also have two other people that are part of that, so the L&D and then
+[28:27 - 28:31] the IT. Now, and a good note I think for people watching is people, they might think, holy crap,
+[28:31 - 28:37] that's a lot of people. Let me tell you something. I do not spend willy-nilly on admin. I am pretty
+[28:37 - 28:46] disciplined with that stuff. I think the core part we all forget early in our careers as CEOs of an
+[28:46 - 28:52] agency was I forgot was it's a people business and there's a lot to the
+[28:52 - 28:55] performance of people we're gonna get more into the performance in a second
+[28:55 - 29:01] but if you aren't blameless in how you support them and the environment you
+[29:01 - 29:06] create for your people it's also very hard to hold them accountable you end up
+[29:06 - 29:12] just kind of being an ass if you don't do the other side of it if your whole
+[29:12 - 29:16] mentality is like Don Draper to, uh, what's the gals name, the
+[29:16 - 29:18] copywriter and not even, I forget her name right now, Peggy.
+[29:19 - 29:21] Where he's just like, that's what I pay you for.
+[29:22 - 29:26] I don't know if that translates that well anymore, where it's like, just do your
+[29:26 - 29:28] job, that's what I pay you for.
+[29:28 - 29:32] People need a lot of ancillary support in an agency environment.
+[29:32 - 29:33] We've got what?
+[29:33 - 29:36] Five customers, a lot of times three to five accounts per person.
+[29:36 - 29:39] You've, that means you got at least six different bosses.
+[29:39 - 29:40] It's a lot of emotion.
+[29:40 - 29:44] You're always hired to do things that theoretically other agencies failed at.
+[29:44 - 29:46] So we got to support these people.
+[29:46 - 29:53] So when it comes to one-on-ones, Tiffany, how are we structuring those?
+[29:53 - 29:54] What's a good one-on-one look like in your mind?
+[29:54 - 29:59] I mean, we both kind of already talked about it on like our slides, but like more just
+[29:59 - 30:03] qualitatively, just ancillary, like to you, what's a good one on them?
+[30:03 - 30:07] A good one-on-one has structure and covers business objectives.
+[30:07 - 30:11] I know we both talked about, Gar, our, my natural instinct is to hop straight to
+[30:11 - 30:14] business and you know that you mentioned that's yours as well, which is for
+[30:14 - 30:19] everyone, but I think that's where one-on-ones can go awry is not having
+[30:19 - 30:22] that structure and saying, these are the topics we're going to cover.
+[30:22 - 30:24] And some of these topics are going to be uncomfortable.
+[30:24 - 30:26] We're going to talk about them anyway, because this isn't a time to just
+[30:26 - 30:31] catch up and see how your weekend was like, that's cool, but this is a business
+[30:31 - 30:33] and we're here to talk about business outcomes.
+[30:33 - 30:36] So I think that's one thing is having them structured.
+[30:36 - 30:40] The other one that you mentioned that I think is so critical is when you're a leader or
+[30:40 - 30:44] you're a manager, don't skip your one-on-ones, don't reschedule your one-on-ones.
+[30:44 - 30:50] This takes trust, like our deposits out of the trust account and you're setting yourself
+[30:50 - 30:51] up for failure.
+[30:51 - 30:55] Like I've never skipped a one-on-one in my entire life or delay, like the only time I'm
+[30:55 - 30:58] late to a one-on-one is because I'm letting someone go late, which is it's something we
+[30:58 - 30:59] didn't talk about.
+[30:59 - 31:04] I always let, it's kind of like arguments with my wife
+[31:06 - 31:09] or with my friends or with anyone in my life.
+[31:09 - 31:14] I never let the argument not have a conclusion.
+[31:15 - 31:18] I'd say one-on-ones are the same way.
+[31:18 - 31:21] Like if you're doing a one-on-one for one hour,
+[31:21 - 31:24] I wouldn't say there's anything more important literally
+[31:24 - 31:28] than concluding that one-on-one properly,
+[31:28 - 31:30] regardless of the time.
+[31:30 - 31:31] Does that kind of make sense?
+[31:31 - 31:34] Cause I think sometimes managers will literally just like,
+[31:34 - 31:36] they'll be in a really bad spot with their direct report,
+[31:36 - 31:39] the time's up and they'll just go to their next meeting
+[31:39 - 31:41] and like opt out of the final part
+[31:41 - 31:43] of the difficult conversation.
+[31:43 - 31:45] And then the people churn and the managers like,
+[31:45 - 31:46] I was just holding them accountable.
+[31:46 - 31:51] It's like, yes, but like you didn't really love on them
+[31:54 - 31:56] and honor them through the whole process.
+[31:56 - 31:56] I don't know.
+[31:56 - 31:57] What's your take on that?
+[31:57 - 32:03] And I think getting a mutual understanding, so it's not a productive one-on-one or in
+[32:03 - 32:06] the end, you're in what you just kind of described there. If I'm just talking at you,
+[32:06 - 32:12] like we need to be having a dialogue and there needs to be like agreement of what we discussed.
+[32:12 - 32:16] Do you agree with that? What, you know, questions do you have about it instead of just being like,
+[32:16 - 32:23] and then what about what I sometimes do like, what if like, you know, I would say when I get into
+[32:23 - 32:25] to my planning phase, like right now we're planning
+[32:25 - 32:26] for the next period.
+[32:26 - 32:29] I sometimes kick people in the butt at this point
+[32:29 - 32:33] where it's like, I usually do very supportive one-on-ones
+[32:33 - 32:35] after we've decided what the plan is.
+[32:35 - 32:37] And then I go into supportive mode.
+[32:37 - 32:40] When we're building the next plan, I found,
+[32:40 - 32:42] I love my director ports and they're amazing,
+[32:42 - 32:45] but I found that the top top execs in the company
+[32:45 - 32:50] sometimes need to be pushed to get their new goals bigger.
+[32:51 - 32:52] So they're not kind of sandbagging
+[32:52 - 32:54] and they're not kind of just stuck in their routine.
+[32:54 - 32:57] So I kind of go into like kicky in the pants mode
+[32:57 - 33:00] when we're planning for the next period.
+[33:00 - 33:01] What do you think about that?
+[33:01 - 33:02] I mean, you and I have very different opinions
+[33:02 - 33:03] on a lot of things,
+[33:03 - 33:05] which I think is part of working with people.
+[33:05 - 33:10] But what do you think about not always being super
+[33:10 - 33:13] like relational and like, oh, are you okay with this?
+[33:13 - 33:15] Like, how does that make you feel?
+[33:15 - 33:17] Is it okay if every once in a while and on one-on-one,
+[33:17 - 33:19] we like really hold someone accountable, we push them,
+[33:19 - 33:21] but in like a, I'd say like in a,
+[33:21 - 33:23] cause you believe in them type way.
+[33:23 - 33:24] If that makes sense, not cause you're mad at them,
+[33:24 - 33:28] but because you're like, look, you can do more than this.
+[33:28 - 33:30] And I know that's kind of something I do a lot,
+[33:30 - 33:31] but what's your take on that?
+[33:31 - 33:32] Yeah, I think that's required.
+[33:32 - 33:37] If we are honest about how one-on-ones go in performance,
+[33:37 - 33:41] we can get complacent in those moments of just like,
+[33:41 - 33:41] okay, how are you doing?
+[33:41 - 33:44] Yeah, you know, like the predictability
+[33:44 - 33:45] of what that one-on-one might be like
+[33:45 - 33:47] and having those moments to be like,
+[33:47 - 33:49] All right, this is what we're doing.
+[33:49 - 33:51] Like holding you accountable to those,
+[33:51 - 33:56] I think are required to drive like outcomes and success.
+[33:58 - 33:59] And it might be difficult, right?
+[33:59 - 34:00] They're not easy.
+[34:00 - 34:01] And the person may be like,
+[34:01 - 34:02] oh, am I in trouble?
+[34:02 - 34:03] Like what was that about?
+[34:03 - 34:05] But hey, they're gonna be challenged
+[34:05 - 34:08] and deliver more for the agency and for themselves.
+[34:08 - 34:11] Like realize their potential.
+[34:11 - 34:12] No, I totally agree with that.
+[34:12 - 34:14] And then I'd like to,
+[34:14 - 34:17] I've realized I can't hold people accountable that often
+[34:17 - 34:18] because they'll start to resent you.
+[34:18 - 34:21] So it's not that you got to pick your moments
+[34:21 - 34:24] and I usually try to pick my moments in the planning phase.
+[34:24 - 34:27] So essentially like if you're wrapping up a quarter,
+[34:27 - 34:30] I would do it like two one-on-ones
+[34:30 - 34:32] before the end of the quarter
+[34:32 - 34:34] and make it about the next quarter, for example.
+[34:34 - 34:38] Now, I talked about this in mind where I like to take,
+[34:38 - 34:43] so I have a lot of one-on-ones in the sense that
+[34:43 - 34:46] I do four one-on-ones a week.
+[34:46 - 34:50] I have, I'll do three a week, or three to four a week,
+[34:50 - 34:52] and I'll all do bi-weekly.
+[34:52 - 34:55] So I do one-on-ones every other week with my direct reports.
+[34:55 - 34:57] And then the COO, I do weekly,
+[34:57 - 34:59] because she's run from day to day.
+[34:59 - 35:02] Now, I've found that it was a lot of people,
+[35:02 - 35:05] some people just, some people are good at one-on-ones,
+[35:05 - 35:06] frankly, and some people are bad.
+[35:06 - 35:09] Like, they don't receive feedback that well,
+[35:09 - 35:11] they have maybe a lot of stress in their life.
+[35:11 - 35:13] And you gotta come really prepared as a manager.
+[35:13 - 35:15] One of the tips I always do is the night before
+[35:15 - 35:21] my one-on-ones. When I know I'm bringing up emotionally charged conversations I
+[35:21 - 35:29] will write out all of my points so that I don't speak to them in a reactive
+[35:29 - 35:36] emotional place but from a disciplined written out already and read it to them
+[35:36 - 35:40] and I will let them know that I wanted to read you something I prepared for a
+[35:40 - 35:48] one-on-one and I found that that really helps me come across as thoughtful and caring and disciplined
+[35:48 - 35:57] and not like a reactive but head. What's your take on that? Yeah, I agree with that and I think the
+[35:57 - 36:01] like I try to be self-aware you know what I'm saying like I know where I'm gonna get hot and
+[36:01 - 36:04] I know where they're gonna get hot because I have a great relationship with these people. So I know
+[36:04 - 36:12] when I'm stepping into the emotionally charged waters and then I try to read those things to them,
+[36:13 - 36:18] not like react to them and then raise the temperature in the water. Does that make sense?
+[36:18 - 36:22] Yeah and this was something we actually talked about in the leadership development program,
+[36:22 - 36:28] the leaders at directive is writing those things out and having them be fact-based. So like very
+[36:28 - 36:35] objective about a behavior that you observed, or I noticed an XYZ call, X thing happened.
+[36:35 - 36:39] This is what I'd like to see be different. And totally, if you can write those out, then
+[36:39 - 36:45] you can come from that neutral state versus the, I'm in my moment, I'm in my feelings.
+[36:45 - 36:50] This is what I think. This is what I feel versus like, this is what I saw. This is what
+[36:50 - 36:56] I concluded from that. Here's the outcome. Here's what I need differently.
+[36:56 - 36:57] So this is something I've always struggled with.
+[36:57 - 36:59] I'm sure there's a lot of CEOs that are like me.
+[36:59 - 37:01] I'm a very macro-level person.
+[37:01 - 37:02] I notice trends.
+[37:02 - 37:06] I notice directions of behavior, directions of intent.
+[37:06 - 37:09] I'm very macro-oriented,
+[37:09 - 37:11] and I then try to provide feedback on that.
+[37:11 - 37:12] Now, I've found there's two different types
+[37:12 - 37:14] of people I work with.
+[37:14 - 37:17] There's men and women, obviously, within that,
+[37:17 - 37:20] of just how they react to things,
+[37:20 - 37:23] and there's that side of it.
+[37:23 - 37:28] And then there's also people who very much want,
+[37:29 - 37:34] like if you say something, they need a specific example.
+[37:34 - 37:36] And then all of a sudden the broader point
+[37:36 - 37:40] you were trying to make has become now
+[37:40 - 37:45] a defense back and forth around who was right or wrong
+[37:45 - 37:46] about this specific thing,
+[37:46 - 37:48] which is irrelevant to the broader point
+[37:48 - 37:49] you're trying to make.
+[37:49 - 37:50] What are you doing?
+[37:50 - 37:52] What's your recommendation to managers in that moment?
+[37:52 - 37:54] I think a lot of us catch us up with that moment.
+[37:54 - 37:57] We're like, well, we really want you to become more,
+[37:57 - 37:59] show up more prepared.
+[37:59 - 38:00] And then they'll be like,
+[38:00 - 38:02] can you give me a specific moment where I wasn't prepared?
+[38:02 - 38:03] And now you're talking about this thing
+[38:03 - 38:06] from two weeks ago that has nothing to do with your point.
+[38:06 - 38:08] So like, what do we do in those moments as managers
+[38:08 - 38:10] where we've got this macro and this micro,
+[38:10 - 38:12] how do we balance that?
+[38:12 - 38:14] Yeah, that happens frequently, as you said.
+[38:14 - 38:15] Yeah, it's a nightmare, right?
+[38:15 - 38:18] Yeah, and it also happens in termination conversations.
+[38:18 - 38:19] There's a very common, like, what do you mean?
+[38:19 - 38:21] Like I XYZ thing didn't happen.
+[38:21 - 38:24] And in those instances, the answer is the same as like,
+[38:24 - 38:26] I'm not here to talk about the specifics, like the details.
+[38:26 - 38:27] This is the trend.
+[38:27 - 38:30] This is the overarching kind of like macro perspective
+[38:30 - 38:34] or what all these small moments lead up for me to believe.
+[38:34 - 38:35] And that's what we're here to talk about.
+[38:35 - 38:38] Like this isn't a moment to get into the tit for tat
+[38:38 - 38:40] of what this might've been.
+[38:40 - 38:41] Like, I don't know.
+[38:41 - 38:42] I'm just telling you, these are,
+[38:42 - 38:44] I've seen it in this many instances.
+[38:44 - 38:45] Therefore, this is what I believe.
+[38:45 - 38:48] And this is what needs to happen and needs to change.
+[38:48 - 38:50] Like, I'm not gonna go through the calendar
+[38:50 - 38:52] of when we had our last meeting
+[38:52 - 38:53] and how you behaved in that way.
+[38:53 - 38:57] So I think just reminding them, I hear you.
+[38:57 - 38:58] That's right.
+[38:58 - 38:59] But at the same time,
+[38:59 - 39:01] we're not here to talk about specifics of that.
+[39:01 - 39:03] This is what it is.
+[39:03 - 39:03] Well, let's talk about then,
+[39:03 - 39:05] because I think it's going to a good point.
+[39:05 - 39:07] So let's talk about six month reviews,
+[39:07 - 39:09] how we do them, why we do them.
+[39:09 - 39:11] We do things, I guess, a little different year, right?
+[39:11 - 39:13] We do six month reviews based on start dates.
+[39:13 - 39:17] We only talk salary once a year.
+[39:17 - 39:19] What are some of the rules we do, Tiffany,
+[39:19 - 39:22] that you think are like foundational to the success
+[39:22 - 39:25] we've had with this over the last 10 years
+[39:25 - 39:26] of doing it this way.
+[39:26 - 39:28] Well, any other things you could think about?
+[39:28 - 39:31] Yeah, I think it's unique and that's something,
+[39:31 - 39:33] this is something you and I worked very closely on Garrett
+[39:33 - 39:35] when we were rolling this out last year.
+[39:35 - 39:38] And I think the thing to note is that in your video,
+[39:38 - 39:41] you know, you mentioned the finance wants to change it
+[39:41 - 39:43] to those two specific times.
+[39:43 - 39:44] And your reason-
+[39:44 - 39:45] They really do, by the way, they like,
+[39:45 - 39:47] they hit me with it like every three months tip
+[39:47 - 39:49] and I'm always like, nope.
+[39:51 - 39:52] And so there's that.
+[39:52 - 39:55] And the other part of that that I mentioned
+[39:55 - 39:57] is that it really honors our people
+[39:57 - 39:58] because if you think about
+[39:58 - 40:00] from the individual contributor perspective
+[40:00 - 40:02] or whoever, any employee,
+[40:02 - 40:04] that if you only do reviews in April,
+[40:04 - 40:07] but your annual actually was in January,
+[40:07 - 40:09] you're kind of missing out on those few months.
+[40:09 - 40:10] And so I think that's something that's really unique
+[40:10 - 40:13] about the way that you've challenged us
+[40:13 - 40:16] to think about this from a review perspective
+[40:16 - 40:18] because it is totally different.
+[40:18 - 40:19] And it does create a lot more work
+[40:19 - 40:22] as by finance is asking for the other way.
+[40:22 - 40:24] But the flip side of that, right,
+[40:24 - 40:25] is that it honors our people more
+[40:25 - 40:30] and yeah, it kind of doesn't take away work, client work,
+[40:30 - 40:31] which is what we're all here to do.
+[40:31 - 40:34] So it doesn't take away that time from us.
+[40:35 - 40:36] Yeah, I think those are main things.
+[40:36 - 40:38] I think the other thing that I really am proud of
+[40:38 - 40:40] about what we've created here
+[40:40 - 40:45] is the alignment of questions from employee to manager
+[40:45 - 40:48] manager because if we have a common thing to talk about like what we think
+[40:48 - 40:54] went well then if I think something went well and you don't I can show you hey
+[40:54 - 40:58] you know you are doing great in these areas and if you have something you
+[40:58 - 41:01] think went well and I think it went pretty terribly we can talk about why
+[41:01 - 41:05] there is a difference and really reset on expectations and standards like how
+[41:05 - 41:08] you need to show up in your performance at work and then the last thing I'll add
+[41:08 - 41:13] which I mentioned in my my part is all of these things frequently come up when
+[41:13 - 41:17] you're talking about terminating someone right or promoting them but frequently it's the
+[41:18 - 41:23] the former of termination and when you're doing those terminations you need to make sure that
+[41:23 - 41:28] like all these things are you know they're in buttoned up and that there's a values question.
+[41:28 - 41:33] So my I think my one of my other big takeaways is have values as an organization if you don't like
+[41:33 - 41:38] get those because in my experience working at the eight agencies I've worked at so far in my career
+[41:38 - 41:43] If there's a behavior someone's exhibiting and you can't tie it back to an objective
+[41:43 - 41:46] or like an output, you need to be able to tie it back to a value.
+[41:46 - 41:50] So you can say, this is what it means to work in our culture and you have not participated
+[41:50 - 41:51] in that way.
+[41:51 - 41:57] Therefore, this is an issue with performance, not, I think you should behave in XYZ way.
+[41:57 - 41:59] This is a value in how you show up to work at the record.
+[41:59 - 42:00] Corporate decision, correct.
+[42:00 - 42:07] And it does pull it away from being an individualized personal attack and into a corporate dissonance
+[42:07 - 42:11] where you're not behaving in the same way as the rest of the organization's values.
+[42:11 - 42:14] Now, I thought you said something there and I want to pull it apart for people a little more.
+[42:14 - 42:18] What she's saying is when we have someone do their self-review,
+[42:19 - 42:22] we have the manager answer the same questions about them.
+[42:23 - 42:27] And in doing so, we're able to catch moments of dissonance.
+[42:27 - 42:31] As if you're managing someone, you want to make sure, number one,
+[42:31 - 42:36] you're doing a good job of articulating your feedback throughout your one-on-ones, right?
+[42:36 - 42:41] One of the biggest things, and I'll let you talk about this more, Tiffany, is there should
+[42:41 - 42:47] be nothing in a review that surprises anyone ever if you're doing your job properly as a manager,
+[42:47 - 42:55] number one. Number two, if the questions are the same upward, downward, and as well as from their
+[42:55 - 43:02] direct reports up to them, and everyone has a same shared viewpoint, you're doing a good job as a
+[43:02 - 43:07] manager. If everyone has a difference of opinions, so your direct report thinks differently than
+[43:07 - 43:11] their direct reports and their direct reports think different than you, you're essentially,
+[43:11 - 43:18] what you're finding out as their manager is you are unable to properly articulate your vision for
+[43:18 - 43:24] them or their role or their OKRs to them and then through them to their team. And that's that
+[43:24 - 43:30] dissonance of that org chart articulation of how you communicate and then push information down.
+[43:30 - 43:35] If you're not creating alignment through that feedback, you have work to do as a leader.
+[43:35 - 43:36] What's your take on that?
+[43:36 - 43:42] Yeah, I think that's what you have to rely on when you get to be CEO when you're managing
+[43:42 - 43:47] agencies or having a bunch of direct reports. There has to be checkpoints. So far out of the
+[43:47 - 43:51] day-to-day, you're not checking every single moment, right? So these are critical places
+[43:51 - 43:57] where you can be like, hmm, I am sensing an issue in this area. This allows to have a discussion
+[43:57 - 44:03] about where we're not lining up on what the outcomes need to be or I've thought I said
+[44:03 - 44:06] xyz thing why is this showing up in the opposite way like did we communicate that in the way that
+[44:06 - 44:13] we talked about so once again it's a moment of accountability and you know just transparency
+[44:13 - 44:19] in some ways of like is this what we think it is and what we talked about i love that now it's
+[44:19 - 44:23] happened to me a bunch of times actually in my career i'm about to do a six month review of
+[44:23 - 44:29] someone and they've just pissed me off like hell. Like they've just totally messed something up or
+[44:29 - 44:35] they've been disrespectful or they totally botched something. I've always chosen to not write their
+[44:35 - 44:41] reviews and delay their six-month review if I'm angry. What's your take on that? Because I think
+[44:41 - 44:46] when we talk about why there's never surprises, I think the caveat of how people can be surprised
+[44:46 - 44:51] is you take the last two weeks of performance
+[44:51 - 44:54] and then you broad stroke the last two weeks
+[44:54 - 44:58] of performance across a six-month period.
+[44:58 - 45:00] I know I've been guilty of almost doing that
+[45:00 - 45:04] many a time in my career, where I've rewritten reviews
+[45:04 - 45:06] so they wrote them when I was pissed,
+[45:06 - 45:07] or it's just come up.
+[45:07 - 45:11] A lot of times, for some God-forsaken reason,
+[45:11 - 45:13] whenever I feel like I'm doing a review,
+[45:13 - 45:16] the person I'm reviewing is just like having,
+[45:17 - 45:19] it'd be like if like in football,
+[45:19 - 45:20] the quarterback throws like four picks
+[45:20 - 45:23] right when their contract like discussions are occurring.
+[45:23 - 45:27] I feel like that happens all the time at an agency.
+[45:27 - 45:28] So like, what do we do as leaders?
+[45:28 - 45:30] What's your recommendation when that happens?
+[45:30 - 45:31] So I feel like that happens more often
+[45:31 - 45:32] than we'd like to admit.
+[45:32 - 45:35] Yeah, Juan, I love that you called out the recency bias.
+[45:35 - 45:36] This is a very real thing.
+[45:36 - 45:39] And is one reason why people,
+[45:39 - 45:41] one of the many reasons why people move away
+[45:41 - 45:42] from the annual reviews.
+[45:42 - 45:43] Cause how the heck are you supposed to remember
+[45:43 - 45:44] what someone did for the last year?
+[45:44 - 45:45] Like get out of here.
+[45:45 - 45:46] I don't remember what happened yesterday.
+[45:46 - 45:48] Sometimes it's a joke.
+[45:49 - 45:51] So recency bias is real.
+[45:51 - 45:53] And I think that's something to call out,
+[45:53 - 45:56] which side note for Lattice, if you are using that tool,
+[45:56 - 45:58] there's an update section in there that you can use
+[45:58 - 46:00] and have people send updates weekly.
+[46:00 - 46:02] That then shows up when you're doing your review.
+[46:02 - 46:04] So that can help eliminate the recency bias.
+[46:04 - 46:07] Like, oh, this is things that happened like week over week.
+[46:07 - 46:09] But when it comes to that specific instance,
+[46:09 - 46:13] Yeah, I'm 100% going to say, yeah, move it, move it,
+[46:13 - 46:16] like move it forward, whatever you need to do,
+[46:16 - 46:17] reschedule it because it's not fair to you.
+[46:17 - 46:19] It's not fair to that person.
+[46:19 - 46:20] And it's not going to be a pleasant conversation.
+[46:20 - 46:22] It's not the reality of what's happening.
+[46:22 - 46:24] And yeah, we always do seem to find ourselves
+[46:24 - 46:27] in those situations of like, your review's coming up
+[46:27 - 46:30] and you just did something that really messed things up.
+[46:30 - 46:32] It messes on the mess.
+[46:32 - 46:34] Yeah, and like, how do you, you know,
+[46:34 - 46:38] I think you just have to be a mature, wise grownup
+[46:38 - 46:43] and ask yourself, do you really think that the last two weeks
+[46:43 - 46:45] has reflected your relationship with this person
+[46:45 - 46:46] in their historical performance
+[46:46 - 46:49] or are you just having a bad week with them?
+[46:49 - 46:50] And I think being wise enough
+[46:50 - 46:52] and self-aware enough to pause,
+[46:52 - 46:54] I just wanted to say this in this video
+[46:54 - 46:59] because emotional control as the leader of an agency
+[46:59 - 47:04] might be the most important thing you have,
+[47:06 - 47:08] especially if you're growing and you're ambitious
+[47:08 - 47:10] and you got a lot going on,
+[47:10 - 47:13] figuring out how you don't barf that out onto people.
+[47:13 - 47:16] I'm not saying I never do it, I wish I didn't,
+[47:16 - 47:19] but I know I work exceptionally hard
+[47:19 - 47:21] to get myself in the right mental space
+[47:21 - 47:22] before I have moments
+[47:22 - 47:25] and before I react improperly to something
+[47:25 - 47:28] and knowing, being aware when I'm like on edge
+[47:28 - 47:30] and even if sometimes telling the people before,
+[47:30 - 47:32] like, hey, I'm having a bad day,
+[47:32 - 47:33] I just want you to know this.
+[47:33 - 47:35] And like, I'm not in my best spot right now.
+[47:35 - 47:36] We kind of cancel this meeting,
+[47:36 - 47:37] but I just want to let you know,
+[47:37 - 47:41] Like being honest with people and proactively communicating
+[47:41 - 47:43] is a value of ours at directive.
+[47:43 - 47:45] And I think it's huge in the agency game
+[47:45 - 47:49] because of how stressful and intense.
+[47:49 - 47:52] This is not like the casual person's industry.
+[47:52 - 47:53] It just isn't.
+[47:53 - 47:56] And so I think being aware of that,
+[47:56 - 47:58] the emotional charge and the intensity
+[47:58 - 48:02] and when you're off that neutral state is really important.
+[48:02 - 48:04] Yeah, but one of the other things we touched on
+[48:04 - 48:06] in leadership development program here at directive
+[48:06 - 48:08] is locate yourself.
+[48:08 - 48:11] Whenever you're like, okay, where am I at?
+[48:11 - 48:12] Like, am I mad?
+[48:12 - 48:13] Am I pissed?
+[48:13 - 48:15] Is there something about my personal life
+[48:15 - 48:16] that's got me riled up?
+[48:16 - 48:17] Way easier said than done.
+[48:17 - 48:19] Obviously, Garrett, as you mentioned,
+[48:19 - 48:20] it's even for me.
+[48:20 - 48:22] Like in HR, someone's coming to me
+[48:22 - 48:23] and I'm like angry about something else.
+[48:23 - 48:25] It's like, okay, take a moment.
+[48:25 - 48:26] I'm upset about-
+[48:26 - 48:28] They've been asking you 12 stupid slides
+[48:28 - 48:29] and then you've got to do this other thing
+[48:29 - 48:30] and you're like,
+[48:30 - 48:33] oh, you're not my favorite person right now.
+[48:33 - 48:34] Right?
+[48:34 - 48:37] like I don't know, figure it out on your own.
+[48:37 - 48:40] It's called Notion, we've put so much money and effort into.
+[48:40 - 48:44] And so we all have those moments and I think to your point,
+[48:44 - 48:48] it's finding where you're at and then hopefully
+[48:48 - 48:53] what I found is not projecting yourself onto them.
+[48:53 - 48:55] And then that's, I think what can happen a lot of times
+[48:55 - 48:57] when you're not centrally aware.
+[48:57 - 48:59] And acknowledging it, self-awareness is key
+[48:59 - 49:00] and all these things like you mentioned,
+[49:00 - 49:03] just tell the person, hey, I'm annoyed.
+[49:03 - 49:08] frustrated today like honestly probably not our best day to have this conversation just being real
+[49:09 - 49:13] I don't think there's anything wrong with that and I mean we all you know transparency is our
+[49:13 - 49:16] default here at directive and also just on a human level I don't I think there's nothing
+[49:16 - 49:20] wrong with saying that. Yeah there's certain things you just don't bring up to your significant
+[49:20 - 49:26] other in certain moments if you're wise right like she doesn't look like the kids are screaming
+[49:26 - 49:31] they're hanging all over maybe I don't bring up this thing that I know she already doesn't like
+[49:31 - 49:35] is very much the same energy you should bring into your professional career.
+[49:35 - 49:38] It also doesn't mean you shouldn't bring it up.
+[49:38 - 49:40] Okay, so that's not, I don't think it's ever healthy.
+[49:40 - 49:43] And a lot of people do that in professional, they just won't say things.
+[49:44 - 49:48] And then they just explode or they like quit and you don't know why.
+[49:48 - 49:49] And everybody's thrown off.
+[49:50 - 49:52] That's not honoring anyone either.
+[49:52 - 49:55] So I think it's just finding that balance, Tiffany, and just,
+[49:56 - 49:57] you know, learning how to love on people.
+[49:57 - 50:02] At the end of the day, one-on-ones and feedback, you got to earn it.
+[50:02 - 50:06] I would say one of the, I didn't talk about this in my videos, but
+[50:06 - 50:11] I think one of the things that's allowed me to keep people close to me for
+[50:11 - 50:14] extended periods of time, like I have a lot of people that have worked with me
+[50:14 - 50:18] for a lot of years that I have really strong relationships with that I've also
+[50:18 - 50:22] been exceptionally hard on in certain times of just wanting more out of them.
+[50:22 - 50:25] because I believe in them, is phone calls.
+[50:25 - 50:30] The one-off moments flying out to visit them in person,
+[50:30 - 50:31] taking them out to dinner,
+[50:31 - 50:35] making those individual phone calls to check in
+[50:35 - 50:36] on how they're doing outside of your schedule
+[50:36 - 50:37] of one-on-ones.
+[50:37 - 50:42] Like actually, like I think we think one-on-ones
+[50:42 - 50:45] are a part of like, I'm building relation with this person
+[50:45 - 50:48] and that couldn't be further from the truth.
+[50:48 - 50:51] I think the biggest mistake managers and leaders make
+[50:51 - 50:56] is thinking that one-on-ones are their relationship moments
+[50:56 - 50:57] when they're not.
+[50:57 - 51:00] They should be professional structured moments,
+[51:00 - 51:04] and you need to make your personal moments separate,
+[51:04 - 51:06] and you should make those way more often
+[51:06 - 51:08] than your professional one-on-ones.
+[51:08 - 51:08] Does that make sense?
+[51:08 - 51:09] Do you agree with that?
+[51:09 - 51:10] Yeah, and it's hard.
+[51:10 - 51:13] It can be hard, especially depending on how, you know,
+[51:13 - 51:15] an organization is set up in terms of remote
+[51:15 - 51:18] or not or whatever, but I think, yeah,
+[51:18 - 51:19] especially in a remote environment,
+[51:19 - 51:21] making those phone calls is key,
+[51:21 - 51:22] And it doesn't have to take a lot of time.
+[51:23 - 51:25] Maybe it can sometimes seem like, Oh, I don't have time to do that,
+[51:25 - 51:27] but it can be five minutes.
+[51:27 - 51:28] I mean, I know you get off.
+[51:28 - 51:29] It's like a 12 minute call.
+[51:29 - 51:31] And I feel like I've talked to him for an hour.
+[51:31 - 51:31] Yeah.
+[51:31 - 51:34] And like, I know you do this a lot and you know, you instill this in, in your
+[51:34 - 51:36] leaders here at directive as well.
+[51:36 - 51:39] This isn't something that it's just saying cause we're doing a little video.
+[51:39 - 51:41] Like this is truly how he feels and like what he does.
+[51:42 - 51:46] And so, yeah, I think it's just getting in the habit of doing that and picking
+[51:46 - 51:48] up the phone call, the good old days.
+[51:48 - 51:48] Yeah, it works.
+[51:48 - 51:49] Right.
+[51:49 - 51:54] It's just a way to connect with people you learn more about their life. You get to just understand who they are
+[51:55 - 51:58] So I love that but any closing thoughts tiffany for everyone?
+[51:58 - 52:03] I my main takeaway I think is make sure you have values integrated into your business
+[52:03 - 52:05] I think that's a key thing for performance
+[52:05 - 52:12] It's if you're when you're an agency, it's all about numbers profit margin, right all these things which are critical to be
+[52:13 - 52:14] Continue on as a business
+[52:14 - 52:19] But if you have people that are showing up in your organization and are not a great culture fit,
+[52:19 - 52:24] or don't exhibit the values, that can be the crux. That can bring you all down,
+[52:24 - 52:28] your team down. It can bring the company down. I think that's super important and stick true to
+[52:28 - 52:34] those. And yeah. And if you include them in your six month reviews, you actually have documentation
+[52:34 - 52:39] of their adherence to your values so you can make difficult decisions based off of that
+[52:39 - 52:44] types of information as well. Yeah. Cool. Well, thank you so much for hopping on, Tiffany.
+[52:44 - 52:49] You're doing an amazing job with everything we're doing, and thank you very much,
+[52:49 - 52:53] and thanks for hopping on. Thanks, everyone.

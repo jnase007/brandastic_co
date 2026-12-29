@@ -1,0 +1,780 @@
+[00:00 - 00:05] Referrals are the lifeblood of every organization. The problem is, is no one tells you it gets a lot
+[00:05 - 00:11] harder the bigger you get to consistently earn and drive referrals from your team. In this video,
+[00:11 - 00:15] we're going to talk about how we integrate referrals to the Coltrat Directive and make
+[00:15 - 00:21] them a driver of our growth. Let's dive in. Referrals, referrals, referrals, man,
+[00:21 - 00:28] they used to be so easy. So one of the cool parts about, I guess, the perspective I have now is a
+[00:28 - 00:31] A lot of the things that I never thought would change,
+[00:31 - 00:33] change a lot once you get larger.
+[00:33 - 00:35] And there's also things that I didn't put enough focus on.
+[00:35 - 00:37] So hopefully by watching this course,
+[00:37 - 00:39] y'all can avoid some of my mistakes.
+[00:39 - 00:42] Getting referrals seems like the most basic task, right?
+[00:42 - 00:44] Like do good work for somebody
+[00:44 - 00:45] as do you know anybody else?
+[00:45 - 00:47] It is that easy, by the way,
+[00:47 - 00:51] which is what makes it so infuriating when it stops working.
+[00:51 - 00:54] So today's is gonna be a real honest one on this video
+[00:54 - 00:56] around referrals in the sense that like,
+[00:56 - 00:57] yes, it is very simple.
+[00:57 - 01:00] do good work for someone, ask if they have anyone
+[01:00 - 01:02] you could refer them to, get a referral.
+[01:02 - 01:05] It is that easy, so I do not want to over-complicate
+[01:05 - 01:07] how easy it is.
+[01:07 - 01:10] But, if you have over 100 employees as an agency,
+[01:10 - 01:11] you're probably looking at me right now laughing,
+[01:11 - 01:13] because you know it somehow becomes impossible.
+[01:13 - 01:17] Getting referrals becomes exceptionally difficult,
+[01:17 - 01:19] even though the concept is exceptionally easy.
+[01:19 - 01:20] I haven't mastered this.
+[01:20 - 01:23] I can't say that I am now the king of referrals,
+[01:23 - 01:25] or even the prince, for that matter.
+[01:25 - 01:28] But what I can tell you is that your team
+[01:28 - 01:31] has a lot of anxiety, insecurity, and fear
+[01:31 - 01:32] around asking for referrals.
+[01:32 - 01:36] And so as you get larger and as the owner,
+[01:36 - 01:37] you get further and further away
+[01:37 - 01:38] from having a relationship
+[01:38 - 01:40] with every single solitary account,
+[01:40 - 01:42] and now you've essentially bestowed
+[01:42 - 01:45] the trust of relationships to your team,
+[01:45 - 01:46] because you have a proper org chart,
+[01:46 - 01:49] you identified and set the right correct department
+[01:49 - 01:51] for building out your operational unit.
+[01:51 - 01:53] You do, I think, in my opinion,
+[01:53 - 01:55] start to run out of referrals
+[01:55 - 01:57] or they don't happen the same way they used to,
+[01:57 - 01:58] they don't close the same,
+[01:58 - 02:01] they don't, you don't get the same quality of referrals,
+[02:01 - 02:03] you don't get as many as often.
+[02:03 - 02:04] You would think, right, I'm getting,
+[02:04 - 02:07] I have 30 accounts, I'm getting five referrals a month.
+[02:07 - 02:11] When I have 90 accounts, I'm gonna get 15 referrals a month.
+[02:11 - 02:14] I'd say it's harder to get five referrals with 90 accounts
+[02:14 - 02:16] than it is to get five referrals with 30
+[02:16 - 02:18] due to scale, I guess.
+[02:18 - 02:21] And so, what I wanna show you all is what I have done
+[02:21 - 02:24] to overcome this thing that I never thought
+[02:24 - 02:26] would be a problem, but that did become one.
+[02:26 - 02:28] And so first I'm gonna do is I'm gonna start
+[02:28 - 02:32] with the PowerPoint that we gave at our company All Hands
+[02:32 - 02:34] to kind of roll this out, and then I'll show you
+[02:34 - 02:36] the supporting documents that we have behind the scene
+[02:36 - 02:39] that kind of walk people through the whole process.
+[02:39 - 02:42] So you can put some infrastructure behind referrals
+[02:42 - 02:44] now that you are a larger agency.
+[02:44 - 02:46] Even if a smaller agency, I think it's healthy for you
+[02:46 - 02:48] to have these resources and to do this.
+[02:48 - 02:51] So big picture, referrals have historically had
+[02:51 - 02:54] or highest close rate and largest AOV of all channels.
+[02:54 - 02:56] I'm fairly confident for you,
+[02:56 - 02:59] referrals will have largest deal size, highest close rate.
+[02:59 - 03:01] And this is some KPIs from our business.
+[03:01 - 03:03] Average referrals, $185,000.
+[03:03 - 03:06] Average projects, 25 grand, give or take,
+[03:06 - 03:06] on both of these.
+[03:06 - 03:08] Close rate, 35%.
+[03:08 - 03:09] Used to be like 60%.
+[03:09 - 03:12] So you also get a problem of referral quality,
+[03:12 - 03:14] where I might ask some follow-up questions around
+[03:14 - 03:16] if that referral is a software company,
+[03:16 - 03:17] is it in my industry?
+[03:17 - 03:19] Your team's just gonna get you a referral a lot of times.
+[03:19 - 03:21] So some of your numbers do go down.
+[03:21 - 03:26] We got a referral form that they can use, very simple, to essentially track what is
+[03:26 - 03:27] your name, right?
+[03:27 - 03:30] So we know who gave the referral so we can compensate them.
+[03:30 - 03:33] So we do start to compensate people for referrals, which we're going to talk about.
+[03:33 - 03:35] Who gave you the referral?
+[03:35 - 03:37] When did you get the referral?
+[03:37 - 03:39] And then prove it with a screenshot.
+[03:39 - 03:40] Pretty simple.
+[03:40 - 03:41] Okay?
+[03:41 - 03:42] If it's a call, we have it gone recording.
+[03:42 - 03:43] If it's an email, take a screenshot.
+[03:43 - 03:44] Pretty simple.
+[03:44 - 03:47] Show us how you got the referral, who you got it for, we're going to pay you for it.
+[03:47 - 03:48] Then we got our little tracker.
+[03:48 - 03:50] You can see all the different people here.
+[03:50 - 03:53] or different names, ordered alphabetically by month, right?
+[03:53 - 03:55] Very simple, you can track the referrals.
+[03:55 - 03:56] And then compensation.
+[03:56 - 03:57] So you can see here,
+[03:57 - 03:59] this is the way we kind of rolled it out.
+[03:59 - 04:02] If you get, if like from your referral,
+[04:02 - 04:05] it turns into a proposal given, you will get $500.
+[04:05 - 04:06] Very, very simple.
+[04:06 - 04:08] Then essentially the details paid
+[04:08 - 04:11] at the end of the trimester, total contract value,
+[04:11 - 04:13] AS who starts the convo gets commission
+[04:13 - 04:15] if there's a transfer, quotes based on percentage
+[04:15 - 04:16] of that spent commission will be paid
+[04:16 - 04:18] on the estimated minimum, so AK the base retainer.
+[04:18 - 04:20] Commission is split amongst the AS on account.
+[04:20 - 04:22] Currently, gang sales booking commission,
+[04:22 - 04:23] 3% supersedes your plan.
+[04:23 - 04:25] Partnerships do not qualify as referrals.
+[04:25 - 04:26] Pretty simple.
+[04:26 - 04:30] And then I show 250K contract, $7,500.
+[04:30 - 04:33] $100, $75,000 contract, $5,200.
+[04:33 - 04:35] $102,000 contract, $3,000, give or take.
+[04:35 - 04:37] Then we have a contest.
+[04:37 - 04:39] So remember, if I wanna make referrals important,
+[04:39 - 04:41] in my opinion, you have to integrate them
+[04:41 - 04:43] to your company, All Hands.
+[04:43 - 04:45] And that way you're driving constant awareness
+[04:45 - 04:47] and you're fully integrating it into your culture
+[04:47 - 04:50] and into the expectation that if you work at directive
+[04:50 - 04:54] or at your agency, referrals are just a part of the gig
+[04:54 - 04:55] and you gotta get them,
+[04:55 - 04:56] and we're gonna celebrate you if you do.
+[04:56 - 04:58] So team member with the most referrals each week,
+[04:58 - 05:00] wins 500 bucks, if there's a tie,
+[05:00 - 05:02] the $500 pushes to the next week.
+[05:02 - 05:05] So if you win the next week, it's worth $1,000, so on.
+[05:05 - 05:08] I like to play golf, sometimes you bet on holes, right?
+[05:08 - 05:10] Both of y'all get par, money pushes to the next hole.
+[05:10 - 05:11] I'm literally just taking golf,
+[05:11 - 05:14] gambling and flying into referrals here.
+[05:14 - 05:16] So pretty simple.
+[05:16 - 05:19] But the person with the most referrals earned at the end of the month will win an additional
+[05:19 - 05:20] thousand dollars.
+[05:20 - 05:23] If there's a tie, the thousand will be shared equally.
+[05:23 - 05:28] So it doesn't push past the month, but very simple thing, kind of builds the hype with
+[05:28 - 05:29] the group.
+[05:29 - 05:30] You know, oh, the amount keeps getting bigger.
+[05:30 - 05:33] I like, I just get one referral, I could win two grand, and all of a sudden people get
+[05:33 - 05:34] excited about it.
+[05:34 - 05:38] So this has been really, really successful for us and very, very important.
+[05:38 - 05:39] And yeah, little gift.
+[05:39 - 05:40] Who doesn't like them?
+[05:40 - 05:41] And that was it.
+[05:41 - 05:42] So very, very basic PowerPoint.
+[05:42 - 05:47] But the goal of this was to roll it out to the whole organization at office hours.
+[05:47 - 05:52] And then at the next office hours, we have a section of our all hands dedicated to referrals
+[05:52 - 05:55] where the person owning this initiative, right?
+[05:55 - 05:57] This initiative has a managerial owner internally.
+[05:57 - 06:00] It's not their full-time job, but they're leading this initiative.
+[06:00 - 06:02] They're the ones who present it every week.
+[06:02 - 06:07] And they're the ones that announce the winner, track the form, and just make a big deal out
+[06:07 - 06:09] of it, and we celebrate it once a week.
+[06:09 - 06:11] So that's the way we rolled it out.
+[06:11 - 06:15] Now let me show you a little bit more of the details that we gave to the team to support
+[06:15 - 06:16] them.
+[06:16 - 06:18] All right, let's dive into the dock.
+[06:18 - 06:23] So here in this dock, what we're able to do is just kind of show you today how we articulate
+[06:23 - 06:25] things in our notion.
+[06:25 - 06:28] So I don't know how much I've talked about this in other videos I've been recording for
+[06:28 - 06:29] months.
+[06:29 - 06:32] So apologize if you've heard this before, but I don't think I've talked about it.
+[06:32 - 06:33] Notion is really important for us.
+[06:33 - 06:39] We use it as a wiki, an intranet, an area where we organize everything we do and we
+[06:39 - 06:43] treat our service like a product. So all the different stages of the project
+[06:43 - 06:48] phase have supporting assets with documentation and training and examples.
+[06:48 - 06:53] Everything we have at the organization gets systematized and put into Notion so
+[06:53 - 06:57] we have that infrastructure and that consistency. So if you wanted to know
+[06:57 - 07:02] about referrals you could go into Notion search referrals or go underneath the
+[07:02 - 07:06] category that resides in and you would find this page to explain referrals at
+[07:06 - 07:11] directive. By just documenting and organizing everything in Notion, we found that Google Drive,
+[07:11 - 07:17] while we use the Google Admin Suite to run our agency and to kind of for our docs and sheets and
+[07:17 - 07:23] stuff, it's really poor in my opinion at organizing information and discovering information. So we
+[07:23 - 07:30] will put all of the kind of things the organization and its employees needs into Notion and organize
+[07:30 - 07:35] them by department or by outcome or by activity in such a way that everything in the organization
+[07:35 - 07:40] is discoverable in our wiki and each department has its own wiki and its own wiki hub within
+[07:40 - 07:44] Notion about what it's like to work there getting started what that department's values are what
+[07:44 - 07:49] their expectations are how they do everything where all the templates are where all the strategies
+[07:49 - 07:54] are where all the current customers are historical are everything is well organized and documented
+[07:54 - 08:00] so as a fully remote company and you're a new employee you can immediately essentially have
+[08:00 - 08:03] the information of the organization at your fingertips just with a little search or a couple
+[08:03 - 08:08] clicks. So, this is the referral program that lives in Notion and this is how we organize it.
+[08:08 - 08:11] You see at the top, directive has one of the most lucrative referral programs of any marketing
+[08:11 - 08:16] agency in the world. Qualifying employees are able to collect a higher percentage of revenue
+[08:16 - 08:20] than our sales team plus potentially win weekly and monthly bonuses based on their referral
+[08:20 - 08:25] activity. So, here we then we talk about the overall process. So, here's the overall process.
+[08:25 - 08:30] So, you have a referral you're excited about, now what? There should be two types of referrals
+[08:30 - 08:31] and we have two ways to handle them.
+[08:31 - 08:34] The referrals being generated via an existing customer,
+[08:34 - 08:35] share with the client partner team.
+[08:35 - 08:37] In other words, we have two sales orgs,
+[08:37 - 08:39] new business AEs and client partner AEs.
+[08:39 - 08:42] If it's an existing referral from a customer,
+[08:42 - 08:43] it goes to the portfolio team.
+[08:44 - 08:47] If it's not, it can go into a different team
+[08:47 - 08:49] on the new business side.
+[08:49 - 08:50] That's all this is.
+[08:50 - 08:51] So in both cases, follow this method.
+[08:51 - 08:54] Secure the best email address for the prospect.
+[08:54 - 08:57] Email Jesse, referral, referral type, right?
+[08:57 - 08:58] Fill out the form.
+[08:58 - 09:01] All of these things are for our tracking purposes
+[09:01 - 09:04] and making sure if we're gonna be panning out big bonuses
+[09:04 - 09:05] and really compensating people,
+[09:05 - 09:09] that we do know that it actually occurred, who it's for.
+[09:09 - 09:11] And on the other end of it,
+[09:11 - 09:14] we're able to properly hand the referral off to sales
+[09:14 - 09:15] and monetize it.
+[09:15 - 09:17] It's really easy when you're small
+[09:17 - 09:19] to be like, we just got a referral from Jim, can you call him?
+[09:19 - 09:21] Once you're bigger and you're fully remote,
+[09:21 - 09:22] people not only don't know how to ask
+[09:22 - 09:25] or feel comfortable asking for referrals,
+[09:25 - 09:27] they also don't know how to hand them off
+[09:27 - 09:29] to the sales org so that they're monetizable.
+[09:29 - 09:32] And so that's what the system here is used for,
+[09:32 - 09:34] is to support and accelerate the organization.
+[09:34 - 09:36] We talked a little bit about who I should be referring
+[09:36 - 09:38] to help train the team on it, right?
+[09:38 - 09:40] So the best type of fit would be a company
+[09:40 - 09:42] that fits within our normal target audience,
+[09:42 - 09:43] namely tech companies, software companies,
+[09:43 - 09:46] insurance companies, companies with an employee size
+[09:46 - 09:49] over 50 publicly traded companies, right?
+[09:49 - 09:52] So this gives them an idea of what,
+[09:52 - 09:53] when you ask for a referral,
+[09:53 - 09:55] like who are you trying to get referred into,
+[09:55 - 09:57] one of these types of organizations.
+[09:57 - 09:58] If the fit's not entirely right,
+[09:58 - 10:00] your submission may be disqualified.
+[10:00 - 10:02] For example, if you suggest someone at a company
+[10:02 - 10:04] too small or too outside of our wheelhouse.
+[10:04 - 10:06] Fill out the form, pretty basic.
+[10:06 - 10:08] You must have connected your prospect with Jesse
+[10:08 - 10:10] or the client partner before you can submit your form.
+[10:10 - 10:11] All right, so it has some conditional logic.
+[10:11 - 10:14] If this, then that, do this, then that.
+[10:14 - 10:15] Pretty obvious.
+[10:15 - 10:16] And then referral bonuses, right?
+[10:16 - 10:19] Every week we give $100, $500 USD
+[10:19 - 10:22] to the person who had the most referrals a week prior,
+[10:22 - 10:23] submitting yourself a simple,
+[10:23 - 10:25] and then it walks through the steps.
+[10:25 - 10:28] So like we talked about for proof can be gone call Slack,
+[10:28 - 10:31] email, LinkedIn, something that shows you actively connected
+[10:31 - 10:34] someone in your network to a salesperson on our team.
+[10:34 - 10:36] All right, once verified, you add to the tracker.
+[10:36 - 10:38] If you have the most, you win.
+[10:38 - 10:39] Very, very simple.
+[10:39 - 10:40] We talked about that before.
+[10:40 - 10:43] Payouts, so we organize how it's paid out,
+[10:43 - 10:46] when it occurs, what qualifies that.
+[10:46 - 10:49] So in this example, you got 500 bucks for the proposal,
+[10:49 - 10:53] 3900 for the final deal for a grand total of $4,400.
+[10:53 - 10:58] And one of the women here referred one of our largest accounts ever and made $17,000
+[10:58 - 10:59] off of a referral.
+[10:59 - 11:04] So we like to highlight those moments, celebrate those moments, and really, hopefully, kind
+[11:04 - 11:08] of inspire the team or motivate them to reach out to their network and go through that moment
+[11:08 - 11:14] of awkwardness that humans just we found naturally avoid if we don't properly incentivize, encourage,
+[11:14 - 11:16] and remind.
+[11:16 - 11:20] You can see the payout schedule, classic finance kind of table, and then we got some resources,
+[11:20 - 11:21] right?
+[11:21 - 11:25] LinkedIn portals, places they can look.
+[11:25 - 11:27] We also talk about giving to people referrals.
+[11:27 - 11:28] I think this is cool.
+[11:28 - 11:29] So if someone you know refers someone to us
+[11:29 - 11:31] and we end up delivering a proposal,
+[11:31 - 11:32] they're gonna get a $250 gift card.
+[11:32 - 11:34] If that do closes, we'll send another one
+[11:34 - 11:36] and do a donation.
+[11:36 - 11:39] All these things are a part of just motivating people
+[11:39 - 11:41] to do that admin task.
+[11:41 - 11:42] That is how people see it
+[11:42 - 11:44] so that they just get it done for us.
+[11:44 - 11:47] And by doing it, we unlock our greatest growth lever
+[11:47 - 11:50] and it's worth every penny.
+[11:50 - 11:54] I don't think it's possible to over invest into referral.
+[11:54 - 11:56] So I wanna give you all just a lens
+[11:56 - 11:57] into how we're trying to do it.
+[11:57 - 11:59] We're learning, we're getting better every day.
+[11:59 - 12:01] I think there's still plenty of opportunity
+[12:01 - 12:02] for us to improve.
+[12:02 - 12:03] But I wanna show you the level of detail
+[12:03 - 12:06] and infrastructure we try to put behind referrals
+[12:06 - 12:07] so you can do something similar
+[12:07 - 12:11] and not have to go through so many years of struggles
+[12:11 - 12:13] to generate them once you get larger.
+[12:13 - 12:16] Show LinkedIn portal, so job changes, work anniversaries.
+[12:16 - 12:18] These are all great moments to reach out,
+[12:18 - 12:20] celebrate our point of contacts.
+[12:20 - 12:21] If they get a new job,
+[12:21 - 12:23] it's always the best time to get a referral.
+[12:23 - 12:25] And so finding those moments,
+[12:25 - 12:28] following up with people, asking the right questions
+[12:28 - 12:29] and just showing our team how to do it.
+[12:29 - 12:31] We got collateral on here.
+[12:31 - 12:33] So one-pagers, we got referral imagery.
+[12:33 - 12:35] We got example LinkedIn posts.
+[12:35 - 12:37] We've got networking tips.
+[12:37 - 12:39] So we have other training around it all.
+[12:39 - 12:40] And then we got exclusion.
+[12:40 - 12:43] So sales team doesn't get this
+[12:43 - 12:44] and then executive team doesn't get this.
+[12:44 - 12:46] They should already be doing it.
+[12:46 - 12:47] It's kind of our philosophy here.
+[12:47 - 12:49] But everybody else qualifies.
+[12:49 - 12:51] We give them a lot of training materials.
+[12:51 - 12:54] We'll host lunch and learns on how to do it.
+[12:54 - 13:00] We will constantly and consistently try to educate our team, highlight the importance
+[13:00 - 13:05] of referrals, monetarily incentivize them, emotionally celebrate them in front of the
+[13:05 - 13:08] company and make referrals a part of our DNA.
+[13:08 - 13:12] So hopefully this helps you understand exactly how we do it here at directive and you can
+[13:12 - 13:15] be more successful at your agency and driving referrals because of it.
+[13:15 - 13:16] So thanks.
+[13:16 - 13:19] Hey everybody, Jesse here again to talk about referrals.
+[13:19 - 13:21] One of my absolute favorite parts
+[13:21 - 13:23] of working at Directiv is driving referrals.
+[13:23 - 13:25] Because if you drove a referral,
+[13:25 - 13:26] that means you did something right,
+[13:26 - 13:27] you made somebody happy.
+[13:27 - 13:28] But referrals are this interesting thing
+[13:28 - 13:30] where we found over the years
+[13:30 - 13:33] that people sometimes have trouble with it.
+[13:33 - 13:35] They have trouble just making that ask.
+[13:35 - 13:37] And the story I always like to tell about referrals
+[13:37 - 13:39] is I used to go to Subway all the time for lunch
+[13:39 - 13:41] and I was working at Best Buy back in my salad days,
+[13:41 - 13:43] I guess my sandwich days.
+[13:43 - 13:45] There was a sandwich artist, as they call them,
+[13:45 - 13:46] who did a great job.
+[13:46 - 13:49] Always smile on her face, she was incredible.
+[13:49 - 13:50] She nailed it every single time.
+[13:50 - 13:52] But she never asked me for anything.
+[13:52 - 13:54] Never, it was just, hey, how you doing?
+[13:54 - 13:55] We'll make the sandwich together.
+[13:55 - 13:57] And one day, she was like, look,
+[13:57 - 13:59] we're doing this survey thing, it's on your receipt.
+[13:59 - 14:01] If you fill it out, you get a free cookie.
+[14:01 - 14:03] Is there any chance you would do it for me?
+[14:03 - 14:04] And I'm like, for you?
+[14:04 - 14:06] Of course, you're my favorite person.
+[14:06 - 14:09] I see you a couple times a week, no problem.
+[14:09 - 14:11] But if it was a random person, a different person that day,
+[14:11 - 14:13] someone, maybe she wasn't working,
+[14:13 - 14:14] I probably wouldn't do it, right?
+[14:14 - 14:16] and it's because they didn't have that personal relationship.
+[14:16 - 14:18] And that's what our referral program is really all about,
+[14:18 - 14:20] is fostering personal relationships
+[14:20 - 14:23] and making sure that it's a natural byproduct
+[14:23 - 14:26] of your relationship that leads to a referral.
+[14:26 - 14:30] Not a sales moment, not a mandate, nothing like that, right?
+[14:30 - 14:31] Because those don't work.
+[14:31 - 14:33] I mean, they might work every once in a while.
+[14:33 - 14:35] You might get the right person at the right time,
+[14:35 - 14:37] but even then, you're not necessarily starting
+[14:37 - 14:39] a relationship off on the right foot.
+[14:39 - 14:41] So we have a lot of young consultants.
+[14:41 - 14:42] And what we found through data,
+[14:42 - 14:44] because we are a very data-driven company here,
+[14:44 - 14:46] is that when our young consultants reach out
+[14:46 - 14:47] to their personal network,
+[14:47 - 14:48] let's say on somewhere like LinkedIn,
+[14:48 - 14:51] they tend to not have necessarily the right fit
+[14:51 - 14:53] for our business type, right?
+[14:53 - 14:56] I mean, most 25 to 30-year-olds don't know a lot of CMOs
+[14:56 - 14:57] at SaaS companies.
+[14:57 - 14:58] That's just, it makes a lot of sense, right?
+[14:58 - 15:01] So when they do this program and they get involved,
+[15:01 - 15:02] they go, hey, my college buddy,
+[15:02 - 15:04] he's working at this place now,
+[15:04 - 15:05] and it says marketing in this title,
+[15:05 - 15:06] like I'd love for you to talk to him.
+[15:06 - 15:07] Sure, let's go talk to Jimmy.
+[15:07 - 15:08] Let's see what he's up to.
+[15:08 - 15:10] Well, Jimmy's an entry-level analyst
+[15:10 - 15:12] who's just getting his feet wet, which is awesome.
+[15:12 - 15:13] And hopefully Jimmy one day becomes a CMO.
+[15:13 - 15:16] but for this purpose, he's maybe not gonna help us
+[15:16 - 15:18] really closing that new business, right?
+[15:18 - 15:20] So one of the things I've helped coach our employees through
+[15:20 - 15:23] is their professional network, not your personal network,
+[15:23 - 15:25] right, they're both great, you gotta foster them both,
+[15:25 - 15:27] you gotta pour water on both those things for them to grow,
+[15:27 - 15:29] but your professional network is actually where
+[15:29 - 15:31] you're gonna find more of the value on our referral program.
+[15:31 - 15:34] And for a lot of our team, that's just going back
+[15:34 - 15:35] in the way back machine in your brain
+[15:35 - 15:37] and saying, who did I used to work with
+[15:37 - 15:39] that I really liked working with
+[15:39 - 15:41] and that I pretty much think liked working with me.
+[15:41 - 15:43] Maybe it was a content writer at one of the agencies
+[15:43 - 15:46] you worked at or maybe it was someone who was in-house
+[15:46 - 15:47] and they used to be at this level
+[15:47 - 15:49] and you go check on LinkedIn and actually
+[15:49 - 15:50] they've been promoted a couple times.
+[15:50 - 15:51] They're a director now, they're a manager.
+[15:51 - 15:53] Oh wow, they're actually C-suite, that's crazy.
+[15:53 - 15:55] I haven't chatted this person in two years.
+[15:55 - 15:57] They've had two kids, they've been promoted,
+[15:57 - 15:58] they moved to Denver.
+[15:58 - 16:00] I should just send them a LinkedIn message saying,
+[16:00 - 16:01] hey, wow, I haven't talked in a while,
+[16:01 - 16:02] hope everything's okay.
+[16:02 - 16:05] Looks like you've been growing, that's incredible.
+[16:05 - 16:07] You're at this brand, I love that brand.
+[16:07 - 16:08] They're doing such a cool job.
+[16:08 - 16:09] I've been growing too.
+[16:09 - 16:10] I've been at this company now
+[16:10 - 16:12] and I've been a director for a couple years
+[16:12 - 16:13] and I'm doing this kind of work
+[16:13 - 16:15] and, you know, hope everything's okay.
+[16:15 - 16:17] I'd love to catch up or just chat with you, right?
+[16:17 - 16:18] When we moved from like a,
+[16:18 - 16:20] hey, here's the hard sales ass,
+[16:20 - 16:22] let's go out there and get that referral to more of a,
+[16:22 - 16:23] hey, how are you doing?
+[16:23 - 16:25] Let's just build the connection again type model.
+[16:25 - 16:28] We saw our professional network referrals go up.
+[16:28 - 16:30] We saw people lowering the anxiety,
+[16:30 - 16:32] feeling more comfortable just reaching out on LinkedIn,
+[16:32 - 16:34] just to say, hey, as opposed to,
+[16:34 - 16:36] hey, would you like to buy something, right?
+[16:36 - 16:38] And it makes sense that people want to talk to people
+[16:38 - 16:39] that they like and they don't want to feel like,
+[16:39 - 16:41] I mean, look, go on LinkedIn right now,
+[16:41 - 16:42] I guarantee you your message tab
+[16:42 - 16:44] has a little red number next to it.
+[16:44 - 16:46] And 95% of it, someone's saying,
+[16:46 - 16:49] hey, would you love to buy my white label X
+[16:49 - 16:50] or this or that, right?
+[16:50 - 16:51] So to not get one of those
+[16:51 - 16:53] and to see a blast from the past
+[16:53 - 16:55] that you maybe enjoyed working with is refreshing.
+[16:55 - 16:57] People are more likely, stats show,
+[16:57 - 17:00] to respond to an email than they are to an email.
+[17:00 - 17:02] They're more likely to actually get to it quicker
+[17:02 - 17:04] than they are other message types as well.
+[17:04 - 17:06] So it's a great platform for you to reach back out
+[17:06 - 17:08] to your professional network, say, hey, what's going on?
+[17:08 - 17:09] How do we help, right?
+[17:09 - 17:11] And we've done a couple of trainings internally.
+[17:11 - 17:13] I give the team some templates, you know,
+[17:13 - 17:15] but I also encourage them just to hit me up.
+[17:15 - 17:16] And it happens all the time.
+[17:16 - 17:18] I literally get DMs every day from someone saying,
+[17:18 - 17:21] Jesse, there's this buddy or this guy
+[17:21 - 17:22] or someone that he used to work with
+[17:22 - 17:24] and I just don't know how to start this conversation.
+[17:24 - 17:26] So I give them a couple of tips, you know,
+[17:26 - 17:28] I ask them some questions, make sure it's personal.
+[17:28 - 17:30] And then I let them run with it.
+[17:30 - 17:31] And they usually come back within a couple of days saying,
+[17:31 - 17:33] okay, this is the response, you know,
+[17:33 - 17:33] how do I handle this?
+[17:33 - 17:35] And the hope is the next time they do it,
+[17:35 - 17:37] they feel more confident, more comfortable,
+[17:37 - 17:38] they can run with it on their own.
+[17:38 - 17:40] But the math that I did for everybody is
+[17:40 - 17:42] We have 150 people here.
+[17:42 - 17:43] If everybody reached out to three people this month,
+[17:43 - 17:46] just to say, hey, just to build that connection,
+[17:46 - 17:49] that's 450 possibilities that we have for us going forward.
+[17:49 - 17:50] We did that every month.
+[17:50 - 17:51] I mean, the sky's the limit for us.
+[17:51 - 17:54] So, our full program has been really cool.
+[17:54 - 17:56] It's really empowered a lot of people
+[17:56 - 17:57] to get back in touch with their network,
+[17:57 - 17:59] and it's really helped grow our business
+[17:59 - 17:59] on the side as well.
+[17:59 - 18:01] So, I love our full program.
+[18:01 - 18:03] I think it's really critical to your company.
+[18:03 - 18:05] I wish it was as easy as it used to be,
+[18:05 - 18:07] where it's just like a gardener or a painter.
+[18:07 - 18:09] You could look down the street and say,
+[18:09 - 18:09] who did your house?
+[18:09 - 18:11] I want it like that easy.
+[18:11 - 18:13] It's a little different in the digital marketing space
+[18:13 - 18:14] I find, so you gotta be proactive.
+[18:14 - 18:16] You can't just wait for those referrals
+[18:16 - 18:17] to show up on your lap.
+[18:17 - 18:19] That's it for me, thank you.
+[18:19 - 18:20] So Jesse.
+[18:20 - 18:21] Yes.
+[18:22 - 18:24] You and I used to be pretty good at getting referrals.
+[18:24 - 18:26] Yeah.
+[18:26 - 18:27] It was a lot easier, wasn't it?
+[18:27 - 18:28] Much easier, yeah.
+[18:28 - 18:31] You would either have the client as your own customer
+[18:31 - 18:34] or you had more time to spend on them
+[18:34 - 18:35] because we had fewer customers.
+[18:35 - 18:36] Yep.
+[18:36 - 18:39] How did we used to do referrals here at Directive
+[18:39 - 18:40] just so we have the context of the way it all started,
+[18:40 - 18:42] like from your perspective.
+[18:42 - 18:45] So originally our referral program started with me
+[18:45 - 18:48] essentially mapping out every client onto a Trello board
+[18:48 - 18:50] back in the day and just saying, okay,
+[18:50 - 18:52] every client in here, I haven't asked a single one yet.
+[18:52 - 18:54] To do doing done.
+[18:54 - 18:55] Basically, right?
+[18:55 - 18:58] And then I manually either emailed or called on the phone
+[18:58 - 19:00] depending on my relationship with them
+[19:00 - 19:02] and had a personal ask, hey, we've been doing
+[19:02 - 19:04] this awesome work for you for the last however long
+[19:04 - 19:06] and it mean a lot to us,
+[19:06 - 19:08] just like we help you hit your goals,
+[19:08 - 19:10] I was tied it back to goals.
+[19:10 - 19:12] Our goal internally is to grow our business
+[19:12 - 19:13] through referrals and we would love to see
+[19:13 - 19:15] if there's anyone in your network we could talk to.
+[19:15 - 19:17] So why don't we centralize referrals now?
+[19:17 - 19:19] Cause actually that's like the worst idea.
+[19:19 - 19:20] Still not.
+[19:20 - 19:22] I was actually probably could still work.
+[19:22 - 19:24] So like, why don't we do it that way anymore?
+[19:24 - 19:29] I think because the list of roles and responsibilities
+[19:29 - 19:30] is pretty wide for a lot of our middle managers
+[19:30 - 19:33] and for a lot of our managers in general.
+[19:33 - 19:35] And I think with any time you have a wide list
+[19:35 - 19:36] of roles and responsibilities,
+[19:36 - 19:40] someone gets shuffled here and there and referrals never.
+[19:40 - 19:44] Yeah, I think to that point though is relationships.
+[19:44 - 19:46] It's that if you're managing, back then I had what?
+[19:46 - 19:49] 10 people on my team and they all knew you.
+[19:49 - 19:50] They all knew.
+[19:50 - 19:51] All the clients knew you.
+[19:51 - 19:51] All the clients knew me.
+[19:51 - 19:52] I fly out to them all the time, right?
+[19:52 - 19:54] It was very centralized to one person basically.
+[19:54 - 19:55] It was a lot easier for me.
+[19:55 - 19:57] Now I think it's a little more scattered.
+[19:57 - 19:59] There's people all over the place.
+[19:59 - 20:01] It's a little different department, single service only.
+[20:01 - 20:02] Yeah.
+[20:02 - 20:03] I think it could still work though.
+[20:03 - 20:04] I think it could still work too.
+[20:04 - 20:06] I'm just like thinking out loud right now.
+[20:06 - 20:08] I'm like, you're not to bury everyone in this moment,
+[20:08 - 20:08] but yes.
+[20:08 - 20:11] You're giving me like the most basic little thing I know.
+[20:11 - 20:12] Jesse could still send that email.
+[20:12 - 20:15] Hey look, if you think I'm not still sending that email,
+[20:15 - 20:15] you're crazy.
+[20:15 - 20:19] No, I know, but I'm like, that might actually work better.
+[20:19 - 20:21] But now we have tried to make referrals
+[20:21 - 20:24] the individual responsibility of the people
+[20:24 - 20:26] with the individual relationship.
+[20:26 - 20:27] Cause in a utopic world,
+[20:27 - 20:30] I do think it should probably work that way.
+[20:31 - 20:32] It's hard though.
+[20:32 - 20:33] It is hard.
+[20:33 - 20:38] So, we rolled out this referral program, which was essentially, hey, please ask your clients
+[20:38 - 20:43] for referrals. I mean, that's the program. You guys saw the video. It's not that it's
+[20:43 - 20:48] bad or anything. It's just not rocket science, frankly. And then it somehow became rocket science.
+[20:49 - 20:53] So, what's the thing? Because I remember going in front of all the middle managers and saying,
+[20:53 - 20:56] I need you to ask for referrals. I was just thinking about this. And then they literally
+[20:57 - 21:00] raised their hand on Zoom and they're unmuted. I was like, yeah, what is it?
+[21:00 - 21:03] and they're like, how do we do that?
+[21:03 - 21:06] And I just looked at them like,
+[21:06 - 21:10] well, you asked them for a referral.
+[21:10 - 21:11] They're like, but how?
+[21:12 - 21:14] And I'm like, you ask them.
+[21:14 - 21:17] So I still haven't got over that or past that.
+[21:17 - 21:18] I remember that very clearly.
+[21:18 - 21:19] I was on that call.
+[21:19 - 21:22] So like what, like, cause it, to me,
+[21:22 - 21:23] how do you ask for a referral?
+[21:23 - 21:25] I was like, you ask them.
+[21:25 - 21:26] It's kind of like, I guess in dating,
+[21:26 - 21:28] if a guy's like, how do I ask her out?
+[21:28 - 21:30] And I'm like, you just do it.
+[21:30 - 21:31] you ask her out.
+[21:31 - 21:32] Sure.
+[21:32 - 21:36] Like literally that is how people treat referrals, like very scared buddy who won't ever talk
+[21:36 - 21:37] to a girl.
+[21:37 - 21:38] A hundred percent.
+[21:38 - 21:39] And they're like, how do you talk to girls?
+[21:39 - 21:42] I'm like, you talked to them.
+[21:42 - 21:46] So like, yeah, I'm not the greatest coach on this because I don't have that same mental
+[21:46 - 21:47] block.
+[21:47 - 21:48] Yeah.
+[21:48 - 21:49] So like, what are you doing to help people?
+[21:49 - 21:51] Because to me it's like, how do you get a referral?
+[21:51 - 21:52] You ask for it.
+[21:52 - 21:53] Yeah.
+[21:53 - 21:54] Yeah.
+[21:54 - 21:55] It comes down to confidence, right?
+[21:55 - 21:57] And just like your scared buddy is afraid to ask the girl out, they don't have confidence.
+[21:57 - 21:59] for you, if you're like, well, just go have confidence.
+[21:59 - 22:01] Sometimes that works.
+[22:01 - 22:03] I've never been a lack of confidence guy.
+[22:03 - 22:04] So I don't see this.
+[22:04 - 22:06] Some people, the confidence is in their strong suit, right?
+[22:06 - 22:07] That person wanted a template.
+[22:07 - 22:08] It's literally what they asked you for.
+[22:08 - 22:09] Can I have a template to do a referral?
+[22:09 - 22:12] And I'm like, I'm like, well, if it was a template,
+[22:12 - 22:14] it would defeat the purpose of it being personalized.
+[22:14 - 22:15] You might as well have Jesse still send them all.
+[22:15 - 22:16] Exactly, exactly.
+[22:16 - 22:18] So, all right, here's how I coach people through it.
+[22:18 - 22:20] I asked them to help me understand
+[22:20 - 22:21] who, how they know this person.
+[22:21 - 22:22] What's the dynamic, right?
+[22:22 - 22:24] Friend, coworker, like what's, what's the thing?
+[22:24 - 22:25] What's the context?
+[22:25 - 22:26] What's the context?
+[22:26 - 22:29] What's a thing you can bring up out of the blue
+[22:29 - 22:30] that won't be super weird, right?
+[22:30 - 22:33] Like, oh, hey, I saw that you went to like red rocks
+[22:33 - 22:34] over the weekend.
+[22:34 - 22:35] Okay, cool, is that relevant?
+[22:35 - 22:36] Or like not relevant at all,
+[22:36 - 22:38] and it's just gonna be super strange.
+[22:38 - 22:39] No, it's gonna be relevant.
+[22:39 - 22:40] Okay, awesome, it's gonna be relevant.
+[22:40 - 22:41] So start there, see what's going on.
+[22:41 - 22:43] Lead that into, oh, I noticed you're at this company,
+[22:43 - 22:44] you've been there for a couple of years.
+[22:44 - 22:46] Your title changed from manager to director.
+[22:46 - 22:47] What's that all about?
+[22:47 - 22:48] How's your life now?
+[22:48 - 22:49] What kind of responsibilities do you have, right?
+[22:49 - 22:52] Just get them talking about their life, their stuff,
+[22:52 - 22:54] whatever, that person is naturally,
+[22:54 - 22:56] you can go check your LinkedIn every time this happens,
+[22:56 - 22:58] you're gonna look at your recently viewed people,
+[22:58 - 22:59] you're gonna see their face,
+[22:59 - 23:01] they just checked out your profile.
+[23:01 - 23:03] Because, yeah, they interact with your message,
+[23:03 - 23:04] but they're also interested in what you've been up to, right?
+[23:04 - 23:07] Like, where, oh, oh, no, it's your directive now.
+[23:07 - 23:08] Oh, you're doing this.
+[23:08 - 23:09] Oh, that's kind of cool.
+[23:09 - 23:11] Like when you, and then it becomes like this bilateral
+[23:11 - 23:12] type of conversation.
+[23:12 - 23:13] I see.
+[23:13 - 23:15] And not just this like picking,
+[23:15 - 23:16] think about date, right?
+[23:16 - 23:17] If you just ask the girl 10 questions in a row
+[23:17 - 23:19] and she doesn't ask you anything back,
+[23:19 - 23:20] it's probably not gonna go anywhere.
+[23:20 - 23:22] You're starting to food at that point.
+[23:22 - 23:23] Yeah, he's like, all right.
+[23:23 - 23:25] But if it becomes a conversation,
+[23:25 - 23:28] then naturally we can get to this business question moment,
+[23:28 - 23:30] which is, you know, what about guys like me
+[23:30 - 23:31] who are just like, hey, Jimmy, how you been?
+[23:31 - 23:33] You know, I got a quick question for you.
+[23:33 - 23:35] You know, anybody in your space is gonna refer me to.
+[23:35 - 23:35] That works too.
+[23:35 - 23:36] I do that.
+[23:36 - 23:38] Because like, I'm just so simple.
+[23:38 - 23:38] Yeah.
+[23:38 - 23:40] But not everybody responds to it.
+[23:40 - 23:41] I'm sure you've done that and people are like,
+[23:41 - 23:43] oh, they probably feel like, oh yeah, yeah.
+[23:43 - 23:44] And then you never heard from them again.
+[23:44 - 23:48] Well, no, they all use, I don't do it because I am not in,
+[23:48 - 23:50] if I had someone like that,
+[23:50 - 23:51] but that's also my personality type.
+[23:51 - 23:52] Yeah.
+[23:52 - 23:54] Nobody, they don't think anybody expects
+[23:54 - 23:56] show up to be like, Garrett's going to do a bunch of small talk. Of course. Yeah. I don't think I'm
+[23:56 - 24:01] known for small talk. Am I? We're big talk. Yeah. Yeah. More big talk. Get to the point and they'd
+[24:01 - 24:05] have some fun around that. That's right. And so that's my style. I guess the feedback is like,
+[24:05 - 24:10] whatever your communication style is, do it within. That's been my biggest message. Be yourself,
+[24:10 - 24:15] man. And that's in general, right? Like you do have to have the ask at some point,
+[24:15 - 24:18] like even when that moment where you're just doing like the, Hey, you're doing this, I'm doing this,
+[24:18 - 24:24] whatever. There's a moment where the door kind of opens where there isn't a necessarily like a next
+[24:24 - 24:28] topic that makes sense. Make that next topic your referral. How do you help people overcome
+[24:28 - 24:31] the fear though? Cause I think at the end of the eight is just a fear thing. Yeah. Very simply,
+[24:31 - 24:35] but it's a fear. Yeah. I asked them what they're afraid of. Yeah. Some are going to say like,
+[24:35 - 24:40] I'm inadequate. I don't know if I earned it. Okay. I don't want to be denied. Sure. Like,
+[24:40 - 24:43] how do you help people overcome that? I walk them through each one of those fears. Okay. You're
+[24:43 - 24:46] denied. So what, what happens? Do you think that person is like you anymore? No, you're fine. You
+[24:46 - 24:51] just, you, you went over one. No big deal, right? It's going to be okay. Um, one of the fears we
+[24:51 - 24:53] we used to get a lot back in the day was,
+[24:53 - 24:54] well, if I get a referral,
+[24:54 - 24:56] does that mean I have to do a lot more work?
+[24:56 - 24:56] I love that one.
+[24:56 - 24:58] That one's got me up.
+[24:58 - 25:00] I'm like, well, you're on the SEO team
+[25:00 - 25:02] and maybe they need paid media services.
+[25:02 - 25:04] So no, but even if you didn't set the worst thing in the world
+[25:04 - 25:06] to work with someone that you already know likes you
+[25:06 - 25:09] and like would actually enjoy working with you again,
+[25:09 - 25:09] like, come on.
+[25:09 - 25:11] Other times people also don't want
+[25:11 - 25:13] to work with other departments.
+[25:13 - 25:14] Oh yeah.
+[25:14 - 25:15] Sometimes they think if they introduced
+[25:15 - 25:16] another department to their account,
+[25:16 - 25:20] they might hurt their results or their KPIs.
+[25:20 - 25:25] Yeah, I could see that. I think that comes down to, again, confidence and what we do
+[25:25 - 25:27] as a firm and how we can overcome those moments. And your team members.
+[25:27 - 25:31] Yeah. Have a little faith in your fellow marketer over here.
+[25:31 - 25:36] Yeah. Do we have to do a monetary incentive? So someone's watching this whole thing and it's like,
+[25:36 - 25:40] I don't feel like I should have to pay for referrals. Do you think people have to pay
+[25:40 - 25:47] for referrals? Or? Look, we've learned something really clear here. People do what you fund,
+[25:47 - 25:52] fund what you care about and watch what happens at the end of it. So no, you don't have to
+[25:52 - 25:56] absolutely. But I guarantee you'll get better results if you do. How many months did we did
+[25:56 - 26:00] without any money and without you getting any referrals? Cause like, I want to be clear to
+[26:00 - 26:03] everybody. We didn't start by doing money. No, I mean, yeah. The time between like me
+[26:03 - 26:07] as an individual contributor to like when we rolled it out, probably like two years
+[26:07 - 26:10] without any sort of incentives. And they didn't work great. No, not really. It just came down to
+[26:10 - 26:15] like individual hustle, basically. Correct. Yeah. And now that we integrate to office hours every
+[26:15 - 26:21] week. And we do a monetary incentive. Have you seen it? Like, yeah. So we announced a winner
+[26:21 - 26:26] every single week. And we only had, I think in T one, right? I think we had like two weeks out
+[26:26 - 26:30] of the entire trimester where we had a, where we had a push where no one had a referral,
+[26:30 - 26:33] but then some weeks we have four or five. Correct. So on the net net, we ended up with
+[26:33 - 26:38] more than one a week. Absolutely. Yeah. Now I know some people watching this,
+[26:38 - 26:42] they're going to have concerns because they think anything that they monetarily incentivize
+[26:42 - 26:50] people might just manipulate or just get a referral to get the money, even if the referral
+[26:50 - 26:58] isn't a good fit or can't close. So how do you deal with like that? So to go to your earlier
+[26:58 - 27:03] point, this is still centralized. I still manage this. So every referral comes to me and then I
+[27:03 - 27:07] vet it personally. And I go back to that person and say, Hey, look, you just sent over, you know,
+[27:07 - 27:12] Johnny, I'm checking out his LinkedIn. Uh, this title is not really someone we would
+[27:12 - 27:16] talk to typically who's has any buying power or not at a tech company or, or they're not in our
+[27:16 - 27:21] Tam. Like, so we actually lay out our notion, like very strict parameters of who the person
+[27:21 - 27:25] has to be for this to qualify. And what I want to do though, at that moment is actually encourage
+[27:25 - 27:29] them. Hey, thank you so much for participating. Send someone over. Let me coach you and help you
+[27:29 - 27:32] find someone better. You want to hop on a call. Let's go through your, your LinkedIn connections.
+[27:32 - 27:35] Let me see like who you got. This might be a better person to go after instead of this person.
+[27:35 - 27:39] So, I never want to discourage a bad referral. I always want to encourage how to make it better
+[27:39 - 27:43] the next time. That makes perfect sense. And then from like a sales standpoint,
+[27:43 - 27:46] what's that handoff, right? So, that strategist, right? That operational person,
+[27:46 - 27:51] they get that referral, they submit the form. How do we connect the referral
+[27:51 - 27:55] from the individual person or the relationship to the salesperson who might not?
+[27:55 - 27:58] Yeah. I'll give you the before and after. So, before it was a little colder. It was like,
+[27:58 - 28:04] hey, you're in our pipeline. Here's a salesperson, normal sales process, right?
+[28:04 - 28:09] I think that is not great for both parties because on our side, we might just treat it like anybody
+[28:09 - 28:13] else and they might feel like they're just anybody else. When a reality, they should feel like they
+[28:13 - 28:16] have a personal connection to our firm, even though they don't just yet, maybe in some areas.
+[28:17 - 28:20] Now it's a personal touch where I reach out to that person and say, Hey, look,
+[28:20 - 28:24] Johnny referred you would love to talk to you. Let me introduce you to Robert,
+[28:24 - 28:27] who's on our client partner team. He would love to have a conversation with you,
+[28:27 - 28:30] but you know what I do in that moment too. I also CC the person who referred it.
+[28:30 - 28:33] So say, Hey, Johnny's on this email thread as well. So I want everyone to kind of be together
+[28:33 - 28:39] So they see that their partner through the sales process is like on their side and honor them too. Exactly
+[28:39 - 28:42] Sometimes you give a referral and you're like what happened to it? Exactly
+[28:43 - 28:47] Yeah, you're like, I'm not giving any more referrals. I'm not gonna burn my personal network, dude
+[28:47 - 28:49] I don't even know if these guys honored me. Oh, yeah, right
+[28:49 - 28:49] Yeah
+[28:49 - 28:53] We there have been moments that have flirted with that and I've heard of them and I didn't like it
+[28:53 - 28:55] So I took it back over to make sure that never happened again
+[28:55 - 28:59] And cuz I think that's a huge part right if you do have someone who actually is bought into directive gets us a referral
+[28:59 - 29:03] Yeah, and then they don't hear anything about it or see anything happen
+[29:03 - 29:08] And they're pissed. Yeah. As they should be. As they should be. Yeah. As they should be.
+[29:08 - 29:11] Any other thoughts on this? I mean, I think that's kind of like a pretty good understanding of it
+[29:11 - 29:14] all. We talk about a lot in the videos, but anything else I'm missing here? I think referrals
+[29:14 - 29:19] are, they're a reflection of the relationships you build. So I think if you feel like you can't
+[29:19 - 29:22] drive referrals, you might want to take a look at how you're building relationships as a firm,
+[29:22 - 29:25] as a manager, as an individual contributor. And when you sit down and say, okay, who am I going
+[29:25 - 29:31] to reach out to? And that list is small or coming up a little dry. Start with how you are building
+[29:31 - 29:36] in fostering relationships. Culture of it. Because we have to have a culture of relationships
+[29:36 - 29:40] that directive. I can't just help each person magically decides that's what they value.
+[29:40 - 29:44] Exactly. It won't work. You can't turn it on. Yeah. You can also hire for it. I think too.
+[29:44 - 29:49] Oh yeah. There are very skilled people who are good at this part of the game. A hundred percent.
+[29:49 - 29:53] Yeah. Yeah. But think about that, right? That's one person's network. If you can unlock your
+[29:53 - 29:58] firm's network by building that culture of relationships, that's an unstoppable machine.
+[29:58 - 30:02] that really can hit your goal. So 100% just reminds me, I need to focus even more on this
+[30:02 - 30:06] because I think this is something that we've always been so good at new business. We haven't,
+[30:06 - 30:10] we have systems and processes for this, but I wouldn't say we were a machine for it yet.
+[30:11 - 30:14] And so I think just for everybody watching, like as an encouragement, like where you work
+[30:14 - 30:18] hard on this and we can still be much better. I think referrals is something that you always
+[30:18 - 30:24] just got to stay focused on, continue to improve, continue to integrate current feedbacks into
+[30:24 - 30:29] referral moments, integrate your NPS into referrals, integrate positive feedback into
+[30:29 - 30:35] referrals and build a culture of asking for money in that regard. Whether it's your new
+[30:35 - 30:40] business team asking for the sale, your portfolio team asking for upsells, your portfolio team
+[30:40 - 30:45] asking for referrals. You got to get into a culture of asking customers to be a part of your
+[30:45 - 30:49] story, to be a part of your journey. Um, and if you can build, bake that into the culture,
+[30:49 - 30:53] I think you've got revenue for life a hundred percent. And so thanks everybody for tuning in.
+[30:53 - 30:59] and hopefully that helps you better understand how to drive referrals at your agency. So thanks.
