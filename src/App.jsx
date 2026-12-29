@@ -92,6 +92,7 @@ const Ideas = lazy(() => import('./pages/Ideas'))
 const EmailTemplates = lazy(() => import('./pages/EmailTemplates'))
 const InternalDocs = lazy(() => import('./pages/InternalDocs'))
 const Estimator = lazy(() => import('./pages/Estimator'))
+const TeamWorkflows = lazy(() => import('./pages/TeamWorkflows'))
 
 // Components
 import Sidebar from './components/Sidebar'
@@ -938,6 +939,16 @@ function App() {
     )
   }
 
+  if (import.meta.env.DEV && location.pathname === '/dev/team-workflows') {
+    return (
+      <div className="min-h-screen bg-[#f6f7fb]">
+        <Suspense fallback={<PageLoader />}>
+          <TeamWorkflows preview />
+        </Suspense>
+      </div>
+    )
+  }
+
   // Show loading screen while auth is initializing
   if (loading) {
     console.log('[App] Showing LoadingScreen - auth still loading')
@@ -1165,6 +1176,14 @@ function App() {
                 element={
                   <JustinSandyRoute>
                     <Billing view="subscriptions" />
+                  </JustinSandyRoute>
+                }
+              />
+              <Route
+                path="/team/workflows"
+                element={
+                  <JustinSandyRoute>
+                    <TeamWorkflows />
                   </JustinSandyRoute>
                 }
               />

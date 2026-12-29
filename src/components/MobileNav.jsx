@@ -20,6 +20,7 @@ import {
   Radar,
   FileText,
   Calculator,
+  Workflow,
 } from 'lucide-react'
 import { cn } from '../lib/utils'
 import { useAuth } from '../contexts/AuthContext'
@@ -138,6 +139,7 @@ const MOBILE_MENU = [
       { path: '/scenarios', icon: BarChart3, label: 'Scenarios', children: [{ path: '/scenarios/allocation', label: 'Allocation' }] },
       { path: '/working', icon: CheckCircle, label: 'Working/Not' },
       { path: '/org-structure', icon: Building2, label: 'Org structure' },
+      { path: '/team/workflows', icon: Workflow, label: 'Team Workflows' },
     ],
   },
 ]
@@ -172,7 +174,7 @@ export function MobileTabBar({ onOpenTimer, onOpenActivity, billingAllowedOverri
   const billingAllowed = billingAllowedOverride || billingFromHook
   const canSeePath = (path) => {
     if (path === '/billing' || path === '/team/billing' || path === '/billing/subscriptions' || path === '/team/billing/subscriptions') return canSeeTeamSection && billingAllowed
-    if (['/people', '/new_admin', '/admin', '/profitability/team', '/scenarios', '/scenarios/allocation', '/working', '/org-structure'].includes(path)) return canSeeTeamSection
+    if (['/people', '/new_admin', '/admin', '/profitability/team', '/scenarios', '/scenarios/allocation', '/working', '/org-structure', '/team/workflows'].includes(path)) return canSeeTeamSection
     if (path === '/score-card') return canSeeScoreCard
     if (path === '/financials') return canSeeCompanyFinancials
     if (path === '/profitability') return canSeeProfitability

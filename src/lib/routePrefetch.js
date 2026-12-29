@@ -6,6 +6,7 @@ const loaders = {
   '/billing/subscriptions': () => import('../pages/Billing'),
   '/team/billing': () => import('../pages/Billing'),
   '/team/billing/subscriptions': () => import('../pages/Billing'),
+  '/team/workflows': () => import('../pages/TeamWorkflows'),
   '/profitability/websites': () => import('../pages/ProfitabilityWebsites'),
   '/hosting': () => import('../pages/Hosting'),
   '/feature-list': () => import('../pages/FeatureList'),
