@@ -290,6 +290,7 @@
 .ed-kicker.v6 { color: #0f766e; }
 .ed-kicker.v7 { color: #1d4ed8; }
 .ed-kicker.v8 { color: #b45309; }
+.ed-kicker.v9 { color: #4338ca; }
 .ed-kicker.hub { color: #475569; }
 .ed-kicker.sales { color: #0284c7; }
 .ed-kicker.mkt { color: #7c3aed; }
@@ -310,6 +311,7 @@
 .ed-card.v6 { background: #ccfbf1; border-color: #5eead4; }
 .ed-card.v7 { background: #dbeafe; border-color: #93c5fd; }
 .ed-card.v8 { background: #ffedd5; border-color: #fdba74; }
+.ed-card.v9 { background: #e0e7ff; border-color: #a5b4fc; }
 .ed-card.hub { background: #f1f5f9; border-color: #cbd5e1; }
 .ed-card.sales { background: #e0f2fe; border-color: #38bdf8; }
 .ed-card.mkt { background: #ede9fe; border-color: #a78bfa; }
@@ -351,6 +353,7 @@
 .ed-card.v6 .ed-dot { color: #0f766e; }
 .ed-card.v7 .ed-dot { color: #1d4ed8; }
 .ed-card.v8 .ed-dot { color: #b45309; }
+.ed-card.v9 .ed-dot { color: #4338ca; }
 .ed-card.sales .ed-dot { color: #0284c7; }
 .ed-card.mkt .ed-dot { color: #7c3aed; }
 .ed-card.fin .ed-dot { color: #059669; }
@@ -366,6 +369,7 @@
 .education-body.tone-v6 { box-shadow: inset 4px 0 0 #0f766e; }
 .education-body.tone-v7 { box-shadow: inset 4px 0 0 #1d4ed8; }
 .education-body.tone-v8 { box-shadow: inset 4px 0 0 #b45309; }
+.education-body.tone-v9 { box-shadow: inset 4px 0 0 #4338ca; }
 .education-body.tone-sales { box-shadow: inset 4px 0 0 #0284c7; }
 .education-body.tone-mkt { box-shadow: inset 4px 0 0 #7c3aed; }
 .education-body.tone-fin { box-shadow: inset 4px 0 0 #059669; }
@@ -441,6 +445,7 @@
 .dark .ed-card.v6 { background: #0f2e2a; border-color: #0f766e; }
 .dark .ed-card.v7 { background: #12203f; border-color: #1d4ed8; }
 .dark .ed-card.v8 { background: #3a2a10; border-color: #b45309; }
+.dark .ed-card.v9 { background: #1e1b4b; border-color: #4338ca; }
 .dark .ed-card.hub { background: #152033; border-color: #334155; }
 .dark .ed-card.people { background: #3a1630; border-color: #9d174d; }
 
@@ -459,5 +464,6 @@
 .dark .ed-kicker.v6 { color: #5eead4; }
 .dark .ed-kicker.v7 { color: #93c5fd; }
 .dark .ed-kicker.v8 { color: #fdba74; }
+.dark .ed-kicker.v9 { color: #a5b4fc; }
 .dark .ed-kicker.hub { color: #cbd5e1; }
 .dark .ed-kicker.people { color: #f9a8d4; }
