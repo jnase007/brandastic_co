@@ -26,6 +26,7 @@ import { cn } from '../lib/utils'
 import { useAuth } from '../contexts/AuthContext'
 import { useBillingAllowed } from '../hooks/useBillingAllowed'
 import { readFullNav } from '../lib/navMode'
+import { NavSectionHeading } from './NavSectionAccent'
 import { Button } from './ui/button'
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar'
 import { getInitials } from '../lib/utils'
@@ -435,7 +436,10 @@ export function MobileTabBar({ onOpenTimer, onOpenActivity, billingAllowedOverri
                     if (!items.length) return null
                     return (
                       <div key={section.group}>
-                        <p className="px-4 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400">{section.group}</p>
+                        <NavSectionHeading
+                          group={section.group}
+                          className="px-4 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-wider"
+                        />
                         <div className="space-y-0.5">
                           {items.map((item) => {
                             const Icon = item.icon

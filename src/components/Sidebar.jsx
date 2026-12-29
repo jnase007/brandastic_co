@@ -58,6 +58,8 @@ import { useAuth } from '../contexts/AuthContext'
 import { useBillingAllowed } from '../hooks/useBillingAllowed'
 import { readFullNav, setFullNav } from '../lib/navMode'
 import { useFeatureListNav } from '../lib/featureListNav'
+import { getNavSection, sectionAccentVars } from '../lib/navSections'
+import { NavSectionHeading } from './NavSectionAccent'
 import { Button } from './ui/button'
 import XPBar from './XPBar'
 import { AchievementMini } from './AchievementShowcase'
@@ -406,9 +408,11 @@ export default function Sidebar({
                         : location.pathname === item.path
           const sections = item.path === '/feature-list' && location.pathname === '/feature-list' && !collapsed ? featureNav?.sections : null
           const hiddenItem = showFullNav && !simplePaths.has(item.path)
+          const section = getNavSection(item.group)
           const linkClass = cn(
             "flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all relative group",
             collapsed && "justify-center px-0",
+            collapsed && section && "nav-section-item-accent",
             isActive && hiddenItem
               ? "bg-pink-500 text-white"
               : isActive
@@ -440,12 +444,15 @@ export default function Sidebar({
           return (
             <div key={item.path}>
               {showGroup ? (
-                <p className={cn('px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground', index > 0 && 'mt-3 pt-2')}>{item.group}</p>
+                <NavSectionHeading
+                  group={item.group}
+                  className={cn('px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider', index > 0 && 'mt-3 pt-2')}
+                />
               ) : null}
               {item.href ? (
-                <a href={item.href} target="_blank" rel="noreferrer" className={linkClass}>{inner}</a>
+                <a href={item.href} target="_blank" rel="noreferrer" className={linkClass} style={collapsed && section ? sectionAccentVars(item.group) : undefined}>{inner}</a>
               ) : (
-                <Link to={item.path} onMouseEnter={() => prefetchRoute(item.path)} className={linkClass}>{inner}</Link>
+                <Link to={item.path} onMouseEnter={() => prefetchRoute(item.path)} className={linkClass} style={collapsed && section ? sectionAccentVars(item.group) : undefined}>{inner}</Link>
               )}
               {item.path === '/scenarios' && isActive && !collapsed ? (
                 <div className="mb-2 ml-3 mt-1 border-l border-border pl-2">
