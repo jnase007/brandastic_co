@@ -1,5 +1,6 @@
-export const TEAM_WORKFLOW_PLACEHOLDER = 'To fill in with Justin'
-export const TEAM_WORKFLOW_STARTER = 'Starter assumption — confirm with Justin'
+import { TEAM_WORKFLOW_PLACEHOLDER, TEAM_WORKFLOW_STARTER } from './teamWorkflowsConstants.js'
+
+export { TEAM_WORKFLOW_PLACEHOLDER, TEAM_WORKFLOW_STARTER }
 
 function starterWorkflow(workflow, aiAgentPlan) {
   return {
@@ -124,7 +125,7 @@ export const TEAM_WORKFLOW_SEED = [
   {
     name: 'Sandy Ortiz',
     email: 'sandy@brandastic.com',
-    roleTitle: 'Billing and client payments',
+    roleTitle: 'Website development, and clarifying team roles and responsibilities (team operations)',
     notes: 'Owner-only finance access',
     memberGroup: 'employee',
     workflows: [
@@ -153,7 +154,7 @@ export const TEAM_WORKFLOW_SEED = [
   {
     name: 'Aimee McAfee',
     email: 'aimee.mcafee@brandastic.com',
-    roleTitle: 'RFP kit runner',
+    roleTitle: 'Client relationship facilitator and point person; coordinates all client work, sets up client calls, and makes sure everyone gets their project work done',
     notes: '',
     memberGroup: 'employee',
     workflows: [
@@ -182,7 +183,7 @@ export const TEAM_WORKFLOW_SEED = [
   {
     name: 'Stacy Williams',
     email: '',
-    roleTitle: 'Team member',
+    roleTitle: 'Creative Manager; builds discovery and strategy for accounts, makes sure accounts are going well, ensures creative content is right and reviews it with the client; main weekly spokesperson on accounts',
     notes: '',
     memberGroup: 'employee',
     workflows: [
@@ -201,7 +202,7 @@ export const TEAM_WORKFLOW_SEED = [
   {
     name: 'Maxwell Gilbert',
     email: 'maxwell.gilbert@brandastic.com',
-    roleTitle: 'Team member',
+    roleTitle: 'Creative Manager; builds discovery and strategy for accounts, makes sure accounts are going well, ensures creative content is right and reviews it with the client; main weekly spokesperson on accounts',
     notes: '',
     memberGroup: 'employee',
     workflows: [
@@ -220,7 +221,7 @@ export const TEAM_WORKFLOW_SEED = [
   {
     name: 'Chloe Uyehara',
     email: '',
-    roleTitle: 'Team member',
+    roleTitle: 'Hands-on execution under Maxwell and Stacy: emails, social posts, channel and data work, and blog work; works a lot with Grok bots to get things done',
     notes: '',
     memberGroup: 'employee',
     workflows: [
@@ -239,8 +240,8 @@ export const TEAM_WORKFLOW_SEED = [
   {
     name: 'Erin',
     email: 'erin@brandastic.com',
-    roleTitle: 'QuickBooks monthly reconciliation with P&L; invoicing; DocuSign contracts with clients',
-    notes: '',
+    roleTitle: 'QuickBooks / bookkeeping, working alongside the Grok bot',
+    notes: 'QuickBooks work the bot can likely take over',
     memberGroup: 'contractor',
     workflows: [
       {
@@ -328,8 +329,8 @@ export const TEAM_WORKFLOW_SEED = [
   {
     name: 'Megan',
     email: '',
-    roleTitle: 'Designer (contractor)',
-    notes: 'Starter assumptions to confirm with Justin.',
+    roleTitle: 'Designer, long-tenured, strong at QA',
+    notes: '',
     memberGroup: 'contractor',
     workflows: [
       starterWorkflow(
@@ -339,23 +340,10 @@ export const TEAM_WORKFLOW_SEED = [
     ],
   },
   {
-    name: 'Clara',
-    email: 'clara@brandastic.com',
-    roleTitle: 'Designer (contractor)',
-    notes: 'Starter assumptions to confirm with Justin.',
-    memberGroup: 'contractor',
-    workflows: [
-      starterWorkflow(
-        'Designer work',
-        'Agent drafts design options from the brief for Clara to review and finish. Starter assumption to confirm with Justin.',
-      ),
-    ],
-  },
-  {
     name: 'Melissa',
     email: 'melissa@brandastic.com',
-    roleTitle: 'Sales / RFPs (contractor)',
-    notes: 'Starter assumptions to confirm with Justin.',
+    roleTitle: 'Helps Justin with sales to new clients, proposals, and RFPs; strong on client calls. Grok bot supports proposal and RFP drafting',
+    notes: '',
     memberGroup: 'contractor',
     workflows: [
       {
@@ -378,8 +366,8 @@ export const TEAM_WORKFLOW_SEED = [
   {
     name: 'CJ',
     email: '',
-    roleTitle: 'AEO / SEO (contractor)',
-    notes: 'Starter assumptions to confirm with Justin.',
+    roleTitle: 'Contractor; logs a lot of hours and uses Grok bot some. Opportunity to refine his workflow and build better reports for him',
+    notes: '',
     memberGroup: 'contractor',
     workflows: [
       starterWorkflow(
@@ -424,8 +412,8 @@ export const TEAM_WORKFLOW_SEED = [
   {
     name: 'Cory',
     email: '',
-    roleTitle: 'Developer (contractor)',
-    notes: 'Starter assumptions to confirm with Justin.',
+    roleTitle: 'Developer (hourly); works with Sandy on developing with Grok bot',
+    notes: '',
     memberGroup: 'contractor',
     workflows: [
       starterWorkflow(
@@ -459,8 +447,8 @@ export const TEAM_WORKFLOW_SEED = [
   {
     name: 'Jonathan',
     email: 'jonathan@brandastic.com',
-    roleTitle: 'Paid Media (contractor)',
-    notes: 'Starter assumptions to confirm with Justin.',
+    roleTitle: 'Contractor based in Brazil; supports Samantha (Head of Paid) on paid media for Meta and Google Ads',
+    notes: '',
     memberGroup: 'contractor',
     workflows: [
       starterWorkflow(
@@ -469,4 +457,66 @@ export const TEAM_WORKFLOW_SEED = [
       ),
     ],
   },
+  {
+    name: 'Allison',
+    email: '',
+    roleTitle: 'Payroll, $600 per month',
+    notes: '$600 per month. AI opportunity (later, not now): the bot could pull Tempo hours and prepare payroll, which could replace the $600/mo service.',
+    memberGroup: 'contractor',
+    workflows: [
+      {
+        workflow: 'Runs payroll. Every pay period someone opens Jira > Apps > Tempo > Reports > saved report \'Contractors Payroll Hours\', sets the pay-period dates, exports the PDF Summary of each contractor\'s logged hours, and emails it to Allison, who completes payroll.',
+        frequency: 'Every pay period',
+        toolsUsed: 'Jira, Tempo Reports, saved report Contractors Payroll Hours, email',
+        hoursPerMonth: '',
+        aiAgentPlan: 'Agent pulls Tempo contractor hours for the pay period and prepares the payroll packet for review. Later, not now.',
+        automationReadiness: 'Needs setup',
+        status: 'Not started',
+        isPlaceholder: false,
+        isStarter: false,
+      },
+    ],
+  },
 ]
+
+export function seedTeamWorkflows() {
+  return TEAM_WORKFLOW_SEED.map((member, memberIndex) => ({
+    id: `seed-member-${memberIndex}`,
+    sortOrder: memberIndex,
+    name: member.name,
+    email: member.email,
+    roleTitle: member.roleTitle,
+    notes: member.notes,
+    memberGroup: member.memberGroup === 'contractor' ? 'contractor' : 'employee',
+    workflows: member.workflows.map((workflow, workflowIndex) => ({
+      id: `seed-workflow-${memberIndex}-${workflowIndex}`,
+      memberId: `seed-member-${memberIndex}`,
+      sortOrder: workflowIndex,
+      workflow: workflow.workflow,
+      frequency: workflow.frequency,
+      toolsUsed: workflow.toolsUsed,
+      hoursPerMonth: workflow.hoursPerMonth,
+      aiAgentPlan: workflow.aiAgentPlan,
+      automationReadiness: workflow.automationReadiness,
+      status: workflow.status,
+      isPlaceholder: Boolean(workflow.isPlaceholder),
+      isStarter: Boolean(workflow.isStarter),
+    })),
+  }))
+}
+
+export function seedContainsPayData(seed = TEAM_WORKFLOW_SEED) {
+  const blob = JSON.stringify(seed).toLowerCase()
+  return /\b(salary|hourly rate|pay rate|compensation|wage)\b/.test(blob)
+}
+
+export function seedSellingToAi() {
+  return SELLING_TO_AI_SEED.map((row, index) => ({
+    id: `seed-ai-${index}`,
+    sortOrder: index,
+    title: row.title,
+    owner: row.owner,
+    aiAgentPlan: row.aiAgentPlan,
+    readiness: row.readiness,
+  }))
+}

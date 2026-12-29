@@ -120,10 +120,20 @@ function applyAnnounceProfiles(people, profileRows) {
 
 const ANNOUNCE_COLUMNS = 'id, name, birthday, start_date, show_on_announcements'
 
+function isPermissionError(error) {
+  const text = errorText(error)
+  return text.includes('permission') || text.includes('42501') || text.includes('rls') || text.includes('not allowed')
+}
+
 export async function fetchAnnouncementPeople() {
+  const view = await supabase.from('labor_announcement_people').select(ANNOUNCE_COLUMNS).order('name')
+  if (!view.error) {
+    const all = view.data || []
+    return { rows: applyAnnounceProfiles(all.filter((row) => !isProfileRow(row)), all.filter(isProfileRow)).filter((row) => !isUnassignedRate(row.name)) }
+  }
   const { data, error } = await supabase.from('labor_rates').select(ANNOUNCE_COLUMNS).order('name')
   if (error) {
-    if (isMissingTable(error, 'labor_rates')) return null
+    if (isMissingTable(error, 'labor_rates') || isMissingTable(view.error, 'labor_announcement_people') || isPermissionError(error)) return null
     throw error
   }
   const all = data || []
@@ -138,21 +148,24 @@ export async function fetchLaborRates() {
   }
   if (isMissingAnnounceColumn(full.error) && !isMissingWorkerColumn(full.error)) {
     const worker = await supabase.from('labor_rates').select(WORKER_COLUMNS).order('position').order('name')
-    if (worker.error) throw worker.error
+    if (worker.error) {
+      if (isPermissionError(worker.error)) return null
+      throw worker.error
+    }
     const all = worker.data || []
     return { rows: withUnassignedRate(applyAnnounceProfiles(all.filter((row) => !isProfileRow(row)), all.filter(isProfileRow))), profileReady: true }
   }
   if (isMissingProfileColumn(full.error)) {
     const basic = await supabase.from('labor_rates').select(BASIC_COLUMNS).order('position').order('name')
     if (basic.error) {
-      if (isMissingTable(basic.error, 'labor_rates')) return null
+      if (isMissingTable(basic.error, 'labor_rates') || isPermissionError(basic.error)) return null
       throw basic.error
     }
     const all = basic.data || []
     const people = withUnassignedRate(applyProfileRows(all.filter((row) => !isProfileRow(row)), all.filter(isProfileRow)))
     return { rows: people, profileReady: true }
   }
-  if (isMissingTable(full.error, 'labor_rates')) return null
+  if (isMissingTable(full.error, 'labor_rates') || isPermissionError(full.error)) return null
   throw full.error
 }
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import PageHeader from '../components/PageHeader'
+import { supabase } from '../lib/supabase'
 import './org-structure.css'
 
 export default function OrgStructure() {
@@ -7,13 +8,28 @@ export default function OrgStructure() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    fetch('/org-content/org-structure.html')
+    let cancelled = false
+    supabase.auth.getSession()
+      .then(({ data }) => {
+        const token = data?.session?.access_token
+        if (!token) throw new Error('missing')
+        return fetch('/api/org-structure', {
+          headers: { Authorization: `Bearer ${token}` },
+        })
+      })
       .then((res) => {
         if (!res.ok) throw new Error('missing')
         return res.text()
       })
-      .then(setHtml)
-      .catch(() => setError('The org chart did not load.'))
+      .then((text) => {
+        if (!cancelled) setHtml(text)
+      })
+      .catch(() => {
+        if (!cancelled) setError('The org chart did not load.')
+      })
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   return (

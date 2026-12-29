@@ -175,6 +175,7 @@ export function MobileTabBar({ onOpenTimer, onOpenActivity, billingAllowedOverri
   const billingAllowed = billingAllowedOverride || billingFromHook
   const canSeePath = (path) => {
     if (path === '/billing' || path === '/team/billing' || path === '/billing/subscriptions' || path === '/team/billing/subscriptions') return canSeeTeamSection && billingAllowed
+    if (path === '/team' || path.startsWith('/team/')) return canSeeTeamSection
     if (['/people', '/new_admin', '/admin', '/profitability/team', '/scenarios', '/scenarios/allocation', '/working', '/org-structure', '/team/workflows'].includes(path)) return canSeeTeamSection
     if (path === '/score-card') return canSeeScoreCard
     if (path === '/financials') return canSeeCompanyFinancials

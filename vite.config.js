@@ -13,6 +13,7 @@ import { emptySubscriptions, loadBillingSubscriptions } from './server/billingSu
 import { getTeamPerformance } from './server/teamPerformanceData.js'
 import { assertProfitabilityAccess, getProfitability, getProfitabilityForSlug } from './server/profitabilityData.js'
 import { assertHoursAccess } from './server/teamAccess.js'
+import { ORG_STRUCTURE_HTML } from './server/orgStructureHtml.js'
 
 // Generate a build version for cache busting
 const buildVersion = Date.now().toString(36)
@@ -251,6 +252,35 @@ function competitorPlugin(env) {
   }
 }
 
+function orgStructurePlugin(env) {
+  return {
+    name: 'org-structure-api',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const pathname = req.url?.split('?')[0]
+        if (pathname !== '/api/org-structure') return next()
+        res.setHeader('Cache-Control', 'private, no-store')
+        if (req.method !== 'GET') {
+          res.statusCode = 405
+          res.end()
+          return
+        }
+        const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '')
+        const gate = await assertHoursAccess(env, token)
+        if (!gate.ok) {
+          res.statusCode = gate.status
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ error: gate.error }))
+          return
+        }
+        res.statusCode = 200
+        res.setHeader('Content-Type', 'text/html; charset=utf-8')
+        res.end(ORG_STRUCTURE_HTML)
+      })
+    },
+  }
+}
+
 function teamPerformancePlugin(env) {
   return {
     name: 'team-performance-api',
@@ -375,6 +405,7 @@ export default defineConfig(({ mode }) => {
     react(),
     featurePriorityPlugin(env),
     teamPerformancePlugin(env),
+    orgStructurePlugin(env),
     profitabilityPlugin(env),
     hostingPlugin(env),
     websitesPlugin(env),

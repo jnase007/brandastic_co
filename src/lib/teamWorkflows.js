@@ -1,4 +1,4 @@
-import { SELLING_TO_AI_SEED, TEAM_WORKFLOW_PLACEHOLDER, TEAM_WORKFLOW_SEED, TEAM_WORKFLOW_STARTER } from './teamWorkflowsSeed.js'
+import { TEAM_WORKFLOW_PLACEHOLDER, TEAM_WORKFLOW_STARTER } from './teamWorkflowsConstants.js'
 
 export const TEAM_WORKFLOWS_PATH = '/team/workflows'
 
@@ -131,32 +131,6 @@ export function workflowPatchToDb(patch) {
   return db
 }
 
-export function seedTeamWorkflows() {
-  return TEAM_WORKFLOW_SEED.map((member, memberIndex) => ({
-    id: `seed-member-${memberIndex}`,
-    sortOrder: memberIndex,
-    name: member.name,
-    email: member.email,
-    roleTitle: member.roleTitle,
-    notes: member.notes,
-    memberGroup: member.memberGroup === 'contractor' ? 'contractor' : 'employee',
-    workflows: member.workflows.map((workflow, workflowIndex) => ({
-      id: `seed-workflow-${memberIndex}-${workflowIndex}`,
-      memberId: `seed-member-${memberIndex}`,
-      sortOrder: workflowIndex,
-      workflow: workflow.workflow,
-      frequency: workflow.frequency,
-      toolsUsed: workflow.toolsUsed,
-      hoursPerMonth: workflow.hoursPerMonth,
-      aiAgentPlan: workflow.aiAgentPlan,
-      automationReadiness: workflow.automationReadiness,
-      status: workflow.status,
-      isPlaceholder: Boolean(workflow.isPlaceholder),
-      isStarter: Boolean(workflow.isStarter),
-    })),
-  }))
-}
-
 export function blankMember(sortOrder, memberGroup = 'employee') {
   return {
     sortOrder,
@@ -255,22 +229,6 @@ export function readinessCounts(members) {
 export function hoursLabel(value) {
   const raw = text(value).trim()
   return raw || 'Blank until known'
-}
-
-export function seedContainsPayData(seed = TEAM_WORKFLOW_SEED) {
-  const blob = JSON.stringify(seed).toLowerCase()
-  return /\b(salary|hourly rate|pay rate|compensation|wage)\b/.test(blob)
-}
-
-export function seedSellingToAi() {
-  return SELLING_TO_AI_SEED.map((row, index) => ({
-    id: `seed-ai-${index}`,
-    sortOrder: index,
-    title: row.title,
-    owner: row.owner,
-    aiAgentPlan: row.aiAgentPlan,
-    readiness: row.readiness,
-  }))
 }
 
 export function workstreamFromDb(row) {
