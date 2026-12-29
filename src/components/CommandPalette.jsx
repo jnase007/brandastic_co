@@ -40,6 +40,7 @@ import {
 import { cn } from '../lib/utils'
 import { toggleTheme } from '../lib/theme'
 import { supabase } from '../lib/supabase'
+import { useAuth } from '../contexts/AuthContext'
 import { Badge } from './ui/badge'
 
 const COMMANDS = [
@@ -88,6 +89,7 @@ function formatMinutes(minutes) {
 
 export default function CommandPalette({ open, onOpenChange, onAction }) {
   const navigate = useNavigate()
+  const { canSeeTeamSection } = useAuth()
   const inputRef = useRef(null)
   const [query, setQuery] = useState('')
   const [selectedIndex, setSelectedIndex] = useState(0)
@@ -211,7 +213,7 @@ export default function CommandPalette({ open, onOpenChange, onAction }) {
         }
         
         // Add team member results
-        if (teamRes.data?.length) {
+        if (canSeeTeamSection && teamRes.data?.length) {
           teamRes.data.forEach(m => {
             results.push({
               id: `member-${m.id}`,
@@ -256,12 +258,14 @@ export default function CommandPalette({ open, onOpenChange, onAction }) {
         clearTimeout(searchTimeoutRef.current)
       }
     }
-  }, [query])
+  }, [query, canSeeTeamSection])
 
   // Filter commands based on query
   const filteredCommands = COMMANDS.filter(cmd =>
-    cmd.label.toLowerCase().includes(query.toLowerCase()) ||
-    cmd.category.toLowerCase().includes(query.toLowerCase())
+    (canSeeTeamSection || cmd.path !== '/team') && (
+      cmd.label.toLowerCase().includes(query.toLowerCase()) ||
+      cmd.category.toLowerCase().includes(query.toLowerCase())
+    )
   )
 
   // Group by category (including search results)

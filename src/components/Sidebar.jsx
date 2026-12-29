@@ -172,6 +172,7 @@ export default function Sidebar({
     if (item.path === '/financials') return canSeeCompanyFinancials
     if (item.path === '/profitability') return canSeeProfitability
     if (item.path === '/admin' || item.path === '/new_admin') return canSeeTeamSection
+    if (item.path === '/team' || item.path.startsWith('/team/')) return canSeeTeamSection
     return true
   })
   const featureNav = useFeatureListNav()?.nav

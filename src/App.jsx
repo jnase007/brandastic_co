@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, lazy, Suspense, useTransition, useRef
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useAuth } from './contexts/AuthContext'
+import AccessDenied from './components/AccessDenied'
 import { GamificationProvider } from './contexts/GamificationContext'
 import PageLoadingBar from './components/PageLoadingBar'
 import { SectionPageAccent } from './components/NavSectionAccent'
@@ -390,8 +391,11 @@ function RetainersRoute({ children }) {
 }
 
 function JustinSandyRoute({ children }) {
-  const { canSeeTeamSection } = useAuth()
-  return <AreaRoute allowed={canSeeTeamSection}>{children}</AreaRoute>
+  const { loading, user, canSeeTeamSection } = useAuth()
+  if (loading) return <LoadingScreen />
+  if (!user) return <Navigate to="/login" replace />
+  if (!canSeeTeamSection) return <AccessDenied />
+  return children
 }
 
 function DefaultHome() {
@@ -1113,9 +1117,9 @@ function App() {
               <Route
                 path="/team"
                 element={
-                  <TeamRoute>
+                  <JustinSandyRoute>
                     <TeamHub />
-                  </TeamRoute>
+                  </JustinSandyRoute>
                 }
               />
               <Route
@@ -1193,9 +1197,9 @@ function App() {
               <Route
                 path="/team/:memberId"
                 element={
-                  <TeamRoute>
+                  <JustinSandyRoute>
                     <TeamMemberDetail />
-                  </TeamRoute>
+                  </JustinSandyRoute>
                 }
               />
               <Route
@@ -1574,9 +1578,9 @@ function App() {
               <Route
                 path="/admin-hub"
                 element={
-                  <AdminRoute>
+                  <JustinSandyRoute>
                     <AdminHub />
-                  </AdminRoute>
+                  </JustinSandyRoute>
                 }
               />
 

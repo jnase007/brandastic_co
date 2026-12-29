@@ -7,13 +7,16 @@ import {
   memberFromDb,
   membersInGroup,
   readinessCounts,
-  seedContainsPayData,
-  seedSellingToAi,
-  seedTeamWorkflows,
   teamWorkflowsApiForPage,
   workflowPatchToDb,
 } from '../src/lib/teamWorkflows.js'
-import { TEAM_WORKFLOW_PLACEHOLDER, TEAM_WORKFLOW_STARTER } from '../src/lib/teamWorkflowsSeed.js'
+import {
+  TEAM_WORKFLOW_PLACEHOLDER,
+  TEAM_WORKFLOW_STARTER,
+  seedContainsPayData,
+  seedSellingToAi,
+  seedTeamWorkflows,
+} from '../src/lib/teamWorkflowsSeed.js'
 
 describe('team workflows access and seed', () => {
   it('lives in the Team section path and reuses the Justin and Sandy rule', () => {
@@ -38,7 +41,6 @@ describe('team workflows access and seed', () => {
     assert.deepEqual(membersInGroup(members, 'contractor').map((member) => member.name), [
       'Erin',
       'Megan',
-      'Clara',
       'Melissa',
       'CJ',
       'Cory',
@@ -48,7 +50,8 @@ describe('team workflows access and seed', () => {
     const erin = members.find((member) => member.name === 'Erin')
     assert.equal(erin.memberGroup, 'contractor')
     assert.equal(erin.email, 'erin@brandastic.com')
-    assert.match(erin.roleTitle, /QuickBooks monthly reconciliation with P&L/)
+    assert.match(erin.roleTitle, /QuickBooks \/ bookkeeping/)
+    assert.match(erin.notes, /QuickBooks work the bot can likely take over/)
     assert.equal(erin.workflows.some((workflow) => workflow.workflow === 'Follows up with inbound leads'), true)
     assert.equal(erin.workflows.some((workflow) => workflow.workflow === 'Answers the office phone and routes callers'), true)
     assert.equal(erin.workflows.some((workflow) => workflow.workflow === 'RFP step 3: reviews RFPs and gets insurance certificates etc.'), true)
@@ -68,7 +71,7 @@ describe('team workflows access and seed', () => {
       assert.equal(person.workflows[0].workflow, TEAM_WORKFLOW_PLACEHOLDER)
       assert.equal(person.workflows[0].isPlaceholder, true)
     }
-    for (const name of ['Megan', 'Clara', 'CJ', 'Cory', 'Jonathan']) {
+    for (const name of ['Megan', 'CJ', 'Cory', 'Jonathan']) {
       const person = members.find((member) => member.name === name)
       assert.equal(person.memberGroup, 'contractor')
       assert.equal(person.workflows[0].status, TEAM_WORKFLOW_STARTER)
@@ -83,7 +86,7 @@ describe('team workflows access and seed', () => {
     assert.equal(cory.workflows.some((workflow) => workflow.workflow === 'Agent-actionable booking and audit requests'), true)
     const allison = members.find((member) => member.name === 'Allison')
     assert.equal(allison.memberGroup, 'contractor')
-    assert.equal(allison.roleTitle, 'Outside payroll contractor')
+    assert.equal(allison.roleTitle, 'Payroll, $600 per month')
     assert.match(allison.notes, /\$600 per month/)
     assert.match(allison.notes, /AI opportunity \(later, not now\): the bot could pull Tempo hours and prepare payroll, which could replace the \$600\/mo service\./)
     assert.equal(allison.workflows.length, 1)
@@ -98,10 +101,12 @@ describe('team workflows access and seed', () => {
   })
 
   it('counts workflows by labeled readiness', () => {
-    const counts = readinessCounts(seedTeamWorkflows())
-    assert.equal(counts.total, 34)
+    const seeded = seedTeamWorkflows()
+    const counts = readinessCounts(seeded)
+    assert.equal(counts.total, 33)
     assert.equal(counts.readyNow, 4)
-    assert.equal(counts.needsSetup, 24)
+    assert.equal(counts.needsSetup, 23)
+    assert.equal(seeded.some((member) => member.name === 'Clara'), false)
     assert.equal(counts.keepHuman, 2)
     assert.equal(counts.inProgress, 1)
     assert.equal(counts.unset, 3)

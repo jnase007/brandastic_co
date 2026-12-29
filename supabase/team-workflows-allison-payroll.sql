@@ -7,7 +7,7 @@ values (
   14,
   'Allison',
   '',
-  'Outside payroll contractor',
+  'Payroll, $600 per month',
   '$600 per month. AI opportunity (later, not now): the bot could pull Tempo hours and prepare payroll, which could replace the $600/mo service.',
   'contractor'
 )

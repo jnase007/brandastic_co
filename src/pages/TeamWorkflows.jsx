@@ -17,8 +17,6 @@ import {
   nextSortOrder,
   readinessCounts,
   removeWorkflow,
-  seedSellingToAi,
-  seedTeamWorkflows,
   teamWorkflowsApiForPage,
 } from '../lib/teamWorkflows'
 import './team-workflows.css'
@@ -136,10 +134,10 @@ export default function TeamWorkflows({ preview = false }) {
     getUserId: () => userIdRef.current,
   })
   const mode = resolved.mode
-  const [loading, setLoading] = useState(() => mode !== 'seed')
+  const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
-  const [members, setMembers] = useState(() => (mode === 'seed' ? seedTeamWorkflows() : []))
-  const [workstreams, setWorkstreams] = useState(() => (mode === 'seed' ? seedSellingToAi() : []))
+  const [members, setMembers] = useState([])
+  const [workstreams, setWorkstreams] = useState([])
   const [saveState, setSaveState] = useState({ status: 'idle', message: '' })
   const [pendingRemove, setPendingRemove] = useState(null)
   const [loadId, setLoadId] = useState(0)
@@ -166,11 +164,29 @@ export default function TeamWorkflows({ preview = false }) {
     })
     apiRef.current = next.api
     if (next.mode === 'seed' || !next.api) {
-      setMembers(seedTeamWorkflows())
-      setWorkstreams(seedSellingToAi())
-      setLoading(false)
-      setLoadError('')
-      return undefined
+      if (!import.meta.env.DEV) {
+        setMembers([])
+        setWorkstreams([])
+        setLoading(false)
+        setLoadError('Team Workflows needs a signed-in Justin or Sandy session.')
+        return undefined
+      }
+      import('../lib/teamWorkflowsSeed.js').then((seed) => {
+        if (cancelled) return
+        setMembers(seed.seedTeamWorkflows())
+        setWorkstreams(seed.seedSellingToAi())
+        setLoading(false)
+        setLoadError('')
+      }).catch((error) => {
+        if (cancelled) return
+        setMembers([])
+        setWorkstreams([])
+        setLoadError(errorMessage(error, 'Could not load Team Workflows'))
+        setLoading(false)
+      })
+      return () => {
+        cancelled = true
+      }
     }
     setLoading(true)
     setLoadError('')
