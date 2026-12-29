@@ -43,6 +43,7 @@ describe('team workflows access and seed', () => {
       'CJ',
       'Cory',
       'Jonathan',
+      'Allison',
     ])
     const erin = members.find((member) => member.name === 'Erin')
     assert.equal(erin.memberGroup, 'contractor')
@@ -80,6 +81,17 @@ describe('team workflows access and seed', () => {
     assert.equal(cj.workflows.some((workflow) => workflow.workflow === 'Measure AI visibility'), true)
     assert.equal(cory.workflows.some((workflow) => workflow.workflow === 'Agent-readable site'), true)
     assert.equal(cory.workflows.some((workflow) => workflow.workflow === 'Agent-actionable booking and audit requests'), true)
+    const allison = members.find((member) => member.name === 'Allison')
+    assert.equal(allison.memberGroup, 'contractor')
+    assert.equal(allison.roleTitle, 'Outside payroll contractor')
+    assert.match(allison.notes, /\$600 per month/)
+    assert.match(allison.notes, /AI opportunity \(later, not now\): the bot could pull Tempo hours and prepare payroll, which could replace the \$600\/mo service\./)
+    assert.equal(allison.workflows.length, 1)
+    assert.match(allison.workflows[0].workflow, /Contractors Payroll Hours/)
+    assert.equal(allison.workflows[0].frequency, 'Every pay period')
+    assert.equal(allison.workflows[0].hoursPerMonth, '')
+    assert.match(allison.workflows[0].aiAgentPlan, /Agent pulls Tempo contractor hours/)
+    assert.equal(allison.workflows[0].automationReadiness, 'Needs setup')
     assert.equal(seedSellingToAi().length, 4)
     assert.equal(seedSellingToAi()[0].readiness, 'In progress')
     assert.equal(seedContainsPayData(), false)
@@ -87,9 +99,9 @@ describe('team workflows access and seed', () => {
 
   it('counts workflows by labeled readiness', () => {
     const counts = readinessCounts(seedTeamWorkflows())
-    assert.equal(counts.total, 33)
+    assert.equal(counts.total, 34)
     assert.equal(counts.readyNow, 4)
-    assert.equal(counts.needsSetup, 23)
+    assert.equal(counts.needsSetup, 24)
     assert.equal(counts.keepHuman, 2)
     assert.equal(counts.inProgress, 1)
     assert.equal(counts.unset, 3)

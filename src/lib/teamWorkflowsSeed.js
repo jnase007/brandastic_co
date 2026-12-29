@@ -469,4 +469,24 @@ export const TEAM_WORKFLOW_SEED = [
       ),
     ],
   },
+  {
+    name: 'Allison',
+    email: '',
+    roleTitle: 'Outside payroll contractor',
+    notes: '$600 per month. AI opportunity (later, not now): the bot could pull Tempo hours and prepare payroll, which could replace the $600/mo service.',
+    memberGroup: 'contractor',
+    workflows: [
+      {
+        workflow: 'Runs payroll. Every pay period someone opens Jira > Apps > Tempo > Reports > saved report \'Contractors Payroll Hours\', sets the pay-period dates, exports the PDF Summary of each contractor\'s logged hours, and emails it to Allison, who completes payroll.',
+        frequency: 'Every pay period',
+        toolsUsed: 'Jira, Tempo Reports, saved report Contractors Payroll Hours, email',
+        hoursPerMonth: '',
+        aiAgentPlan: 'Agent pulls Tempo contractor hours for the pay period and prepares the payroll packet for review. Later, not now.',
+        automationReadiness: 'Needs setup',
+        status: 'Not started',
+        isPlaceholder: false,
+        isStarter: false,
+      },
+    ],
+  },
 ]
