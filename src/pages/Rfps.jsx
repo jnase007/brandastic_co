@@ -359,6 +359,7 @@ const VALUE_SOURCE = {
   'Unconfirmed est.': { chip: 'bg-violet-100 text-violet-800', panel: 'border-violet-200 bg-violet-50' },
   'Prior pool cap': { chip: 'bg-sky-100 text-sky-800', panel: 'border-sky-200 bg-sky-50' },
   'Not disclosed': { chip: 'bg-slate-200 text-slate-600', panel: 'border-slate-200 bg-slate-50' },
+  'Stated budget': { chip: 'bg-emerald-100 text-emerald-800', panel: 'border-emerald-200 bg-emerald-50' },
 }
 
 function valueMeta(source) {

@@ -38,6 +38,7 @@ export function platformLabel(rfp) {
   if (rfp.platform === 'other') {
     return rfp.requiredPlatform ? `Other platform required: ${rfp.requiredPlatform}` : RFP_PLATFORMS.other
   }
+  if (rfp.platformLabel) return rfp.platformLabel
   return RFP_PLATFORMS[rfp.platform] || RFP_PLATFORMS.unknown
 }
 
