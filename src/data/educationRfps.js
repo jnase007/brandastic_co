@@ -16,6 +16,7 @@
  * unknown: the listing does not say. Other-platform RFPs stay on the list and
  * drop out of the Websites filter by default.
  *
+ * sector is optional. Entries with no sector field are Education.
  * status is one of: New, Reviewing, In progress, Submitted, Won, Lost, Pass.
  * value is { summary, detail, source }. summary is the card headline. detail is
  * the labeled breakdown. source is the confidence tag: Official Q&A, Official RFP,

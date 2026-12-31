@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { educationRfps, expectedRfps, sharedRfpDocs } from '../src/data/educationRfps.js'
+import { nonEducationMarketingRfps } from '../src/data/nonEducationMarketingRfps.js'
 import {
   calendarDaysUntil,
+  countRfpsBySector,
   countRfpsByWorkType,
+  rfpSector,
   decorateRfp,
   isNonWordpressWebsite,
   notAFitLabel,
@@ -525,5 +528,25 @@ describe('education RFP tracker', () => {
     assert.equal(matchesRfpFilters(drupal, { workType: 'websites' }), false)
     assert.equal(matchesRfpFilters(drupal, { workType: 'all' }), true)
     assert.equal(educationRfps.some((rfp) => isNonWordpressWebsite(rfp)), false)
+  })
+
+  it('keeps education RFPs as Education and filters the 17 non-education marketing RFPs', () => {
+    assert.equal(nonEducationMarketingRfps.length, 17)
+    assert.equal(educationRfps.every((rfp) => rfpSector(rfp) === 'Education'), true)
+    assert.equal(nonEducationMarketingRfps.every((rfp) => rfp.sector === 'Non-education'), true)
+    assert.equal(nonEducationMarketingRfps.every((rfp) => rfp.status === 'New'), true)
+    assert.equal(nonEducationMarketingRfps.every((rfp) => rfp.workTypes.includes('marketing')), true)
+    const tracked = [...educationRfps, ...nonEducationMarketingRfps]
+    const sectorCounts = countRfpsBySector(tracked)
+    assert.equal(sectorCounts.all, 56)
+    assert.equal(sectorCounts.education, 39)
+    assert.equal(sectorCounts['non-education'], 17)
+    const workCounts = countRfpsByWorkType(tracked)
+    assert.equal(workCounts.websites, 17)
+    assert.equal(workCounts.marketing, 40)
+    assert.equal(tracked.filter((rfp) => matchesRfpFilters(rfp, { sector: 'non-education', workType: 'websites' })).length, 0)
+    assert.equal(tracked.filter((rfp) => matchesRfpFilters(rfp, { sector: 'non-education', workType: 'marketing' })).length, 17)
+    assert.equal(tracked.find((rfp) => rfp.id === 'mtc-lpa-rfq-29368').dueDate, '2027-01-12')
+    assert.equal(tracked.find((rfp) => rfp.id === 'puyallup-destination-marketing').fit, 2)
   })
 })

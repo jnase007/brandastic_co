@@ -53,6 +53,32 @@ export function matchesWorkType(rfp, workType) {
   return rfpWorkTypes(rfp).includes(workType)
 }
 
+export const RFP_SECTORS = [
+  { id: 'all', label: 'All' },
+  { id: 'education', label: 'Education' },
+  { id: 'non-education', label: 'Non-education' },
+]
+
+export function rfpSector(rfp) {
+  return rfp?.sector === 'Non-education' ? 'Non-education' : 'Education'
+}
+
+export function matchesSector(rfp, sector) {
+  if (!sector || sector === 'all') return true
+  if (sector === 'education') return rfpSector(rfp) === 'Education'
+  if (sector === 'non-education') return rfpSector(rfp) === 'Non-education'
+  return true
+}
+
+export function countRfpsBySector(rfps) {
+  const counts = { all: rfps.length, education: 0, 'non-education': 0 }
+  for (const rfp of rfps) {
+    if (rfpSector(rfp) === 'Non-education') counts['non-education'] += 1
+    else counts.education += 1
+  }
+  return counts
+}
+
 export function countRfpsByWorkType(rfps) {
   const counts = { all: rfps.length, websites: 0, marketing: 0, both: 0 }
   for (const rfp of rfps) {
@@ -157,6 +183,7 @@ export function matchesRfpFilters(rfp, filters) {
   if (filters.status && filters.status !== 'all' && rfp.status !== filters.status) return false
   if (filters.state && filters.state !== 'all' && rfp.state !== filters.state) return false
   if (filters.workType && !matchesWorkType(rfp, filters.workType)) return false
+  if (filters.sector && !matchesSector(rfp, filters.sector)) return false
   if (filters.date && rfp.dueDate !== filters.date && !(rfp.milestones || []).some((item) => item.date === filters.date)) return false
   return true
 }
