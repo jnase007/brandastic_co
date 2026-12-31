@@ -41,6 +41,7 @@ const PATH_PREFIXES = [
   ['/profitability/websites', 'Delivery'],
   ['/profitability', 'Delivery'],
   ['/score-card', 'Sales'],
+  ['/leads', 'Sales'],
   ['/deals', 'Sales'],
   ['/analytics', 'Sales'],
   ['/competitor-ads', 'Sales'],

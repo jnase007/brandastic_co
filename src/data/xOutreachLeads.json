@@ -1,0 +1,94 @@
+{
+  "experiment": {
+    "title": "X Outreach: Channel Experiment",
+    "goal": "This log tracks business owners found on X and how far each conversation goes, so the team can judge whether X is worth investing in as a lead channel."
+  },
+  "pipelineStages": ["Found", "Contacted", "Replied", "Call booked", "Kickoff", "Won"],
+  "leads": [
+    {
+      "id": "noah-cook",
+      "name": "Noah Cook",
+      "handle": "@noahtrcook",
+      "business": "Franks Motorcars",
+      "location": "Laguna Beach, CA",
+      "postUrl": "https://x.com/noahtrcook/status/2138746671131705456",
+      "postDate": "2026-12-31",
+      "askedFor": "Local ideas on using AI at his family dealership",
+      "fitScore": 5,
+      "outreachStatus": "Replied publicly on X",
+      "outreachDate": "2026-12-31",
+      "pipelineStage": "Contacted",
+      "activity": [
+        {
+          "date": "2026-12-31",
+          "note": "Public reply on X."
+        }
+      ]
+    },
+    {
+      "id": "dustin-kdr",
+      "name": "Dustin",
+      "handle": "@CoinCommoner",
+      "business": "Big Rock Holdings / KDR Electrical Services",
+      "location": "Austin, TX",
+      "postUrl": "https://x.com/CoinCommoner/status/2136131802167156823",
+      "postDate": "2026-12-24",
+      "askedFor": "An SEO and Google Ads specialist to reach property managers",
+      "fitScore": 5,
+      "outreachStatus": "DM blocked by his settings; public reply drafted",
+      "outreachDate": "2026-12-31",
+      "pipelineStage": "Contacted",
+      "activity": [
+        {
+          "date": "2026-12-31",
+          "note": "DM attempted, blocked by his settings; public reply drafted."
+        }
+      ]
+    },
+    {
+      "id": "aizik-zimerman",
+      "name": "Aizik Zimerman",
+      "handle": "@AizikZimerman",
+      "business": "J. Blanton Plumbing",
+      "location": "Chicago area, IL",
+      "postUrl": "https://x.com/AizikZimerman/status/2138113139615150099",
+      "postDate": "2026-12-29",
+      "askedFor": "A Meta ads agency recommendation",
+      "fitScore": 4,
+      "outreachStatus": "Not contacted",
+      "outreachDate": "",
+      "pipelineStage": "Found",
+      "activity": []
+    },
+    {
+      "id": "russell-kirk",
+      "name": "Dr. Russell Kirk",
+      "handle": "@RussellKirkDDS",
+      "business": "Tennessee Implant and Oral Surgery",
+      "location": "Lebanon, TN",
+      "postUrl": "",
+      "postDate": "2026-12-24",
+      "askedFor": "Where to find an AI agent for his practice",
+      "fitScore": 3,
+      "outreachStatus": "Not contacted",
+      "outreachDate": "",
+      "pipelineStage": "Found",
+      "activity": []
+    },
+    {
+      "id": "jacob-midoperation",
+      "name": "Jacob",
+      "handle": "@midoperation",
+      "business": "Unnamed manufacturer",
+      "location": "New York",
+      "postUrl": "",
+      "postDate": "2026-12-14",
+      "askedFor": "An AEO/SEO specialist",
+      "fitScore": 3,
+      "outreachStatus": "Not contacted",
+      "outreachDate": "",
+      "pipelineStage": "Found",
+      "activity": []
+    }
+  ]
+}

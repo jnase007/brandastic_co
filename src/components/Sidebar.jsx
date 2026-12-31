@@ -399,7 +399,7 @@ export default function Sidebar({
               : item.path === '/profitability/websites'
                 ? location.pathname.startsWith('/profitability/websites')
                 : item.path === '/score-card'
-                  ? location.pathname.startsWith('/score-card')
+                  ? location.pathname.startsWith('/score-card') || location.pathname === '/leads'
                   : item.path === '/billing'
                     ? location.pathname === '/billing' || location.pathname.startsWith('/billing/')
                     : item.path === '/deals'

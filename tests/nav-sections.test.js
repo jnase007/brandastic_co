@@ -20,6 +20,7 @@ describe('nav section accents', () => {
 
   it('maps current and nested section pages, including new strategy and team paths', () => {
     assert.equal(sectionForPath('/score-card'), 'Sales')
+    assert.equal(sectionForPath('/leads'), 'Sales')
     assert.equal(sectionForPath('/deals/reporting'), 'Sales')
     assert.equal(sectionForPath('/profitability'), 'Delivery')
     assert.equal(sectionForPath('/profitability/websites'), 'Delivery')
