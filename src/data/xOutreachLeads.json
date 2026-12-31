@@ -46,6 +46,26 @@
       ]
     },
     {
+      "id": "tyler-harrington",
+      "name": "Tyler Harrington",
+      "handle": "@TyDHarrington",
+      "business": "Koala Coolin (residential and commercial HVAC)",
+      "location": "Fort Lauderdale / Oakland Park, FL",
+      "postUrl": "https://x.com/TyDHarrington/status/2138470237901082840",
+      "postDate": "2026-12-30",
+      "askedFor": "Whether local influencer partnerships work for a home services business",
+      "fitScore": 2,
+      "outreachStatus": "Contacted",
+      "outreachDate": "2026-12-31",
+      "pipelineStage": "Contacted",
+      "activity": [
+        {
+          "date": "2026-12-31",
+          "note": "Justin replied publicly on X with a tip (techs' before/after clips as zip-targeted Meta ads, plus Apollo lookalikes for commercial): https://x.com/justinnassie/status/2138784473936216483. A Koala Coolin marketing plan doc is prepared."
+        }
+      ]
+    },
+    {
       "id": "aizik-zimerman",
       "name": "Aizik Zimerman",
       "handle": "@AizikZimerman",

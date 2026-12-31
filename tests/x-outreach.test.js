@@ -6,10 +6,10 @@ import { xOutreachCounts, xPostUrl, xProfileUrl } from '../src/lib/xOutreach.js'
 const data = JSON.parse(readFileSync(new URL('../src/data/xOutreachLeads.json', import.meta.url), 'utf8'))
 
 describe('X outreach channel experiment', () => {
-  it('seeds five found leads, two contacted, and no replies or meetings', () => {
+  it('seeds six found leads, three contacted, and no replies or meetings', () => {
     const counts = xOutreachCounts(data.leads)
-    assert.equal(counts.found, 5)
-    assert.equal(counts.contacted, 2)
+    assert.equal(counts.found, 6)
+    assert.equal(counts.contacted, 3)
     assert.equal(counts.replies, 0)
     assert.equal(counts.meetings, 0)
   })
@@ -25,6 +25,22 @@ describe('X outreach channel experiment', () => {
     assert.equal(dustin.outreachDate, '2026-12-31')
     assert.equal(dustin.activity[0].note, 'DM attempted Dec 31, blocked by his X settings; no further outreach for now.')
     assert.doesNotMatch(JSON.stringify(dustin), /public reply drafted/i)
+  })
+
+  it('adds Tyler Harrington as contacted on Dec 31 with the public reply note', () => {
+    const tyler = data.leads.find((lead) => lead.handle === '@TyDHarrington')
+    assert.equal(tyler.name, 'Tyler Harrington')
+    assert.equal(tyler.business, 'Koala Coolin (residential and commercial HVAC)')
+    assert.equal(tyler.location, 'Fort Lauderdale / Oakland Park, FL')
+    assert.equal(tyler.postUrl, 'https://x.com/TyDHarrington/status/2138470237901082840')
+    assert.equal(tyler.postDate, '2026-12-30')
+    assert.equal(tyler.fitScore, 2)
+    assert.equal(tyler.pipelineStage, 'Contacted')
+    assert.equal(tyler.outreachStatus, 'Contacted')
+    assert.equal(tyler.outreachDate, '2026-12-31')
+    assert.match(tyler.activity[0].note, /Justin replied publicly on X/)
+    assert.match(tyler.activity[0].note, /https:\/\/x.com\/justinnassie\/status\/2138784473936216483/)
+    assert.match(tyler.activity[0].note, /Koala Coolin marketing plan doc is prepared/)
   })
 
   it('leaves unknown post links blank and keeps later pipeline stages countable', () => {
