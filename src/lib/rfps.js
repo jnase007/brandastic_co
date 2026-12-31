@@ -18,8 +18,37 @@ export function workTypeLabel(rfp) {
   return labels.join(' · ')
 }
 
+export const RFP_PLATFORMS = {
+  wordpress: 'WordPress required',
+  open: 'Open / CMS of our choice',
+  other: 'Other platform required',
+  unknown: 'Unknown',
+}
+
+export function isWebsiteRfp(rfp) {
+  return rfpWorkTypes(rfp).includes('websites')
+}
+
+export function isNonWordpressWebsite(rfp) {
+  return isWebsiteRfp(rfp) && rfp?.platform === 'other'
+}
+
+export function platformLabel(rfp) {
+  if (!isWebsiteRfp(rfp)) return ''
+  if (rfp.platform === 'other') {
+    return rfp.requiredPlatform ? `Other platform required: ${rfp.requiredPlatform}` : RFP_PLATFORMS.other
+  }
+  return RFP_PLATFORMS[rfp.platform] || RFP_PLATFORMS.unknown
+}
+
+export function notAFitLabel(rfp) {
+  if (!isNonWordpressWebsite(rfp)) return ''
+  return `Not a fit: requires ${rfp.requiredPlatform || 'another platform'}`
+}
+
 export function matchesWorkType(rfp, workType) {
   if (!workType || workType === 'all') return true
+  if (workType === 'websites') return isWebsiteRfp(rfp) && !isNonWordpressWebsite(rfp)
   return rfpWorkTypes(rfp).includes(workType)
 }
 
@@ -27,7 +56,7 @@ export function countRfpsByWorkType(rfps) {
   const counts = { all: rfps.length, websites: 0, marketing: 0, both: 0 }
   for (const rfp of rfps) {
     const types = rfpWorkTypes(rfp)
-    const hasWebsites = types.includes('websites')
+    const hasWebsites = types.includes('websites') && !isNonWordpressWebsite(rfp)
     const hasMarketing = types.includes('marketing')
     if (hasWebsites) counts.websites += 1
     if (hasMarketing) counts.marketing += 1
