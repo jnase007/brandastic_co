@@ -158,7 +158,7 @@ const WORKSPACE_ITEMS = [
 
 function pathActive(path, pathname) {
   if (path === '/billing') return pathname === '/billing' || pathname.startsWith('/billing/')
-  if (path === '/score-card') return pathname === '/score-card' || pathname.startsWith('/score-card/')
+  if (path === '/score-card') return pathname === '/score-card' || pathname.startsWith('/score-card/') || pathname === '/leads'
   if (path === '/deals') return pathname === '/deals' || pathname.startsWith('/deals/')
   if (path === '/profitability') return pathname === '/profitability'
   if (path === '/profitability/team') return pathname.startsWith('/profitability/team')

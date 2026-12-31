@@ -862,6 +862,14 @@ function App() {
     console.log('[App] Auth state:', { loading, user: user?.email || null, profile: profile?.full_name || null })
   }, [loading, user, profile])
 
+  if (import.meta.env.DEV && location.pathname === '/dev/leads') {
+    return (
+      <Suspense fallback={<PageLoader />}>
+        <ScoreCard />
+      </Suspense>
+    )
+  }
+
   if (import.meta.env.DEV && location.pathname === '/dev/deals-reporting') {
     return (
       <Suspense fallback={<PageLoader />}>
@@ -1441,6 +1449,14 @@ function App() {
               />
               <Route
                 path="/score-card"
+                element={
+                  <ScoreCardRoute>
+                    <ScoreCard />
+                  </ScoreCardRoute>
+                }
+              />
+              <Route
+                path="/leads"
                 element={
                   <ScoreCardRoute>
                     <ScoreCard />

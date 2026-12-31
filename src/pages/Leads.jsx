@@ -5,6 +5,7 @@ import { useToast } from '../hooks/useToast'
 import { Button } from '../components/ui/button'
 import { Input } from '../components/ui/input'
 import LeadContactDialog from '../components/LeadContactDialog'
+import XOutreachSection from '../components/XOutreachSection'
 import {
   CHANNEL_COLORS,
   DEAL_TYPES,
@@ -526,6 +527,8 @@ export default function Leads({ embedded = false }) {
         defaultStage="lead"
         onSaved={() => load()}
       />
+
+      <XOutreachSection />
     </div>
   )
 }
