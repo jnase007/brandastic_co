@@ -1,6 +1,9 @@
 import { test, expect } from '@playwright/test'
 import { educationRfps } from '../../src/data/educationRfps.js'
+import { nonEducationMarketingRfps } from '../../src/data/nonEducationMarketingRfps.js'
 import { daysLeftLabel, formatRfpDateLong, localIso, summarizeRfps, upcomingEvents } from '../../src/lib/rfps.js'
+
+const trackedRfps = [...educationRfps, ...nonEducationMarketingRfps]
 
 const PROGRESS_URL = '**/rest/v1/education_rfp_progress**'
 const CORS = {
@@ -41,7 +44,7 @@ test.describe('education RFPs', () => {
         body: JSON.stringify({ message: 'unauthorized' }),
       })
     })
-    const summary = summarizeRfps(educationRfps, new Date())
+    const summary = summarizeRfps(trackedRfps, new Date())
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/dev/rfps')
     await expect(page.getByRole('heading', { name: 'Education RFPs' })).toBeVisible({ timeout: 30000 })
@@ -149,7 +152,7 @@ test.describe('education RFPs', () => {
     await expect(page.locator('tr[data-rfp-id="suny-albany-2140160"]')).toContainText('kurure-cruz@albany.edu')
     await expect(page.locator('tr[data-rfp-id="dsu-27001-marketing"]')).toContainText('Andrew.Sogn@dsu.edu')
     await expect(page.locator('tr[data-rfp-id="umich-ross-rfp-0012471"]')).toContainText('pricejff@umich.edu')
-    const upcomingLabels = new Set(upcomingEvents(educationRfps, new Date()).map((event) => event.label))
+    const upcomingLabels = new Set(upcomingEvents(trackedRfps, new Date()).map((event) => event.label))
     await expect(page.getByTestId('rfp-timeline')).toContainText('Proposal due')
     if (upcomingLabels.has('Pre-proposal')) {
       await expect(page.getByTestId('rfp-timeline')).toContainText('Pre-proposal')
@@ -160,7 +163,10 @@ test.describe('education RFPs', () => {
     await expect(page.getByTestId('rfp-calendar')).toContainText('December 2026')
 
     await expect(page.getByTestId('rfp-filter-work-type-all')).toHaveAttribute('aria-checked', 'true')
-    await expect(page.getByTestId('rfp-filter-work-type-all')).toContainText(`${educationRfps.length} RFPs`)
+    await expect(page.getByTestId('rfp-filter-work-type-all')).toContainText(`${trackedRfps.length} RFPs`)
+    await expect(page.getByTestId('rfp-filter-sector-all')).toContainText(`${trackedRfps.length} RFPs`)
+    await expect(page.getByTestId('rfp-filter-sector-education')).toContainText(`${educationRfps.length} RFPs`)
+    await expect(page.getByTestId('rfp-filter-sector-non-education')).toContainText(`${nonEducationMarketingRfps.length} RFPs`)
     await expect(page.getByTestId('rfp-filter-work-type-websites')).toContainText('Websites')
     await expect(page.getByTestId('rfp-filter-work-type-marketing')).toContainText('Marketing')
     const websitesOpen = summary.open.filter((rfp) => rfp.workTypes.includes('websites') && rfp.platform !== 'other')
@@ -185,6 +191,25 @@ test.describe('education RFPs', () => {
     await expect(page.locator('tr[data-rfp-id="eos-website-rfq"]')).toHaveCount(0)
     await page.getByTestId('rfp-filter-work-type-all').click()
     await expect(page.getByTestId('rfp-row')).toHaveCount(summary.open.length)
+
+    await page.getByTestId('rfp-filter-sector-non-education').click()
+    await expect(page.getByTestId('rfp-filter-sector-non-education')).toHaveAttribute('aria-checked', 'true')
+    await expect(page.getByTestId('rfp-row')).toHaveCount(summary.open.filter((rfp) => rfp.sector === 'Non-education').length)
+    await expect(page.locator('tr[data-rfp-id="mtc-lpa-rfq-29368"]')).toBeVisible()
+    await expect(page.locator('tr[data-rfp-id="mtc-lpa-rfq-29368"]').getByTestId('rfp-sector')).toHaveText('Non-education')
+    await expect(page.locator('tr[data-rfp-id="puyallup-destination-marketing"]')).toBeVisible()
+    await expect(page.locator('tr[data-rfp-id="longwood-lu214-27-008"]')).toHaveCount(0)
+    await page.getByTestId('rfp-filter-work-type-websites').click()
+    await expect(page.getByTestId('rfp-row')).toHaveCount(0)
+    await page.getByTestId('rfp-filter-work-type-marketing').click()
+    await expect(page.getByTestId('rfp-row')).toHaveCount(summary.open.filter((rfp) => rfp.sector === 'Non-education').length)
+    await page.getByTestId('rfp-filter-sector-education').click()
+    await expect(page.getByTestId('rfp-row')).toHaveCount(summary.open.filter((rfp) => rfp.sector !== 'Non-education' && rfp.workTypes.includes('marketing')).length)
+    await expect(page.locator('tr[data-rfp-id="mtc-lpa-rfq-29368"]')).toHaveCount(0)
+    await page.getByTestId('rfp-filter-sector-all').click()
+    await page.getByTestId('rfp-filter-work-type-all').click()
+    await expect(page.getByTestId('rfp-row')).toHaveCount(summary.open.length)
+    await expect(page.locator('tr[data-rfp-id="cabrillo-rfp-27-01"]').getByTestId('rfp-sector')).toHaveText('Education')
 
     await page.getByTestId('rfp-filter-fit').selectOption('5')
     await expect(page.getByTestId('rfp-row')).toHaveCount(summary.open.filter((rfp) => rfp.fit === 5).length)
@@ -331,7 +356,7 @@ test.describe('education RFPs', () => {
     await page.goto('/dev/rfps')
     await expect(page.getByRole('heading', { name: 'Education RFPs' })).toBeVisible()
 
-    const summary = summarizeRfps(educationRfps, new Date())
+    const summary = summarizeRfps(trackedRfps, new Date())
     const tamusaRecord = [...summary.open, ...summary.closed].find((rfp) => rfp.id === 'tamusa-rfp-27-4013')
     if (tamusaRecord.past) {
       await openClosedSection(page)

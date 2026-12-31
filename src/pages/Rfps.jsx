@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ClipboardList, DollarSign, ExternalLink, FileText, Folder, HelpCircle, PenLine, Phone, Presentation } from 'lucide-react'
 import { educationRfps, expectedRfps, sharedRfpDocs } from '../data/educationRfps'
+import { nonEducationMarketingRfps } from '../data/nonEducationMarketingRfps'
 import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
 import { cn } from '../lib/utils'
@@ -15,9 +16,12 @@ import {
   signoffCount,
 } from '../lib/rfpProgress'
 import {
+  RFP_SECTORS,
   RFP_STATUSES,
   RFP_WORK_TYPES,
+  countRfpsBySector,
   countRfpsByWorkType,
+  rfpSector,
   daysLeftLabel,
   notAFitLabel,
   platformLabel,
@@ -269,6 +273,19 @@ function DaysBadge({ rfp }) {
   )
 }
 
+const trackedRfps = [...educationRfps, ...nonEducationMarketingRfps]
+
+function SectorLabel({ rfp }) {
+  return (
+    <span
+      data-testid="rfp-sector"
+      className="inline-flex rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-slate-700"
+    >
+      {rfpSector(rfp)}
+    </span>
+  )
+}
+
 function WorkTypeLabel({ rfp }) {
   const label = workTypeLabel(rfp)
   if (!label) return null
@@ -305,6 +322,47 @@ function PlatformLabel({ rfp }) {
         </span>
       ) : null}
     </span>
+  )
+}
+
+function SectorFilter({ value, counts, onChange }) {
+  return (
+    <fieldset className="min-w-0">
+      <legend className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Sector</legend>
+      <div
+        role="radiogroup"
+        aria-label="Filter RFPs by sector"
+        data-testid="rfp-filter-sector"
+        className="mt-1 flex flex-wrap gap-2"
+      >
+        {RFP_SECTORS.map((option) => {
+          const selected = value === option.id
+          const count = counts[option.id]
+          const countLabel = `${count} ${count === 1 ? 'RFP' : 'RFPs'}`
+          return (
+            <button
+              key={option.id}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              aria-label={`${option.label}, ${countLabel}`}
+              data-testid={`rfp-filter-sector-${option.id}`}
+              onClick={() => onChange(option.id)}
+              className={cn(
+                'inline-flex h-11 items-center gap-2 rounded-full border px-3 text-sm font-semibold outline-none transition sm:h-9',
+                'focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2',
+                selected
+                  ? 'border-slate-900 bg-slate-900 text-white hover:bg-slate-800 hover:text-white'
+                  : 'border-slate-300 bg-white text-slate-800 hover:border-slate-500 hover:bg-slate-100 hover:text-slate-900',
+              )}
+            >
+              <span>{option.label}</span>
+              <span className={cn('tabular-nums', selected ? 'text-white' : 'text-slate-600')}>{countLabel}</span>
+            </button>
+          )
+        })}
+      </div>
+    </fieldset>
   )
 }
 
@@ -503,6 +561,7 @@ function RfpCard({ rfp, onStatus, onDate, onStep, saveError }) {
           <h3 className="mt-1 text-base font-semibold leading-snug text-slate-900">{rfp.title}</h3>
           <p className="mt-1 text-sm font-medium text-slate-700">{rfp.agency}</p>
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            <SectorLabel rfp={rfp} />
             <WorkTypeLabel rfp={rfp} />
             <PlatformLabel rfp={rfp} />
           </div>
@@ -554,7 +613,7 @@ const COLUMNS = [
 ]
 
 function initialProgressMap() {
-  return Object.fromEntries(educationRfps.map((rfp) => [rfp.id, defaultRfpProgress(rfp)]))
+  return Object.fromEntries(trackedRfps.map((rfp) => [rfp.id, defaultRfpProgress(rfp)]))
 }
 
 export default function Rfps() {
@@ -564,6 +623,7 @@ export default function Rfps() {
   const [status, setStatus] = useState('all')
   const [state, setState] = useState('all')
   const [workType, setWorkType] = useState('all')
+  const [sector, setSector] = useState('all')
   const [date, setDate] = useState('')
   const [sortKey, setSortKey] = useState('due')
   const [sortDir, setSortDir] = useState('asc')
@@ -609,7 +669,7 @@ export default function Rfps() {
         setProgressById(() => {
           const next = { ...progressRef.current }
           const saved = { ...savedRef.current }
-          for (const rfp of educationRfps) {
+          for (const rfp of trackedRfps) {
             if (dirtyRef.current.has(rfp.id)) continue
             const row = rows.find((item) => item.rfp_id === rfp.id)
             if (!row) continue
@@ -651,7 +711,7 @@ export default function Rfps() {
       } catch (error) {
         console.warn('Education RFP progress save failed.', error?.message || error)
         if (progressRef.current[rfpId] === next) {
-          commitProgress(rfpId, savedRef.current[rfpId] || defaultRfpProgress(educationRfps.find((rfp) => rfp.id === rfpId)))
+          commitProgress(rfpId, savedRef.current[rfpId] || defaultRfpProgress(trackedRfps.find((rfp) => rfp.id === rfpId)))
         }
         setSaveErrors((current) => ({ ...current, [rfpId]: 'Could not save. Try again.' }))
       }
@@ -680,19 +740,19 @@ export default function Rfps() {
   }
 
   const tracked = useMemo(
-    () => educationRfps.map((rfp) => applyRfpProgress(rfp, progressById[rfp.id])),
+    () => trackedRfps.map((rfp) => applyRfpProgress(rfp, progressById[rfp.id])),
     [progressById],
   )
   const summary = useMemo(() => summarizeRfps(tracked, now), [tracked, now])
   const open = useMemo(
-    () => sortRfps(summary.open.filter((rfp) => matchesRfpFilters(rfp, { fit, status, state, workType, date })), sortKey, sortDir),
-    [summary.open, fit, status, state, workType, date, sortKey, sortDir],
+    () => sortRfps(summary.open.filter((rfp) => matchesRfpFilters(rfp, { fit, status, state, workType, sector, date })), sortKey, sortDir),
+    [summary.open, fit, status, state, workType, sector, date, sortKey, sortDir],
   )
   const closed = useMemo(
-    () => sortRfps(summary.closed.filter((rfp) => matchesRfpFilters(rfp, { fit, status, state, workType, date })), sortKey, sortDir),
-    [summary.closed, fit, status, state, workType, date, sortKey, sortDir],
+    () => sortRfps(summary.closed.filter((rfp) => matchesRfpFilters(rfp, { fit, status, state, workType, sector, date })), sortKey, sortDir),
+    [summary.closed, fit, status, state, workType, sector, date, sortKey, sortDir],
   )
-  const events = useMemo(() => groupEventsByDate(upcomingEvents(educationRfps, now)), [now])
+  const events = useMemo(() => groupEventsByDate(upcomingEvents(trackedRfps, now)), [now])
   const calendarLast = '2027-12'
   const calendarMonths = useMemo(
     () => visibleCalendarMonths(calendarStart, calendarLast),
@@ -714,16 +774,23 @@ export default function Rfps() {
     return map
   }, [events])
   const states = useMemo(
-    () => [...new Set(educationRfps.map((rfp) => rfp.state))].sort(),
+    () => [...new Set(trackedRfps.map((rfp) => rfp.state))].sort(),
     [],
   )
   const fits = useMemo(
-    () => [...new Set(educationRfps.map((rfp) => rfp.fit))].sort((a, b) => b - a),
+    () => [...new Set(trackedRfps.map((rfp) => rfp.fit))].sort((a, b) => b - a),
     [],
   )
   const today = localIso(now)
-  const workTypeCounts = useMemo(() => countRfpsByWorkType(educationRfps), [])
-  const filtersActive = fit !== 'all' || status !== 'all' || state !== 'all' || workType !== 'all' || Boolean(date)
+  const workTypeCounts = useMemo(
+    () => countRfpsByWorkType(trackedRfps.filter((rfp) => matchesRfpFilters(rfp, { sector }))),
+    [sector],
+  )
+  const sectorCounts = useMemo(
+    () => countRfpsBySector(trackedRfps.filter((rfp) => matchesRfpFilters(rfp, { workType }))),
+    [workType],
+  )
+  const filtersActive = fit !== 'all' || status !== 'all' || state !== 'all' || workType !== 'all' || sector !== 'all' || Boolean(date)
 
   const toggleSort = (key) => {
     if (sortKey === key) setSortDir((dir) => (dir === 'asc' ? 'desc' : 'asc'))
@@ -742,7 +809,7 @@ export default function Rfps() {
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-orange">Sales</p>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Education RFPs</h1>
           <p className="mt-1 max-w-2xl text-sm text-slate-500">
-            Open higher-ed and school solicitations. Days left update from today. Times are shown in Pacific.
+            Open education and non-education solicitations. Days left update from today. Times are shown in Pacific.
             Est. Value on each card separates official budgets, Brandastic fees, pass-through media, and unconfirmed estimates.
           </p>
         </header>
@@ -894,19 +961,22 @@ export default function Rfps() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 id="rfp-list-title" className="text-base font-semibold text-slate-900">
               Open solicitations
-              <span className="ml-2 text-sm font-medium text-slate-500" data-testid="rfp-open-count">{open.length}</span>
+              <span className="ml-2 text-sm font-medium text-slate-500" data-testid="rfp-open-count">{open.length} {open.length === 1 ? 'RFP' : 'RFPs'}</span>
             </h2>
             {filtersActive ? (
               <button
                 type="button"
-                onClick={() => { setFit('all'); setStatus('all'); setState('all'); setWorkType('all'); setDate('') }}
+                onClick={() => { setFit('all'); setStatus('all'); setState('all'); setWorkType('all'); setSector('all'); setDate('') }}
                 className="h-9 rounded-full px-3 text-sm font-semibold text-slate-600 hover:bg-white"
               >
                 Clear filters
               </button>
             ) : null}
           </div>
-          <WorkTypeFilter value={workType} counts={workTypeCounts} onChange={setWorkType} />
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:gap-6">
+            <SectorFilter value={sector} counts={sectorCounts} onChange={setSector} />
+            <WorkTypeFilter value={workType} counts={workTypeCounts} onChange={setWorkType} />
+          </div>
           <div className="grid gap-2 sm:grid-cols-3">
             <FilterSelect label="Fit" value={fit} onChange={setFit} testId="rfp-filter-fit">
               <option value="all">All fits</option>
@@ -976,6 +1046,7 @@ export default function Rfps() {
                         <td className="max-w-xs px-3 py-3">
                           <span className="font-medium text-slate-900">{rfp.title}</span>
                           <span className="mt-1 flex flex-wrap items-center gap-1.5">
+                            <SectorLabel rfp={rfp} />
                             <WorkTypeLabel rfp={rfp} />
                             <PlatformLabel rfp={rfp} />
                           </span>
@@ -1047,6 +1118,7 @@ export default function Rfps() {
                     <h3 className="text-sm font-semibold text-slate-800">{rfp.agency}</h3>
                     <p className="text-sm text-slate-600">{rfp.title}</p>
                     <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                      <SectorLabel rfp={rfp} />
                       <WorkTypeLabel rfp={rfp} />
                       <PlatformLabel rfp={rfp} />
                     </div>
