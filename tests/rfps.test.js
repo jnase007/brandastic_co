@@ -3,6 +3,7 @@ import { describe, it } from 'node:test'
 import { educationRfps, expectedRfps, sharedRfpDocs } from '../src/data/educationRfps.js'
 import {
   calendarDaysUntil,
+  countRfpsByWorkType,
   decorateRfp,
   formatCountdown,
   formatExpectedWindow,
@@ -10,6 +11,7 @@ import {
   groupEventsByDate,
   groupRfpDocs,
   isPastDue,
+  matchesRfpFilters,
   monthMatrix,
   pacificClock,
   pacificEndOfDay,
@@ -18,13 +20,14 @@ import {
   summarizeRfps,
   upcomingEvents,
   urgencyForDays,
+  workTypeLabel,
 } from '../src/lib/rfps.js'
 
 const dec3 = new Date(2026, 11, 3, 15, 0, 0)
 
 describe('education RFP tracker', () => {
   it('lists the recorded solicitations with the recorded deadlines', () => {
-    assert.equal(educationRfps.length, 22)
+    assert.equal(educationRfps.length, 24)
     const byId = Object.fromEntries(educationRfps.map((rfp) => [rfp.id, rfp]))
     assert.equal(byId['longwood-lu214-27-008'].dueDate, '2026-12-11')
     assert.equal(byId['longwood-lu214-27-008'].dueTimePt, '11:00 AM PT')
@@ -48,18 +51,21 @@ describe('education RFP tracker', () => {
     assert.equal(pacificClock(byId['usc-gs-rfp-270086-01'].dueAt), '8:00 AM PST')
   })
 
-  it('keeps the known buyers and the two decks already in progress', () => {
+  it('keeps the known buyers and the recorded workflow statuses', () => {
     const byId = Object.fromEntries(educationRfps.map((rfp) => [rfp.id, rfp]))
     assert.deepEqual(byId['longwood-lu214-27-008'].contact, {
       name: 'Crystal Havens',
       email: 'havenscl@longwood.edu',
       phone: '434-395-2316',
     })
-    assert.equal(byId['longwood-lu214-27-008'].status, 'In progress')
+    assert.equal(byId['longwood-lu214-27-008'].status, 'Submitted')
+    assert.match(byId['longwood-lu214-27-008'].notes, /Submitted in eVA on December 11, 2026/)
     assert.equal(byId['tamusa-rfp-27-4013'].contact.email, 'ctoler@tamu.edu')
     assert.equal(byId['tamusa-rfp-27-4013'].contact.phone, '(979) 845-5887')
     assert.match(byId['tamusa-rfp-27-4013'].notes, /VSM\/XLEagle/)
-    assert.equal(byId['tamusa-rfp-27-4013'].status, 'In progress')
+    assert.equal(byId['tamusa-rfp-27-4013'].status, 'Reviewing')
+    assert.equal(byId['katy-rfp-2606ab'].status, 'In progress')
+    assert.equal(byId['garrison-rfp-2026-111601'].status, 'In progress')
     assert.equal(byId['suny-albany-2140160'].contact.email, 'kurure-cruz@albany.edu')
     assert.equal(byId['dsu-27001-marketing'].contact.email, 'Andrew.Sogn@dsu.edu')
     assert.equal(byId['umich-ross-rfp-0012471'].contact.email, 'pricejff@umich.edu')
@@ -75,10 +81,10 @@ describe('education RFP tracker', () => {
     assert.equal(urgencyForDays(30), 'amber')
     assert.equal(urgencyForDays(31), 'green')
     const summary = summarizeRfps(educationRfps, dec3)
-    assert.equal(summary.open.length, 22)
+    assert.equal(summary.open.length, 24)
     assert.equal(summary.closed.length, 0)
     assert.deepEqual(summary.dueSoon.map((rfp) => rfp.shortName), ['Longwood', 'Rio Hondo'])
-    assert.deepEqual(summary.inProgress.map((rfp) => rfp.shortName), ['Longwood', 'Texas A&M–San Antonio'])
+    assert.deepEqual(summary.inProgress.map((rfp) => rfp.shortName), ['Katy ISD', 'Garrison', 'Pitt'])
     assert.equal(summary.next.shortName, 'Longwood')
     const days = Object.fromEntries(summary.open.map((rfp) => [rfp.id, rfp.daysLeft]))
     assert.equal(days['longwood-lu214-27-008'], 8)
@@ -104,7 +110,7 @@ describe('education RFP tracker', () => {
     assert.equal(isPastDue(educationRfps[1], justAfterLongwood), false)
     const summary = summarizeRfps(educationRfps, justAfterLongwood)
     assert.deepEqual(summary.closed.map((rfp) => rfp.shortName), ['Longwood'])
-    assert.equal(summary.open.length, 21)
+    assert.equal(summary.open.length, 23)
     assert.equal(summary.next.shortName, 'Rio Hondo')
   })
 
@@ -216,6 +222,34 @@ describe('education RFP tracker', () => {
     assert.match(byId['enmu-rfp-388'].notes, /Unverified time/)
     assert.match(byId['uw-madison-2027-uwmsn-01537'].notes, /Unverified time/)
     assert.equal(byId['eos-website-rfq'].solicitationNumber, 'Not shown (login-gated on GovCB)')
+    assert.equal(byId['jmu-rfp-133169-0'].agency, 'James Madison University')
+    assert.equal(byId['jmu-rfp-133169-0'].title, 'KLM-1265 International Student Recruitment & Marketing Services')
+    assert.equal(byId['jmu-rfp-133169-0'].solicitationNumber, 'RFP 133169-0 (IV133169)')
+    assert.equal(byId['jmu-rfp-133169-0'].dueDate, '2027-01-28')
+    assert.equal(byId['jmu-rfp-133169-0'].dueTimeLocal, '2:00 PM EST')
+    assert.equal(byId['jmu-rfp-133169-0'].dueTimePt, '11:00 AM PT')
+    assert.equal(pacificClock(byId['jmu-rfp-133169-0'].dueAt), '11:00 AM PST')
+    assert.equal(byId['jmu-rfp-133169-0'].contact.name, 'Krista McDaniel')
+    assert.equal(byId['jmu-rfp-133169-0'].status, 'New')
+    assert.match(byId['jmu-rfp-133169-0'].notes, /unconfirmed listing estimate/)
+    assert.match(byId['jmu-rfp-133169-0'].scope, /international student recruitment and marketing/)
+    assert.ok(byId['jmu-rfp-133169-0'].registrations.includes('eVA'))
+    assert.equal(byId['pitt-fy2027-30834-svc'].agency, 'University of Pittsburgh, Office of Admissions and Financial Aid')
+    assert.equal(byId['pitt-fy2027-30834-svc'].title, 'Web Design, Development, and Maintenance Services')
+    assert.equal(byId['pitt-fy2027-30834-svc'].type, 'University')
+    assert.equal(byId['pitt-fy2027-30834-svc'].state, 'PA')
+    assert.equal(byId['pitt-fy2027-30834-svc'].solicitationNumber, 'RFP No. FY2027-30834-SVC')
+    assert.equal(byId['pitt-fy2027-30834-svc'].dueDate, '2027-02-16')
+    assert.equal(byId['pitt-fy2027-30834-svc'].dueTimeLocal, '12:00 PM ET')
+    assert.equal(byId['pitt-fy2027-30834-svc'].dueTimePt, '9:00 AM PT')
+    assert.equal(pacificClock(byId['pitt-fy2027-30834-svc'].dueAt), '9:00 AM PST')
+    assert.equal(byId['pitt-fy2027-30834-svc'].status, 'In progress')
+    assert.equal(byId['pitt-fy2027-30834-svc'].fit, 5)
+    assert.equal(byId['pitt-fy2027-30834-svc'].contact.email, 'tfc30@pitt.edu')
+    assert.match(byId['pitt-fy2027-30834-svc'].notes, /December 31, 2026/)
+    assert.match(byId['pitt-fy2027-30834-svc'].scope, /WordPress 7.1/)
+    assert.equal(byId['pitt-fy2027-30834-svc'].milestones[0].date, '2027-01-05')
+    assert.equal(byId['pitt-fy2027-30834-svc'].milestones[1].date, '2027-01-12')
     assert.equal(expectedRfps.length, 10)
     assert.equal(expectedRfps[0].confidence, 'HIGH')
     assert.equal(formatExpectedWindow(expectedRfps[0].expectedMonth), 'January 2027')
@@ -304,6 +338,11 @@ describe('education RFP tracker', () => {
         detail: 'Third-party estimate $500K–$1.5M (Mar 2027–Jun 2028 + renewals); core scope is student-search fulfillment.',
         source: 'Unconfirmed est.',
       },
+      'jmu-rfp-133169-0': {
+        summary: 'Est. $250K–$2.5M (unconfirmed)',
+        detail: 'A public listing estimates $250,000 to $2,500,000; that is an unconfirmed listing estimate, not an official contract value.',
+        source: 'Unconfirmed est.',
+      },
       'dallas-isd-sw-250461': {
         summary: 'Not stated (prior pool $14M / 5 yrs)',
         detail: 'No new budget stated; prior multi-vendor pool was capped at $14M over 5 yrs shared across vendors.',
@@ -319,6 +358,7 @@ describe('education RFP tracker', () => {
       'enmu-rfp-388',
       'uw-madison-2027-uwmsn-01537',
       'eos-website-rfq',
+      'pitt-fy2027-30834-svc',
     ]
     for (const id of undisclosed) {
       expected[id] = {
@@ -342,5 +382,28 @@ describe('education RFP tracker', () => {
     assert.equal(december.filter(Boolean).at(-1), '2026-12-31')
     assert.equal(december.length % 7, 0)
     assert.equal(new Date(pacificEndOfDay('2026-12-11')).toISOString(), '2026-12-12T07:59:59.000Z')
+  })
+
+  it('tags every RFP with websites, marketing, or both and filters on that field', () => {
+    const allowed = new Set(['websites', 'marketing'])
+    for (const rfp of educationRfps) {
+      assert.ok(Array.isArray(rfp.workTypes) && rfp.workTypes.length > 0, rfp.id)
+      assert.equal(rfp.workTypes.every((type) => allowed.has(type)), true, rfp.id)
+      assert.equal(new Set(rfp.workTypes).size, rfp.workTypes.length, rfp.id)
+      assert.ok(workTypeLabel(rfp))
+    }
+    const counts = countRfpsByWorkType(educationRfps)
+    assert.equal(counts.all, educationRfps.length)
+    assert.equal(counts.websites, educationRfps.filter((rfp) => rfp.workTypes.includes('websites')).length)
+    assert.equal(counts.marketing, educationRfps.filter((rfp) => rfp.workTypes.includes('marketing')).length)
+    assert.equal(counts.both, educationRfps.filter((rfp) => rfp.workTypes.includes('websites') && rfp.workTypes.includes('marketing')).length)
+    assert.deepEqual(educationRfps.find((rfp) => rfp.id === 'eos-website-rfq').workTypes, ['websites'])
+    assert.deepEqual(educationRfps.find((rfp) => rfp.id === 'pitt-fy2027-30834-svc').workTypes, ['websites', 'marketing'])
+    assert.equal(workTypeLabel(educationRfps.find((rfp) => rfp.id === 'pitt-fy2027-30834-svc')), 'Websites · Marketing')
+    assert.equal(educationRfps.filter((rfp) => matchesRfpFilters(rfp, { workType: 'websites' })).every((rfp) => rfp.workTypes.includes('websites')), true)
+    assert.equal(educationRfps.filter((rfp) => matchesRfpFilters(rfp, { workType: 'marketing' })).some((rfp) => rfp.id === 'pitt-fy2027-30834-svc'), true)
+    assert.equal(educationRfps.filter((rfp) => matchesRfpFilters(rfp, { workType: 'websites' })).some((rfp) => rfp.id === 'eos-website-rfq'), true)
+    assert.equal(educationRfps.filter((rfp) => matchesRfpFilters(rfp, { workType: 'marketing' })).some((rfp) => rfp.id === 'eos-website-rfq'), false)
+    assert.equal(matchesRfpFilters(educationRfps[0], { fit: '5', status: 'Submitted', state: 'VA', workType: 'marketing' }), true)
   })
 })

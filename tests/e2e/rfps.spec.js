@@ -15,6 +15,12 @@ function rowBody(body) {
   return body || {}
 }
 
+async function openClosedSection(page) {
+  const closed = page.getByTestId('rfp-closed')
+  const isOpen = await closed.evaluate((node) => node.open)
+  if (!isOpen) await closed.locator('summary').click()
+}
+
 async function mockRfpProgress(page, handler) {
   await page.route(PROGRESS_URL, async (route) => {
     const request = route.request()
@@ -50,7 +56,7 @@ test.describe('education RFPs', () => {
     const longwoodRecord = [...summary.open, ...summary.closed].find((rfp) => rfp.id === 'longwood-lu214-27-008')
     const rioRecord = [...summary.open, ...summary.closed].find((rfp) => rfp.id === 'rio-hondo-2125')
     if (longwoodRecord.past || rioRecord.past) {
-      await page.getByTestId('rfp-closed').locator('summary').click()
+      await openClosedSection(page)
     }
     const longwood = longwoodRecord.past
       ? page.locator('article[data-testid="rfp-closed-card"][data-rfp-id="longwood-lu214-27-008"]')
@@ -71,11 +77,19 @@ test.describe('education RFPs', () => {
     await expect(rio.getByTestId('rfp-value')).toContainText('Official RFP')
     await expect(rio.getByTestId('rfp-value')).toContainText('agency fee share not broken out')
 
-    const tamusa = page.locator('tr[data-rfp-id="tamusa-rfp-27-4013"]')
-    await expect(tamusa).toContainText('Cherise Toler')
-    await expect(tamusa).toContainText('AggieBid')
-    await expect(tamusa).toContainText('VSM/XLEagle')
-    await expect(tamusa.getByRole('link', { name: 'ctoler@tamu.edu' })).toHaveAttribute('href', 'mailto:ctoler@tamu.edu')
+    const tamusaRecord = [...summary.open, ...summary.closed].find((rfp) => rfp.id === 'tamusa-rfp-27-4013')
+    if (tamusaRecord.past) {
+      await openClosedSection(page)
+    }
+    const tamusa = tamusaRecord.past
+      ? page.locator('article[data-testid="rfp-closed-card"][data-rfp-id="tamusa-rfp-27-4013"]')
+      : page.locator('tr[data-rfp-id="tamusa-rfp-27-4013"]')
+    if (!tamusaRecord.past) {
+      await expect(tamusa).toContainText('Cherise Toler')
+      await expect(tamusa).toContainText('AggieBid')
+      await expect(tamusa).toContainText('VSM/XLEagle')
+      await expect(tamusa.getByRole('link', { name: 'ctoler@tamu.edu' })).toHaveAttribute('href', 'mailto:ctoler@tamu.edu')
+    }
     const tamusaValue = tamusa.getByTestId('rfp-value')
     await expect(tamusaValue).toContainText('Est. Value')
     await expect(tamusaValue).toContainText('$530.4K fees / 3 yrs (Brandastic bid)')
@@ -98,7 +112,7 @@ test.describe('education RFPs', () => {
     await expect(tamusaSignoff.getByText('Final review & approve')).toBeVisible()
     await expect(tamusaSignoff.getByText('6. Justin')).toBeVisible()
     await expect(tamusaSignoff.getByText('Submits')).toBeVisible()
-    await expect(tamusa.getByTestId('rfp-status')).toHaveValue('In progress')
+    await expect(tamusa.getByTestId('rfp-status')).toHaveValue('Reviewing')
     await expect(tamusa.getByTestId('rfp-date-submitted-label')).toHaveText('Not submitted')
     await expect(tamusa.getByTestId('rfp-due-date')).toHaveText('December 22, 2026')
     await expect(tamusa.getByTestId('rfp-due-month')).toHaveText('December')
@@ -145,6 +159,27 @@ test.describe('education RFPs', () => {
     }
     await expect(page.getByTestId('rfp-calendar')).toContainText('December 2026')
 
+    await expect(page.getByTestId('rfp-filter-work-type-all')).toHaveAttribute('aria-checked', 'true')
+    await expect(page.getByTestId('rfp-filter-work-type-all')).toContainText(`${educationRfps.length} RFPs`)
+    await expect(page.getByTestId('rfp-filter-work-type-websites')).toContainText('Websites')
+    await expect(page.getByTestId('rfp-filter-work-type-marketing')).toContainText('Marketing')
+    const websitesOpen = summary.open.filter((rfp) => rfp.workTypes.includes('websites'))
+    const marketingOpen = summary.open.filter((rfp) => rfp.workTypes.includes('marketing'))
+    await page.getByTestId('rfp-filter-work-type-websites').click()
+    await expect(page.getByTestId('rfp-filter-work-type-websites')).toHaveAttribute('aria-checked', 'true')
+    await expect(page.getByTestId('rfp-row')).toHaveCount(websitesOpen.length)
+    await expect(page.locator('tr[data-rfp-id="pitt-fy2027-30834-svc"]')).toBeVisible()
+    await expect(page.locator('tr[data-rfp-id="pitt-fy2027-30834-svc"]').getByTestId('rfp-work-type')).toHaveText('Websites · Marketing')
+    await expect(page.locator('tr[data-rfp-id="pitt-fy2027-30834-svc"]')).toContainText('University of Pittsburgh, Office of Admissions and Financial Aid')
+    await expect(page.locator('tr[data-rfp-id="pitt-fy2027-30834-svc"]')).toContainText('RFP No. FY2027-30834-SVC')
+    await expect(page.locator('tr[data-rfp-id="pitt-fy2027-30834-svc"]').getByRole('link', { name: 'Portal' })).toHaveAttribute('href', 'https://ppt.pitt.edu/sites/default/files/rfp_-_web_design_development_and_maintenance_services_-_university_of_pittsburgh_rfp_no._fy2027-30834-svc.pdf')
+    await page.getByTestId('rfp-filter-work-type-marketing').click()
+    await expect(page.getByTestId('rfp-row')).toHaveCount(marketingOpen.length)
+    await expect(page.locator('tr[data-rfp-id="pitt-fy2027-30834-svc"]')).toBeVisible()
+    await expect(page.locator('tr[data-rfp-id="eos-website-rfq"]')).toHaveCount(0)
+    await page.getByTestId('rfp-filter-work-type-all').click()
+    await expect(page.getByTestId('rfp-row')).toHaveCount(summary.open.length)
+
     await page.getByTestId('rfp-filter-fit').selectOption('5')
     await expect(page.getByTestId('rfp-row')).toHaveCount(summary.open.filter((rfp) => rfp.fit === 5).length)
     await page.getByTestId('rfp-filter-fit').selectOption('all')
@@ -174,7 +209,7 @@ test.describe('education RFPs', () => {
     await expect(longwoodFolder).toHaveAttribute('href', 'https://drive.google.com/drive/folders/1IwEa6a7j8xAKIntO8uNpdDFuNr7eBRll')
     await expect(longwoodFolder).toHaveAttribute('target', '_blank')
     await expect(longwood.getByRole('link', { name: /Vol 1 Technical/ })).toHaveCount(0)
-    await expect(page.locator('tr[data-rfp-id="tamusa-rfp-27-4013"]').getByRole('link', { name: 'Drive Folder' })).toHaveAttribute('href', 'https://drive.google.com/drive/folders/1IY87SWZ1WxvxQt-QAm33AoDd-3JVUrKx')
+    await expect(tamusa.getByRole('link', { name: 'Drive Folder' })).toHaveAttribute('href', 'https://drive.google.com/drive/folders/1IY87SWZ1WxvxQt-QAm33AoDd-3JVUrKx')
     await expect(page.locator('tr[data-rfp-id="dsu-27001-marketing"]').getByRole('link', { name: 'Drive Folder' })).toHaveAttribute('href', 'https://drive.google.com/drive/folders/1diE-_2jCMdcmX6JodZn6qy2guVcAxBGF')
     await expect(page.locator('tr[data-rfp-id="garrison-rfp-2026-111601"]').getByRole('link', { name: 'Drive Folder' })).toHaveAttribute('href', 'https://drive.google.com/drive/folders/1WBNIj9SoFIOYg4NWZ53exuhxRlOl9FxU')
     await expect(rio).toContainText('No folder yet')
@@ -202,7 +237,12 @@ test.describe('education RFPs', () => {
     await expect(page.getByTestId('rfp-card')).toHaveCount(summary.open.length)
     await expect(page.getByTestId('rfp-card').first()).toBeVisible()
     await expect(page.getByTestId('rfp-row').first()).toBeHidden()
-    const mobileTamusa = page.locator('article[data-rfp-id="tamusa-rfp-27-4013"]')
+    if (tamusaRecord.past) {
+      await openClosedSection(page)
+    }
+    const mobileTamusa = tamusaRecord.past
+      ? page.locator('article[data-testid="rfp-closed-card"][data-rfp-id="tamusa-rfp-27-4013"]')
+      : page.locator('article[data-rfp-id="tamusa-rfp-27-4013"]')
     await expect(mobileTamusa.getByTestId('rfp-value')).toContainText('$530.4K fees / 3 yrs (Brandastic bid)')
     await expect(mobileTamusa.getByTestId('rfp-signoff')).toBeVisible()
     await expect(mobileTamusa.getByTestId('rfp-signoff-count')).toHaveText('0/6')
@@ -210,6 +250,12 @@ test.describe('education RFPs', () => {
     await expect(mobileTamusa.getByTestId('rfp-due-date')).toHaveText('December 22, 2026')
     await expect(mobileTamusa.getByTestId('rfp-due-month')).toHaveAttribute('data-due-tone', 'rose')
     await expect(mobileTamusa.getByTestId('rfp-due-month')).toHaveClass(/bg-rose-100/)
+    await expect(page.locator('article[data-rfp-id="pitt-fy2027-30834-svc"]').getByTestId('rfp-work-type')).toHaveText('Websites · Marketing')
+    await page.getByTestId('rfp-filter-work-type-websites').click()
+    await expect(page.getByTestId('rfp-card')).toHaveCount(websitesOpen.length)
+    await expect(page.locator('article[data-rfp-id="pitt-fy2027-30834-svc"]')).toBeVisible()
+    await page.getByTestId('rfp-filter-work-type-all').click()
+    await expect(page.getByTestId('rfp-card')).toHaveCount(summary.open.length)
     await expect(page.locator('article[data-rfp-id="katy-rfp-2606ab"]').getByTestId('rfp-value')).toContainText('Budget not disclosed')
     await expect(page.locator('article[data-rfp-id="longwood-lu214-27-008"]').getByRole('link', { name: 'Drive Folder' })).toBeVisible()
     await expect(page.locator('article[data-rfp-id="longwood-lu214-27-008"]').getByRole('link', { name: /Vol 1 Technical/ })).toHaveCount(0)
@@ -276,15 +322,22 @@ test.describe('education RFPs', () => {
     await page.goto('/dev/rfps')
     await expect(page.getByRole('heading', { name: 'Education RFPs' })).toBeVisible()
 
-    const tamusa = page.locator('tr[data-rfp-id="tamusa-rfp-27-4013"]')
+    const summary = summarizeRfps(educationRfps, new Date())
+    const tamusaRecord = [...summary.open, ...summary.closed].find((rfp) => rfp.id === 'tamusa-rfp-27-4013')
+    if (tamusaRecord.past) {
+      await openClosedSection(page)
+    }
+    const tamusa = tamusaRecord.past
+      ? page.locator('article[data-testid="rfp-closed-card"][data-rfp-id="tamusa-rfp-27-4013"]')
+      : page.locator('tr[data-rfp-id="tamusa-rfp-27-4013"]')
     await expect(tamusa.getByTestId('rfp-signoff-count')).toHaveText('2/6')
     await expect(tamusa.getByTestId('rfp-status')).toHaveValue('Reviewing')
     await expect(tamusa.getByTestId('rfp-step-1')).toBeChecked()
     await expect(tamusa.getByTestId('rfp-step-1')).toHaveAccessibleName('1. Melissa — Download RFP & Files')
     await expect(tamusa.getByTestId('rfp-step-2')).toBeChecked()
-    await expect(page.getByTestId('rfp-kpi-progress')).toContainText('0')
+    await expect(page.getByTestId('rfp-kpi-progress')).toContainText(String(summary.inProgress.length))
     await page.getByTestId('rfp-filter-status').selectOption('Reviewing')
-    await expect(page.getByTestId('rfp-row')).toHaveCount(1)
+    await expect(page.getByTestId('rfp-row')).toHaveCount(summary.open.filter((rfp) => rfp.id === 'tamusa-rfp-27-4013' || rfp.status === 'Reviewing').length)
     await page.getByTestId('rfp-filter-status').selectOption('all')
 
     const suny = page.locator('tr[data-rfp-id="suny-albany-2140160"]')

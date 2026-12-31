@@ -1,5 +1,41 @@
 export const RFP_STATUSES = ['New', 'Reviewing', 'In progress', 'Submitted', 'Won', 'Lost', 'Pass']
 
+export const RFP_WORK_TYPES = [
+  { id: 'all', label: 'All' },
+  { id: 'websites', label: 'Websites' },
+  { id: 'marketing', label: 'Marketing' },
+]
+
+export function rfpWorkTypes(rfp) {
+  return Array.isArray(rfp?.workTypes) ? rfp.workTypes.filter((type) => type === 'websites' || type === 'marketing') : []
+}
+
+export function workTypeLabel(rfp) {
+  const types = rfpWorkTypes(rfp)
+  const labels = []
+  if (types.includes('websites')) labels.push('Websites')
+  if (types.includes('marketing')) labels.push('Marketing')
+  return labels.join(' · ')
+}
+
+export function matchesWorkType(rfp, workType) {
+  if (!workType || workType === 'all') return true
+  return rfpWorkTypes(rfp).includes(workType)
+}
+
+export function countRfpsByWorkType(rfps) {
+  const counts = { all: rfps.length, websites: 0, marketing: 0, both: 0 }
+  for (const rfp of rfps) {
+    const types = rfpWorkTypes(rfp)
+    const hasWebsites = types.includes('websites')
+    const hasMarketing = types.includes('marketing')
+    if (hasWebsites) counts.websites += 1
+    if (hasMarketing) counts.marketing += 1
+    if (hasWebsites && hasMarketing) counts.both += 1
+  }
+  return counts
+}
+
 const URGENCY_RANK = { red: 0, amber: 1, green: 2 }
 
 export function calendarDaysUntil(isoDate, now = new Date()) {
@@ -90,6 +126,7 @@ export function matchesRfpFilters(rfp, filters) {
   if (filters.fit && filters.fit !== 'all' && String(rfp.fit) !== String(filters.fit)) return false
   if (filters.status && filters.status !== 'all' && rfp.status !== filters.status) return false
   if (filters.state && filters.state !== 'all' && rfp.state !== filters.state) return false
+  if (filters.workType && !matchesWorkType(rfp, filters.workType)) return false
   if (filters.date && rfp.dueDate !== filters.date && !(rfp.milestones || []).some((item) => item.date === filters.date)) return false
   return true
 }

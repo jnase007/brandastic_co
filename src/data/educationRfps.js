@@ -4,7 +4,12 @@
  * Add a new RFP by copying an object into this array. Required fields:
  * id, title, agency, shortName, state, solicitationNumber, dueDate (YYYY-MM-DD),
  * dueTimeLocal, dueTimePt, dueAt (ISO UTC instant), url, scope, fit (1-5),
- * status, notes, registrations (string array).
+ * status, notes, registrations (string array), workTypes (string array).
+ *
+ * workTypes is one or both of: websites, marketing.
+ * websites: website design, build, redesign, development, hosting, maintenance.
+ * marketing: marketing, advertising, recruitment marketing, communications, SEO, PR.
+ * Tag both when the solicitation covers both kinds of work.
  *
  * status is one of: New, Reviewing, In progress, Submitted, Won, Lost, Pass.
  * value is { summary, detail, source }. summary is the card headline. detail is
@@ -40,8 +45,9 @@ export const educationRfps = [
     url: 'https://tkts.longwood.edu/ListRFP.aspx',
     scope: 'Enrollment marketing and communications (Category A) plus university marketing and advertising (Category B): strategy, creative, media planning and buying, research, and data integration. One-year term with up to seven renewals. Multiple awards possible. No guaranteed volume.',
     fit: 5,
-    status: 'In progress',
-    notes: 'Proposal deck in progress. Submit through eVA. Every offeror must include a SWaM Utilization Plan and a Small Business Subcontracting Plan.',
+    status: 'Submitted',
+    workTypes: ['marketing'],
+    notes: 'Proposal deck in progress. Submit through eVA. Every offeror must include a SWaM Utilization Plan and a Small Business Subcontracting Plan. Submitted in eVA on December 11, 2026.',
     contact: {
       name: 'Crystal Havens',
       email: 'havenscl@longwood.edu',
@@ -103,6 +109,7 @@ export const educationRfps = [
     scope: 'Plan, buy, place, and report on digital advertising for enrollment: strategy, media buying, creative support, and optimization across social, OTT, search, Google Display, YouTube, and audio. English and Spanish. Term described as March–June 2027 with optional annual extensions.',
     fit: 5,
     status: 'New',
+    workTypes: ['marketing'],
     notes: 'Closest California community-college paid-media enrollment RFP. PlanetBids registration is required to download documents and submit. Optional pre-proposal was Nov 30. Questions were due Dec 2.',
     contact: {
       name: 'Diana Vasquez',
@@ -136,6 +143,7 @@ export const educationRfps = [
     scope: 'Data-driven enrollment marketing for the PharmD program in Memphis, Nashville, and Knoxville: paid media (search, social, display, geofencing, video), creative, landing pages, and GA4 reporting. Term Jan 4, 2027–Jan 4, 2030. Anticipated annual budget about $165,000.',
     fit: 5,
     status: 'New',
+    workTypes: ['marketing'],
     notes: 'Confirm the deadline in the UT Oracle supplier portal. The bid documents say Dec 21, 2026 at 6:00 PM CST. One listing says Dec 22. Requires at least three years of higher-ed digital marketing or student recruitment and FERPA-compliant data handling. Register in the Oracle supplier portal, and later in PaymentWorks if awarded.',
     contact: null,
     registrations: ['Oracle supplier portal', 'PaymentWorks'],
@@ -161,8 +169,9 @@ export const educationRfps = [
     url: 'https://bids.sciquest.com/apps/Router/PublicEvent?CustomerOrg=TAMU',
     scope: 'Integrated enrollment marketing partner for undergraduate, transfer, graduate, adult, returning, military-affiliated, online, and other priority students. Build on the Find Your Place campaign with Enrollment Management and University Marketing and Communications.',
     fit: 5,
-    status: 'In progress',
-    notes: 'Proposal deck in progress. Submit via AggieBid. Ignore third-party quote requests from VSM/XLEagle. Do not send pricing to those firms. Bid directly to the university.',
+    status: 'Reviewing',
+    workTypes: ['marketing'],
+    notes: 'Proposal deck in progress. Submit via AggieBid. Ignore third-party quote requests from VSM/XLEagle. Do not send pricing to those firms. Bid directly to the university. In the final fill-in and review stage.',
     contact: {
       name: 'Cherise Toler',
       email: 'ctoler@tamu.edu',
@@ -204,6 +213,7 @@ export const educationRfps = [
     scope: 'Five-year contract to develop and execute comprehensive higher-ed enrollment marketing strategies. Advertised as a statewide opportunity by the University at Albany. Issued Oct 22, 2026.',
     fit: 5,
     status: 'New',
+    workTypes: ['marketing'],
     notes: 'Participation goals reported: 15% MBE, 15% WBE, and 6% SDVOB. Request the full documents from University at Albany procurement. The NYSCR detail page requires a login.',
     contact: {
       name: 'Kevin Urure-Cruz',
@@ -234,6 +244,7 @@ export const educationRfps = [
     scope: 'Strategic marketing partner for enrollment, reputation, and brand awareness across undergraduate, graduate, adult, and online recruitment. Includes brand strategy, research, creative, media strategy and placement, and performance measurement.',
     fit: 5,
     status: 'New',
+    workTypes: ['marketing'],
     notes: 'DSU wants a partner, not only a media buyer. Put RFP # DSU-27001-Marketing in the subject line. The question cutoff on the posting board was Nov 9, 2026, so the formal Q&A window may already be closed. Some boards also call this event 26RFP21516. The posting says 6:00 PM ET, which is the same moment as 5:00 PM CT.',
     contact: {
       name: 'Andrew Sogn',
@@ -266,6 +277,7 @@ export const educationRfps = [
     scope: 'Full-service advertising and marketing for the Office of Extended Studies: media planning and buying, creative, campaign execution, analytics, SEM, paid social, traditional media, email, and marketing automation. Channels include Google Search, Display, Demand Gen, Meta, LinkedIn, and programmatic. Three-year base with up to two one-year renewals.',
     fit: 5,
     status: 'New',
+    workTypes: ['marketing'],
     notes: 'No MBE goal. Past performance asks for at least two higher-ed clients of similar size and scope. Solicitation is also referenced as RFP_00051364TTR. eMMA registration is typically required.',
     contact: null,
     registrations: ['eMMA'],
@@ -295,6 +307,7 @@ export const educationRfps = [
     scope: 'Agency for advertising, communications, media planning and placement, and marketing analytics, including paid media on Google, Facebook, and LinkedIn plus creative and reporting. One-year agreement starting July 1, 2027, with a possible longer term.',
     fit: 5,
     status: 'New',
+    workTypes: ['marketing'],
     notes: 'Confirm the exact due date and time on Jaggaer before starting a proposal. Civic IQ lists Jan 29, 2027. A portal timestamp reads Jan 31, 2027, 4:30 AM, likely UTC. The cost proposal uses the university pricing spreadsheet. Supplier registration is required to view the full event and submit.',
     contact: {
       name: 'Jeffrey Price',
@@ -325,6 +338,7 @@ export const educationRfps = [
     scope: 'K-12 as-needed, multi-vendor prequalification across marketing strategy, digital advertising, broadcast and streaming, out-of-home, print and direct mail, creative production, and media planning and buying. No guaranteed work. One-year term with up to four renewals.',
     fit: 4,
     status: 'New',
+    workTypes: ['marketing'],
     notes: 'Strong paid-media and creative match, and it is a K-12 prequalification pool rather than an enrollment retainer. Free BidNet / RMEPS registration is required. Insurance is required.',
     contact: {
       name: 'Kristin Thetford',
@@ -357,6 +371,7 @@ export const educationRfps = [
     scope: 'Strategic enrollment marketing and communications for the College of Applied Health Sciences: program awareness, student pathways, career outcomes, and recruitment communications in the Chicago and Midwest health-education market. Addenda 1 and 2 have been issued.',
     fit: 4,
     status: 'New',
+    workTypes: ['marketing'],
     notes: 'More assessment and strategy than a full paid-media account. 3% BEP goal. An Illinois Department of Human Rights eligibility number is required on proposals if applicable. Specification documents and e-bidding need a login and an IPG number.',
     contact: {
       name: 'Eddie Mattox',
@@ -385,8 +400,9 @@ export const educationRfps = [
     url: 'https://procurement.opengov.com/portal/katyisd/projects/320743',
     scope: 'Multiple-award consultant pool. Advertising, marketing, and CRM is one of eight categories, along with enrollment analytics, community engagement, public affairs, editorial, crisis support, and events. As-needed, with no minimum volume. Initial term about Jan 2027–Jan 2028, with up to four annual renewals.',
     fit: 3,
-    status: 'New',
-    notes: 'Texas Form 1295 (Disclosure of Interested Parties) and other vendor certifications are required. Insurance is required. Confirm any HUB preference in the full RFP. Preferred submission method is the OpenGov portal.',
+    status: 'In progress',
+    workTypes: ['marketing'],
+    notes: 'Texas Form 1295 (Disclosure of Interested Parties) and other vendor certifications are required. Insurance is required. Confirm any HUB preference in the full RFP. Preferred submission method is the OpenGov portal. A draft response exists and has not been submitted.',
     contact: {
       name: 'Angelica Blanco',
       email: 'angelicablanco@katyisd.org',
@@ -500,6 +516,7 @@ export const educationRfps = [
     scope: 'Undergraduate admissions student-search fulfillment and rapid response: identify, engage, and convert prospects and families. Public summaries describe a large search, email and direct mail, paid digital, response capture, analytics, and Slate integration. Term described as March 1, 2027–June 30, 2028, with renewals possible through 2033.',
     fit: 3,
     status: 'New',
+    workTypes: ['marketing'],
     notes: 'The core is student-search list fulfillment, not a general enrollment-marketing agency account. Due time is listed as 11:00 AM EST. Some fields show 4:00 PM. Confirm on the supplier portal. SCBO listing: https://scbo.sc.gov/online-edition?s=70513.',
     contact: {
       name: 'Johanne Sullivan',
@@ -530,8 +547,9 @@ export const educationRfps = [
     url: 'https://www.gufs.org/31462_3',
     scope: 'Communications, public relations, branding, storytelling, and creative design for a small K-12 district. Brand strategy, messaging, media outreach, social, creative assets, and a reusable communications playbook. Anticipated one-year term, renewable annually.',
     fit: 3,
-    status: 'New',
-    notes: 'District PR and storytelling, not enrollment advertising. The public Business Affairs page does not state a proposal due time. Confirm it in the RFP PDF and Addendum 1. Issued Nov 16, 2026.',
+    status: 'In progress',
+    workTypes: ['marketing'],
+    notes: 'District PR and storytelling, not enrollment advertising. The public Business Affairs page does not state a proposal due time. Confirm it in the RFP PDF and Addendum 1. Issued Nov 16, 2026. A proposal draft exists and has not been submitted.',
     contact: {
       name: 'Business Affairs',
       phone: '845-424-3689',
@@ -561,6 +579,7 @@ export const educationRfps = [
     scope: 'Strategic media planning, full-funnel paid digital advertising, brand messaging, creative development and performance dashboards (CPM/CTR/CPL) for MBA, Master of Accounting and Master of Management programs. Est. $500K/yr media; 1-year term, extendable to 5 years. Contact Kristen Shelton.',
     fit: 5,
     status: 'New',
+    workTypes: ['marketing'],
     notes: '',
     contact: null,
     registrations: [],
@@ -587,6 +606,7 @@ export const educationRfps = [
     scope: 'Media planning, buying, optimization and analytics across traditional (radio, TV, print, OOH) and digital (paid search, programmatic, paid social, audio, geofencing) supporting enrollment and workforce development. Media spend about $1.5M–$2M/yr, up to $3M. 2-year initial term plus three 1-year renewals. Electronic responses only. Contact Robin Harper, Robin.Harper@cpcc.edu, 704-330-2722 x3909.',
     fit: 4,
     status: 'New',
+    workTypes: ['marketing'],
     notes: '',
     contact: null,
     registrations: [],
@@ -613,6 +633,7 @@ export const educationRfps = [
     scope: 'Media agency of record for traditional and digital media planning and buying, SEO, AI search and discoverability, and light ad unit creative and production for university units.',
     fit: 4,
     status: 'New',
+    workTypes: ['marketing'],
     notes: 'Unverified: the questions deadline came from a search summary.',
     contact: null,
     registrations: [],
@@ -641,6 +662,7 @@ export const educationRfps = [
     scope: 'Multi-vendor districtwide marketing: research, branding, strategy, graphic design, PR, media planning across digital/social/TV/radio/print/outdoor, video, content, direct mail, multicultural marketing, vehicle wraps. 3 years plus two 1-year extensions.',
     fit: 4,
     status: 'New',
+    workTypes: ['marketing'],
     notes: '',
     contact: null,
     registrations: [],
@@ -669,6 +691,7 @@ export const educationRfps = [
     scope: 'Develop and implement a student enrollment marketing and recruitment campaign for the district (released Nov 22, 2026).',
     fit: 4,
     status: 'New',
+    workTypes: ['marketing'],
     notes: '',
     contact: null,
     registrations: [],
@@ -695,6 +718,7 @@ export const educationRfps = [
     scope: 'One or more partners for full-cycle international student recruitment marketing, agent-network management and application-conversion support. 1-year contract. Submit via Unimarket.',
     fit: 3,
     status: 'New',
+    workTypes: ['marketing'],
     notes: 'Unverified time: 2:30 PM CT came from a search summary.',
     contact: null,
     registrations: [],
@@ -723,6 +747,7 @@ export const educationRfps = [
     scope: 'SEM/SEO digital marketing services; public posting does not expose detailed scope. Contact Scott Davis, purchasing.department@enmu.edu, 575-562-2425.',
     fit: 3,
     status: 'New',
+    workTypes: ['marketing'],
     notes: 'Unverified time: 2:00 PM MST came from a search summary.',
     contact: null,
     registrations: [],
@@ -749,6 +774,7 @@ export const educationRfps = [
     scope: 'National earned-media PR program: strategy, faculty/research publicity, journalist outreach, interview and op-ed support, reporting. 1-year term plus four 1-year renewals. Respond through ShopUW+. Contact Lori Pulvermacher, 608-262-1526.',
     fit: 2,
     status: 'New',
+    workTypes: ['marketing'],
     notes: 'Unverified time: 2:00 PM CT came from a search summary.',
     contact: null,
     registrations: [],
@@ -775,11 +801,82 @@ export const educationRfps = [
     scope: 'Replace the public site with a modern, accessible, mobile-friendly platform with staff-editable modular pages, Google Drive/Docs integration, WCAG 2.1 AA, search and AI answers from approved content (per search summary).',
     fit: 2,
     status: 'New',
+    workTypes: ['websites'],
     notes: '',
     contact: null,
     registrations: [],
     milestones: [],
     docs: [],
+  },
+  {
+    id: 'jmu-rfp-133169-0',
+    value: {
+      summary: 'Est. $250K–$2.5M (unconfirmed)',
+      detail: 'A public listing estimates $250,000 to $2,500,000; that is an unconfirmed listing estimate, not an official contract value.',
+      source: 'Unconfirmed est.',
+    },
+    title: 'KLM-1265 International Student Recruitment & Marketing Services',
+    agency: 'James Madison University',
+    shortName: 'JMU',
+    state: 'VA',
+    solicitationNumber: 'RFP 133169-0 (IV133169)',
+    dueDate: '2027-01-28',
+    dueTimeLocal: '2:00 PM EST',
+    dueTimePt: '11:00 AM PT',
+    dueAt: '2027-01-28T19:00:00.000Z',
+    url: 'https://mvendor.cgieva.com/Vendor/public/AllOpportunities?status=Open&agencyname=James%20Madison%20University',
+    scope: 'Comprehensive and integrated international student recruitment and marketing services.',
+    fit: 4,
+    status: 'New',
+    workTypes: ['marketing'],
+    notes: 'Posted December 15, 2026. Category: Non-professional Services - Non-Technology. Public listings also show IV133169. Source is a Virginia eVA lead email. Submit through eVA. A public listing estimates $250,000 to $2,500,000; that is an unconfirmed listing estimate, not an official contract value.',
+    contact: {
+      name: 'Krista McDaniel',
+    },
+    registrations: ['eVA'],
+    milestones: [],
+    docs: [],
+  },
+  {
+    id: 'pitt-fy2027-30834-svc',
+    value: {
+      summary: 'Budget not disclosed',
+      detail: 'No budget stated in public RFP documents.',
+      source: 'Not disclosed',
+    },
+    title: 'Web Design, Development, and Maintenance Services',
+    agency: 'University of Pittsburgh, Office of Admissions and Financial Aid',
+    shortName: 'Pitt',
+    type: 'University',
+    state: 'PA',
+    solicitationNumber: 'RFP No. FY2027-30834-SVC',
+    dueDate: '2027-02-16',
+    dueTimeLocal: '12:00 PM ET',
+    dueTimePt: '9:00 AM PT',
+    dueAt: '2027-02-16T17:00:00.000Z',
+    url: 'https://ppt.pitt.edu/sites/default/files/rfp_-_web_design_development_and_maintenance_services_-_university_of_pittsburgh_rfp_no._fy2027-30834-svc.pdf',
+    scope: 'Redesign, build, and maintain the Admissions and Financial Aid websites on WordPress (custom WordPress theme, WordPress 7.1 environment), plus campaign landing pages.',
+    fit: 5,
+    status: 'In progress',
+    workTypes: ['websites', 'marketing'],
+    notes: 'Brandastic decided to bid on December 31, 2026. Notification of Interest to Participate form due January 5, 2027, 12:00 PM ET (9:00 AM PT). Questions due January 12, 2027, 12:00 PM ET. Proposal due February 16, 2027, 12:00 PM ET (9:00 AM PT). Submit by email to tfc30@pitt.edu. Issued December 11, 2026. RFP coordinator: Tor Cedervall.',
+    contact: {
+      name: 'Tor Cedervall',
+      email: 'tfc30@pitt.edu',
+      phone: '412-624-6079',
+    },
+    registrations: [],
+    milestones: [
+      { id: 'interest', kind: 'interest', label: 'Interest to participate due', date: '2027-01-05', timeLabel: '12:00 PM ET · 9:00 AM PT', at: '2027-01-05T17:00:00.000Z' },
+      { id: 'questions', kind: 'questions', label: 'Questions due', date: '2027-01-12', timeLabel: '12:00 PM ET · 9:00 AM PT', at: '2027-01-12T17:00:00.000Z' },
+    ],
+    docs: [
+      {
+        title: 'University of Pittsburgh RFP FY2027-30834-SVC (official RFP PDF)',
+        url: 'https://ppt.pitt.edu/sites/default/files/rfp_-_web_design_development_and_maintenance_services_-_university_of_pittsburgh_rfp_no._fy2027-30834-svc.pdf',
+        type: 'RFP document',
+      },
+    ],
   },
 ]
 
