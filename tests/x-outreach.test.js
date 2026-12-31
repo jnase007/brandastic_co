@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
-import { xOutreachCounts, xPostUrl, xProfileUrl } from '../src/lib/xOutreach.js'
+import { xLeadsToChannelRows, xOutreachCounts, xPostUrl, xProfileUrl } from '../src/lib/xOutreach.js'
 
 const data = JSON.parse(readFileSync(new URL('../src/data/xOutreachLeads.json', import.meta.url), 'utf8'))
 
@@ -57,5 +57,13 @@ describe('X outreach channel experiment', () => {
       { pipelineStage: 'Replied' },
     ])
     assert.deepEqual(later, { found: 3, contacted: 3, replies: 3, meetings: 2 })
+  })
+
+  it('maps the six X leads onto the existing channel table fields', () => {
+    const rows = xLeadsToChannelRows(data)
+    assert.equal(rows.length, 6)
+    assert.ok(rows.every((row) => row.source === 'X'))
+    assert.equal(rows.find((row) => row.name === 'Tyler Harrington').company, 'Koala Coolin (residential and commercial HVAC)')
+    assert.match(rows.find((row) => row.name === 'Noah Cook').notes, /@noahtrcook/)
   })
 })

@@ -8,6 +8,7 @@ export const LEAD_SOURCES = [
   'Outbound (LinkedIn + Email)',
   'OpenAI/ChatGPT',
   'Existing client',
+  'X',
 ]
 
 /** Quality values currently on the All Leads sheet. Blank is allowed. */
@@ -41,6 +42,7 @@ export const CHANNEL_COLORS = {
   'Outbound (LinkedIn + Email)': 'bg-[#d8dce2] text-[#374151] dark:bg-slate-700 dark:text-slate-100',
   'OpenAI/ChatGPT': 'bg-[#facfe5] text-[#812854] dark:bg-pink-900/70 dark:text-pink-100',
   'Existing client': 'bg-[#e5e7eb] text-[#374151] dark:bg-slate-700 dark:text-slate-100',
+  X: 'bg-[#d8dce2] text-[#374151] dark:bg-slate-700 dark:text-slate-100',
 }
 
 export const QUALITY_COLORS = {

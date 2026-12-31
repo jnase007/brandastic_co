@@ -37,6 +37,7 @@ const PIE_COLORS = {
   'Outbound (LinkedIn + Email)': '#94a3b8',
   'OpenAI/ChatGPT': '#f472b6',
   'Existing client': '#6b7280',
+  X: '#94a3b8',
 }
 
 /** From Justin's Score Card spend sheet (2026), used only if nothing saved yet. */
@@ -50,6 +51,7 @@ const SEED = {
   'Outbound (LinkedIn + Email)': [0, 0, 0, 0, 4000, 4000, 4000, 97, 97, 0, 0, 0],
   'OpenAI/ChatGPT': [0, 0, 0, 0, 0, 311, 783, 771, 728, 284, 0, 0],
   'Existing client': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  X: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 }
 
 function isClosed(row) {
