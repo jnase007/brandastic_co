@@ -30,7 +30,7 @@ const dec3 = new Date(2026, 11, 3, 15, 0, 0)
 
 describe('education RFP tracker', () => {
   it('lists the recorded solicitations with the recorded deadlines', () => {
-    assert.equal(educationRfps.length, 25)
+    assert.equal(educationRfps.length, 39)
     const byId = Object.fromEntries(educationRfps.map((rfp) => [rfp.id, rfp]))
     assert.equal(byId['longwood-lu214-27-008'].dueDate, '2026-12-11')
     assert.equal(byId['longwood-lu214-27-008'].dueTimePt, '11:00 AM PT')
@@ -84,7 +84,7 @@ describe('education RFP tracker', () => {
     assert.equal(urgencyForDays(30), 'amber')
     assert.equal(urgencyForDays(31), 'green')
     const summary = summarizeRfps(educationRfps, dec3)
-    assert.equal(summary.open.length, 25)
+    assert.equal(summary.open.length, 39)
     assert.equal(summary.closed.length, 0)
     assert.deepEqual(summary.dueSoon.map((rfp) => rfp.shortName), ['Longwood', 'Rio Hondo'])
     assert.deepEqual(summary.inProgress.map((rfp) => rfp.shortName), ['Katy ISD', 'Garrison', 'Pitt', 'Cabrillo'])
@@ -113,7 +113,7 @@ describe('education RFP tracker', () => {
     assert.equal(isPastDue(educationRfps[1], justAfterLongwood), false)
     const summary = summarizeRfps(educationRfps, justAfterLongwood)
     assert.deepEqual(summary.closed.map((rfp) => rfp.shortName), ['Longwood'])
-    assert.equal(summary.open.length, 24)
+    assert.equal(summary.open.length, 38)
     assert.equal(summary.next.shortName, 'Rio Hondo')
   })
 
@@ -266,6 +266,35 @@ describe('education RFP tracker', () => {
     assert.equal(byId['cabrillo-rfp-27-01'].milestones[0].date, '2027-01-06')
     assert.equal(byId['cabrillo-rfp-27-01'].value.summary, '$135K base (Brandastic bid)')
     assert.match(byId['cabrillo-rfp-27-01'].value.detail, /\$750\/mo/)
+    const added = [
+      'shawnee-health-website-redesign',
+      'decatur-ga-website-rfp',
+      'lake-agassiz-website-rfp',
+      'visit-granville-website',
+      'leon-valley-rfp-26-012',
+      'sussex-county-rfp-27-004',
+      'arnold-mo-website-rfp',
+      'avon-co-tourism-website',
+      'fayetteville-wv-website-rfp',
+      'seaford-de-website',
+      'bakersfield-rfqp-2026-12',
+      'montebello-rfp-27-03',
+      'cedar-city-website-host-redesign',
+      'dorchester-county-rfp-2027-15',
+    ]
+    assert.equal(added.length, 14)
+    for (const id of added) {
+      assert.equal(byId[id].status, 'New')
+      assert.deepEqual(byId[id].workTypes, ['websites'])
+      assert.ok(byId[id].url.startsWith('https://'))
+      assert.ok(byId[id].notes)
+      assert.ok(byId[id].fit >= 1 && byId[id].fit <= 5)
+    }
+    assert.equal(byId['shawnee-health-website-redesign'].platform, 'wordpress')
+    assert.equal(byId['lake-agassiz-website-rfp'].platformLabel, 'Open (WordPress likely)')
+    assert.equal(byId['decatur-ga-website-rfp'].value.source, 'Stated budget')
+    assert.equal(byId['visit-granville-website'].value.source, 'Stated budget')
+    assert.equal(byId['avon-co-tourism-website'].dueTimePt, 'Time TBD')
     assert.equal(expectedRfps.length, 10)
     assert.equal(expectedRfps[0].confidence, 'HIGH')
     assert.equal(formatExpectedWindow(expectedRfps[0].expectedMonth), 'January 2027')
@@ -381,6 +410,49 @@ describe('education RFP tracker', () => {
       detail: '$135,000 base (build plus year-1 support), with optional hosting at $750/mo.',
       source: 'Brandastic bid',
     }
+    const notStated = {
+      summary: 'Budget not stated',
+      detail: 'No budget stated in the solicitation.',
+      source: 'Not disclosed',
+    }
+    expected['shawnee-health-website-redesign'] = {
+      summary: 'Budget not stated',
+      detail: 'Budget not published.',
+      source: 'Not disclosed',
+    }
+    expected['decatur-ga-website-rfp'] = {
+      summary: 'Stated budget: $200,000–$275,000',
+      detail: 'Stated budget: $200,000–$275,000 base scope including year-1 maintenance.',
+      source: 'Stated budget',
+    }
+    expected['visit-granville-website'] = {
+      summary: 'Stated budget: up to $70,000',
+      detail: 'Stated budget: up to $70,000 one-time plus up to $15,000/yr support for years 1–3.',
+      source: 'Stated budget',
+    }
+    expected['avon-co-tourism-website'] = {
+      summary: 'Budget not stated (est. $30K–$35K)',
+      detail: 'Budget not stated. Third-party estimate $30,000–$35,000.',
+      source: 'Unconfirmed est.',
+    }
+    expected['fayetteville-wv-website-rfp'] = {
+      summary: 'Budget not stated (est. $30K–$45K)',
+      detail: 'Budget not stated. Estimate $30,000–$45,000.',
+      source: 'Unconfirmed est.',
+    }
+    for (const id of [
+      'lake-agassiz-website-rfp',
+      'leon-valley-rfp-26-012',
+      'sussex-county-rfp-27-004',
+      'arnold-mo-website-rfp',
+      'seaford-de-website',
+      'bakersfield-rfqp-2026-12',
+      'montebello-rfp-27-03',
+      'cedar-city-website-host-redesign',
+      'dorchester-county-rfp-2027-15',
+    ]) {
+      expected[id] = notStated
+    }
     for (const id of undisclosed) {
       expected[id] = {
         summary: 'Budget not disclosed',
@@ -443,6 +515,10 @@ describe('education RFP tracker', () => {
     assert.equal(platformLabel(educationRfps.find((rfp) => rfp.id === 'pitt-fy2027-30834-svc')), 'WordPress required')
     assert.equal(platformLabel(educationRfps.find((rfp) => rfp.id === 'cabrillo-rfp-27-01')), 'Open / CMS of our choice')
     assert.equal(platformLabel(educationRfps.find((rfp) => rfp.id === 'eos-website-rfq')), 'Unknown')
+    assert.equal(platformLabel(educationRfps.find((rfp) => rfp.id === 'shawnee-health-website-redesign')), 'WordPress required')
+    assert.equal(platformLabel(educationRfps.find((rfp) => rfp.id === 'lake-agassiz-website-rfp')), 'Open (WordPress likely)')
+    assert.equal(platformLabel(educationRfps.find((rfp) => rfp.id === 'decatur-ga-website-rfp')), 'Open')
+    assert.equal(platformLabel(educationRfps.find((rfp) => rfp.id === 'seaford-de-website')), 'Unknown')
     const drupal = { workTypes: ['websites'], platform: 'other', requiredPlatform: 'Drupal' }
     assert.equal(isNonWordpressWebsite(drupal), true)
     assert.equal(notAFitLabel(drupal), 'Not a fit: requires Drupal')
