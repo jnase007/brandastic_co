@@ -10,6 +10,11 @@
  * websites: website design, build, redesign, development, hosting, maintenance.
  * marketing: marketing, advertising, recruitment marketing, communications, SEO, PR.
  * Tag both when the solicitation covers both kinds of work.
+ * platform is required on website RFPs: wordpress, open, other, or unknown.
+ * wordpress: WordPress required. open: Open / CMS of our choice.
+ * other: a named non-WordPress platform is required; set requiredPlatform.
+ * unknown: the listing does not say. Other-platform RFPs stay on the list and
+ * drop out of the Websites filter by default.
  *
  * status is one of: New, Reviewing, In progress, Submitted, Won, Lost, Pass.
  * value is { summary, detail, source }. summary is the card headline. detail is
@@ -802,6 +807,7 @@ export const educationRfps = [
     fit: 2,
     status: 'New',
     workTypes: ['websites'],
+    platform: 'unknown',
     notes: '',
     contact: null,
     registrations: [],
@@ -859,6 +865,7 @@ export const educationRfps = [
     fit: 5,
     status: 'In progress',
     workTypes: ['websites', 'marketing'],
+    platform: 'wordpress',
     notes: 'Brandastic decided to bid on December 31, 2026. Notification of Interest to Participate form due January 5, 2027, 12:00 PM ET (9:00 AM PT). Questions due January 12, 2027, 12:00 PM ET. Proposal due February 16, 2027, 12:00 PM ET (9:00 AM PT). Submit by email to tfc30@pitt.edu. Issued December 11, 2026. RFP coordinator: Tor Cedervall.',
     contact: {
       name: 'Tor Cedervall',
@@ -874,6 +881,46 @@ export const educationRfps = [
       {
         title: 'University of Pittsburgh RFP FY2027-30834-SVC (official RFP PDF)',
         url: 'https://ppt.pitt.edu/sites/default/files/rfp_-_web_design_development_and_maintenance_services_-_university_of_pittsburgh_rfp_no._fy2027-30834-svc.pdf',
+        type: 'RFP document',
+      },
+    ],
+  },
+  {
+    id: 'cabrillo-rfp-27-01',
+    value: {
+      summary: '$135K base (Brandastic bid)',
+      detail: '$135,000 base (build plus year-1 support), with optional hosting at $750/mo.',
+      source: 'Brandastic bid',
+    },
+    title: 'Website Redesign',
+    agency: 'Cabrillo College',
+    shortName: 'Cabrillo',
+    state: 'CA',
+    solicitationNumber: 'RFP 27-01',
+    dueDate: '2027-01-20',
+    dueTimeLocal: '4:00 PM PT',
+    dueTimePt: '4:00 PM PT',
+    dueAt: '2027-01-21T00:00:00.000Z',
+    url: 'https://www.cabrillo.edu/purchasing/bids/2027/',
+    scope: 'California community college website redesign: discovery, information architecture, content strategy, WCAG 2.1 AA, CMS implementation, integrations, content migration, hosting, and maintenance.',
+    fit: 5,
+    status: 'In progress',
+    workTypes: ['websites'],
+    platform: 'open',
+    notes: 'Brandastic is bidding. Questions due to alstrudl@cabrillo.edu by January 6, 2027, 4:00 PM PT. Sealed proposal due January 20, 2027, 4:00 PM PT to the Purchasing Office, 6500 Soquel Drive, Building 2030, Aptos, CA 95003. Issued December 15, 2026. The RFP asks for a CMS and does not name WordPress or another required platform.',
+    contact: {
+      name: 'Alex Strudley',
+      email: 'alstrudl@cabrillo.edu',
+      phone: '(831) 479-5764',
+    },
+    registrations: [],
+    milestones: [
+      { id: 'questions', kind: 'questions', label: 'Questions due', date: '2027-01-06', timeLabel: '4:00 PM PT', at: '2027-01-07T00:00:00.000Z' },
+    ],
+    docs: [
+      {
+        title: 'Cabrillo Website Redesign RFP 27-01 (bid document)',
+        url: 'https://drive.google.com/file/d/1t9d600ZRB034u3plAuVeYvpAq99fDc6J/view',
         type: 'RFP document',
       },
     ],

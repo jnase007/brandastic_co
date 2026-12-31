@@ -5,6 +5,9 @@ import {
   calendarDaysUntil,
   countRfpsByWorkType,
   decorateRfp,
+  isNonWordpressWebsite,
+  notAFitLabel,
+  platformLabel,
   formatCountdown,
   formatExpectedWindow,
   groupDocEntries,
@@ -27,7 +30,7 @@ const dec3 = new Date(2026, 11, 3, 15, 0, 0)
 
 describe('education RFP tracker', () => {
   it('lists the recorded solicitations with the recorded deadlines', () => {
-    assert.equal(educationRfps.length, 24)
+    assert.equal(educationRfps.length, 25)
     const byId = Object.fromEntries(educationRfps.map((rfp) => [rfp.id, rfp]))
     assert.equal(byId['longwood-lu214-27-008'].dueDate, '2026-12-11')
     assert.equal(byId['longwood-lu214-27-008'].dueTimePt, '11:00 AM PT')
@@ -81,10 +84,10 @@ describe('education RFP tracker', () => {
     assert.equal(urgencyForDays(30), 'amber')
     assert.equal(urgencyForDays(31), 'green')
     const summary = summarizeRfps(educationRfps, dec3)
-    assert.equal(summary.open.length, 24)
+    assert.equal(summary.open.length, 25)
     assert.equal(summary.closed.length, 0)
     assert.deepEqual(summary.dueSoon.map((rfp) => rfp.shortName), ['Longwood', 'Rio Hondo'])
-    assert.deepEqual(summary.inProgress.map((rfp) => rfp.shortName), ['Katy ISD', 'Garrison', 'Pitt'])
+    assert.deepEqual(summary.inProgress.map((rfp) => rfp.shortName), ['Katy ISD', 'Garrison', 'Pitt', 'Cabrillo'])
     assert.equal(summary.next.shortName, 'Longwood')
     const days = Object.fromEntries(summary.open.map((rfp) => [rfp.id, rfp.daysLeft]))
     assert.equal(days['longwood-lu214-27-008'], 8)
@@ -110,7 +113,7 @@ describe('education RFP tracker', () => {
     assert.equal(isPastDue(educationRfps[1], justAfterLongwood), false)
     const summary = summarizeRfps(educationRfps, justAfterLongwood)
     assert.deepEqual(summary.closed.map((rfp) => rfp.shortName), ['Longwood'])
-    assert.equal(summary.open.length, 23)
+    assert.equal(summary.open.length, 24)
     assert.equal(summary.next.shortName, 'Rio Hondo')
   })
 
@@ -250,6 +253,19 @@ describe('education RFP tracker', () => {
     assert.match(byId['pitt-fy2027-30834-svc'].scope, /WordPress 7.1/)
     assert.equal(byId['pitt-fy2027-30834-svc'].milestones[0].date, '2027-01-05')
     assert.equal(byId['pitt-fy2027-30834-svc'].milestones[1].date, '2027-01-12')
+    assert.equal(byId['cabrillo-rfp-27-01'].agency, 'Cabrillo College')
+    assert.equal(byId['cabrillo-rfp-27-01'].title, 'Website Redesign')
+    assert.equal(byId['cabrillo-rfp-27-01'].solicitationNumber, 'RFP 27-01')
+    assert.equal(byId['cabrillo-rfp-27-01'].state, 'CA')
+    assert.equal(byId['cabrillo-rfp-27-01'].dueDate, '2027-01-20')
+    assert.equal(byId['cabrillo-rfp-27-01'].dueTimePt, '4:00 PM PT')
+    assert.equal(pacificClock(byId['cabrillo-rfp-27-01'].dueAt), '4:00 PM PST')
+    assert.equal(byId['cabrillo-rfp-27-01'].status, 'In progress')
+    assert.equal(byId['cabrillo-rfp-27-01'].fit, 5)
+    assert.equal(byId['cabrillo-rfp-27-01'].contact.email, 'alstrudl@cabrillo.edu')
+    assert.equal(byId['cabrillo-rfp-27-01'].milestones[0].date, '2027-01-06')
+    assert.equal(byId['cabrillo-rfp-27-01'].value.summary, '$135K base (Brandastic bid)')
+    assert.match(byId['cabrillo-rfp-27-01'].value.detail, /\$750\/mo/)
     assert.equal(expectedRfps.length, 10)
     assert.equal(expectedRfps[0].confidence, 'HIGH')
     assert.equal(formatExpectedWindow(expectedRfps[0].expectedMonth), 'January 2027')
@@ -360,6 +376,11 @@ describe('education RFP tracker', () => {
       'eos-website-rfq',
       'pitt-fy2027-30834-svc',
     ]
+    expected['cabrillo-rfp-27-01'] = {
+      summary: '$135K base (Brandastic bid)',
+      detail: '$135,000 base (build plus year-1 support), with optional hosting at $750/mo.',
+      source: 'Brandastic bid',
+    }
     for (const id of undisclosed) {
       expected[id] = {
         summary: 'Budget not disclosed',
@@ -394,16 +415,39 @@ describe('education RFP tracker', () => {
     }
     const counts = countRfpsByWorkType(educationRfps)
     assert.equal(counts.all, educationRfps.length)
-    assert.equal(counts.websites, educationRfps.filter((rfp) => rfp.workTypes.includes('websites')).length)
+    assert.equal(counts.websites, educationRfps.filter((rfp) => matchesRfpFilters(rfp, { workType: 'websites' })).length)
     assert.equal(counts.marketing, educationRfps.filter((rfp) => rfp.workTypes.includes('marketing')).length)
-    assert.equal(counts.both, educationRfps.filter((rfp) => rfp.workTypes.includes('websites') && rfp.workTypes.includes('marketing')).length)
+    assert.equal(counts.both, educationRfps.filter((rfp) => matchesRfpFilters(rfp, { workType: 'websites' }) && rfp.workTypes.includes('marketing')).length)
     assert.deepEqual(educationRfps.find((rfp) => rfp.id === 'eos-website-rfq').workTypes, ['websites'])
     assert.deepEqual(educationRfps.find((rfp) => rfp.id === 'pitt-fy2027-30834-svc').workTypes, ['websites', 'marketing'])
+    assert.deepEqual(educationRfps.find((rfp) => rfp.id === 'cabrillo-rfp-27-01').workTypes, ['websites'])
     assert.equal(workTypeLabel(educationRfps.find((rfp) => rfp.id === 'pitt-fy2027-30834-svc')), 'Websites · Marketing')
     assert.equal(educationRfps.filter((rfp) => matchesRfpFilters(rfp, { workType: 'websites' })).every((rfp) => rfp.workTypes.includes('websites')), true)
     assert.equal(educationRfps.filter((rfp) => matchesRfpFilters(rfp, { workType: 'marketing' })).some((rfp) => rfp.id === 'pitt-fy2027-30834-svc'), true)
     assert.equal(educationRfps.filter((rfp) => matchesRfpFilters(rfp, { workType: 'websites' })).some((rfp) => rfp.id === 'eos-website-rfq'), true)
+    assert.equal(educationRfps.filter((rfp) => matchesRfpFilters(rfp, { workType: 'websites' })).some((rfp) => rfp.id === 'cabrillo-rfp-27-01'), true)
     assert.equal(educationRfps.filter((rfp) => matchesRfpFilters(rfp, { workType: 'marketing' })).some((rfp) => rfp.id === 'eos-website-rfq'), false)
     assert.equal(matchesRfpFilters(educationRfps[0], { fit: '5', status: 'Submitted', state: 'VA', workType: 'marketing' }), true)
+  })
+
+  it('records a platform on every website RFP and hides non-WordPress sites from the Websites filter', () => {
+    const allowed = new Set(['wordpress', 'open', 'other', 'unknown'])
+    for (const rfp of educationRfps) {
+      if (!rfp.workTypes.includes('websites')) {
+        assert.equal(rfp.platform, undefined, rfp.id)
+        continue
+      }
+      assert.equal(allowed.has(rfp.platform), true, rfp.id)
+      assert.ok(platformLabel(rfp))
+    }
+    assert.equal(platformLabel(educationRfps.find((rfp) => rfp.id === 'pitt-fy2027-30834-svc')), 'WordPress required')
+    assert.equal(platformLabel(educationRfps.find((rfp) => rfp.id === 'cabrillo-rfp-27-01')), 'Open / CMS of our choice')
+    assert.equal(platformLabel(educationRfps.find((rfp) => rfp.id === 'eos-website-rfq')), 'Unknown')
+    const drupal = { workTypes: ['websites'], platform: 'other', requiredPlatform: 'Drupal' }
+    assert.equal(isNonWordpressWebsite(drupal), true)
+    assert.equal(notAFitLabel(drupal), 'Not a fit: requires Drupal')
+    assert.equal(matchesRfpFilters(drupal, { workType: 'websites' }), false)
+    assert.equal(matchesRfpFilters(drupal, { workType: 'all' }), true)
+    assert.equal(educationRfps.some((rfp) => isNonWordpressWebsite(rfp)), false)
   })
 })

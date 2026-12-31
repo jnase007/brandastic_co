@@ -19,6 +19,8 @@ import {
   RFP_WORK_TYPES,
   countRfpsByWorkType,
   daysLeftLabel,
+  notAFitLabel,
+  platformLabel,
   dueMonthMeta,
   formatCountdown,
   formatExpectedWindow,
@@ -280,6 +282,32 @@ function WorkTypeLabel({ rfp }) {
   )
 }
 
+function PlatformLabel({ rfp }) {
+  const label = platformLabel(rfp)
+  const unfit = notAFitLabel(rfp)
+  if (!label && !unfit) return null
+  return (
+    <span className="inline-flex flex-wrap items-center gap-1.5">
+      {label ? (
+        <span
+          data-testid="rfp-platform"
+          className="inline-flex rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-slate-700"
+        >
+          {label}
+        </span>
+      ) : null}
+      {unfit ? (
+        <span
+          data-testid="rfp-not-a-fit"
+          className="inline-flex rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-amber-950"
+        >
+          {unfit}
+        </span>
+      ) : null}
+    </span>
+  )
+}
+
 function WorkTypeFilter({ value, counts, onChange }) {
   return (
     <fieldset className="min-w-0">
@@ -473,8 +501,9 @@ function RfpCard({ rfp, onStatus, onDate, onStep, saveError }) {
           <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{rfp.state} · {rfp.solicitationNumber}</p>
           <h3 className="mt-1 text-base font-semibold leading-snug text-slate-900">{rfp.title}</h3>
           <p className="mt-1 text-sm font-medium text-slate-700">{rfp.agency}</p>
-          <div className="mt-2">
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
             <WorkTypeLabel rfp={rfp} />
+            <PlatformLabel rfp={rfp} />
           </div>
         </div>
         <DaysBadge rfp={rfp} />
@@ -945,7 +974,10 @@ export default function Rfps() {
                         <td className="min-w-[18rem] max-w-sm px-3 py-3"><ValueBlock value={rfp.value} /></td>
                         <td className="max-w-xs px-3 py-3">
                           <span className="font-medium text-slate-900">{rfp.title}</span>
-                          <span className="mt-1 block"><WorkTypeLabel rfp={rfp} /></span>
+                          <span className="mt-1 flex flex-wrap items-center gap-1.5">
+                            <WorkTypeLabel rfp={rfp} />
+                            <PlatformLabel rfp={rfp} />
+                          </span>
                           <span className="mt-1 line-clamp-3 text-xs leading-5 text-slate-500" title={rfp.scope}>{rfp.scope}</span>
                         </td>
                         <td className="px-3 py-3 font-semibold text-slate-700">{rfp.state}</td>
@@ -1013,8 +1045,9 @@ export default function Rfps() {
                   <div>
                     <h3 className="text-sm font-semibold text-slate-800">{rfp.agency}</h3>
                     <p className="text-sm text-slate-600">{rfp.title}</p>
-                    <div className="mt-2">
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
                       <WorkTypeLabel rfp={rfp} />
+                      <PlatformLabel rfp={rfp} />
                     </div>
                   </div>
                   <DaysBadge rfp={rfp} />
