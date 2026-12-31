@@ -16,6 +16,8 @@ import {
 } from '../lib/rfpProgress'
 import {
   RFP_STATUSES,
+  RFP_WORK_TYPES,
+  countRfpsByWorkType,
   daysLeftLabel,
   dueMonthMeta,
   formatCountdown,
@@ -36,6 +38,7 @@ import {
   telHref,
   upcomingEvents,
   visibleCalendarMonths,
+  workTypeLabel,
 } from '../lib/rfps'
 
 const URGENCY = {
@@ -264,6 +267,60 @@ function DaysBadge({ rfp }) {
   )
 }
 
+function WorkTypeLabel({ rfp }) {
+  const label = workTypeLabel(rfp)
+  if (!label) return null
+  return (
+    <span
+      data-testid="rfp-work-type"
+      className="inline-flex rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-slate-700"
+    >
+      {label}
+    </span>
+  )
+}
+
+function WorkTypeFilter({ value, counts, onChange }) {
+  return (
+    <fieldset className="min-w-0">
+      <legend className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Work type</legend>
+      <div
+        role="radiogroup"
+        aria-label="Filter RFPs by work type"
+        data-testid="rfp-filter-work-type"
+        className="mt-1 flex flex-wrap gap-2"
+      >
+        {RFP_WORK_TYPES.map((option) => {
+          const selected = value === option.id
+          const count = counts[option.id]
+          const countLabel = `${count} ${count === 1 ? 'RFP' : 'RFPs'}`
+          return (
+            <button
+              key={option.id}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              aria-label={`${option.label}, ${countLabel}`}
+              data-testid={`rfp-filter-work-type-${option.id}`}
+              onClick={() => onChange(option.id)}
+              className={cn(
+                'inline-flex h-11 items-center gap-2 rounded-full border px-3 text-sm font-semibold outline-none transition sm:h-9',
+                'focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2',
+                selected
+                  ? 'border-slate-900 bg-slate-900 text-white hover:bg-slate-800 hover:text-white'
+                  : 'border-slate-300 bg-white text-slate-800 hover:border-slate-500 hover:bg-slate-100 hover:text-slate-900',
+              )}
+            >
+              <span>{option.label}</span>
+              <span className={cn('tabular-nums', selected ? 'text-white' : 'text-slate-600')}>{countLabel}</span>
+            </button>
+          )
+        })}
+      </div>
+    </fieldset>
+  )
+}
+
 const VALUE_SOURCE = {
   'Official Q&A': { chip: 'bg-emerald-100 text-emerald-800', panel: 'border-emerald-200 bg-emerald-50' },
   'Official RFP': { chip: 'bg-emerald-100 text-emerald-800', panel: 'border-emerald-200 bg-emerald-50' },
@@ -416,6 +473,9 @@ function RfpCard({ rfp, onStatus, onDate, onStep, saveError }) {
           <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{rfp.state} · {rfp.solicitationNumber}</p>
           <h3 className="mt-1 text-base font-semibold leading-snug text-slate-900">{rfp.title}</h3>
           <p className="mt-1 text-sm font-medium text-slate-700">{rfp.agency}</p>
+          <div className="mt-2">
+            <WorkTypeLabel rfp={rfp} />
+          </div>
         </div>
         <DaysBadge rfp={rfp} />
       </div>
@@ -473,6 +533,7 @@ export default function Rfps() {
   const [fit, setFit] = useState('all')
   const [status, setStatus] = useState('all')
   const [state, setState] = useState('all')
+  const [workType, setWorkType] = useState('all')
   const [date, setDate] = useState('')
   const [sortKey, setSortKey] = useState('due')
   const [sortDir, setSortDir] = useState('asc')
@@ -594,12 +655,12 @@ export default function Rfps() {
   )
   const summary = useMemo(() => summarizeRfps(tracked, now), [tracked, now])
   const open = useMemo(
-    () => sortRfps(summary.open.filter((rfp) => matchesRfpFilters(rfp, { fit, status, state, date })), sortKey, sortDir),
-    [summary.open, fit, status, state, date, sortKey, sortDir],
+    () => sortRfps(summary.open.filter((rfp) => matchesRfpFilters(rfp, { fit, status, state, workType, date })), sortKey, sortDir),
+    [summary.open, fit, status, state, workType, date, sortKey, sortDir],
   )
   const closed = useMemo(
-    () => sortRfps(summary.closed.filter((rfp) => matchesRfpFilters(rfp, { fit, status, state, date })), sortKey, sortDir),
-    [summary.closed, fit, status, state, date, sortKey, sortDir],
+    () => sortRfps(summary.closed.filter((rfp) => matchesRfpFilters(rfp, { fit, status, state, workType, date })), sortKey, sortDir),
+    [summary.closed, fit, status, state, workType, date, sortKey, sortDir],
   )
   const events = useMemo(() => groupEventsByDate(upcomingEvents(educationRfps, now)), [now])
   const calendarLast = '2027-12'
@@ -631,7 +692,8 @@ export default function Rfps() {
     [],
   )
   const today = localIso(now)
-  const filtersActive = fit !== 'all' || status !== 'all' || state !== 'all' || Boolean(date)
+  const workTypeCounts = useMemo(() => countRfpsByWorkType(educationRfps), [])
+  const filtersActive = fit !== 'all' || status !== 'all' || state !== 'all' || workType !== 'all' || Boolean(date)
 
   const toggleSort = (key) => {
     if (sortKey === key) setSortDir((dir) => (dir === 'asc' ? 'desc' : 'asc'))
@@ -807,13 +869,14 @@ export default function Rfps() {
             {filtersActive ? (
               <button
                 type="button"
-                onClick={() => { setFit('all'); setStatus('all'); setState('all'); setDate('') }}
+                onClick={() => { setFit('all'); setStatus('all'); setState('all'); setWorkType('all'); setDate('') }}
                 className="h-9 rounded-full px-3 text-sm font-semibold text-slate-600 hover:bg-white"
               >
                 Clear filters
               </button>
             ) : null}
           </div>
+          <WorkTypeFilter value={workType} counts={workTypeCounts} onChange={setWorkType} />
           <div className="grid gap-2 sm:grid-cols-3">
             <FilterSelect label="Fit" value={fit} onChange={setFit} testId="rfp-filter-fit">
               <option value="all">All fits</option>
@@ -882,6 +945,7 @@ export default function Rfps() {
                         <td className="min-w-[18rem] max-w-sm px-3 py-3"><ValueBlock value={rfp.value} /></td>
                         <td className="max-w-xs px-3 py-3">
                           <span className="font-medium text-slate-900">{rfp.title}</span>
+                          <span className="mt-1 block"><WorkTypeLabel rfp={rfp} /></span>
                           <span className="mt-1 line-clamp-3 text-xs leading-5 text-slate-500" title={rfp.scope}>{rfp.scope}</span>
                         </td>
                         <td className="px-3 py-3 font-semibold text-slate-700">{rfp.state}</td>
@@ -949,6 +1013,9 @@ export default function Rfps() {
                   <div>
                     <h3 className="text-sm font-semibold text-slate-800">{rfp.agency}</h3>
                     <p className="text-sm text-slate-600">{rfp.title}</p>
+                    <div className="mt-2">
+                      <WorkTypeLabel rfp={rfp} />
+                    </div>
                   </div>
                   <DaysBadge rfp={rfp} />
                 </div>

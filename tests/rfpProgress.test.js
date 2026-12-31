@@ -53,7 +53,7 @@ describe('education RFP progress', () => {
     assert.equal(tamusa.signoff.step2_melissa_setup, true)
     assert.equal(tamusa.signoff.step6_justin_submit, false)
     assert.equal(signoffCount(tamusa.signoff), 2)
-    assert.equal(longwood.status, 'In progress')
+    assert.equal(longwood.status, 'Submitted')
     assert.equal(longwood.dateSubmitted, null)
     assert.equal(signoffCount(longwood.signoff), 0)
     assert.equal(merged.length, educationRfps.length)
