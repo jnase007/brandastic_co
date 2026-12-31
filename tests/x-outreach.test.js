@@ -21,9 +21,10 @@ describe('X outreach channel experiment', () => {
     assert.equal(noah.outreachDate, '2026-12-31')
     assert.match(noah.activity[0].note, /Public reply on X/i)
     assert.equal(dustin.pipelineStage, 'Contacted')
+    assert.equal(dustin.outreachStatus, 'Contacted')
     assert.equal(dustin.outreachDate, '2026-12-31')
-    assert.match(dustin.activity[0].note, /DM attempted/i)
-    assert.match(dustin.activity[0].note, /public reply drafted/i)
+    assert.equal(dustin.activity[0].note, 'DM attempted Dec 31, blocked by his X settings; no further outreach for now.')
+    assert.doesNotMatch(JSON.stringify(dustin), /public reply drafted/i)
   })
 
   it('leaves unknown post links blank and keeps later pipeline stages countable', () => {
