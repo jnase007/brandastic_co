@@ -16,10 +16,7 @@ export const SCORECARD_MONTHS = [
 ]
 
 export function currentCalendarYear(now = new Date()) {
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/Los_Angeles',
-    year: 'numeric',
-  }).format(now)
+  return String(now.getFullYear())
 }
 
 export function parseYearParam(value, now = new Date()) {

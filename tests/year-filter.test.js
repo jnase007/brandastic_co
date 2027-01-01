@@ -21,12 +21,12 @@ const leads = [
 ]
 
 describe('year filter', () => {
-  it('defaults to the current Pacific calendar year and accepts all time', () => {
-    assert.equal(currentCalendarYear(new Date('2027-01-01T08:00:00Z')), '2027')
-    assert.equal(parseYearParam('', new Date('2027-01-01T08:00:00Z')), '2027')
-    assert.equal(parseYearParam('2026', new Date('2027-01-01T08:00:00Z')), '2026')
+  it('defaults to the current calendar year and accepts all time', () => {
+    assert.equal(currentCalendarYear(new Date(2027, 0, 1)), '2027')
+    assert.equal(parseYearParam('', new Date(2027, 0, 1)), '2027')
+    assert.equal(parseYearParam('2026', new Date(2027, 0, 1)), '2026')
     assert.equal(parseYearParam('all'), 'all')
-    assert.equal(parseYearParam('nope', new Date('2027-01-01T08:00:00Z')), '2027')
+    assert.equal(parseYearParam('nope', new Date(2027, 0, 1)), '2027')
     assert.equal(yearLabel('2026'), '2026')
     assert.equal(yearLabel('all'), 'All time')
   })
