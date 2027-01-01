@@ -1,4 +1,5 @@
 import { meetingCloseRate, meetingCloseRateByMonth, meetingCloseRateBySource } from '../lib/meetingCloseRate'
+import { matchesLeadYear, yearLabel } from '../lib/yearFilter'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -8,14 +9,16 @@ function percentLabel(rate) {
 }
 
 export function MeetingCloseRateSection({ leads = [], monthView = 'all', year = 2026 }) {
-  const summary = meetingCloseRate(leads, { year, monthView })
-  const bySource = meetingCloseRateBySource(leads, { year, monthView })
-  const byMonth = meetingCloseRateByMonth(leads, { year })
+  const scoped = (Array.isArray(leads) ? leads : []).filter((row) => matchesLeadYear(row, year))
+  const summary = meetingCloseRate(scoped, { year, monthView })
+  const bySource = meetingCloseRateBySource(scoped, { year, monthView })
+  const byMonth = meetingCloseRateByMonth(scoped, { year })
   const selectedMonth = monthView === 'all' ? null : Number(monthView)
+  const periodLabel = yearLabel(year)
 
   return (
     <section className="mb-8" aria-labelledby="meeting-close-rate-title" data-testid="meeting-close-rate">
-      <h2 id="meeting-close-rate-title" className="mb-2 text-lg font-semibold">Meeting close rate</h2>
+      <h2 id="meeting-close-rate-title" className="mb-2 text-lg font-semibold">{periodLabel} meeting close rate</h2>
       <p className="mb-3 text-sm text-muted-foreground">
         A Jira ticket means a meeting was set up. Close rate is leads with a ticket that are Closed or Won, divided by every lead with a ticket.
       </p>
@@ -31,11 +34,11 @@ export function MeetingCloseRateSection({ leads = [], monthView = 'all', year = 
               : `${summary.closed} of ${summary.meetings} meetings closed`}
           </p>
           <p className="mt-2 text-xs text-slate-500">
-            {selectedMonth ? `${MONTHS[selectedMonth - 1]} ${year}, by lead date` : 'All lead dates'}
+            {selectedMonth ? `${MONTHS[selectedMonth - 1]} ${periodLabel}, by lead date` : `${periodLabel}, by lead date`}
           </p>
         </article>
         <article className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" data-testid="meeting-close-rate-chart">
-          <h3 className="text-sm font-semibold text-slate-900">Close rate by month</h3>
+          <h3 className="text-sm font-semibold text-slate-900">{periodLabel} close rate by month</h3>
           <p className="mb-3 text-xs text-slate-500">Share of Jira-ticket leads that closed, by the lead date.</p>
           <div className="flex items-end gap-1.5 overflow-x-auto" style={{ minHeight: 120 }}>
             {byMonth.map((row) => {

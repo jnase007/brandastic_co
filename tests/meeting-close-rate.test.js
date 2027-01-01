@@ -42,4 +42,15 @@ describe('meeting close rate', () => {
     assert.equal(months[2].meetings, 2)
     assert.equal(months[5].closed, 1)
   })
+
+  it('can total a month across years when the year filter is all time', () => {
+    const mixed = [
+      ...leads,
+      { ...leads[0], name: 'Example Academy G', first_contact_date: '2027-03-08', jira_key: 'FAKE-201' },
+    ]
+    const marchAll = meetingCloseRate(mixed, { year: 'all', monthView: '3' })
+    assert.equal(marchAll.meetings, 3)
+    const march2027 = meetingCloseRate(mixed.filter((row) => String(row.first_contact_date).startsWith('2027')), { year: 2027, monthView: '3' })
+    assert.equal(march2027.meetings, 1)
+  })
 })

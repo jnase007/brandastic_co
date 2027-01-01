@@ -7,26 +7,25 @@ import { cn } from '../lib/utils'
 import { Input } from '../components/ui/input'
 import { Button } from '../components/ui/button'
 import { useToast } from '../hooks/useToast'
+import { useYearParam } from '../hooks/useYearParam'
 import PageHeader from '../components/PageHeader'
+import YearSelector from '../components/YearSelector'
 import { MeetingCloseRateSection } from '../components/MeetingCloseRate'
+import {
+  SCORECARD_MONTHS,
+  matchesLeadPeriod,
+  matchesLeadYear,
+  mergeSpendGrid,
+  seedSpendGrid,
+  spendAmount,
+  spendColumns,
+  spendTotal,
+  yearLabel,
+} from '../lib/yearFilter'
 
 const SPEND_KEY = 'scorecard_monthly_spend_v1'
 const SHEET = 'https://docs.google.com/spreadsheets/d/1h-O3MynKwL9MhxO2Ytly5gtHd_udyqNJ6n4_OfXLCgY'
-const YEAR = 2026
-const MONTHS = [
-  { id: 1, label: 'Jan' },
-  { id: 2, label: 'Feb' },
-  { id: 3, label: 'Mar' },
-  { id: 4, label: 'Apr' },
-  { id: 5, label: 'May' },
-  { id: 6, label: 'Jun' },
-  { id: 7, label: 'Jul' },
-  { id: 8, label: 'Aug' },
-  { id: 9, label: 'Sep' },
-  { id: 10, label: 'Oct' },
-  { id: 11, label: 'Nov' },
-  { id: 12, label: 'Dec' },
-]
+const MONTHS = SCORECARD_MONTHS
 
 const PIE_COLORS = {
   Direct: '#7eb8d4',
@@ -62,45 +61,16 @@ function isProposal(row) {
   return row.quality === 'Proposal sent' || row.pipeline_stage === 'proposal' || row.pipeline_stage === 'contract'
 }
 
-function monthKey(monthId) {
-  return `${YEAR}-${String(monthId).padStart(2, '0')}`
-}
-
-function emptyGrid() {
-  const grid = {}
-  for (const channel of LEAD_SOURCES) {
-    grid[channel] = {}
-    for (const month of MONTHS) grid[channel][monthKey(month.id)] = ''
-  }
-  return grid
-}
-
-function seedGrid() {
-  const grid = emptyGrid()
-  for (const channel of LEAD_SOURCES) {
-    const row = SEED[channel] || []
-    row.forEach((amount, index) => {
-      grid[channel][monthKey(index + 1)] = amount ? String(amount) : '0'
-    })
-  }
-  return grid
-}
-
 function readLocalSpend() {
   try {
     const raw = JSON.parse(localStorage.getItem(SPEND_KEY) || 'null')
-    if (raw && typeof raw === 'object' && !Array.isArray(raw) && Object.keys(raw).length) return { ...emptyGrid(), ...raw }
+    if (raw && typeof raw === 'object' && !Array.isArray(raw) && Object.keys(raw).length) {
+      return mergeSpendGrid(LEAD_SOURCES, raw)
+    }
   } catch {
     /* ignore */
   }
-  return seedGrid()
-}
-
-function leadMonth(row) {
-  const date = String(row.first_contact_date || '')
-  if (!date.startsWith(String(YEAR))) return null
-  const month = Number(date.slice(5, 7))
-  return Number.isFinite(month) && month >= 1 && month <= 12 ? month : null
+  return seedSpendGrid(LEAD_SOURCES, SEED, 2026)
 }
 
 function commaNumber(value) {
@@ -224,11 +194,14 @@ function Pie({ slices, title }) {
 
 export default function ScoreCardFinancials() {
   const { toast } = useToast()
+  const [yearView, setYearView] = useYearParam()
   const [leads, setLeads] = useState([])
   const [spend, setSpend] = useState(() => readLocalSpend())
   const [saving, setSaving] = useState(false)
   const [loading, setLoading] = useState(true)
   const [monthView, setMonthView] = useState('all')
+  const periodLabel = yearLabel(yearView)
+  const columns = spendColumns(yearView)
 
   const load = async () => {
     setLoading(true)
@@ -255,34 +228,32 @@ export default function ScoreCardFinancials() {
     load()
   }, [])
 
-  function spendFor(channel, monthId) {
-    return Number(spend[channel]?.[monthKey(monthId)] || 0) || 0
+  function spendFor(channel, key) {
+    return spendAmount(spend, channel, key)
   }
 
   function yearSpend(channel) {
-    return MONTHS.reduce((sum, month) => sum + spendFor(channel, month.id), 0)
+    return spendTotal(spend, channel, yearView, 'all')
   }
 
-  const selectedMonths = monthView === 'all' ? MONTHS.map((m) => m.id) : [Number(monthView)]
+  function saved2026Spend(channel) {
+    return spendTotal(spend, channel, '2026', 'all')
+  }
 
   const stats = useMemo(() => {
     return LEAD_SOURCES.map((channel) => {
-      const group = leads.filter((row) => {
-        if (row.source !== channel) return false
-        if (monthView === 'all') return true
-        return leadMonth(row) === Number(monthView)
-      })
+      const group = leads.filter((row) => row.source === channel && matchesLeadPeriod(row, { year: yearView, monthView }))
       const closed = group.filter(isClosed)
       const proposals = group.filter(isProposal)
       const closeAmount = closed.reduce((sum, row) => sum + (Number(row.value_2026 || row.close_amount) || 0), 0)
-      const spendAmount = selectedMonths.reduce((sum, monthId) => sum + spendFor(channel, monthId), 0)
+      const spendAmount = spendTotal(spend, channel, yearView, monthView)
       const profit = closeAmount - spendAmount
       const roi = spendAmount ? closeAmount / spendAmount : null
       const cpl = group.length ? spendAmount / group.length : null
       const cps = closed.length ? spendAmount / closed.length : null
       return { channel, leads: group.length, proposals: proposals.length, closed: closed.length, closeAmount, spendAmount, profit, roi, cpl, cps }
     })
-  }, [leads, spend, monthView])
+  }, [leads, spend, monthView, yearView])
 
   const total = stats.reduce(
     (acc, row) => ({
@@ -296,15 +267,20 @@ export default function ScoreCardFinancials() {
     { leads: 0, proposals: 0, closed: 0, closeAmount: 0, spendAmount: 0, profit: 0 }
   )
 
-  function closedInMonth(channel, monthId) {
-    return leads.filter((row) => row.source === channel && isClosed(row) && leadMonth(row) === monthId)
+  function closedInColumn(channel, column) {
+    return leads.filter((row) => (
+      row.source === channel
+      && isClosed(row)
+      && matchesLeadYear(row, String(column.year))
+      && matchesLeadPeriod(row, { year: String(column.year), monthView: column.monthId })
+    ))
   }
 
   async function saveGrid() {
     setSaving(true)
     localStorage.setItem(SPEND_KEY, JSON.stringify(spend))
     const yearly = {}
-    for (const channel of LEAD_SOURCES) yearly[channel] = yearSpend(channel)
+    for (const channel of LEAD_SOURCES) yearly[channel] = saved2026Spend(channel)
     for (const channel of LEAD_SOURCES) {
       await supabase.from('scorecard_channel_spend').upsert({
         channel,
@@ -316,26 +292,27 @@ export default function ScoreCardFinancials() {
     toast({ title: 'Monthly spend saved' })
   }
 
-  function setCell(channel, monthId, value) {
+  function setCell(channel, key, value) {
     setSpend((current) => ({
       ...current,
-      [channel]: { ...(current[channel] || {}), [monthKey(monthId)]: commaNumber(value).replace(/,/g, '') },
+      [channel]: { ...(current[channel] || {}), [key]: commaNumber(value).replace(/,/g, '') },
     }))
   }
 
   const pies = [
-    { title: 'Spend by channel', slices: stats.map((row) => ({ label: row.channel, value: row.spendAmount, color: PIE_COLORS[row.channel] })) },
-    { title: 'Leads by channel', slices: stats.map((row) => ({ label: row.channel, value: row.leads, color: PIE_COLORS[row.channel] })) },
-    { title: 'Close $ by channel', slices: stats.map((row) => ({ label: row.channel, value: row.closeAmount, color: PIE_COLORS[row.channel] })) },
+    { title: `${periodLabel} spend by channel`, slices: stats.map((row) => ({ label: row.channel, value: row.spendAmount, color: PIE_COLORS[row.channel] })) },
+    { title: `${periodLabel} leads by channel`, slices: stats.map((row) => ({ label: row.channel, value: row.leads, color: PIE_COLORS[row.channel] })) },
+    { title: `${periodLabel} close $ by channel`, slices: stats.map((row) => ({ label: row.channel, value: row.closeAmount, color: PIE_COLORS[row.channel] })) },
   ]
 
   return (
     <div className="p-4 sm:p-6">
       <PageHeader
         title="Score Card · Financials"
-        description="Marketing spend by channel by month. Not company financials. Closed deals use the lead date on Score Card."
+        description="Marketing spend by channel by month. Not company financials. Closed deals use the lead date on Score Card. Figures follow the selected year."
         actions={
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <YearSelector value={yearView} onChange={setYearView} />
           <select
             className="h-9 rounded-lg border bg-white px-3 text-sm"
             value={monthView}
@@ -343,7 +320,7 @@ export default function ScoreCardFinancials() {
           >
             <option value="all">Month view: All</option>
             {MONTHS.map((month) => (
-              <option key={month.id} value={String(month.id)}>{month.label} {YEAR}</option>
+              <option key={month.id} value={String(month.id)}>{month.label} {periodLabel}</option>
             ))}
           </select>
           <Button onClick={saveGrid} disabled={saving}>{saving ? 'Saving…' : 'Save spend'}</Button>
@@ -354,16 +331,16 @@ export default function ScoreCardFinancials() {
         }
       />
 
-      <MeetingCloseRateSection leads={leads} monthView={monthView} year={YEAR} />
+      <MeetingCloseRateSection leads={leads} monthView={monthView} year={yearView} />
 
-      <h2 className="mb-2 text-lg font-semibold">Spend input — cost to run the channel</h2>
+      <h2 className="mb-2 text-lg font-semibold">{periodLabel} spend input — cost to run the channel</h2>
       <div className="mb-8 overflow-auto rounded-xl border bg-white shadow-sm">
         <table className="min-w-full border-collapse text-xs">
           <thead>
             <tr className="bg-slate-50 text-slate-600">
               <th className="sticky left-0 z-20 bg-slate-50 px-3 py-2 text-left shadow-[4px_0_8px_-4px_rgba(15,23,42,0.25)]">Channel</th>
-              {MONTHS.map((month) => (
-                <th key={month.id} className="px-2 py-2 text-right">{month.label}</th>
+              {columns.map((column) => (
+                <th key={column.key} className="px-2 py-2 text-right">{column.label}</th>
               ))}
               <th className="px-3 py-2 text-right">Total</th>
             </tr>
@@ -372,12 +349,12 @@ export default function ScoreCardFinancials() {
             {LEAD_SOURCES.map((channel) => (
               <tr key={channel} className={cn('border-b', chipClass(CHANNEL_COLORS, channel))}>
                 <td className={cn('sticky left-0 z-10 px-3 py-1 font-semibold shadow-[4px_0_8px_-4px_rgba(15,23,42,0.18)]', chipClass(CHANNEL_COLORS, channel))}>{channel}</td>
-                {MONTHS.map((month) => (
-                  <td key={month.id} className="px-1 py-1">
+                {columns.map((column) => (
+                  <td key={column.key} className="px-1 py-1">
                     <Input
                       className="h-8 w-[88px] bg-white/90 px-1 text-right text-xs"
-                      value={commaNumber(spend[channel]?.[monthKey(month.id)] ?? '')}
-                      onChange={(event) => setCell(channel, month.id, event.target.value)}
+                      value={commaNumber(spend[channel]?.[column.key] ?? '')}
+                      onChange={(event) => setCell(channel, column.key, event.target.value)}
                     />
                   </td>
                 ))}
@@ -386,9 +363,9 @@ export default function ScoreCardFinancials() {
             ))}
             <tr className="bg-slate-800 font-semibold text-white">
               <td className="sticky left-0 z-10 bg-slate-800 px-3 py-2 shadow-[4px_0_8px_-4px_rgba(15,23,42,0.25)]">Total spend</td>
-              {MONTHS.map((month) => (
-                <td key={month.id} className="px-2 py-2 text-right">
-                  {formatMoney(LEAD_SOURCES.reduce((sum, channel) => sum + spendFor(channel, month.id), 0)) || '$0'}
+              {columns.map((column) => (
+                <td key={column.key} className="px-2 py-2 text-right">
+                  {formatMoney(LEAD_SOURCES.reduce((sum, channel) => sum + spendFor(channel, column.key), 0)) || '$0'}
                 </td>
               ))}
               <td className="px-3 py-2 text-right">{formatMoney(LEAD_SOURCES.reduce((sum, channel) => sum + yearSpend(channel), 0)) || '$0'}</td>
@@ -397,36 +374,35 @@ export default function ScoreCardFinancials() {
         </table>
       </div>
 
-      <h2 className="mb-2 text-lg font-semibold">Closed deals by month</h2>
+      <h2 className="mb-2 text-lg font-semibold">{periodLabel} closed deals by month</h2>
       <p className="mb-2 text-sm text-muted-foreground">Count / close $ from Score Card (lead date). Not spend. Hover a count to see the deals.</p>
       <div className="mb-8 overflow-auto rounded-xl border bg-white shadow-sm">
         <table className="min-w-full border-collapse text-xs">
           <thead>
             <tr className="bg-slate-50 text-slate-600">
               <th className="sticky left-0 z-20 bg-slate-50 px-3 py-2 text-left shadow-[4px_0_8px_-4px_rgba(15,23,42,0.25)]">Channel</th>
-              {MONTHS.map((month) => (
-                <th key={month.id} className="px-2 py-2 text-right">{month.label}</th>
+              {columns.map((column) => (
+                <th key={column.key} className="px-2 py-2 text-right">{column.label}</th>
               ))}
-              <th className="px-3 py-2 text-right">Year</th>
+              <th className="px-3 py-2 text-right">{yearView === 'all' ? 'All time' : 'Year'}</th>
             </tr>
           </thead>
           <tbody>
             {LEAD_SOURCES.map((channel) => {
-              const yearClosed = MONTHS.reduce((sum, month) => sum + closedInMonth(channel, month.id).length, 0)
-              const yearAmount = MONTHS.reduce(
-                (sum, month) => sum + closedInMonth(channel, month.id).reduce((inner, row) => inner + (Number(row.value_2026 || row.close_amount) || 0), 0),
+              const yearAmount = columns.reduce(
+                (sum, column) => sum + closedInColumn(channel, column).reduce((inner, row) => inner + (Number(row.value_2026 || row.close_amount) || 0), 0),
                 0
               )
               return (
                 <tr key={channel} className={cn('border-b', chipClass(CHANNEL_COLORS, channel))}>
                   <td className={cn('sticky left-0 z-10 px-3 py-2 font-semibold shadow-[4px_0_8px_-4px_rgba(15,23,42,0.18)]', chipClass(CHANNEL_COLORS, channel))}>{channel}</td>
-                  {MONTHS.map((month) => {
-                    const deals = closedInMonth(channel, month.id)
+                  {columns.map((column) => {
+                    const deals = closedInColumn(channel, column)
                     const amount = deals.reduce((sum, row) => sum + (Number(row.value_2026 || row.close_amount) || 0), 0)
-                    return <ClosedCell key={month.id} deals={deals} amount={amount} />
+                    return <ClosedCell key={column.key} deals={deals} amount={amount} />
                   })}
                   <ClosedCell
-                    deals={MONTHS.flatMap((month) => closedInMonth(channel, month.id))}
+                    deals={columns.flatMap((column) => closedInColumn(channel, column))}
                     amount={yearAmount}
                   />
                 </tr>
@@ -443,13 +419,13 @@ export default function ScoreCardFinancials() {
       </div>
 
       <h2 className="mb-2 text-lg font-semibold">
-        {monthView === 'all' ? 'Year totals' : `${MONTHS.find((m) => m.id === Number(monthView))?.label} ${YEAR}`}
+        {monthView === 'all' ? `${periodLabel} totals` : `${MONTHS.find((m) => m.id === Number(monthView))?.label} ${periodLabel}`}
       </h2>
       <div className="overflow-auto rounded-xl border bg-white shadow-sm">
         <table className="min-w-full border-collapse text-sm">
           <thead>
             <tr className="bg-[#3ba3d0] text-left text-xs uppercase tracking-wide text-white">
-              {['Channel', 'Leads', 'Proposals sent', 'Closed', 'Close amount ($)', 'Spend ($)', 'Profit', 'ROI', 'Cost per lead', 'Cost per sale'].map((h) => (
+              {['Channel', `${periodLabel} leads`, 'Proposals sent', 'Closed', `${periodLabel} close amount ($)`, `${periodLabel} spend ($)`, 'Profit', 'ROI', 'Cost per lead', 'Cost per sale'].map((h) => (
                 <th key={h} className="px-3 py-3 font-medium">{h}</th>
               ))}
             </tr>
