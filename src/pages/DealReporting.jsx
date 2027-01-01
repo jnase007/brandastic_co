@@ -17,6 +17,8 @@ export default function DealReporting({ previewRows = null, previewNow = null } 
     async function load() {
       setLoading(true)
       await ensureValidSession()
+      const { ensureXChannelLeads } = await import('../lib/xOutreach')
+      await ensureXChannelLeads(supabase)
       const { data, error } = await supabase.from('sales_leads').select('*').order('first_contact_date', { ascending: false })
       if (cancel) return
       setRows(error ? [] : data || [])

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { CHANNEL_COLORS, LEAD_SOURCES, SHEET_CSV_URL, chipClass, formatMoney, sheetRowsToLeads } from '../lib/leads'
+import { ensureXChannelLeads } from '../lib/xOutreach'
 import { supabase } from '../lib/supabase'
 import { cn } from '../lib/utils'
 import { Input } from '../components/ui/input'
@@ -232,6 +233,7 @@ export default function ScoreCardFinancials() {
   const load = async () => {
     setLoading(true)
     let rows = []
+    await ensureXChannelLeads(supabase)
     const { data, error } = await supabase.from('sales_leads').select('*')
     if (!error && data) rows = data
     if (!rows.length) {
