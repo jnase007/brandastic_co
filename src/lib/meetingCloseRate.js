@@ -16,7 +16,7 @@ export function isClosedWon(row) {
 export function matchesLeadMonth(row, monthView, year) {
   if (monthView == null || monthView === 'all' || monthView === '') return true
   const date = String(row?.first_contact_date || '')
-  if (!date.startsWith(String(year))) return false
+  if (year !== 'all' && year != null && year !== '' && !date.startsWith(String(year))) return false
   return Number(date.slice(5, 7)) === Number(monthView)
 }
 

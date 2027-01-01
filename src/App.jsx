@@ -870,6 +870,14 @@ function App() {
     )
   }
 
+  if (import.meta.env.DEV && location.pathname === '/dev/financials') {
+    return (
+      <Suspense fallback={<PageLoader />}>
+        <ScoreCardFinancials />
+      </Suspense>
+    )
+  }
+
   if (import.meta.env.DEV && location.pathname === '/dev/deals-reporting') {
     return (
       <Suspense fallback={<PageLoader />}>

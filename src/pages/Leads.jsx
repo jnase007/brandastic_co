@@ -2,9 +2,12 @@ import { useEffect, useMemo, useState } from 'react'
 import { ChevronDown, ChevronUp, ExternalLink, Loader2, Plus, Search, Trash2, Upload } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useToast } from '../hooks/useToast'
+import { useYearParam } from '../hooks/useYearParam'
 import { Button } from '../components/ui/button'
 import { Input } from '../components/ui/input'
 import LeadContactDialog from '../components/LeadContactDialog'
+import YearSelector from '../components/YearSelector'
+import { matchesLeadYear, yearLabel } from '../lib/yearFilter'
 import { ensureXChannelLeads, isXHandle, xProfileUrl } from '../lib/xOutreach'
 import {
   CHANNEL_COLORS,
@@ -53,6 +56,8 @@ function CellSelect({ className, value, options, allowBlank, onSave }) {
 
 export default function Leads({ embedded = false }) {
   const { toast } = useToast()
+  const [yearView, setYearView] = useYearParam()
+  const periodLabel = yearLabel(yearView)
   const [rows, setRows] = useState([])
   const [loading, setLoading] = useState(true)
   const [setupNeeded, setSetupNeeded] = useState(false)
@@ -136,17 +141,22 @@ export default function Leads({ embedded = false }) {
     load()
   }, [])
 
+  const yearRows = useMemo(
+    () => rows.filter((row) => matchesLeadYear(row, yearView)),
+    [rows, yearView],
+  )
+
   const counts = useMemo(() => ({
-    all: rows.length,
-    jira: rows.filter((row) => row.jira_key).length,
-    good: rows.filter((row) => row.quality === 'Good Lead' || row.jira_key).length,
-    proposal: rows.filter((row) => row.quality === 'Proposal sent').length,
-    closed: rows.filter((row) => row.quality === 'Closed').length,
-  }), [rows])
+    all: yearRows.length,
+    jira: yearRows.filter((row) => row.jira_key).length,
+    good: yearRows.filter((row) => row.quality === 'Good Lead' || row.jira_key).length,
+    proposal: yearRows.filter((row) => row.quality === 'Proposal sent').length,
+    closed: yearRows.filter((row) => row.quality === 'Closed').length,
+  }), [yearRows])
 
   const shown = useMemo(() => {
     const needle = query.trim().toLowerCase()
-    return rows.filter((row) => {
+    return yearRows.filter((row) => {
       if (quality === 'blank' && row.quality) return false
       if (quality === 'pipeline' && !row.jira_key) return false
       if (quality !== 'all' && quality !== 'blank' && quality !== 'pipeline' && row.quality !== quality) return false
@@ -157,7 +167,7 @@ export default function Leads({ embedded = false }) {
         .toLowerCase()
         .includes(needle)
     })
-  }, [rows, query, quality, source])
+  }, [yearRows, query, quality, source])
 
   function openNew() {
     setEditingLead(null)
@@ -328,6 +338,7 @@ export default function Leads({ embedded = false }) {
       ) : null}
 
       <div className="mb-3 flex flex-wrap items-center gap-2">
+        <YearSelector value={yearView} onChange={setYearView} />
         <div className="relative min-w-[220px] flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input className="pl-9" value={query} placeholder="Search name, company, email, Jira, notes" onChange={(event) => setQuery(event.target.value)} />
@@ -366,10 +377,10 @@ export default function Leads({ embedded = false }) {
         <>
           <div className="mb-4 grid gap-2 sm:grid-cols-4">
             {[
-              { label: 'Leads', value: counts.all, className: 'bg-[#cfe8f8] dark:bg-sky-950/80 dark:text-sky-50' },
-              { label: 'With Jira / pipeline', value: counts.jira, className: 'bg-[#b6d7a8] dark:bg-green-950/80 dark:text-green-50' },
-              { label: 'Proposals', value: counts.proposal, className: 'bg-[#fee6b8] dark:bg-amber-950/80 dark:text-amber-50' },
-              { label: 'Closed', value: counts.closed, className: 'bg-[#bbf7d0] dark:bg-emerald-950/80 dark:text-emerald-50' },
+              { label: `${periodLabel} leads`, value: counts.all, className: 'bg-[#cfe8f8] dark:bg-sky-950/80 dark:text-sky-50' },
+              { label: `${periodLabel} with Jira / pipeline`, value: counts.jira, className: 'bg-[#b6d7a8] dark:bg-green-950/80 dark:text-green-50' },
+              { label: `${periodLabel} proposals`, value: counts.proposal, className: 'bg-[#fee6b8] dark:bg-amber-950/80 dark:text-amber-50' },
+              { label: `${periodLabel} closed`, value: counts.closed, className: 'bg-[#bbf7d0] dark:bg-emerald-950/80 dark:text-emerald-50' },
             ].map((card) => (
               <div key={card.label} className={`rounded-xl px-4 py-3 ${card.className}`}>
                 <div className="text-xs font-medium uppercase tracking-wide opacity-70">{card.label}</div>
@@ -401,7 +412,7 @@ export default function Leads({ embedded = false }) {
         </>
       ) : null}
 
-      <p className="mb-2 text-sm text-muted-foreground">{shown.length} showing · check rows to move many at once · click a name row to open the contact</p>
+      <p className="mb-2 text-sm text-muted-foreground">{shown.length} showing in {periodLabel} · check rows to move many at once · click a name row to open the contact</p>
 
       {selected.size ? (
         <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-brand-orange/30 bg-orange-50 px-3 py-2 text-sm">
