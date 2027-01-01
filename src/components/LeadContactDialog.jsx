@@ -218,7 +218,7 @@ export default function LeadContactDialog({ open, onOpenChange, lead, defaultSta
               <Field label="Name"><Input value={draft.name} onChange={(event) => updateDraft('name', event.target.value)} /></Field>
               <Field label="Company"><Input value={draft.company} onChange={(event) => updateDraft('company', event.target.value)} /></Field>
               <Field label="Phone"><Input type="tel" value={draft.telephone} onChange={(event) => updateDraft('telephone', event.target.value)} /></Field>
-              <Field label="Email"><Input type="email" value={draft.email} onChange={(event) => updateDraft('email', event.target.value)} /></Field>
+              <Field label="Email"><Input value={draft.email} onChange={(event) => updateDraft('email', event.target.value)} /></Field>
             </div>
           </section>
           <section>

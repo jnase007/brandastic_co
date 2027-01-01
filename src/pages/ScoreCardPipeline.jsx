@@ -47,6 +47,8 @@ export default function ScoreCardPipeline({ previewRows = null, previewNow = nul
     }
     setLoading(true)
     await ensureValidSession()
+    const { ensureXChannelLeads } = await import('../lib/xOutreach')
+    await ensureXChannelLeads(supabase)
     const { data, error } = await supabase
       .from('sales_leads')
       .select('*')
