@@ -165,6 +165,23 @@ export default function Tam() {
   return (
     <div className="min-h-screen bg-[#f4f7fb] text-slate-900">
       <div className="mx-auto max-w-[1400px] space-y-8 p-4 sm:p-6 lg:p-8">
+        <section aria-labelledby="tam-convert-title" data-testid="tam-convert-section" className="rounded-3xl border border-[#0644ED]/15 bg-white p-5 shadow-sm sm:p-6">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0644ED]">Conversion, not more leads</p>
+          <h2 id="tam-convert-title" className="mt-2 text-2xl font-semibold tracking-tight text-slate-950">It is not a lack of RFPs. It is how we convert them.</h2>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
+            Justin Nassie, President and Founder. The tracker already holds {model.counts.found} RFPs.
+            {model.counts.confirmedFit} are a confirmed fit, {model.counts.pursued} have a go decision, {model.counts.submitted} are submitted, and {model.counts.won} are won.
+            Issued dates are recorded on {model.window.issuedKnown} of {model.counts.found}, so arrivals per day stay an assumption below.
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+            <StatCard testId="tam-convert-found" label="RFPs on the tracker" value={model.counts.found} note={`${model.counts.open} open · ${model.counts.closed} past due`} />
+            <StatCard testId="tam-convert-fit" label="Confirmed fit" value={model.counts.confirmedFit} note={`${model.counts.possibleFit} possible fits still need a WordPress or fee check`} />
+            <StatCard testId="tam-convert-pursued" label="Pursued" value={model.counts.pursued} note="Reviewing, In progress, Submitted, Won, or Lost" />
+            <StatCard testId="tam-convert-submitted" label="Submitted" value={model.counts.submitted} note="Submitted status or a saved submitted date" />
+            <StatCard testId="tam-convert-won" label="Won" value={model.counts.won} note={`${model.counts.lost} losses recorded`} />
+          </div>
+        </section>
+
         <header className="overflow-hidden rounded-3xl bg-[#0644ED] px-5 py-6 text-white shadow-sm sm:px-8">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#40B4E5]">Brandastic · RFP conversion</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">How we win here</h1>
