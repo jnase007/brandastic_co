@@ -935,7 +935,7 @@ function App() {
 
   if (import.meta.env.DEV && location.pathname === '/dev/tam') {
     return (
-      <div className="min-h-screen bg-[#f6f7fb]">
+      <div className="min-h-screen bg-[#f4f7fb]">
         <Suspense fallback={<PageLoader />}>
           <Tam />
         </Suspense>

@@ -1,118 +1,134 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ArrowRight, Calculator, ClipboardList } from 'lucide-react'
 import { educationRfps } from '../data/educationRfps'
 import { nonEducationMarketingRfps } from '../data/nonEducationMarketingRfps'
-import { fetchEducationRfpProgress, SIGN_OFF_STEPS } from '../lib/rfpProgress'
-import { fetchLaborRates } from '../lib/laborRates'
 import { supabase } from '../lib/supabase'
-import { formatRfpDate, formatRfpDateLong } from '../lib/rfps'
-import {
-  ASSUMPTION_LABELS,
-  DEFAULT_ASSUMPTIONS,
-  FIT_RULES,
-  TRACKED_RFPS,
-  buildConversionModel,
-  capacityOutputs,
-  highestLeverageMoves,
-  loadAssumptions,
-  mergeTrackedRfps,
-  namedOwnerCapacity,
-  saveAssumptions,
-} from '../lib/tamConversion'
 import { cn } from '../lib/utils'
+import { fetchEducationRfpProgress, mergeRfpProgress } from '../lib/rfpProgress'
+import { daysLeftLabel, formatRfpDate, workTypeLabel } from '../lib/rfps'
+import {
+  ASSUMPTION_FIELDS,
+  DEFAULT_ASSUMPTIONS,
+  TAM_BLUE,
+  TAM_SKY,
+  buildTamModel,
+  capacityOutputs,
+  formatMoney,
+  loadAssumptions,
+  saveAssumptions,
+} from '../lib/tam'
 
-const BLUE = '#0644ED'
-const SKY = '#40B4E5'
+const trackedRfps = [...educationRfps, ...nonEducationMarketingRfps]
+
+const TIER_STYLE = {
+  A: 'bg-[#0644ED] text-white',
+  B: 'bg-[#40B4E5] text-slate-950',
+  C: 'bg-slate-200 text-slate-800',
+}
+
+const PROCESS_STEPS = [
+  { number: 1, owner: 'Aimee', task: 'Downloads RFPs and files', note: 'Team workflow. The /rfps tracker currently labels Step 1 owner as Melissa; the saved column is still step1_aimee_download.' },
+  { number: 2, owner: 'Melissa', task: 'Sets up the response from past RFPs' },
+  { number: 3, owner: 'Erin', task: 'Reviews and gets insurance certificates and other docs' },
+  { number: 4, owner: 'Justin', task: 'Signs and preps final docs' },
+  { number: 5, owner: 'Melissa', task: 'Final review and approve' },
+  { number: 6, owner: 'Justin', task: 'Submits' },
+]
 
 const PLAYBOOK = [
   {
-    role: 'Aimee',
-    color: BLUE,
-    steps: ['Download the RFP and files', 'File the packet the same day it is found'],
+    role: 'Melissa',
+    title: '5-minute go / no-go',
+    body: 'Score WordPress, ~$100K/yr fees, past-performance match, incumbent, and time to respond. A and B proceed. C gets a documented no-bid.',
   },
   {
     role: 'Melissa',
-    color: '#0B6F99',
-    steps: ['5-minute go / no-go score', 'Set up the response from past RFPs', 'AI first draft within 24h', 'Final review and approve'],
+    title: 'Questions in early',
+    body: 'On every RFP we pursue, submit buyer questions before the cutoff so the response is written against answers, not guesses.',
   },
   {
-    role: 'Erin',
-    color: '#0F766E',
-    steps: ['Review and gather COI, W-9, insurance, references'],
+    role: 'Aimee + Melissa',
+    title: 'Library + AI first draft in 24h',
+    body: 'Pull case studies, B&W headshot bios, insurance, W-9, references, and pricing at $175/hr marketing and $200/hr web. AI drafts within 24 hours, then a person polishes.',
   },
   {
     role: 'Justin',
-    color: '#1E3A8A',
-    steps: ['Sign and prep final docs', 'Submit', 'Debrief every loss', 'Follow up after submission'],
+    title: 'Outcome-first proposal + sign-off',
+    body: 'Lead with their goal, the plan, proof from a similar client, and simple pricing. Justin signs off before submit.',
+  },
+  {
+    role: 'Melissa + Justin',
+    title: 'Follow-up and interview prep',
+    body: 'After submission, confirm receipt, ask about interview timing, and prep the same proof points used in the proposal.',
+  },
+  {
+    role: 'Melissa',
+    title: 'Debrief every loss',
+    body: 'Request the scoring sheet on every loss and log Won or Lost so the funnel can show a real win rate.',
+  },
+  {
+    role: 'Justin',
+    title: 'Weekly funnel review',
+    body: 'Once a week, review Found → Fit → Go → Submitted → Interview → Won, and pick the bids for the next seven days.',
   },
 ]
 
-function money(value) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value || 0)
-}
-
-function AssumptionField({ id, label, value, suffix, onChange, hint }) {
+function StatCard({ label, value, note, testId }) {
   return (
-    <label className="flex min-w-0 flex-col gap-1 rounded-xl border border-slate-200 bg-white p-3">
-      <span className="text-[11px] font-bold uppercase tracking-wide text-slate-500">{label} (edit)</span>
-      <span className="flex items-center gap-2">
-        <input
-          id={id}
-          data-testid={id}
-          type="number"
-          min="0"
-          step="any"
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900 outline-none focus-visible:border-[#0644ED] focus-visible:ring-2 focus-visible:ring-[#0644ED]/30"
-        />
-        {suffix ? <span className="shrink-0 text-xs font-semibold text-slate-500">{suffix}</span> : null}
-      </span>
-      {hint ? <span className="text-xs leading-4 text-slate-500">{hint}</span> : null}
-    </label>
-  )
-}
-
-function StatCard({ label, value, hint, testId, tone = 'blue' }) {
-  const tones = {
-    blue: 'border-[#0644ED]/20 bg-white',
-    sky: 'border-[#40B4E5]/40 bg-white',
-    navy: 'border-slate-200 bg-white',
-  }
-  return (
-    <article data-testid={testId} className={cn('rounded-2xl border p-4 shadow-sm', tones[tone] || tones.blue)}>
-      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">{label}</p>
-      <p className="mt-2 text-3xl font-semibold tabular-nums tracking-tight text-slate-900">{value}</p>
-      <p className="mt-2 text-xs leading-4 text-slate-600">{hint}</p>
+    <article className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" data-testid={testId}>
+      <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">{label}</p>
+      <p className="mt-2 text-3xl font-semibold tabular-nums text-slate-950">{value}</p>
+      <p className="mt-2 text-xs leading-5 text-slate-600">{note}</p>
     </article>
   )
 }
 
-function ScoreBar({ label, value, max, color }) {
-  const width = max ? Math.max(4, Math.round((value / max) * 100)) : 0
+function AssumptionInput({ field, value, onChange }) {
   return (
-    <div className="grid grid-cols-[7.5rem_1fr_auto] items-center gap-2 text-xs">
-      <span className="font-semibold text-slate-600">{label}</span>
-      <span className="h-2 overflow-hidden rounded-full bg-slate-100">
-        <span className="block h-full rounded-full" style={{ width: `${width}%`, background: color }} />
+    <label className="flex min-w-0 flex-col gap-1">
+      <span className="text-xs font-semibold text-slate-700">
+        {field.label}: {field.suffix === '$' ? formatMoney(value) : `${value}${field.suffix}`} (edit)
       </span>
-      <span className="tabular-nums font-semibold text-slate-800">{value}</span>
-    </div>
+      <input
+        type="number"
+        min="0"
+        step={field.key.includes('Rate') || field.key.includes('Pct') ? '1' : '1'}
+        value={value}
+        aria-label={`${field.label} (edit)`}
+        data-testid={`tam-assumption-${field.key}`}
+        onChange={(event) => onChange(field.key, event.target.value)}
+        className="h-10 rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 outline-none hover:border-[#0644ED] focus-visible:border-[#0644ED] focus-visible:ring-2 focus-visible:ring-[#40B4E5]"
+      />
+      <span className="text-[11px] text-slate-500">{field.hint}</span>
+    </label>
   )
 }
 
 export default function Tam() {
-  const [now, setNow] = useState(() => new Date())
+  const [now] = useState(() => new Date())
   const [progressRows, setProgressRows] = useState([])
   const [progressState, setProgressState] = useState('loading')
-  const [laborRows, setLaborRows] = useState([])
-  const [laborState, setLaborState] = useState('loading')
-  const [assumptions, setAssumptions] = useState(() => (typeof window === 'undefined' ? { ...DEFAULT_ASSUMPTIONS } : loadAssumptions()))
+  const [assumptions, setAssumptions] = useState(() => loadAssumptions())
 
   useEffect(() => {
-    document.title = 'RFP conversion'
-    const timer = setInterval(() => setNow(new Date()), 30000)
-    return () => clearInterval(timer)
+    const previous = document.title
+    document.title = 'How we win RFPs'
+    let robots = document.querySelector('meta[name="robots"]')
+    const created = !robots
+    if (!robots) {
+      robots = document.createElement('meta')
+      robots.setAttribute('name', 'robots')
+      document.head.appendChild(robots)
+    }
+    const prior = robots.getAttribute('content')
+    robots.setAttribute('content', 'noindex, nofollow, noarchive')
+    return () => {
+      document.title = previous
+      if (created) robots.remove()
+      else if (prior == null) robots.removeAttribute('content')
+      else robots.setAttribute('content', prior)
+    }
   }, [])
 
   useEffect(() => {
@@ -120,23 +136,12 @@ export default function Tam() {
     async function load() {
       try {
         const rows = await fetchEducationRfpProgress(supabase)
-        if (!cancelled) {
-          setProgressRows(rows)
-          setProgressState('live')
-        }
+        if (cancelled) return
+        setProgressRows(rows)
+        setProgressState('live')
       } catch (error) {
-        console.warn('RFP progress unavailable on /tam.', error?.message || error)
-        if (!cancelled) setProgressState('fallback')
-      }
-      try {
-        const labor = await fetchLaborRates()
-        if (!cancelled) {
-          setLaborRows(labor?.rows || [])
-          setLaborState(labor?.rows ? 'live' : 'fallback')
-        }
-      } catch (error) {
-        console.warn('Labor rates unavailable on /tam.', error?.message || error)
-        if (!cancelled) setLaborState('fallback')
+        console.warn('RFP progress unavailable, using catalog defaults.', error?.message || error)
+        if (!cancelled) setProgressState('catalog')
       }
     }
     load()
@@ -145,323 +150,318 @@ export default function Tam() {
     }
   }, [])
 
-  const tracked = useMemo(() => mergeTrackedRfps(progressRows), [progressRows])
-  const model = useMemo(() => buildConversionModel(tracked, now, assumptions), [tracked, now, assumptions])
-  const capacity = useMemo(() => namedOwnerCapacity(laborRows, assumptions), [laborRows, assumptions])
-  const outputs = useMemo(() => capacityOutputs(assumptions), [assumptions])
-  const moves = useMemo(() => highestLeverageMoves(model), [model])
-  const maxStage = Math.max(...model.stages.map((stage) => Number(stage.count) || 0), 1)
+  const merged = useMemo(() => mergeRfpProgress(trackedRfps, progressRows), [progressRows])
+  const model = useMemo(() => buildTamModel(merged, now, assumptions), [merged, now, assumptions])
+  const capacity = useMemo(() => capacityOutputs(assumptions), [assumptions])
 
   const updateAssumption = (key, raw) => {
-    const parsed = raw === '' ? 0 : Number(raw)
-    let value = Number.isFinite(parsed) ? parsed : 0
-    if (value < 0) value = 0
-    if ((key === 'winRatePct' || key === 'shortlistRatePct' || key === 'rfpHoursSharePct') && value > 100) value = 100
-    setAssumptions((current) => {
-      const next = { ...current, [key]: value }
-      saveAssumptions(next)
-      return next
-    })
+    const next = { ...assumptions, [key]: raw === '' ? 0 : Number(raw) }
+    setAssumptions(next)
+    saveAssumptions(next)
   }
 
+  const maxStage = Math.max(...model.stages.map((stage) => (stage.tracked ? stage.count : stage.assumedCount || 0)), 1)
+
   return (
-    <div className="min-h-full min-w-0 bg-[#f6f7fb] px-4 py-6 lg:px-8">
-      <div className="mx-auto flex w-full min-w-0 max-w-[1440px] flex-col gap-6">
-        <header className="overflow-hidden rounded-3xl border border-[#0644ED]/15 bg-white shadow-sm">
-          <div className="h-1.5 bg-gradient-to-r from-[#0644ED] to-[#40B4E5]" />
-          <div className="p-5 lg:p-7">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0644ED]">Sales · RFP conversion</p>
-            <h1 className="mt-2 max-w-3xl text-3xl font-semibold tracking-tight text-slate-900">It is not a lack of RFPs. It is how we convert them.</h1>
-            <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600">
-              Justin Nassie, President and Founder. This page counts the {model.found} RFPs currently on the Brandastic tracker
-              ({educationRfps.length} education, {nonEducationMarketingRfps.length} non-education). Status and the 6-step sign-off come from
-              Supabase table <span className="font-semibold text-slate-800">education_rfp_progress</span>
-              {progressState === 'live' ? ' (live)' : progressState === 'loading' ? ' (loading)' : ' (catalog defaults; live progress unavailable)'}.
-              Intake dates are not stored, so “per day / per week” below is deadline density on this tracker, not a market-wide daily feed.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Link to="/rfps" className="inline-flex h-10 items-center rounded-full bg-[#0644ED] px-4 text-sm font-semibold text-white hover:bg-[#0536c4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0644ED] focus-visible:ring-offset-2">
-                Open the RFP tracker
-              </Link>
-              <a href="#queue" className="inline-flex h-10 items-center rounded-full border border-[#0644ED] bg-white px-4 text-sm font-semibold text-[#0644ED] hover:bg-[#0644ED] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0644ED] focus-visible:ring-offset-2">
-                Today’s queue
-              </a>
-            </div>
+    <div className="min-h-screen bg-[#f4f7fb] text-slate-900">
+      <div className="mx-auto max-w-[1400px] space-y-8 p-4 sm:p-6 lg:p-8">
+        <section aria-labelledby="tam-convert-title" data-testid="tam-convert-section" className="rounded-3xl border border-[#0644ED]/15 bg-white p-5 shadow-sm sm:p-6">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0644ED]">Conversion, not more leads</p>
+          <h2 id="tam-convert-title" className="mt-2 text-2xl font-semibold tracking-tight text-slate-950">It is not a lack of RFPs. It is how we convert them.</h2>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
+            Justin Nassie, President and Founder. The tracker already holds {model.counts.found} RFPs.
+            {model.counts.confirmedFit} are a confirmed fit, {model.counts.pursued} have a go decision, {model.counts.submitted} are submitted, and {model.counts.won} are won.
+            Issued dates are recorded on {model.window.issuedKnown} of {model.counts.found}, so arrivals per day stay an assumption below.
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+            <StatCard testId="tam-convert-found" label="RFPs on the tracker" value={model.counts.found} note={`${model.counts.open} open · ${model.counts.closed} past due`} />
+            <StatCard testId="tam-convert-fit" label="Confirmed fit" value={model.counts.confirmedFit} note={`${model.counts.possibleFit} possible fits still need a WordPress or fee check`} />
+            <StatCard testId="tam-convert-pursued" label="Pursued" value={model.counts.pursued} note="Reviewing, In progress, Submitted, Won, or Lost" />
+            <StatCard testId="tam-convert-submitted" label="Submitted" value={model.counts.submitted} note="Submitted status or a saved submitted date" />
+            <StatCard testId="tam-convert-won" label="Won" value={model.counts.won} note={`${model.counts.lost} losses recorded`} />
+          </div>
+        </section>
+
+        <header className="overflow-hidden rounded-3xl bg-[#0644ED] px-5 py-6 text-white shadow-sm sm:px-8">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#40B4E5]">Brandastic · RFP conversion</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">How we win here</h1>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-white/90 sm:text-base">
+            This page is about conversion: turning the daily RFP flood into a go / no-go, a bid, and a recorded outcome.
+            Counts come from the RFP tracker catalog plus live Supabase progress. Missing metrics stay editable assumptions.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link
+              to="/rfps"
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-[#0644ED] hover:bg-[#e8f6fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#40B4E5]"
+            >
+              Open RFP tracker <ArrowRight className="h-4 w-4" />
+            </Link>
+            <span className="inline-flex h-10 items-center rounded-full bg-white/10 px-4 text-xs font-semibold text-white">
+              {progressState === 'live' ? 'Live Supabase progress loaded' : progressState === 'loading' ? 'Loading live progress…' : 'Catalog statuses — live progress unavailable'}
+            </span>
           </div>
         </header>
 
-        <section aria-label="Hero stats" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          <StatCard
-            testId="tam-stat-deadlines"
-            label="Deadlines on this tracker"
-            value={`${model.deadlinesPerWeek}/week`}
-            hint={`${model.found} tracked RFPs with due dates from ${formatRfpDate(model.firstDue)} to ${formatRfpDate(model.lastDue)} (${model.spanDays} days). About ${model.deadlinesPerDay} deadlines per day across that window. Found-per-day is not tracked.`}
-          />
-          <StatCard
-            testId="tam-stat-fit"
-            tone="sky"
-            label="Matching fit criteria"
-            value={`${model.fitYes} of ${model.found}`}
-            hint={`${model.fitShare}% meet the rules. ${FIT_RULES.website} ${FIT_RULES.marketing} ${model.fitUnknown} still unconfirmed. ${model.fitNo} clearly not a fit.`}
-          />
-          <StatCard
-            testId="tam-stat-pursued"
-            label="Pursued"
-            value={model.go}
-            hint={`Go decision = Reviewing, In progress, Submitted, Won, or Lost. Names: ${model.pursuedNames.join(', ') || 'none'}.`}
-          />
-          <StatCard
-            testId="tam-stat-submitted"
-            tone="sky"
-            label="Submitted"
-            value={model.submitted}
-            hint={`Submitted, Won, or Lost, or a saved submitted date. Names: ${model.submittedNames.join(', ') || 'none'}.`}
-          />
-          <StatCard
-            testId="tam-stat-won"
-            label="Won"
-            value={model.won}
-            hint={`Won is a tracker status. Lost marked: ${model.lost}. Pass marked: ${model.passed}. Win rate is not computed from outcomes because Won and Lost are both ${model.won + model.lost}.`}
-          />
-          <StatCard
-            testId="tam-stat-open"
-            tone="navy"
-            label="Open right now"
-            value={model.open}
-            hint={`${model.closed} past due. ${model.dueSoon} open RFPs due within 7 days. ${model.inProgress} in Reviewing or In progress.`}
-          />
-        </section>
-
-        <section aria-labelledby="tam-mix-title" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 id="tam-mix-title" className="text-lg font-semibold text-slate-900">Mix by type</h2>
-          <p className="mt-1 text-sm text-slate-600">Counts are tracked RFPs, not dollars. Website RFPs: {model.websites}. Marketing RFPs: {model.marketing}. Both: {model.both}. Education: {model.education}. Non-education: {model.nonEducation}.</p>
-          <div className="mt-4 grid gap-3 md:grid-cols-3">
-            <ScoreBar label="Websites" value={model.websites} max={model.found} color={BLUE} />
-            <ScoreBar label="Marketing" value={model.marketing} max={model.found} color={SKY} />
-            <ScoreBar label="Both" value={model.both} max={model.found} color="#1E3A8A" />
+        <section aria-labelledby="tam-hero-title" className="space-y-3">
+          <h2 id="tam-hero-title" className="text-lg font-semibold">Today’s conversion snapshot</h2>
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <StatCard
+              testId="tam-stat-found"
+              label="RFPs on the tracker"
+              value={model.counts.found}
+              note={`${model.counts.open} still open · ${model.counts.closed} past due. Issued date is recorded on ${model.window.issuedKnown} of ${model.counts.found}, so a true daily arrival rate is not in the data.`}
+            />
+            <StatCard
+              testId="tam-stat-due"
+              label="Open RFPs due in 7 days"
+              value={model.counts.due7}
+              note={`${model.counts.due14} open RFPs are due in the next 14 days. This is deadline load.`}
+            />
+            <StatCard
+              testId="tam-stat-fit"
+              label="Confirmed fit"
+              value={model.counts.confirmedFit}
+              note={`${model.counts.possibleFit} more are possible fits (CMS open, or unconfirmed ~$100K/yr). Website RFPs must be WordPress; marketing needs confirmed ~$100K/yr agency fees.`}
+            />
+            <StatCard
+              testId="tam-stat-pursued"
+              label="Pursued"
+              value={model.counts.pursued}
+              note="Reviewing, In progress, Submitted, Won, or Lost after merging Supabase progress."
+            />
+            <StatCard
+              testId="tam-stat-submitted"
+              label="Submitted"
+              value={model.counts.submitted}
+              note={model.submitted.length
+                ? `${model.submitted.map((rfp) => rfp.shortName).join(', ')} ${model.submitted.length === 1 ? 'has' : 'have'} a submitted status or date.`
+                : 'No submitted RFPs recorded.'}
+            />
+            <StatCard
+              testId="tam-stat-won"
+              label="Won"
+              value={model.counts.won}
+              note={`${model.counts.lost} losses recorded. Win rate is not tracked yet — use the assumed win rate below.`}
+            />
           </div>
-          <p className="mt-3 text-xs text-slate-500">
-            WordPress required: {model.wordpressRequired}. CMS open / WordPress allowed: {model.wordpressOpen}. Website platform unknown: {model.wordpressUnknown}.
+          <p className="text-xs text-slate-600">
+            Mix on the tracker: {model.mix.marketing} marketing · {model.mix.websites} website · {model.mix.both} both.
+            Website platforms: {model.mix.wordpressRequired} WordPress required · {model.mix.cmsOpen} CMS of our choice · {model.mix.platformUnknown} unknown.
+            Sectors: {model.mix.education} education · {model.mix.nonEducation} non-education.
           </p>
         </section>
 
-        <section aria-labelledby="tam-funnel-title" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 id="tam-funnel-title" className="text-lg font-semibold text-slate-900">Conversion funnel</h2>
-              <p className="mt-1 text-sm text-slate-600">Each bar is a count of RFPs. Drop-off is the share lost from the prior stage. Won is not treated as the biggest leak while submitted bids have no Won or Lost outcome yet.</p>
-            </div>
-            <p data-testid="tam-biggest-leak" className="rounded-full bg-[#0644ED] px-3 py-1 text-xs font-bold text-white">
-              Biggest tracked leak: {model.biggestLeak.label} ({model.biggestLeak.dropFromPrior}% drop)
-            </p>
-          </div>
-          <ol className="mt-5 flex flex-col gap-3">
-            {model.stages.map((stage, index) => (
-              <li key={stage.id} data-testid={`tam-funnel-${stage.id}`} className={cn('rounded-xl border p-3', stage.id === model.biggestLeak.id ? 'border-[#0644ED] bg-[#0644ED]/5' : 'border-slate-200')}>
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="text-sm font-semibold text-slate-900">{index + 1}. {stage.label}</p>
-                  <p className="text-sm font-semibold tabular-nums text-slate-900">
-                    {stage.count}{stage.assumed ? ' assumed' : ''}
-                    {index > 0 ? <span className="ml-2 text-xs font-bold text-[#0644ED]">{stage.dropFromPrior}% drop</span> : null}
-                  </p>
-                </div>
-                <div className="mt-2 h-3 overflow-hidden rounded-full bg-slate-100">
-                  <div className="h-full rounded-full" style={{ width: `${Math.max(3, (Number(stage.count) / maxStage) * 100)}%`, background: index % 2 === 0 ? BLUE : SKY }} />
-                </div>
-                <p className="mt-2 text-xs leading-4 text-slate-600">{stage.note}</p>
-              </li>
-            ))}
+        <section aria-labelledby="tam-funnel-title" className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <h2 id="tam-funnel-title" className="text-lg font-semibold">Conversion funnel</h2>
+          <p className="mt-1 text-sm text-slate-600">Each bar is a count of RFPs at that stage. Drop-off is shown only when the next tracked stage is smaller. Pursued can exceed confirmed fit when a bid started before the fee or WordPress bar was confirmed.</p>
+          <ol className="mt-5 space-y-3" data-testid="tam-funnel">
+            {model.stages.map((stage, index) => {
+              const shown = stage.tracked ? stage.count : stage.assumedCount
+              const prev = index === 0 ? null : model.stages[index - 1]
+              const prevCount = prev ? (prev.tracked ? prev.count : prev.assumedCount) : null
+              const drop = prevCount && shown <= prevCount ? Math.round(((prevCount - shown) / prevCount) * 1000) / 10 : null
+              const leak = model.biggestLeak && stage.label === model.biggestLeak.to
+              return (
+                <li key={stage.id} className={cn('rounded-2xl border p-3', leak ? 'border-[#0644ED] bg-[#eef4ff]' : 'border-slate-200')}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <p className="text-sm font-semibold text-slate-900">
+                      {stage.label}
+                      {!stage.tracked ? <span className="ml-2 text-xs font-bold uppercase tracking-wide text-slate-500">Assumption</span> : null}
+                    </p>
+                    <p className="text-sm font-semibold tabular-nums text-[#0644ED]">
+                      {shown} {stage.tracked ? 'RFPs' : 'assumed'}
+                      {drop != null ? <span className="ml-2 text-xs font-medium text-slate-600">{drop}% drop from {prev.label}</span> : null}
+                    </p>
+                  </div>
+                  <div className="mt-2 h-3 overflow-hidden rounded-full bg-slate-100">
+                    <div
+                      className="h-full rounded-full"
+                      style={{ width: `${Math.max(4, (shown / maxStage) * 100)}%`, background: leak ? TAM_BLUE : TAM_SKY }}
+                    />
+                  </div>
+                  <p className="mt-2 text-xs text-slate-600">{stage.note}</p>
+                  {leak ? (
+                    <p className="mt-1 text-xs font-semibold text-[#0644ED]" data-testid="tam-biggest-leak">
+                      Biggest measured leak: {model.biggestLeak.lost} RFPs drop from {model.biggestLeak.from} to {model.biggestLeak.to} ({model.biggestLeak.drop}%). Most of that is missing budget or platform data.
+                    </p>
+                  ) : null}
+                </li>
+              )
+            })}
           </ol>
         </section>
 
-        <section aria-labelledby="tam-lose-title" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 id="tam-lose-title" className="text-lg font-semibold text-slate-900">Where we lose them</h2>
-          <p className="mt-1 text-sm text-slate-600">Diagnosis uses tracker status, due dates, and the 6-step sign-off. Hours per bid are not logged, so capacity math uses editable assumptions.</p>
-          <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            <div className="rounded-xl border border-slate-200 p-4">
-              <h3 className="text-sm font-semibold text-slate-900">6-step process</h3>
-              <ol className="mt-3 flex flex-col gap-2">
-                {SIGN_OFF_STEPS.map((step) => {
-                  const done = model.stepCounts.find((item) => item.key === step.key)?.done || 0
-                  return (
-                    <li key={step.key} className="flex items-start justify-between gap-3 rounded-lg bg-slate-50 px-3 py-2">
-                      <span>
-                        <span className="block text-sm font-semibold text-slate-900">{step.number}. {step.owner}</span>
-                        <span className="block text-xs text-slate-600">{step.task}</span>
-                      </span>
-                      <span className="text-xs font-bold tabular-nums text-[#0644ED]">{done} checked</span>
-                    </li>
-                  )
-                })}
-              </ol>
-              <p className="mt-3 text-xs text-slate-500">Checked counts are RFPs with that step saved in Supabase. Only {progressRows.length} progress rows exist today.</p>
-            </div>
-            <div className="flex flex-col gap-3">
-              <div className="rounded-xl border border-slate-200 p-4">
-                <h3 className="text-sm font-semibold text-slate-900">Time-to-submit vs due dates</h3>
-                <p className="mt-2 text-sm text-slate-600">{model.submitted} submitted. {model.submittedLate} submitted after the due date. {model.dueSoon} still open and due within 7 days.</p>
-              </div>
-              <div className="rounded-xl border border-slate-200 p-4">
-                <h3 className="text-sm font-semibold text-slate-900">Missed deadlines</h3>
-                <p className="mt-2 text-sm text-slate-600">
-                  {model.missed} past-due RFP{model.missed === 1 ? '' : 's'} never reached Submitted
-                  {model.missedNames.length ? `: ${model.missedNames.join(', ')}` : ''}.
-                </p>
-              </div>
-              <div className="rounded-xl border border-slate-200 p-4">
-                <h3 className="text-sm font-semibold text-slate-900">No-bid reasons</h3>
-                <p className="mt-2 text-sm text-slate-600">Pass is a tracker status. {model.passed} RFPs are marked Pass. No separate no-bid reason field is stored.</p>
-              </div>
-              <div className="rounded-xl border border-slate-200 p-4">
-                <h3 className="text-sm font-semibold text-slate-900">Named-owner weekly capacity</h3>
-                <ul className="mt-2 flex flex-col gap-1 text-sm text-slate-700">
-                  {capacity.people.map((person) => (
-                    <li key={person.key}>
-                      {person.label}: {person.weeklyCapacity == null ? 'not available' : `${person.weeklyCapacity} h/week`}
-                      <span className="text-xs text-slate-500"> · {person.source}{laborState === 'live' && person.source.startsWith('labor') ? ', live' : ''}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-2 text-xs text-slate-500">These hours are total weekly capacity, not RFP-only time. The calculator uses an editable RFP-hours assumption.</p>
-              </div>
-            </div>
+        <section aria-labelledby="tam-lose-title" className="grid gap-4 lg:grid-cols-2">
+          <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 id="tam-lose-title" className="text-lg font-semibold">Where we lose them</h2>
+            <p className="mt-1 text-sm text-slate-600">Capacity, deadlines, and the gaps the tracker actually records.</p>
+            <ul className="mt-4 space-y-2">
+              {PROCESS_STEPS.map((step) => {
+                const live = model.stepCounts.find((item) => item.number === step.number)
+                return (
+                  <li key={step.number} className="rounded-2xl bg-slate-50 px-3 py-2">
+                    <p className="text-sm font-semibold text-slate-900">{step.number}. {step.owner} — {step.task}</p>
+                    <p className="text-xs text-slate-600">{live ? `${live.done} RFPs have this step checked in Supabase` : 'Not tracked'}</p>
+                    {step.note ? <p className="mt-1 text-xs text-slate-500">{step.note}</p> : null}
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+          <div className="space-y-4">
+            <article className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h3 className="text-base font-semibold">Time to submit vs due dates</h3>
+              <p className="mt-2 text-sm text-slate-700">
+                {model.submittedOnTime.length} of {model.counts.submitted} submitted RFPs have a submitted date on or before the due date.
+                {model.missed.length ? ` ${model.missed.map((rfp) => rfp.shortName).join(', ')} is past due and still ${model.missed[0].status}.` : ' No open past-due unsubmitted RFPs besides the closed list.'}
+              </p>
+              <p className="mt-2 text-sm text-slate-700">
+                {model.counts.progressTracked} of {model.counts.found} RFPs have any sign-off row in Supabase.
+                Hours per bid are not tracked.
+              </p>
+            </article>
+            <article className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h3 className="text-base font-semibold">Missed deadlines and no-bid reasons</h3>
+              <p className="mt-2 text-sm text-slate-700">
+                Missed / never submitted after due date: {model.counts.missed}.
+                Pass / no-bid status recorded: {model.counts.pass}. No-bid reasons are not a tracked field.
+              </p>
+              <p className="mt-2 text-sm text-slate-700">
+                Open RFPs still New: {model.open.filter((rfp) => rfp.status === 'New').length}.
+                That is the capacity leak: work has not started, or the start was never saved.
+              </p>
+            </article>
           </div>
         </section>
 
-        <section aria-labelledby="tam-playbook-title" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 id="tam-playbook-title" className="text-lg font-semibold text-slate-900">How we tackle every RFP</h2>
-          <p className="mt-1 text-sm text-slate-600">A conversion playbook by role. Pricing in the library: $175/hr marketing and $200/hr web.</p>
-          <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-            {PLAYBOOK.map((lane) => (
-              <article key={lane.role} className="rounded-xl border border-slate-200 p-4">
-                <p className="text-sm font-bold" style={{ color: lane.color }}>{lane.role}</p>
-                <ol className="mt-3 flex flex-col gap-2">
-                  {lane.steps.map((step) => (
-                    <li key={step} className="rounded-lg bg-slate-50 px-3 py-2 text-xs font-medium leading-4 text-slate-700">{step}</li>
-                  ))}
-                </ol>
+        <section aria-labelledby="tam-playbook-title" className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <h2 id="tam-playbook-title" className="text-lg font-semibold">How we win</h2>
+          <p className="mt-1 text-sm text-slate-600">A swimlane by role. Only A and B tiers proceed to a bid.</p>
+          <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+            {PLAYBOOK.map((item) => (
+              <article key={item.title} className="rounded-2xl border border-slate-200 bg-[#f8fbff] p-4">
+                <p className="text-[11px] font-bold uppercase tracking-wide text-[#0644ED]">{item.role}</p>
+                <h3 className="mt-1 text-sm font-semibold text-slate-950">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-700">{item.body}</p>
               </article>
             ))}
           </div>
-          <div className="mt-4 grid gap-3 lg:grid-cols-3">
-            <article className="rounded-xl bg-[#0644ED] p-4 text-white">
-              <h3 className="text-sm font-semibold">5-minute go / no-go</h3>
-              <p className="mt-2 text-xs leading-5 text-white/90">Score fit, budget, WordPress, incumbency, tracker scope match, and deadline. A = 75+ and confirmed fit. B = 55–74. C = pass, partner, or hard fail.</p>
-            </article>
-            <article className="rounded-xl bg-[#40B4E5] p-4 text-slate-950">
-              <h3 className="text-sm font-semibold">Tiered response</h3>
-              <p className="mt-2 text-xs leading-5">A-tier = full custom. B-tier = 70% reusable library plus AI draft. C-tier = pass, or partner / sub.</p>
-            </article>
-            <article className="rounded-xl border border-slate-200 p-4">
-              <h3 className="text-sm font-semibold text-slate-900">Library, questions, debrief, follow-up</h3>
-              <p className="mt-2 text-xs leading-5 text-slate-600">Keep case studies, bios, insurance, W-9, references, and pricing ready. Submit questions early. Debrief every loss. Follow up after every submission.</p>
-            </article>
+          <div className="mt-4 grid gap-2 sm:grid-cols-3">
+            <p className="rounded-xl bg-[#0644ED] px-3 py-2 text-sm font-semibold text-white">A · pursue now</p>
+            <p className="rounded-xl bg-[#40B4E5] px-3 py-2 text-sm font-semibold text-slate-950">B · pursue if capacity remains</p>
+            <p className="rounded-xl bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-800">C · no-bid unless Justin overrides</p>
           </div>
         </section>
 
-        <section aria-labelledby="tam-capacity-title" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 id="tam-capacity-title" className="text-lg font-semibold text-slate-900">Capacity model</h2>
+        <section aria-labelledby="tam-capacity-title" className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <div className="flex items-center gap-2">
+            <Calculator className="h-5 w-5 text-[#0644ED]" />
+            <h2 id="tam-capacity-title" className="text-lg font-semibold">Capacity model</h2>
+          </div>
           <p className="mt-1 text-sm text-slate-600">
-            Defaults that are not in the data are labeled assumptions. Annual contract value defaults to {money(model.feeAnchors.median || DEFAULT_ASSUMPTIONS.annualContractValue)},
-            the median of {model.feeAnchors.anchors.length} records with an annual agency-fee figure
-            {model.feeAnchors.anchors.length ? ` (${model.feeAnchors.anchors.map((item) => item.name).join(', ')})` : ''}.
+            Defaults use live counts where they exist. Win rate, hours, and revenue per win are assumptions.
+            Observed submissions: {model.counts.submitted} recorded. Calculator starts at 1 bid/week from that recent pace.
           </p>
-          <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-            <AssumptionField id="tam-input-bids" label={ASSUMPTION_LABELS.bidsPerWeek} value={assumptions.bidsPerWeek} suffix="/week" onChange={(value) => updateAssumption('bidsPerWeek', value)} />
-            <AssumptionField id="tam-input-hours-a" label={ASSUMPTION_LABELS.hoursA} value={assumptions.hoursA} suffix="hours" onChange={(value) => updateAssumption('hoursA', value)} />
-            <AssumptionField id="tam-input-hours-b" label={ASSUMPTION_LABELS.hoursB} value={assumptions.hoursB} suffix="hours" onChange={(value) => updateAssumption('hoursB', value)} />
-            <AssumptionField id="tam-input-team-hours" label={ASSUMPTION_LABELS.teamHoursWeek} value={assumptions.teamHoursWeek} suffix="hours" onChange={(value) => updateAssumption('teamHoursWeek', value)} hint={`Named-owner capacity × assumed RFP share ≈ ${capacity.assumedRfpHours} h/week.`} />
-            <AssumptionField id="tam-input-win-rate" label={ASSUMPTION_LABELS.winRatePct} value={assumptions.winRatePct} suffix="%" onChange={(value) => updateAssumption('winRatePct', value)} />
-            <AssumptionField id="tam-input-shortlist" label={ASSUMPTION_LABELS.shortlistRatePct} value={assumptions.shortlistRatePct} suffix="%" onChange={(value) => updateAssumption('shortlistRatePct', value)} />
-            <AssumptionField id="tam-input-acv" label={ASSUMPTION_LABELS.annualContractValue} value={assumptions.annualContractValue} suffix="USD" onChange={(value) => updateAssumption('annualContractValue', value)} />
-            <AssumptionField id="tam-input-erin" label={ASSUMPTION_LABELS.erinWeeklyHours} value={assumptions.erinWeeklyHours} suffix="hours" onChange={(value) => updateAssumption('erinWeeklyHours', value)} />
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {ASSUMPTION_FIELDS.map((field) => (
+              <AssumptionInput
+                key={field.key}
+                field={field}
+                value={assumptions[field.key] ?? DEFAULT_ASSUMPTIONS[field.key]}
+                onChange={updateAssumption}
+              />
+            ))}
           </div>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <StatCard testId="tam-out-bids" label="Bids / month" value={outputs.bidsMonth} hint={`Uses the lower of chosen bids and capacity. Hours per mixed bid: ${outputs.hoursPerBid} (30% A-tier / 70% B-tier assumption).`} />
-            <StatCard testId="tam-out-wins" tone="sky" label="Expected wins / month" value={outputs.winsMonth} hint={`Bids/month × assumed win rate ${assumptions.winRatePct}%.`} />
-            <StatCard testId="tam-out-revenue" label="Expected new annual revenue" value={money(outputs.revenueYear)} hint="Wins/month × 12 × assumed annual contract value." />
-            <StatCard testId="tam-out-capacity" tone="navy" label="Capacity bids / week" value={outputs.capacityBidsWeek} hint={outputs.constrained ? 'Chosen bid volume is above assumed team hours.' : 'Assumed team hours cover the chosen bid volume.'} />
+          <div className="mt-5 grid gap-3 sm:grid-cols-3" data-testid="tam-capacity-outputs">
+            <StatCard label="Bids / month" value={capacity.bidsPerMonth} note={`Feasible bids/week ${capacity.feasibleBidsPerWeek} after the hours cap.`} />
+            <StatCard label="Expected wins / month" value={capacity.winsPerMonth} note={`Uses assumed win rate ${assumptions.winRatePct}%.`} />
+            <StatCard label="Expected new annual revenue" value={formatMoney(capacity.annualRevenue)} note="Wins/month × 12 × assumed revenue per win." />
           </div>
+          {capacity.overCapacity ? (
+            <p className="mt-3 text-sm font-semibold text-[#0644ED]">Chosen bid pace needs {capacity.hoursNeeded} hours/week; available hours are {assumptions.teamHoursPerWeek}.</p>
+          ) : (
+            <p className="mt-3 text-sm text-slate-600">Chosen bid pace fits inside the assumed weekly hours.</p>
+          )}
         </section>
 
-        <section id="queue" aria-labelledby="tam-queue-title" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section aria-labelledby="tam-queue-title" className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 id="tam-queue-title" className="text-lg font-semibold text-slate-900">Today’s queue</h2>
-              <p className="mt-1 text-sm text-slate-600">{model.openQueue.length} open RFPs, sorted by due date. Fit score is the 5-minute go / no-go. Open a row on the tracker for files and sign-off.</p>
+              <h2 id="tam-queue-title" className="text-lg font-semibold">Today’s queue</h2>
+              <p className="mt-1 text-sm text-slate-600">{model.queue.length} open RFPs, sorted by due date. Fit score is 0–10 from the five go / no-go factors.</p>
             </div>
-            <Link to="/rfps" className="rounded-sm text-sm font-semibold text-[#0644ED] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0644ED] focus-visible:ring-offset-2">View all on /rfps</Link>
+            <Link to="/rfps" className="inline-flex h-10 items-center gap-2 rounded-full border border-[#0644ED] px-4 text-sm font-semibold text-[#0644ED] hover:bg-[#eef4ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#40B4E5]">
+              <ClipboardList className="h-4 w-4" /> Open /rfps
+            </Link>
           </div>
-          <div className="mt-4 hidden overflow-x-auto lg:block">
-            <table className="min-w-full text-left text-sm">
+
+          <div className="mt-4 hidden overflow-x-auto md:block">
+            <table className="min-w-full text-left text-sm" data-testid="tam-queue-table">
               <thead>
-                <tr className="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wide text-slate-500">
-                  <th className="px-2 py-2">Due</th>
-                  <th className="px-2 py-2">RFP</th>
-                  <th className="px-2 py-2">Fit</th>
-                  <th className="px-2 py-2">Score</th>
-                  <th className="px-2 py-2">Tier</th>
-                  <th className="px-2 py-2">Owner</th>
-                  <th className="px-2 py-2">Status</th>
+                <tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+                  <th className="px-2 py-2 font-bold">Due</th>
+                  <th className="px-2 py-2 font-bold">RFP</th>
+                  <th className="px-2 py-2 font-bold">Type</th>
+                  <th className="px-2 py-2 font-bold">Status</th>
+                  <th className="px-2 py-2 font-bold">Fit score</th>
+                  <th className="px-2 py-2 font-bold">Tier</th>
+                  <th className="px-2 py-2 font-bold">Owner</th>
                 </tr>
               </thead>
               <tbody>
-                {model.openQueue.map((rfp) => (
-                  <tr key={rfp.id} data-testid="tam-queue-row" className="border-b border-slate-100 hover:bg-slate-50">
-                    <td className="px-2 py-2 tabular-nums text-slate-700">{formatRfpDateLong(rfp.dueDate)}</td>
-                    <td className="px-2 py-2">
-                      <Link to="/rfps" className="rounded-sm font-semibold text-[#0644ED] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0644ED] focus-visible:ring-offset-2">{rfp.shortName}</Link>
-                      <span className="mt-0.5 block text-xs text-slate-500">{rfp.agency}</span>
+                {model.queue.map((rfp) => (
+                  <tr key={rfp.id} className="border-b border-slate-100 hover:bg-[#f4f8ff]" data-testid="tam-queue-row">
+                    <td className="px-2 py-3 tabular-nums">
+                      <div className="font-semibold text-slate-900">{formatRfpDate(rfp.dueDate)}</div>
+                      <div className="text-xs text-slate-500">{daysLeftLabel(rfp.daysLeft)}</div>
                     </td>
-                    <td className="px-2 py-2 font-semibold capitalize text-slate-800">{rfp.scored.fit.fit}</td>
-                    <td className="px-2 py-2 tabular-nums font-semibold text-slate-900">{rfp.scored.score}</td>
-                    <td className="px-2 py-2">
-                      <span className={cn('inline-flex rounded-full px-2 py-0.5 text-xs font-bold', rfp.tier === 'A' ? 'bg-[#0644ED] text-white' : rfp.tier === 'B' ? 'bg-[#40B4E5] text-slate-950' : 'bg-slate-200 text-slate-800')}>
-                        {rfp.tier}-tier
-                      </span>
+                    <td className="px-2 py-3">
+                      <Link to="/rfps" className="font-semibold text-[#0644ED] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#40B4E5]">
+                        {rfp.shortName}
+                      </Link>
+                      <div className="text-xs text-slate-500">{rfp.agency}</div>
                     </td>
-                    <td className="px-2 py-2 text-slate-700">{rfp.owner}</td>
-                    <td className="px-2 py-2 text-slate-700">{rfp.status}</td>
+                    <td className="px-2 py-3 text-slate-700">{workTypeLabel(rfp)}</td>
+                    <td className="px-2 py-3">
+                      <span className="inline-flex rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-800">{rfp.status}</span>
+                    </td>
+                    <td className="px-2 py-3 font-semibold tabular-nums">{rfp.score}</td>
+                    <td className="px-2 py-3">
+                      <span className={cn('inline-flex rounded-full px-2 py-0.5 text-xs font-bold', TIER_STYLE[rfp.tier])}>{rfp.tier}</span>
+                    </td>
+                    <td className="px-2 py-3 text-slate-700">{rfp.owner}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <div className="mt-4 flex flex-col gap-3 lg:hidden">
-            {model.openQueue.map((rfp) => (
-              <article key={rfp.id} data-testid="tam-queue-card" className="rounded-xl border border-slate-200 p-3">
+
+          <div className="mt-4 space-y-3 md:hidden" data-testid="tam-queue-cards">
+            {model.queue.map((rfp) => (
+              <article key={rfp.id} className="rounded-2xl border border-slate-200 p-3">
                 <div className="flex items-start justify-between gap-2">
-                  <Link to="/rfps" className="rounded-sm font-semibold leading-5 text-[#0644ED] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0644ED] focus-visible:ring-offset-2">{rfp.shortName}</Link>
-                  <span className={cn('inline-flex rounded-full px-2 py-0.5 text-xs font-bold', rfp.tier === 'A' ? 'bg-[#0644ED] text-white' : rfp.tier === 'B' ? 'bg-[#40B4E5] text-slate-950' : 'bg-slate-200 text-slate-800')}>
-                    {rfp.tier}-tier
-                  </span>
+                  <Link to="/rfps" className="font-semibold text-[#0644ED] hover:underline">{rfp.shortName}</Link>
+                  <span className={cn('inline-flex rounded-full px-2 py-0.5 text-xs font-bold', TIER_STYLE[rfp.tier])}>{rfp.tier}</span>
                 </div>
-                <p className="mt-1 text-xs leading-4 text-slate-600">{rfp.agency}</p>
-                <p className="mt-2 text-sm text-slate-700">Due {formatRfpDateLong(rfp.dueDate)} · Score {rfp.scored.score} · Fit {rfp.scored.fit.fit}</p>
-                <p className="mt-1 text-sm text-slate-700">Owner {rfp.owner} · {rfp.status}</p>
+                <p className="mt-1 text-xs text-slate-600">{rfp.agency}</p>
+                <p className="mt-2 text-sm text-slate-800">{formatRfpDate(rfp.dueDate)} · {daysLeftLabel(rfp.daysLeft)}</p>
+                <p className="mt-1 text-xs text-slate-600">Score {rfp.score} · {rfp.status} · Owner {rfp.owner}</p>
               </article>
             ))}
           </div>
         </section>
 
-        <section aria-labelledby="tam-targets-title" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 id="tam-targets-title" className="text-lg font-semibold text-slate-900">To convert more, we need…</h2>
-          <p className="mt-1 text-sm text-slate-600">The 3 highest-leverage moves from the current tracker counts.</p>
-          <ol className="mt-4 grid gap-3 lg:grid-cols-3">
-            {moves.map((move, index) => (
-              <li key={move.title} data-testid="tam-move" className="rounded-xl border border-[#0644ED]/15 bg-[#0644ED]/5 p-4">
-                <p className="text-[11px] font-bold uppercase tracking-wide text-[#0644ED]">Move {index + 1}</p>
-                <h3 className="mt-1 text-sm font-semibold text-slate-900">{move.title}</h3>
-                <p className="mt-2 text-sm leading-5 text-slate-600">{move.detail}</p>
+        <section aria-labelledby="tam-moves-title" className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <h2 id="tam-moves-title" className="text-lg font-semibold">To win more, we need…</h2>
+          <ol className="mt-4 space-y-3">
+            {model.leverage.map((move, index) => (
+              <li key={move.title} className="rounded-2xl bg-[#f4f8ff] p-4">
+                <p className="text-sm font-semibold text-slate-950">{index + 1}. {move.title}</p>
+                <p className="mt-1 text-sm leading-6 text-slate-700">{move.body}</p>
               </li>
             ))}
           </ol>
         </section>
-
-        <p className="text-xs text-slate-600">
-          Catalog source: the same RFP list as /rfps ({TRACKED_RFPS.length} records). This page does not write RFP records.
-          Assumption edits stay in this browser only.
-        </p>
       </div>
     </div>
   )
