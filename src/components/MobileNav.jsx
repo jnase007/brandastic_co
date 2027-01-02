@@ -89,6 +89,7 @@ const MOBILE_MENU = [
       { path: '/analytics', icon: LineChart, label: 'Analytics' },
       { path: '/competitor-ads', icon: Radar, label: 'Competitor ads' },
       { path: '/rfps', icon: FileText, label: 'RFPs' },
+      { path: '/tam', icon: Target, label: 'How we win' },
       { path: '/estimator', icon: Calculator, label: 'Pricing Estimator' },
     ],
   },
