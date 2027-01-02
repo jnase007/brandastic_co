@@ -97,6 +97,7 @@ const simpleNavItems = [
   { path: '/analytics', icon: LineChart, label: 'Analytics', group: 'Sales' },
   { path: '/competitor-ads', icon: Radar, label: 'Competitor ads', group: 'Sales' },
   { path: '/rfps', icon: FileText, label: 'RFPs', group: 'Sales' },
+  { path: '/tam', icon: Target, label: 'How we win', group: 'Sales' },
   { path: '/estimator', icon: Calculator, label: 'Pricing Estimator', group: 'Sales' },
   { path: '/profitability', icon: BarChart3, label: 'Marketing Retainers', group: 'Delivery' },
   { path: '/profitability/websites', icon: Globe, label: 'Websites', group: 'Delivery' },
