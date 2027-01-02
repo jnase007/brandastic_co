@@ -25,6 +25,7 @@ const Billing = lazy(() => import('./pages/Billing'))
 const Analytics = lazy(() => import('./pages/Analytics'))
 const CompetitorAds = lazy(() => import('./pages/CompetitorAds'))
 const Rfps = lazy(() => import('./pages/Rfps'))
+const Tam = lazy(() => import('./pages/Tam'))
 const BillingSubscriptionsPreview = import.meta.env.DEV
   ? lazy(() => import('./pages/BillingSubscriptionsPreview'))
   : null
@@ -932,6 +933,16 @@ function App() {
     )
   }
 
+  if (import.meta.env.DEV && location.pathname === '/dev/tam') {
+    return (
+      <div className="min-h-screen bg-[#f6f7fb]">
+        <Suspense fallback={<PageLoader />}>
+          <Tam />
+        </Suspense>
+      </div>
+    )
+  }
+
   if (import.meta.env.DEV && location.pathname === '/dev/estimator') {
     return (
       <div className="min-h-screen bg-[#f6f7fb]">
@@ -1159,6 +1170,14 @@ function App() {
                 element={
                   <TeamRoute>
                     <Rfps />
+                  </TeamRoute>
+                }
+              />
+              <Route
+                path="/tam"
+                element={
+                  <TeamRoute>
+                    <Tam />
                   </TeamRoute>
                 }
               />
